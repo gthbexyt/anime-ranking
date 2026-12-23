@@ -5,17 +5,37 @@ import time
 import requests
 
 MASTER_PATH = "data/works_master.json"
-JIKAN_BASE = "https://api.jikan.moe/v4"
+ANILIST_URL = "https://graphql.anilist.co"
 
 
-def fetch_season_anime(year: int, season: str) -> list:
+def fetch_season_anime_anilist(year: int, season: str) -> list:
+    season_upper = season.upper()  # WINTER / SPRING / SUMMER / FALL
+    query = """
+    query ($page: Int, $year: Int, $season: MediaSeason) {
+      Page(page: $page, perPage: 50) {
+        pageInfo { hasNextPage }
+        media(type: ANIME, season: $season, seasonYear: $year, sort: POPULARITY_DESC) {
+          idMal
+          title {
+            native
+            romaji
+            english
+          }
+          synonyms
+        }
+      }
+    }
+    """
     all_entries = []
     page = 1
     while True:
-        url = f"{JIKAN_BASE}/seasons/{year}/{season}"
-        params = {"page": page, "limit": 25}
+        variables = {"page": page, "year": year, "season": season_upper}
         try:
-            res = requests.get(url, params=params, timeout=20)
+            res = requests.post(
+                ANILIST_URL,
+                json={"query": query, "variables": variables},
+                timeout=20,
+            )
             if res.status_code == 429:
                 print(f"[WAIT] Rate limited on page {page}. Sleeping 3s...")
                 time.sleep(3)
@@ -26,34 +46,33 @@ def fetch_season_anime(year: int, season: str) -> list:
             print(f"[ERROR] Failed to fetch {year} {season} page {page}: {e}")
             break
 
-        data = payload.get("data", [])
-        if not data:
+        page_data = payload.get("data", {}).get("Page", {})
+        media = page_data.get("media", [])
+        if not media:
             break
-        all_entries.extend(data)
-        print(f"[INFO] Fetched page {page} ({len(data)} items)")
 
-        if not payload.get("pagination", {}).get("has_next_page"):
+        all_entries.extend(media)
+        print(f"[INFO] Fetched page {page} ({len(media)} items)")
+
+        if not page_data.get("pageInfo", {}).get("hasNextPage"):
             break
         page += 1
-        time.sleep(1.0)
+        time.sleep(0.8)
     return all_entries
 
 
 def extract_aliases(entry: dict) -> list:
-    candidates = []
-    for key in ("title_japanese", "title", "title_english"):
-        if entry.get(key):
-            candidates.append(entry[key])
-    for syn in entry.get("title_synonyms", []) or []:
+    t = entry.get("title", {}) or {}
+    candidates = [t.get("native"), t.get("romaji"), t.get("english")]
+    for syn in entry.get("synonyms", []) or []:
         if syn:
             candidates.append(syn)
-    for t in entry.get("titles", []) or []:
-        if t.get("title"):
-            candidates.append(t["title"])
 
     seen = set()
     unique = []
     for c in candidates:
+        if not c:
+            continue
         cleaned = c.strip()
         if cleaned and cleaned not in seen:
             seen.add(cleaned)
@@ -74,18 +93,20 @@ def load_existing_master(path: str) -> dict:
 
 def build_master(year: int, season: str, output_path: str = MASTER_PATH):
     season_label = f"{year}-{season}"
-    print(f"[START] Building master dictionary for {season_label}")
+    print(f"[START] Building master dictionary for {season_label} via AniList API")
     existing_map = load_existing_master(output_path)
-    entries = fetch_season_anime(year, season)
+    entries = fetch_season_anime_anilist(year, season)
     added = 0
     updated = 0
 
     for entry in entries:
-        mal_id = entry.get("mal_id")
+        mal_id = entry.get("idMal")
         if not mal_id:
             continue
         cid = f"mal_{mal_id}"
-        title = (entry.get("title_japanese") or entry.get("title") or entry.get("title_english") or "").strip()
+        t = entry.get("title", {}) or {}
+        # 日本語タイトル（native）を最優先
+        title = (t.get("native") or t.get("romaji") or t.get("english") or "").strip()
         if not title:
             continue
         new_aliases = extract_aliases(entry)
@@ -96,6 +117,7 @@ def build_master(year: int, season: str, output_path: str = MASTER_PATH):
                 if a not in merged:
                     merged.append(a)
             work["aliases"] = merged
+            work["canonical_title"] = title
             if not work.get("season"):
                 work["season"] = season_label
             updated += 1
