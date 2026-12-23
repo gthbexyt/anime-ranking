@@ -1,0 +1,60 @@
+{
+  "updated_at": "2026-12-23T16:15:43.580857+09:00",
+  "date": "2026-12-23",
+  "season": "2026-fall",
+  "available_dates": [
+    "2026-12-23"
+  ],
+  "platforms": {
+    "myanimelist": {
+      "name": "MyAnimeList",
+      "type": "anime_only",
+      "items": []
+    },
+    "netflix": {
+      "name": "Netflix",
+      "type": "overall",
+      "items": []
+    },
+    "prime_video": {
+      "name": "Prime Video",
+      "type": "overall",
+      "items": []
+    },
+    "abema": {
+      "name": "ABEMA",
+      "type": "overall",
+      "items": []
+    },
+    "unext": {
+      "name": "U-NEXT",
+      "type": "overall",
+      "items": []
+    },
+    "hulu": {
+      "name": "Hulu",
+      "type": "overall",
+      "items": []
+    },
+    "danime": {
+      "name": "dアニメストア",
+      "type": "anime_only",
+      "items": []
+    },
+    "disney_plus": {
+      "name": "Disney+",
+      "type": "overall",
+      "items": []
+    },
+    "anime_trending": {
+      "name": "Anime Trending",
+      "type": "anime_only",
+      "items": []
+    },
+    "crunchyroll": {
+      "name": "Crunchyroll",
+      "type": "anime_only",
+      "items": []
+    }
+  }
+}
