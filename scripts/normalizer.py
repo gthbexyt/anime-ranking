@@ -13,7 +13,7 @@ def normalize_text(text: str) -> str:
         return ""
     s = unicodedata.normalize("NFKC", text).lower().strip()
     s = re.sub(r"(第\s*\d+\s*期|season\s*\d+|\d+(st|nd|rd|th)\s*season|part\s*\d+)", "", s)
-    s = re.sub(r"[\s:：!！?？・\-―〜~'"（）()\[\]【】]", "", s)
+    s = re.sub(r"[\s:：!！?？・\-―〜~'\"（）()\[\]【】]", "", s)
     return s
 
 
