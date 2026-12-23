@@ -1,8 +1,9 @@
 {
-  "updated_at": "2026-12-23T20:54:06.435321+09:00",
-  "date": "2026-12-23",
+  "updated_at": "2026-12-24T07:38:37.189979+09:00",
+  "date": "2026-12-24",
   "season": "2026-fall",
   "available_dates": [
+    "2026-12-24",
     "2026-12-23"
   ],
   "platforms": {
@@ -19,8 +20,8 @@
           "is_anime": true,
           "url": "https://myanimelist.net/anime/61987/Kusuriya_no_Hitorigoto_3rd_Season",
           "score": "8.42",
-          "status": "new",
-          "diff": 0
+          "diff": 0,
+          "status": "stay"
         },
         {
           "rank": 2,
@@ -31,8 +32,8 @@
           "is_anime": true,
           "url": "https://myanimelist.net/anime/61967/Black_Clover_2nd_Season",
           "score": "8.90",
-          "status": "new",
-          "diff": 0
+          "diff": 0,
+          "status": "stay"
         },
         {
           "rank": 3,
@@ -43,8 +44,8 @@
           "is_anime": true,
           "url": "https://myanimelist.net/anime/53913/Tensei_shitara_Ken_deshita_II",
           "score": "7.52",
-          "status": "new",
-          "diff": 0
+          "diff": 0,
+          "status": "stay"
         },
         {
           "rank": 4,
@@ -55,8 +56,8 @@
           "is_anime": true,
           "url": "https://myanimelist.net/anime/64340/Tempal__Item_no_Chikara",
           "score": "7.83",
-          "status": "new",
-          "diff": 0
+          "diff": 0,
+          "status": "stay"
         },
         {
           "rank": 5,
@@ -67,8 +68,8 @@
           "is_anime": true,
           "url": "https://myanimelist.net/anime/63293/Hotaru_no_Yomeiri",
           "score": "7.72",
-          "status": "new",
-          "diff": 0
+          "diff": 0,
+          "status": "stay"
         },
         {
           "rank": 6,
@@ -79,8 +80,8 @@
           "is_anime": true,
           "url": "https://myanimelist.net/anime/61323/Ao_no_Hako_Season_2",
           "score": "8.29",
-          "status": "new",
-          "diff": 0
+          "diff": 0,
+          "status": "stay"
         },
         {
           "rank": 7,
@@ -91,8 +92,8 @@
           "is_anime": true,
           "url": "https://myanimelist.net/anime/61578/Seitokai_ni_mo_Ana_wa_Aru",
           "score": "7.85",
-          "status": "new",
-          "diff": 0
+          "diff": 0,
+          "status": "stay"
         },
         {
           "rank": 8,
@@ -103,8 +104,8 @@
           "is_anime": true,
           "url": "https://myanimelist.net/anime/59088/Tokyo_Revengers__Santen_Sensou-hen",
           "score": "7.79",
-          "status": "new",
-          "diff": 0
+          "diff": 0,
+          "status": "stay"
         },
         {
           "rank": 9,
@@ -115,8 +116,8 @@
           "is_anime": true,
           "url": "https://myanimelist.net/anime/64534/Koori_no_Jouheki_2nd_Season",
           "score": "8.50",
-          "status": "new",
-          "diff": 0
+          "diff": 0,
+          "status": "stay"
         },
         {
           "rank": 10,
@@ -126,9 +127,9 @@
           "raw_title": "Tsuihou sareta Cheat Fuyo Majutsushi wa Kimama na Second Life wo Ouka suru. Ore wa Buki dake ja Naku, Arayuru Mono ni \"Kyouka Point\" wo Fuyo Dekiru shi, Ore no Ishi de Itsudemo Kouka wo Kaijo Dekiru kedo, Nokotta Hitotachi Daijoubu?",
           "is_anime": true,
           "url": "https://myanimelist.net/anime/63431/Tsuihou_sareta_Cheat_Fuyo_Majutsushi_wa_Kimama_na_Second_Life_wo_Ouka_suru_Ore_wa_Buki_dake_ja_Naku_Arayuru_Mono_ni_Kyouka_Point_wo_Fuyo_Dekiru_shi_Ore_no_Ishi_de_Itsudemo_Kouka_wo_Kaijo_Dekiru_kedo_Nokotta_Hitotachi_Daijoubu",
-          "score": "7.35",
-          "status": "new",
-          "diff": 0
+          "score": "7.36",
+          "diff": 0,
+          "status": "stay"
         }
       ]
     },
@@ -307,8 +308,8 @@
           "raw_title": "Strictly Necessary Cookies",
           "is_anime": true,
           "url": "",
-          "status": "new",
-          "diff": 0
+          "diff": 0,
+          "status": "stay"
         },
         {
           "rank": 2,
@@ -318,8 +319,8 @@
           "raw_title": "Functional Cookies",
           "is_anime": true,
           "url": "",
-          "status": "new",
-          "diff": 0
+          "diff": 0,
+          "status": "stay"
         },
         {
           "rank": 3,
@@ -329,8 +330,8 @@
           "raw_title": "Performance Cookies",
           "is_anime": true,
           "url": "",
-          "status": "new",
-          "diff": 0
+          "diff": 0,
+          "status": "stay"
         },
         {
           "rank": 4,
@@ -340,8 +341,8 @@
           "raw_title": "Targeting Cookies",
           "is_anime": true,
           "url": "",
-          "status": "new",
-          "diff": 0
+          "diff": 0,
+          "status": "stay"
         }
       ]
     }
