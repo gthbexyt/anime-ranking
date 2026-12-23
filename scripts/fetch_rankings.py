@@ -27,14 +27,18 @@ def get_current_season(dt: datetime.datetime) -> str:
     return f"{dt.year}-{s}"
 
 
-def fetch_myanimelist_top10(season_str: str):
-    """MyAnimeList のシーズン別ページ（例: /anime/season/2026/fall）から直接TOP10を取得"""
+def fetch_myanimelist_top10(season_str: str, normalizer: WorkNormalizer):
+    """MyAnimeList のシーズン別ページからTOP10を取得し、辞書で日本語表記に統一する"""
     year, season_name = season_str.split("-")
     url = f"https://myanimelist.net/anime/season/{year}/{season_name}"
     headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
         "Accept-Language": "ja-JP,ja;q=0.9,en-US;q=0.8,en;q=0.7",
     }
+
+    # mal_id -> 日本語タイトル の逆引き辞書を作成
+    id_to_ja = {w["canonical_id"]: w["canonical_title"] for w in normalizer.works if w.get("canonical_id")}
+
     try:
         res = requests.get(url, headers=headers, timeout=20)
         res.raise_for_status()
@@ -47,11 +51,11 @@ def fetch_myanimelist_top10(season_str: str):
             link = card.select_one(".h2_anime_title a, h2.h2_anime_title a, .link-title")
             if not link:
                 continue
-            title = link.get_text(strip=True)
+            raw_title = link.get_text(strip=True)
             href = link.get("href", "")
-            if not title or title in seen:
+            if not raw_title or raw_title in seen:
                 continue
-            seen.add(title)
+            seen.add(raw_title)
 
             mal_id = None
             if "/anime/" in href:
@@ -61,15 +65,29 @@ def fetch_myanimelist_top10(season_str: str):
                     if first.isdigit():
                         mal_id = first
 
+            cid = f"mal_{mal_id}" if mal_id else None
+
+            # 1. mal_id で辞書（日本語）を引く
+            if cid and cid in id_to_ja:
+                display_title = id_to_ja[cid]
+            else:
+                # 2. なければ英語タイトルから名寄せ辞書を引く
+                resolved_cid, resolved_title, matched = normalizer.resolve(raw_title)
+                if matched:
+                    cid = resolved_cid
+                    display_title = resolved_title
+                else:
+                    display_title = raw_title
+
             score_el = card.select_one(".score-label, .score")
             score_text = score_el.get_text(strip=True) if score_el else None
 
             items.append({
                 "rank": len(items) + 1,
-                "canonical_id": f"mal_{mal_id}" if mal_id else None,
-                "canonical_title": title,
-                "title": title,
-                "raw_title": title,
+                "canonical_id": cid,
+                "canonical_title": display_title,
+                "title": display_title,
+                "raw_title": raw_title,
                 "is_anime": True,
                 "url": href,
                 "score": score_text,
@@ -216,7 +234,7 @@ def main():
     unmatched = []
 
     platforms = {
-        "myanimelist": {"name": "MyAnimeList", "type": "anime_only", "items": fetch_myanimelist_top10(season)},
+        "myanimelist": {"name": "MyAnimeList", "type": "anime_only", "items": fetch_myanimelist_top10(season, normalizer)},
         "netflix": {"name": "Netflix", "type": "overall", "items": []},
         "prime_video": {"name": "Prime Video", "type": "overall", "items": []},
         "abema": {"name": "ABEMA", "type": "overall", "items": []},
