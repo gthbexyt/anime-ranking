@@ -1,0 +1,53 @@
+name: Build Works Master Dictionary
+
+on:
+  workflow_dispatch:
+    inputs:
+      year:
+        description: '対象年（例: 2026, 2027）'
+        required: true
+        type: string
+        default: '2026'
+      season:
+        description: '対象クール（winter=1月, spring=4月, summer=7月, fall=10月）'
+        required: true
+        type: choice
+        options:
+          - winter
+          - spring
+          - summer
+          - fall
+        default: 'fall'
+
+permissions:
+  contents: write
+
+jobs:
+  build-master:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          pip install requests
+
+      - name: Run build_master.py
+        env:
+          TARGET_YEAR: ${{ inputs.year }}
+          TARGET_SEASON: ${{ inputs.season }}
+        run: |
+          python scripts/build_master.py --year "$TARGET_YEAR" --season "$TARGET_SEASON"
+
+      - name: Commit and push updated works_master.json
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/works_master.json
+          git diff --staged --quiet || (git commit -m "Update works_master.json (${{ inputs.year }}-${{ inputs.season }})" && git push)
