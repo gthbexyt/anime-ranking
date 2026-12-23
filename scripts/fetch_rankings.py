@@ -69,7 +69,7 @@ def fetch_with_playwright(page, name, url, wait_selector, parser_fn, wait_ms=400
         items = parser_fn(soup)
         print(f"[OK] {name}: {len(items)} items (page_title={soup.title.string.strip() if soup.title and soup.title.string else 'N/A'})")
         if len(items) == 0:
-         print(f"  [DEBUG] {name} body snippet: {soup.get_text(' ', strip=True)[:200]}")
+            print(f"  [DEBUG] {name} body snippet: {soup.get_text(' ', strip=True)[:200]}")
         return items
     except Exception as e:
         print(f"[ERROR] Fetch failed for {name} ({url}): {e}")
