@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>アニメ総合ランキング・トラッカー</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen">
+  <header class="border-b border-slate-800 bg-slate-900/90 sticky top-0 z-20 backdrop-blur">
+    <div class="max-w-[1600px] mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="text-lg font-bold tracking-tight">アニメ総合ランキング・トラッカー</h1>
+        <p id="meta-info" class="text-xs text-slate-400">読み込み中...</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <select id="date-select" class="bg-slate-800 border border-slate-700 rounded px-2.5 py-1.5 text-sm"></select>
+        <input id="search-input" type="text" placeholder="作品名で検索・ハイライト" class="bg-slate-800 border border-slate-700 rounded px-3 py-1.5 text-sm w-56" />
+        <button id="toggle-hole" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded px-3 py-1.5 text-xs">穴あき枠: 表示</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-[1600px] mx-auto px-4 py-5">
+    <div id="grid" class="flex gap-3 overflow-x-auto pb-4"></div>
+  </main>
+
+  <script>
+    let currentData = null;
+    let hideExcluded = false;
+    let highlightQuery = '';
+
+    function diffBadge(status, diff) {
+      if (status === 'up') return `<span class="text-emerald-400 font-semibold text-xs">▲${diff}</span>`;
+      if (status === 'down') return `<span class="text-rose-400 font-semibold text-xs">▼${Math.abs(diff)}</span>`;
+      if (status === 'new') return `<span class="bg-amber-500/20 text-amber-300 border border-amber-500/40 rounded px-1 text-[10px] font-bold">NEW</span>`;
+      if (status === 'stay') return `<span class="text-slate-500 text-xs">→</span>`;
+      return '';
+    }
+
+    function render() {
+      const grid = document.getElementById('grid');
+      if (!currentData || !currentData.platforms) {
+        grid.innerHTML = '<div class="text-slate-400 text-sm">data/latest.json が見つかりません。GitHub Actions を実行してください。</div>';
+        return;
+      }
+      document.getElementById('meta-info').textContent =
+        `対象日: ${currentData.date} / クール: ${currentData.season || '-'} / 最終更新: ${currentData.updated_at}`;
+
+      grid.innerHTML = Object.entries(currentData.platforms).map(([key, pf]) => {
+        const itemsHtml = (pf.items || []).map(item => {
+          if (!item.is_anime && hideExcluded) return '';
+          if (!item.is_anime) {
+            return `<div class="border border-dashed border-slate-700/80 rounded p-2 text-xs text-slate-500 flex items-center gap-2">
+              <span class="w-5 text-center font-mono">${item.rank}</span>
+              <span class="truncate">— 非アニメ作品（対象外）</span>
+            </div>`;
+          }
+          const matched = highlightQuery && item.title.toLowerCase().includes(highlightQuery);
+          const cls = matched ? 'bg-indigo-600/30 border-indigo-400' : 'bg-slate-800/80 border-slate-700';
+          return `<div class="border rounded p-2 text-xs flex items-center gap-2 ${cls}">
+            <span class="w-5 text-center font-bold font-mono text-slate-200">${item.rank}</span>
+            <div class="flex-1 min-w-0 truncate">${item.title}</div>
+            <div class="shrink-0">${diffBadge(item.status, item.diff)}</div>
+          </div>`;
+        }).join('');
+
+        return `<section class="w-72 shrink-0 bg-slate-900 border border-slate-800 rounded-lg p-3">
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="font-bold text-sm">${pf.name}</h2>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">${pf.type === 'overall' ? '総合' : 'アニメ特化'}</span>
+          </div>
+          <div class="space-y-1.5">${itemsHtml || '<div class="text-xs text-slate-500">データなし</div>'}</div>
+        </section>`;
+      }).join('');
+    }
+
+    async function loadData(dateStr = null) {
+      const path = dateStr ? `./data/archive/${dateStr}.json` : './data/latest.json';
+      try {
+        const res = await fetch(path);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        currentData = await res.json();
+        const sel = document.getElementById('date-select');
+        if (sel.options.length === 0 && currentData.available_dates) {
+          sel.innerHTML = currentData.available_dates.map(d => `<option value="${d}">${d}</option>`).join('');
+        }
+        render();
+      } catch (e) {
+        document.getElementById('meta-info').textContent = 'データ読み込み待機中（data/latest.json 未生成）';
+        render();
+      }
+    }
+
+    document.getElementById('date-select').addEventListener('change', e => loadData(e.target.value));
+    document.getElementById('search-input').addEventListener('input', e => {
+      highlightQuery = e.target.value.trim().toLowerCase();
+      render();
+    });
+    document.getElementById('toggle-hole').addEventListener('click', e => {
+      hideExcluded = !hideExcluded;
+      e.target.textContent = hideExcluded ? '穴あき枠: 非表示' : '穴あき枠: 表示';
+      render();
+    });
+
+    loadData();
+  </script>
+</body>
+</html>
