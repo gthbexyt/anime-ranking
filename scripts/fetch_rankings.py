@@ -28,15 +28,54 @@ def get_current_season(dt: datetime.datetime) -> str:
 
 
 def fetch_myanimelist_top10():
+    # 1. まず Jikan API (MyAnimeList) を試行
     url = "https://api.jikan.moe/v4/top/anime?filter=airing&limit=10"
     try:
         res = requests.get(url, timeout=15)
         res.raise_for_status()
         data = res.json().get("data", [])
+        if data:
+            items = []
+            for idx, entry in enumerate(data, start=1):
+                mal_id = entry.get("mal_id")
+                title = entry.get("title_japanese") or entry.get("title")
+                items.append({
+                    "rank": idx,
+                    "canonical_id": f"mal_{mal_id}" if mal_id else None,
+                    "canonical_title": title,
+                    "title": title,
+                    "raw_title": title,
+                    "is_anime": True,
+                    "url": entry.get("url", ""),
+                    "score": entry.get("score"),
+                })
+            print(f"[OK] MyAnimeList (Jikan): {len(items)} items")
+            return items
+    except Exception as e:
+        print(f"[WARN] Jikan API failed, switching to AniList API: {e}")
+
+    # 2. 失敗時は AniList GraphQL API から放送中トレンドTOP10を取得
+    query = """
+    query {
+      Page(page: 1, perPage: 10) {
+        media(type: ANIME, status: RELEASING, sort: TRENDING_DESC) {
+          idMal
+          title { native romaji english }
+          siteUrl
+          averageScore
+        }
+      }
+    }
+    """
+    try:
+        res = requests.post("https://graphql.anilist.co", json={"query": query}, timeout=15)
+        res.raise_for_status()
+        media = res.json().get("data", {}).get("Page", {}).get("media", [])
         items = []
-        for idx, entry in enumerate(data, start=1):
-            mal_id = entry.get("mal_id")
-            title = entry.get("title_japanese") or entry.get("title")
+        for idx, m in enumerate(media, start=1):
+            t = m.get("title", {})
+            title = t.get("native") or t.get("romaji") or t.get("english") or ""
+            mal_id = m.get("idMal")
             items.append({
                 "rank": idx,
                 "canonical_id": f"mal_{mal_id}" if mal_id else None,
@@ -44,30 +83,29 @@ def fetch_myanimelist_top10():
                 "title": title,
                 "raw_title": title,
                 "is_anime": True,
-                "url": entry.get("url", ""),
-                "score": entry.get("score"),
+                "url": m.get("siteUrl", ""),
+                "score": m.get("averageScore"),
             })
-        print(f"[OK] MyAnimeList: {len(items)} items")
+        print(f"[OK] MyAnimeList (AniList fallback): {len(items)} items")
         return items
     except Exception as e:
-        print(f"[ERROR] MyAnimeList: {e}")
+        print(f"[ERROR] AniList API also failed: {e}")
         return []
 
 
-def fetch_with_playwright(page, name, url, wait_selector, parser_fn, wait_ms=4000):
+def fetch_with_playwright(page, name, url, wait_selector, parser_fn, wait_ms=5000):
     try:
-        # networkidle は広告通信でタイムアウトするため domcontentloaded に変更
         page.goto(url, wait_until="domcontentloaded", timeout=30000)
         page.wait_for_timeout(wait_ms)
         if wait_selector:
             try:
                 page.wait_for_selector(wait_selector, timeout=8000)
             except Exception:
-                # セレクタが見つからなくても現在のHTMLでパースを試みる
                 pass
         soup = BeautifulSoup(page.content(), "html.parser")
         items = parser_fn(soup)
-        print(f"[OK] {name}: {len(items)} items (page_title={soup.title.string.strip() if soup.title and soup.title.string else 'N/A'})")
+        page_title = soup.title.string.strip() if soup.title and soup.title.string else "N/A"
+        print(f"[OK] {name}: {len(items)} items (page_title={page_title})")
         if len(items) == 0:
             print(f"  [DEBUG] {name} body snippet: {soup.get_text(' ', strip=True)[:200]}")
         return items
@@ -76,13 +114,16 @@ def fetch_with_playwright(page, name, url, wait_selector, parser_fn, wait_ms=400
         return []
 
 
-def parse_generic_top10(soup, selector, normalizer, unmatched, is_all_anime=False):
+def parse_generic_top10(soup, selector, normalizer, unmatched, is_all_anime=False, exclude_words=None):
+    exclude_words = exclude_words or []
     items = []
     seen = set()
     elements = soup.select(selector)
     for el in elements:
         raw = el.get_text(" ", strip=True)
-        if not raw or len(raw) > 120 or raw in seen:
+        if not raw or len(raw) < 2 or len(raw) > 120 or raw in seen:
+            continue
+        if any(w in raw for w in exclude_words):
             continue
         seen.add(raw)
         cid, ctitle, matched = normalizer.resolve(raw)
@@ -104,8 +145,6 @@ def parse_generic_top10(soup, selector, normalizer, unmatched, is_all_anime=Fals
 
 
 def parse_flixpatrol_tv(soup, normalizer, unmatched):
-    """FlixPatrol のテーブルから TOP 10 (TV Shows優先) を抽出"""
-    # まず 'TV Shows' 見出しの直後のテーブルを探す
     target_table = None
     for heading in soup.select("h2, h3, h4"):
         if "TV Shows" in heading.get_text():
@@ -227,25 +266,56 @@ def main():
         )
         platforms["abema"]["items"] = fetch_with_playwright(
             page, "ABEMA", "https://abema.tv/video/genre/ranking", "a[href*='/video/title/']",
-            lambda s: parse_generic_top10(s, "a[href*='/video/title/'], h3, p", normalizer, unmatched),
+            lambda s: parse_generic_top10(s, "a[href*='/video/title/'], h3", normalizer, unmatched),
         )
         platforms["danime"]["items"] = fetch_with_playwright(
-            page, "dアニメストア", "https://animestore.docomo.ne.jp/animestore/CF/ranking_daily", ".itemModule",
-            lambda s: parse_generic_top10(s, ".itemModule a .title, .title, h3", normalizer, unmatched, is_all_anime=True),
+            page, "dアニメストア", "https://animestore.docomo.ne.jp/animestore/CF/ranking_daily", "a[href*='workId']",
+            lambda s: parse_generic_top10(
+                s,
+                ".itemModule a .title, a[href*='workId'] .title, a[href*='workId'], .textContainer h3",
+                normalizer,
+                unmatched,
+                is_all_anime=True,
+                exclude_words=["ログイン", "新規会員登録", "ポイント", "アプリダウンロード", "メニュー"],
+            ),
+            wait_ms=6000,
         )
         platforms["hulu"]["items"] = fetch_with_playwright(
-            page, "Hulu", "https://www.hulu.jp/rankings", "h3, a",
-            lambda s: parse_generic_top10(s, ".title, h3, [class*='title']", normalizer, unmatched),
+            page, "Hulu", "https://www.hulu.jp/rankings", "a[href*='/title/'], h3",
+            lambda s: parse_generic_top10(
+                s,
+                "a[href*='/title/'], a[href*='/watch/'], .title, h3, [class*='title']",
+                normalizer,
+                unmatched,
+                exclude_words=["Hulu", "ログイン", "登録", "ヘルプ"],
+            ),
+            wait_ms=6000,
         )
 
         # 海外サイト
         platforms["anime_trending"]["items"] = fetch_with_playwright(
-            page, "Anime Trending", "https://www.anitrendz.com/charts/top-anime", ".entry-title",
-            lambda s: parse_generic_top10(s, ".entry-title, h3, h4", normalizer, unmatched, is_all_anime=True),
+            page, "Anime Trending", "https://www.anitrendz.com/charts/top-anime", ".entry-title, .at-mcc-entry",
+            lambda s: parse_generic_top10(
+                s,
+                ".entry-title, .at-mcc-entry .entry-title, [class*='entry-title'], h3, h4",
+                normalizer,
+                unmatched,
+                is_all_anime=True,
+                exclude_words=["ANIME TRENDING", "CHARTS", "POLLS", "AWARDS", "NEWS"],
+            ),
+            wait_ms=6000,
         )
         platforms["crunchyroll"]["items"] = fetch_with_playwright(
             page, "Crunchyroll", "https://www.crunchyroll.com/videos/popular", "a[href*='/series/']",
-            lambda s: parse_generic_top10(s, "h4, .browse-card__title-link, a[href*='/series/']", normalizer, unmatched, is_all_anime=True),
+            lambda s: parse_generic_top10(
+                s,
+                "h4, .browse-card__title-link, a[href*='/series/']",
+                normalizer,
+                unmatched,
+                is_all_anime=True,
+                exclude_words=["Watch", "Popular", "Sign In", "Log In"],
+            ),
+            wait_ms=6000,
         )
         browser.close()
 
