@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T16:15:43.580857+09:00",
+  "updated_at": "2026-12-23T16:37:29.448064+09:00",
   "date": "2026-12-23",
   "season": "2026-fall",
   "available_dates": [
@@ -24,17 +24,152 @@
     "abema": {
       "name": "ABEMA",
       "type": "overall",
-      "items": []
+      "items": [
+        {
+          "rank": 1,
+          "canonical_id": null,
+          "canonical_title": "このサービスはお住まいの地域からはご利用になれません。",
+          "title": "このサービスはお住まいの地域からはご利用になれません。",
+          "raw_title": "このサービスはお住まいの地域からはご利用になれません。",
+          "is_anime": false,
+          "url": "",
+          "status": "excluded",
+          "diff": 0
+        }
+      ]
     },
     "unext": {
       "name": "U-NEXT",
       "type": "overall",
-      "items": []
+      "items": [
+        {
+          "rank": 1,
+          "canonical_id": null,
+          "canonical_title": "VIVANT(2026) 1",
+          "title": "VIVANT(2026) 1",
+          "raw_title": "VIVANT(2026) 1",
+          "is_anime": false,
+          "url": "",
+          "status": "excluded",
+          "diff": 0
+        },
+        {
+          "rank": 2,
+          "canonical_id": null,
+          "canonical_title": "水曜日のダウンタウン 2",
+          "title": "水曜日のダウンタウン 2",
+          "raw_title": "水曜日のダウンタウン 2",
+          "is_anime": false,
+          "url": "",
+          "status": "excluded",
+          "diff": 0
+        },
+        {
+          "rank": 3,
+          "canonical_id": null,
+          "canonical_title": "VIVANT(2023) 3",
+          "title": "VIVANT(2023) 3",
+          "raw_title": "VIVANT(2023) 3",
+          "is_anime": false,
+          "url": "",
+          "status": "excluded",
+          "diff": 0
+        },
+        {
+          "rank": 4,
+          "canonical_id": null,
+          "canonical_title": "LOST10 4",
+          "title": "LOST10 4",
+          "raw_title": "LOST10 4",
+          "is_anime": false,
+          "url": "",
+          "status": "excluded",
+          "diff": 0
+        },
+        {
+          "rank": 5,
+          "canonical_id": null,
+          "canonical_title": "薬屋のひとりごと 第3期 5",
+          "title": "薬屋のひとりごと 第3期 5",
+          "raw_title": "薬屋のひとりごと 第3期 5",
+          "is_anime": false,
+          "url": "",
+          "status": "excluded",
+          "diff": 0
+        },
+        {
+          "rank": 6,
+          "canonical_id": null,
+          "canonical_title": "いろはの恋は時代をかける 6",
+          "title": "いろはの恋は時代をかける 6",
+          "raw_title": "いろはの恋は時代をかける 6",
+          "is_anime": false,
+          "url": "",
+          "status": "excluded",
+          "diff": 0
+        },
+        {
+          "rank": 7,
+          "canonical_id": null,
+          "canonical_title": "追放された転生重騎士はゲーム知識で無双する 7",
+          "title": "追放された転生重騎士はゲーム知識で無双する 7",
+          "raw_title": "追放された転生重騎士はゲーム知識で無双する 7",
+          "is_anime": false,
+          "url": "",
+          "status": "excluded",
+          "diff": 0
+        },
+        {
+          "rank": 8,
+          "canonical_id": null,
+          "canonical_title": "凶乱令嬢ニア・リストン 病弱令嬢に転生した神殺しの武人の華麗なる無双録 8",
+          "title": "凶乱令嬢ニア・リストン 病弱令嬢に転生した神殺しの武人の華麗なる無双録 8",
+          "raw_title": "凶乱令嬢ニア・リストン 病弱令嬢に転生した神殺しの武人の華麗なる無双録 8",
+          "is_anime": false,
+          "url": "",
+          "status": "excluded",
+          "diff": 0
+        },
+        {
+          "rank": 9,
+          "canonical_id": null,
+          "canonical_title": "どうも、好きな人に惚れ薬を依頼された魔女です。 9",
+          "title": "どうも、好きな人に惚れ薬を依頼された魔女です。 9",
+          "raw_title": "どうも、好きな人に惚れ薬を依頼された魔女です。 9",
+          "is_anime": false,
+          "url": "",
+          "status": "excluded",
+          "diff": 0
+        },
+        {
+          "rank": 10,
+          "canonical_id": null,
+          "canonical_title": "転生した大聖女は、聖女であることをひた隠す 10",
+          "title": "転生した大聖女は、聖女であることをひた隠す 10",
+          "raw_title": "転生した大聖女は、聖女であることをひた隠す 10",
+          "is_anime": false,
+          "url": "",
+          "status": "excluded",
+          "diff": 0
+        }
+      ]
     },
     "hulu": {
       "name": "Hulu",
       "type": "overall",
-      "items": []
+      "items": [
+        {
+          "rank": 1,
+          "canonical_id": null,
+          "canonical_title": "お探しのページが見つかりません",
+          "title": "お探しのページが見つかりません",
+          "raw_title": "お探しのページが見つかりません",
+          "is_anime": false,
+          "url": "",
+          "status": "excluded",
+          "diff": 0
+        }
+      ]
     },
     "danime": {
       "name": "dアニメストア",
@@ -54,7 +189,52 @@
     "crunchyroll": {
       "name": "Crunchyroll",
       "type": "anime_only",
-      "items": []
+      "items": [
+        {
+          "rank": 1,
+          "canonical_id": null,
+          "canonical_title": "Strictly Necessary Cookies",
+          "title": "Strictly Necessary Cookies",
+          "raw_title": "Strictly Necessary Cookies",
+          "is_anime": true,
+          "url": "",
+          "status": "new",
+          "diff": 0
+        },
+        {
+          "rank": 2,
+          "canonical_id": null,
+          "canonical_title": "Functional Cookies",
+          "title": "Functional Cookies",
+          "raw_title": "Functional Cookies",
+          "is_anime": true,
+          "url": "",
+          "status": "new",
+          "diff": 0
+        },
+        {
+          "rank": 3,
+          "canonical_id": null,
+          "canonical_title": "Performance Cookies",
+          "title": "Performance Cookies",
+          "raw_title": "Performance Cookies",
+          "is_anime": true,
+          "url": "",
+          "status": "new",
+          "diff": 0
+        },
+        {
+          "rank": 4,
+          "canonical_id": null,
+          "canonical_title": "Targeting Cookies",
+          "title": "Targeting Cookies",
+          "raw_title": "Targeting Cookies",
+          "is_anime": true,
+          "url": "",
+          "status": "new",
+          "diff": 0
+        }
+      ]
     }
   }
 }
