@@ -1,0 +1,351 @@
+{
+  "updated_at": "2026-12-25T07:41:48.160615+09:00",
+  "date": "2026-12-25",
+  "season": "2026-fall",
+  "available_dates": [
+    "2026-12-25",
+    "2026-12-24",
+    "2026-12-23"
+  ],
+  "platforms": {
+    "myanimelist": {
+      "name": "MyAnimeList",
+      "type": "anime_only",
+      "items": [
+        {
+          "rank": 1,
+          "canonical_id": "mal_61987",
+          "canonical_title": "薬屋のひとりごと 第3期",
+          "title": "薬屋のひとりごと 第3期",
+          "raw_title": "Kusuriya no Hitorigoto 3rd Season",
+          "is_anime": true,
+          "url": "https://myanimelist.net/anime/61987/Kusuriya_no_Hitorigoto_3rd_Season",
+          "score": "8.41",
+          "diff": 0,
+          "status": "stay"
+        },
+        {
+          "rank": 2,
+          "canonical_id": "mal_61967",
+          "canonical_title": "ブラッククローバー 第2期",
+          "title": "ブラッククローバー 第2期",
+          "raw_title": "Black Clover 2nd Season",
+          "is_anime": true,
+          "url": "https://myanimelist.net/anime/61967/Black_Clover_2nd_Season",
+          "score": "8.90",
+          "diff": 0,
+          "status": "stay"
+        },
+        {
+          "rank": 3,
+          "canonical_id": "mal_53913",
+          "canonical_title": "転生したら剣でした 第2期",
+          "title": "転生したら剣でした 第2期",
+          "raw_title": "Tensei shitara Ken deshita II",
+          "is_anime": true,
+          "url": "https://myanimelist.net/anime/53913/Tensei_shitara_Ken_deshita_II",
+          "score": "7.51",
+          "diff": 0,
+          "status": "stay"
+        },
+        {
+          "rank": 4,
+          "canonical_id": "mal_64340",
+          "canonical_title": "テムパル～アイテムの力～",
+          "title": "テムパル～アイテムの力～",
+          "raw_title": "Tempal: Item no Chikara",
+          "is_anime": true,
+          "url": "https://myanimelist.net/anime/64340/Tempal__Item_no_Chikara",
+          "score": "7.83",
+          "diff": 0,
+          "status": "stay"
+        },
+        {
+          "rank": 5,
+          "canonical_id": "mal_63293",
+          "canonical_title": "ホタルの嫁入り",
+          "title": "ホタルの嫁入り",
+          "raw_title": "Hotaru no Yomeiri",
+          "is_anime": true,
+          "url": "https://myanimelist.net/anime/63293/Hotaru_no_Yomeiri",
+          "score": "7.72",
+          "diff": 0,
+          "status": "stay"
+        },
+        {
+          "rank": 6,
+          "canonical_id": "mal_61323",
+          "canonical_title": "アオのハコ Season２",
+          "title": "アオのハコ Season２",
+          "raw_title": "Ao no Hako Season 2",
+          "is_anime": true,
+          "url": "https://myanimelist.net/anime/61323/Ao_no_Hako_Season_2",
+          "score": "8.29",
+          "diff": 0,
+          "status": "stay"
+        },
+        {
+          "rank": 7,
+          "canonical_id": "mal_61578",
+          "canonical_title": "生徒会にも穴はある！",
+          "title": "生徒会にも穴はある！",
+          "raw_title": "Seitokai ni mo Ana wa Aru!",
+          "is_anime": true,
+          "url": "https://myanimelist.net/anime/61578/Seitokai_ni_mo_Ana_wa_Aru",
+          "score": "7.85",
+          "diff": 0,
+          "status": "stay"
+        },
+        {
+          "rank": 8,
+          "canonical_id": "mal_59088",
+          "canonical_title": "東京リベンジャーズ 三天戦争編",
+          "title": "東京リベンジャーズ 三天戦争編",
+          "raw_title": "Tokyo Revengers: Santen Sensou-hen",
+          "is_anime": true,
+          "url": "https://myanimelist.net/anime/59088/Tokyo_Revengers__Santen_Sensou-hen",
+          "score": "7.79",
+          "diff": 0,
+          "status": "stay"
+        },
+        {
+          "rank": 9,
+          "canonical_id": "mal_64534",
+          "canonical_title": "氷の城壁 第2期",
+          "title": "氷の城壁 第2期",
+          "raw_title": "Koori no Jouheki 2nd Season",
+          "is_anime": true,
+          "url": "https://myanimelist.net/anime/64534/Koori_no_Jouheki_2nd_Season",
+          "score": "8.55",
+          "diff": 0,
+          "status": "stay"
+        },
+        {
+          "rank": 10,
+          "canonical_id": "mal_63431",
+          "canonical_title": "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。　～俺は武器だけじゃなく、あらゆるものに『強化ポイント』を付与できるし、俺の意思でいつでも効果を解除できるけど、残った人たち大丈夫？～",
+          "title": "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。　～俺は武器だけじゃなく、あらゆるものに『強化ポイント』を付与できるし、俺の意思でいつでも効果を解除できるけど、残った人たち大丈夫？～",
+          "raw_title": "Tsuihou sareta Cheat Fuyo Majutsushi wa Kimama na Second Life wo Ouka suru. Ore wa Buki dake ja Naku, Arayuru Mono ni \"Kyouka Point\" wo Fuyo Dekiru shi, Ore no Ishi de Itsudemo Kouka wo Kaijo Dekiru kedo, Nokotta Hitotachi Daijoubu?",
+          "is_anime": true,
+          "url": "https://myanimelist.net/anime/63431/Tsuihou_sareta_Cheat_Fuyo_Majutsushi_wa_Kimama_na_Second_Life_wo_Ouka_suru_Ore_wa_Buki_dake_ja_Naku_Arayuru_Mono_ni_Kyouka_Point_wo_Fuyo_Dekiru_shi_Ore_no_Ishi_de_Itsudemo_Kouka_wo_Kaijo_Dekiru_kedo_Nokotta_Hitotachi_Daijoubu",
+          "score": "7.36",
+          "diff": 0,
+          "status": "stay"
+        }
+      ]
+    },
+    "netflix": {
+      "name": "Netflix",
+      "type": "overall",
+      "items": []
+    },
+    "prime_video": {
+      "name": "Prime Video",
+      "type": "overall",
+      "items": []
+    },
+    "abema": {
+      "name": "ABEMA",
+      "type": "overall",
+      "items": []
+    },
+    "unext": {
+      "name": "U-NEXT",
+      "type": "overall",
+      "items": [
+        {
+          "rank": 1,
+          "canonical_id": null,
+          "canonical_title": "VIVANT(2026) 1",
+          "title": "VIVANT(2026) 1",
+          "raw_title": "VIVANT(2026) 1",
+          "is_anime": false,
+          "url": "",
+          "status": "excluded",
+          "diff": 0
+        },
+        {
+          "rank": 2,
+          "canonical_id": null,
+          "canonical_title": "水曜日のダウンタウン 2",
+          "title": "水曜日のダウンタウン 2",
+          "raw_title": "水曜日のダウンタウン 2",
+          "is_anime": false,
+          "url": "",
+          "status": "excluded",
+          "diff": 0
+        },
+        {
+          "rank": 3,
+          "canonical_id": null,
+          "canonical_title": "VIVANT(2023) 3",
+          "title": "VIVANT(2023) 3",
+          "raw_title": "VIVANT(2023) 3",
+          "is_anime": false,
+          "url": "",
+          "status": "excluded",
+          "diff": 0
+        },
+        {
+          "rank": 4,
+          "canonical_id": null,
+          "canonical_title": "LOST10 4",
+          "title": "LOST10 4",
+          "raw_title": "LOST10 4",
+          "is_anime": false,
+          "url": "",
+          "status": "excluded",
+          "diff": 0
+        },
+        {
+          "rank": 5,
+          "canonical_id": null,
+          "canonical_title": "薬屋のひとりごと 第3期 5",
+          "title": "薬屋のひとりごと 第3期 5",
+          "raw_title": "薬屋のひとりごと 第3期 5",
+          "is_anime": false,
+          "url": "",
+          "status": "excluded",
+          "diff": 0
+        },
+        {
+          "rank": 6,
+          "canonical_id": null,
+          "canonical_title": "いろはの恋は時代をかける 6",
+          "title": "いろはの恋は時代をかける 6",
+          "raw_title": "いろはの恋は時代をかける 6",
+          "is_anime": false,
+          "url": "",
+          "status": "excluded",
+          "diff": 0
+        },
+        {
+          "rank": 7,
+          "canonical_id": null,
+          "canonical_title": "追放された転生重騎士はゲーム知識で無双する 7",
+          "title": "追放された転生重騎士はゲーム知識で無双する 7",
+          "raw_title": "追放された転生重騎士はゲーム知識で無双する 7",
+          "is_anime": false,
+          "url": "",
+          "status": "excluded",
+          "diff": 0
+        },
+        {
+          "rank": 8,
+          "canonical_id": null,
+          "canonical_title": "凶乱令嬢ニア・リストン 病弱令嬢に転生した神殺しの武人の華麗なる無双録 8",
+          "title": "凶乱令嬢ニア・リストン 病弱令嬢に転生した神殺しの武人の華麗なる無双録 8",
+          "raw_title": "凶乱令嬢ニア・リストン 病弱令嬢に転生した神殺しの武人の華麗なる無双録 8",
+          "is_anime": false,
+          "url": "",
+          "status": "excluded",
+          "diff": 0
+        },
+        {
+          "rank": 9,
+          "canonical_id": null,
+          "canonical_title": "どうも、好きな人に惚れ薬を依頼された魔女です。 9",
+          "title": "どうも、好きな人に惚れ薬を依頼された魔女です。 9",
+          "raw_title": "どうも、好きな人に惚れ薬を依頼された魔女です。 9",
+          "is_anime": false,
+          "url": "",
+          "status": "excluded",
+          "diff": 0
+        },
+        {
+          "rank": 10,
+          "canonical_id": null,
+          "canonical_title": "転生した大聖女は、聖女であることをひた隠す 10",
+          "title": "転生した大聖女は、聖女であることをひた隠す 10",
+          "raw_title": "転生した大聖女は、聖女であることをひた隠す 10",
+          "is_anime": false,
+          "url": "",
+          "status": "excluded",
+          "diff": 0
+        }
+      ]
+    },
+    "hulu": {
+      "name": "Hulu",
+      "type": "overall",
+      "items": [
+        {
+          "rank": 1,
+          "canonical_id": null,
+          "canonical_title": "お探しのページが見つかりません",
+          "title": "お探しのページが見つかりません",
+          "raw_title": "お探しのページが見つかりません",
+          "is_anime": false,
+          "url": "",
+          "status": "excluded",
+          "diff": 0
+        }
+      ]
+    },
+    "danime": {
+      "name": "dアニメストア",
+      "type": "anime_only",
+      "items": []
+    },
+    "disney_plus": {
+      "name": "Disney+",
+      "type": "overall",
+      "items": []
+    },
+    "anime_trending": {
+      "name": "Anime Trending",
+      "type": "anime_only",
+      "items": []
+    },
+    "crunchyroll": {
+      "name": "Crunchyroll",
+      "type": "anime_only",
+      "items": [
+        {
+          "rank": 1,
+          "canonical_id": null,
+          "canonical_title": "Strictly Necessary Cookies",
+          "title": "Strictly Necessary Cookies",
+          "raw_title": "Strictly Necessary Cookies",
+          "is_anime": true,
+          "url": "",
+          "diff": 0,
+          "status": "stay"
+        },
+        {
+          "rank": 2,
+          "canonical_id": null,
+          "canonical_title": "Functional Cookies",
+          "title": "Functional Cookies",
+          "raw_title": "Functional Cookies",
+          "is_anime": true,
+          "url": "",
+          "diff": 0,
+          "status": "stay"
+        },
+        {
+          "rank": 3,
+          "canonical_id": null,
+          "canonical_title": "Performance Cookies",
+          "title": "Performance Cookies",
+          "raw_title": "Performance Cookies",
+          "is_anime": true,
+          "url": "",
+          "diff": 0,
+          "status": "stay"
+        },
+        {
+          "rank": 4,
+          "canonical_id": null,
+          "canonical_title": "Targeting Cookies",
+          "title": "Targeting Cookies",
+          "raw_title": "Targeting Cookies",
+          "is_anime": true,
+          "url": "",
+          "diff": 0,
+          "status": "stay"
+        }
+      ]
+    }
+  }
+}

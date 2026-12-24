@@ -1,8 +1,9 @@
 {
-  "updated_at": "2026-12-24T07:38:37.189979+09:00",
-  "date": "2026-12-24",
+  "updated_at": "2026-12-25T07:41:48.160615+09:00",
+  "date": "2026-12-25",
   "season": "2026-fall",
   "available_dates": [
+    "2026-12-25",
     "2026-12-24",
     "2026-12-23"
   ],
@@ -19,7 +20,7 @@
           "raw_title": "Kusuriya no Hitorigoto 3rd Season",
           "is_anime": true,
           "url": "https://myanimelist.net/anime/61987/Kusuriya_no_Hitorigoto_3rd_Season",
-          "score": "8.42",
+          "score": "8.41",
           "diff": 0,
           "status": "stay"
         },
@@ -43,7 +44,7 @@
           "raw_title": "Tensei shitara Ken deshita II",
           "is_anime": true,
           "url": "https://myanimelist.net/anime/53913/Tensei_shitara_Ken_deshita_II",
-          "score": "7.52",
+          "score": "7.51",
           "diff": 0,
           "status": "stay"
         },
@@ -115,7 +116,7 @@
           "raw_title": "Koori no Jouheki 2nd Season",
           "is_anime": true,
           "url": "https://myanimelist.net/anime/64534/Koori_no_Jouheki_2nd_Season",
-          "score": "8.50",
+          "score": "8.55",
           "diff": 0,
           "status": "stay"
         },
