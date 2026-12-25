@@ -1,8 +1,9 @@
 {
-  "updated_at": "2026-12-25T07:41:48.160615+09:00",
-  "date": "2026-12-25",
+  "updated_at": "2026-12-26T07:38:48.231395+09:00",
+  "date": "2026-12-26",
   "season": "2026-fall",
   "available_dates": [
+    "2026-12-26",
     "2026-12-25",
     "2026-12-24",
     "2026-12-23"
@@ -38,18 +39,6 @@
         },
         {
           "rank": 3,
-          "canonical_id": "mal_53913",
-          "canonical_title": "転生したら剣でした 第2期",
-          "title": "転生したら剣でした 第2期",
-          "raw_title": "Tensei shitara Ken deshita II",
-          "is_anime": true,
-          "url": "https://myanimelist.net/anime/53913/Tensei_shitara_Ken_deshita_II",
-          "score": "7.51",
-          "diff": 0,
-          "status": "stay"
-        },
-        {
-          "rank": 4,
           "canonical_id": "mal_64340",
           "canonical_title": "テムパル～アイテムの力～",
           "title": "テムパル～アイテムの力～",
@@ -57,8 +46,20 @@
           "is_anime": true,
           "url": "https://myanimelist.net/anime/64340/Tempal__Item_no_Chikara",
           "score": "7.83",
-          "diff": 0,
-          "status": "stay"
+          "diff": 1,
+          "status": "up"
+        },
+        {
+          "rank": 4,
+          "canonical_id": "mal_53913",
+          "canonical_title": "転生したら剣でした 第2期",
+          "title": "転生したら剣でした 第2期",
+          "raw_title": "Tensei shitara Ken deshita II",
+          "is_anime": true,
+          "url": "https://myanimelist.net/anime/53913/Tensei_shitara_Ken_deshita_II",
+          "score": "7.51",
+          "diff": -1,
+          "status": "down"
         },
         {
           "rank": 5,
@@ -68,7 +69,7 @@
           "raw_title": "Hotaru no Yomeiri",
           "is_anime": true,
           "url": "https://myanimelist.net/anime/63293/Hotaru_no_Yomeiri",
-          "score": "7.72",
+          "score": "7.77",
           "diff": 0,
           "status": "stay"
         },
@@ -104,7 +105,7 @@
           "raw_title": "Tokyo Revengers: Santen Sensou-hen",
           "is_anime": true,
           "url": "https://myanimelist.net/anime/59088/Tokyo_Revengers__Santen_Sensou-hen",
-          "score": "7.79",
+          "score": "7.75",
           "diff": 0,
           "status": "stay"
         },
@@ -116,7 +117,7 @@
           "raw_title": "Koori no Jouheki 2nd Season",
           "is_anime": true,
           "url": "https://myanimelist.net/anime/64534/Koori_no_Jouheki_2nd_Season",
-          "score": "8.55",
+          "score": "8.58",
           "diff": 0,
           "status": "stay"
         },
@@ -128,7 +129,7 @@
           "raw_title": "Tsuihou sareta Cheat Fuyo Majutsushi wa Kimama na Second Life wo Ouka suru. Ore wa Buki dake ja Naku, Arayuru Mono ni \"Kyouka Point\" wo Fuyo Dekiru shi, Ore no Ishi de Itsudemo Kouka wo Kaijo Dekiru kedo, Nokotta Hitotachi Daijoubu?",
           "is_anime": true,
           "url": "https://myanimelist.net/anime/63431/Tsuihou_sareta_Cheat_Fuyo_Majutsushi_wa_Kimama_na_Second_Life_wo_Ouka_suru_Ore_wa_Buki_dake_ja_Naku_Arayuru_Mono_ni_Kyouka_Point_wo_Fuyo_Dekiru_shi_Ore_no_Ishi_de_Itsudemo_Kouka_wo_Kaijo_Dekiru_kedo_Nokotta_Hitotachi_Daijoubu",
-          "score": "7.36",
+          "score": "7.37",
           "diff": 0,
           "status": "stay"
         }
@@ -178,9 +179,9 @@
         {
           "rank": 3,
           "canonical_id": null,
-          "canonical_title": "VIVANT(2023) 3",
-          "title": "VIVANT(2023) 3",
-          "raw_title": "VIVANT(2023) 3",
+          "canonical_title": "LOST10 3",
+          "title": "LOST10 3",
+          "raw_title": "LOST10 3",
           "is_anime": false,
           "url": "",
           "status": "excluded",
@@ -189,9 +190,9 @@
         {
           "rank": 4,
           "canonical_id": null,
-          "canonical_title": "LOST10 4",
-          "title": "LOST10 4",
-          "raw_title": "LOST10 4",
+          "canonical_title": "薬屋のひとりごと 第3期 4",
+          "title": "薬屋のひとりごと 第3期 4",
+          "raw_title": "薬屋のひとりごと 第3期 4",
           "is_anime": false,
           "url": "",
           "status": "excluded",
@@ -200,9 +201,9 @@
         {
           "rank": 5,
           "canonical_id": null,
-          "canonical_title": "薬屋のひとりごと 第3期 5",
-          "title": "薬屋のひとりごと 第3期 5",
-          "raw_title": "薬屋のひとりごと 第3期 5",
+          "canonical_title": "VIVANT(2023) 5",
+          "title": "VIVANT(2023) 5",
+          "raw_title": "VIVANT(2023) 5",
           "is_anime": false,
           "url": "",
           "status": "excluded",
@@ -211,9 +212,9 @@
         {
           "rank": 6,
           "canonical_id": null,
-          "canonical_title": "いろはの恋は時代をかける 6",
-          "title": "いろはの恋は時代をかける 6",
-          "raw_title": "いろはの恋は時代をかける 6",
+          "canonical_title": "総集編 薬屋のひとりごと 6",
+          "title": "総集編 薬屋のひとりごと 6",
+          "raw_title": "総集編 薬屋のひとりごと 6",
           "is_anime": false,
           "url": "",
           "status": "excluded",
@@ -233,9 +234,9 @@
         {
           "rank": 8,
           "canonical_id": null,
-          "canonical_title": "凶乱令嬢ニア・リストン 病弱令嬢に転生した神殺しの武人の華麗なる無双録 8",
-          "title": "凶乱令嬢ニア・リストン 病弱令嬢に転生した神殺しの武人の華麗なる無双録 8",
-          "raw_title": "凶乱令嬢ニア・リストン 病弱令嬢に転生した神殺しの武人の華麗なる無双録 8",
+          "canonical_title": "どうも、好きな人に惚れ薬を依頼された魔女です。 8",
+          "title": "どうも、好きな人に惚れ薬を依頼された魔女です。 8",
+          "raw_title": "どうも、好きな人に惚れ薬を依頼された魔女です。 8",
           "is_anime": false,
           "url": "",
           "status": "excluded",
@@ -244,9 +245,9 @@
         {
           "rank": 9,
           "canonical_id": null,
-          "canonical_title": "どうも、好きな人に惚れ薬を依頼された魔女です。 9",
-          "title": "どうも、好きな人に惚れ薬を依頼された魔女です。 9",
-          "raw_title": "どうも、好きな人に惚れ薬を依頼された魔女です。 9",
+          "canonical_title": "凶乱令嬢ニア・リストン 病弱令嬢に転生した神殺しの武人の華麗なる無双録 9",
+          "title": "凶乱令嬢ニア・リストン 病弱令嬢に転生した神殺しの武人の華麗なる無双録 9",
+          "raw_title": "凶乱令嬢ニア・リストン 病弱令嬢に転生した神殺しの武人の華麗なる無双録 9",
           "is_anime": false,
           "url": "",
           "status": "excluded",
