@@ -1,8 +1,9 @@
 {
-  "updated_at": "2026-12-26T07:38:48.231395+09:00",
-  "date": "2026-12-26",
+  "updated_at": "2026-12-27T07:30:49.002403+09:00",
+  "date": "2026-12-27",
   "season": "2026-fall",
   "available_dates": [
+    "2026-12-27",
     "2026-12-26",
     "2026-12-25",
     "2026-12-24",
@@ -21,7 +22,7 @@
           "raw_title": "Kusuriya no Hitorigoto 3rd Season",
           "is_anime": true,
           "url": "https://myanimelist.net/anime/61987/Kusuriya_no_Hitorigoto_3rd_Season",
-          "score": "8.41",
+          "score": "8.40",
           "diff": 0,
           "status": "stay"
         },
@@ -33,7 +34,7 @@
           "raw_title": "Black Clover 2nd Season",
           "is_anime": true,
           "url": "https://myanimelist.net/anime/61967/Black_Clover_2nd_Season",
-          "score": "8.90",
+          "score": "8.94",
           "diff": 0,
           "status": "stay"
         },
@@ -46,8 +47,8 @@
           "is_anime": true,
           "url": "https://myanimelist.net/anime/64340/Tempal__Item_no_Chikara",
           "score": "7.83",
-          "diff": 1,
-          "status": "up"
+          "diff": 0,
+          "status": "stay"
         },
         {
           "rank": 4,
@@ -58,8 +59,8 @@
           "is_anime": true,
           "url": "https://myanimelist.net/anime/53913/Tensei_shitara_Ken_deshita_II",
           "score": "7.51",
-          "diff": -1,
-          "status": "down"
+          "diff": 0,
+          "status": "stay"
         },
         {
           "rank": 5,
@@ -69,7 +70,7 @@
           "raw_title": "Hotaru no Yomeiri",
           "is_anime": true,
           "url": "https://myanimelist.net/anime/63293/Hotaru_no_Yomeiri",
-          "score": "7.77",
+          "score": "7.72",
           "diff": 0,
           "status": "stay"
         },
@@ -93,7 +94,7 @@
           "raw_title": "Seitokai ni mo Ana wa Aru!",
           "is_anime": true,
           "url": "https://myanimelist.net/anime/61578/Seitokai_ni_mo_Ana_wa_Aru",
-          "score": "7.85",
+          "score": "8.03",
           "diff": 0,
           "status": "stay"
         },
@@ -105,7 +106,7 @@
           "raw_title": "Tokyo Revengers: Santen Sensou-hen",
           "is_anime": true,
           "url": "https://myanimelist.net/anime/59088/Tokyo_Revengers__Santen_Sensou-hen",
-          "score": "7.75",
+          "score": "7.63",
           "diff": 0,
           "status": "stay"
         },
@@ -117,7 +118,7 @@
           "raw_title": "Koori no Jouheki 2nd Season",
           "is_anime": true,
           "url": "https://myanimelist.net/anime/64534/Koori_no_Jouheki_2nd_Season",
-          "score": "8.58",
+          "score": "8.59",
           "diff": 0,
           "status": "stay"
         },
@@ -129,7 +130,7 @@
           "raw_title": "Tsuihou sareta Cheat Fuyo Majutsushi wa Kimama na Second Life wo Ouka suru. Ore wa Buki dake ja Naku, Arayuru Mono ni \"Kyouka Point\" wo Fuyo Dekiru shi, Ore no Ishi de Itsudemo Kouka wo Kaijo Dekiru kedo, Nokotta Hitotachi Daijoubu?",
           "is_anime": true,
           "url": "https://myanimelist.net/anime/63431/Tsuihou_sareta_Cheat_Fuyo_Majutsushi_wa_Kimama_na_Second_Life_wo_Ouka_suru_Ore_wa_Buki_dake_ja_Naku_Arayuru_Mono_ni_Kyouka_Point_wo_Fuyo_Dekiru_shi_Ore_no_Ishi_de_Itsudemo_Kouka_wo_Kaijo_Dekiru_kedo_Nokotta_Hitotachi_Daijoubu",
-          "score": "7.37",
+          "score": "7.36",
           "diff": 0,
           "status": "stay"
         }
