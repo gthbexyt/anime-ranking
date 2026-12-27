@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T14:01:16.852074+09:00",
+  "updated_at": "2026-12-27T14:15:02.654942+09:00",
   "date": "2026-12-27",
   "season": "2026-fall",
   "available_dates": [
@@ -212,24 +212,24 @@
         },
         {
           "rank": 6,
-          "canonical_id": null,
-          "canonical_title": "総集編 薬屋のひとりごと 6",
-          "title": "総集編 薬屋のひとりごと 6",
+          "canonical_id": "mal_61987_recap",
+          "canonical_title": "総集編 薬屋のひとりごと 第3期",
+          "title": "総集編 薬屋のひとりごと 第3期",
           "raw_title": "総集編 薬屋のひとりごと 6",
-          "is_anime": false,
+          "is_anime": true,
           "url": "",
-          "status": "excluded",
+          "status": "new",
           "diff": 0
         },
         {
           "rank": 7,
-          "canonical_id": null,
-          "canonical_title": "追放された転生重騎士はゲーム知識で無双する 7",
-          "title": "追放された転生重騎士はゲーム知識で無双する 7",
+          "canonical_id": "mal_59741",
+          "canonical_title": "追放された転生重騎士はゲーム知識で無双する",
+          "title": "追放された転生重騎士はゲーム知識で無双する",
           "raw_title": "追放された転生重騎士はゲーム知識で無双する 7",
-          "is_anime": false,
+          "is_anime": true,
           "url": "",
-          "status": "excluded",
+          "status": "new",
           "diff": 0
         },
         {
@@ -361,13 +361,13 @@
         },
         {
           "rank": 9,
-          "canonical_id": null,
+          "canonical_id": "mal_57658",
           "canonical_title": "呪術廻戦 死滅回游 前編",
           "title": "呪術廻戦 死滅回游 前編",
           "raw_title": "呪術廻戦 死滅回游 前編",
-          "is_anime": false,
+          "is_anime": true,
           "url": "",
-          "status": "excluded",
+          "status": "new",
           "diff": 0
         },
         {
