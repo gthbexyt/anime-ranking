@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T05:07:41+09:00",
-  "total_works": 546,
+  "updated_at": "2026-12-27T05:09:46+09:00",
+  "total_works": 677,
   "works": [
     {
       "canonical_id": "mal_38716",
@@ -98,6 +98,23 @@
       ]
     },
     {
+      "canonical_id": "mal_51553",
+      "canonical_title": "とんがり帽子のアトリエ",
+      "season": "2026-spring",
+      "aliases": [
+        "とんがり帽子のアトリエ",
+        "Tongari Boushi no Atelier",
+        "Witch Hat Atelier",
+        "Atelier of Witch Hat",
+        "จอมเวทฝึกหัดกับหมวกมหัศจรรย์",
+        "Atelier spiczastych kapeluszy",
+        "Cadı Şapkası Atölyesi",
+        "L'Atelier des Sorciers",
+        "Xưởng Phép Thuật",
+        "Ателье колдовских колпаков"
+      ]
+    },
+    {
       "canonical_id": "mal_52480",
       "canonical_title": "探偵はもう、死んでいる。Season2",
       "season": "2026-fall",
@@ -122,6 +139,16 @@
         "The Rose of Versailles Movie",
         "Róża Wersalu",
         "Rosa de Versalhes"
+      ]
+    },
+    {
+      "canonical_id": "mal_53732",
+      "canonical_title": "左ききのエレン",
+      "season": "2026-spring",
+      "aliases": [
+        "左ききのエレン",
+        "Hidarikiki no Eren",
+        "Eren the Southpaw"
       ]
     },
     {
@@ -381,6 +408,18 @@
       ]
     },
     {
+      "canonical_id": "mal_56646",
+      "canonical_title": "北斗の拳 -FIST OF THE NORTH STAR-",
+      "season": "2026-spring",
+      "aliases": [
+        "北斗の拳 -FIST OF THE NORTH STAR-",
+        "Hokuto no Ken: FIST OF THE NORTH STAR",
+        "FIST OF THE NORTH STAR: HOKUTO NO KEN",
+        "El puño de la Estrella del Norte: HOKUTO NO KEN",
+        "Kuzey Yıldızı'nın Yumruğu: HOKUTO NO KEN"
+      ]
+    },
+    {
       "canonical_id": "mal_56653",
       "canonical_title": "BanG Dream! Ave Mujica",
       "season": "2025-winter",
@@ -425,6 +464,20 @@
       ]
     },
     {
+      "canonical_id": "mal_56734",
+      "canonical_title": "クラスで２番目に可愛い女の子と友だちになった",
+      "season": "2026-spring",
+      "aliases": [
+        "クラスで２番目に可愛い女の子と友だちになった",
+        "Class de 2-banme ni Kawaii Onnanoko to Tomodachi ni Natta",
+        "I Made Friends with the Second Prettiest Girl in My Class",
+        "I Became Friends with the Second Cutest Girl in My Class",
+        "Kuranika",
+        "クラにか",
+        "Я подружился со второй красоткой класса"
+      ]
+    },
+    {
       "canonical_id": "mal_56735",
       "canonical_title": "転校先の清楚可憐な美少女が、昔男子と思って一緒に遊んだ幼馴染だった件",
       "season": "2026-summer",
@@ -463,6 +516,23 @@
       ]
     },
     {
+      "canonical_id": "mal_56876",
+      "canonical_title": "お隣の天使様にいつの間にか駄目人間にされていた件 第2期",
+      "season": "2026-spring",
+      "aliases": [
+        "お隣の天使様にいつの間にか駄目人間にされていた件 第2期",
+        "Otonari no Tenshi-sama ni Itsunomanika Dame Ningen ni Sareteita Ken 2nd Season",
+        "The Angel Next Door Spoils Me Rotten2",
+        "The Angel Next Door Spoils Me Rotten Season 2",
+        "ขาดคุณนางฟ้าข้างห้องไป ผมคงมีชีวิตต่อไปไม่ได้อีกแล้ว2",
+        "Meu Anjo de Vizinha Me Mima Demais 2",
+        "Chouchouté par l’ange d’à côté saison 2",
+        "Ангел по соседству меня балует 2",
+        "關於我在無意間被隔壁的天使變成廢柴這件事",
+        "Aku Dimanjakan Tetanggaku yang Seperti Malaikat"
+      ]
+    },
+    {
       "canonical_id": "mal_56906",
       "canonical_title": "異世界でチート能力を手にした俺は、現実世界をも無双する ～レベルアップは人生を変えた～",
       "season": "2026-winter",
@@ -495,6 +565,19 @@
         "MahoYaku",
         "まほやく",
         "Mhyk"
+      ]
+    },
+    {
+      "canonical_id": "mal_57466",
+      "canonical_title": "本好きの下剋上 領主の養女",
+      "season": "2026-spring",
+      "aliases": [
+        "本好きの下剋上 領主の養女",
+        "Honzuki no Gekokujou: Ryoushu no Youjo",
+        "Ascendance of a Bookworm: Adopted Daughter of an Archduke",
+        "Ascendance of a Bookworm Season 4",
+        "本好きの下剋上 司書になるためには手段を選んでいられません 第4期",
+        "Honzuki no Gekokujou: Shisho ni Naru Tame ni wa Shudan wo Erandeiraremasen 4th Season"
       ]
     },
     {
@@ -576,6 +659,17 @@
       ]
     },
     {
+      "canonical_id": "mal_57779",
+      "canonical_title": "ドロヘドロ Season 2",
+      "season": "2026-spring",
+      "aliases": [
+        "ドロヘドロ Season 2",
+        "Dorohedoro Season 2",
+        "Дорохедоро 2",
+        "สาปพันธุ์อสูร ซีซั่น2"
+      ]
+    },
+    {
       "canonical_id": "mal_57827",
       "canonical_title": "魔神創造伝ワタル",
       "season": "2025-winter",
@@ -620,6 +714,15 @@
         "I'm Living With a Otaku NEET Kunoichi?!",
         "Somehow, I Started Living With a NEET Otaku Kunoichi",
         "NEET de Otaku na Kunoichi to Naze ka Dousei Hajimemashita"
+      ]
+    },
+    {
+      "canonical_id": "mal_58205",
+      "canonical_title": "エリ",
+      "season": "2026-spring",
+      "aliases": [
+        "エリ",
+        "Eri"
       ]
     },
     {
@@ -837,6 +940,17 @@
       ]
     },
     {
+      "canonical_id": "mal_58773",
+      "canonical_title": "新劇場版 ケロロ軍曹 復活して速攻地球滅亡の危機であります！",
+      "season": "2026-spring",
+      "aliases": [
+        "新劇場版 ケロロ軍曹 復活して速攻地球滅亡の危機であります！",
+        "Shin Keroro Gunsou Movie: Fukkatsushite Sokkou Chikyuu Metsubou no Kiki de Arimasu!",
+        "Sgt. Frog Movie",
+        "劇場版 ケロロ軍曹"
+      ]
+    },
+    {
       "canonical_id": "mal_58788",
       "canonical_title": "違国日記",
       "season": "2026-winter",
@@ -854,6 +968,19 @@
       ]
     },
     {
+      "canonical_id": "mal_58820",
+      "canonical_title": "淡島百景",
+      "season": "2026-spring",
+      "aliases": [
+        "淡島百景",
+        "Awajima Hyakkei",
+        "A Hundred Scenes of AWAJIMA",
+        "Scenes from Awajima",
+        "หนึ่งร้อยทิวทัศน์แห่งอาวาจิมะ",
+        "Сто видов Авадзимы"
+      ]
+    },
+    {
       "canonical_id": "mal_58822",
       "canonical_title": "いずれ最強の錬金術師？",
       "season": "2025-winter",
@@ -863,6 +990,17 @@
         "Possibly the Greatest Alchemist of All Time",
         "Someday Will I Be The Greatest Alchemist?",
         "遲早是最強的鍊金術師？"
+      ]
+    },
+    {
+      "canonical_id": "mal_58832",
+      "canonical_title": "クジマ歌えば家ほろろ",
+      "season": "2026-spring",
+      "aliases": [
+        "クジマ歌えば家ほろろ",
+        "Kujima Utaeba Ie Hororo",
+        "Kujima: Why Sing, When You Can Warble?",
+        "ยามเมื่อคุจิมะขับขาน"
       ]
     },
     {
@@ -888,6 +1026,17 @@
         "Hana-Kimi",
         "Hana-Kimi: For You in Full Blossom",
         "สับขั้วมาลุ้นรัก"
+      ]
+    },
+    {
+      "canonical_id": "mal_58877",
+      "canonical_title": "ダイヤのA actII -Second Season-",
+      "season": "2026-spring",
+      "aliases": [
+        "ダイヤのA actII -Second Season-",
+        "Diamond no Ace act II: Second Season",
+        "Ace of the Diamond act II -Second Season-",
+        "Ace of the Diamond act II Season 2"
       ]
     },
     {
@@ -1069,6 +1218,29 @@
       ]
     },
     {
+      "canonical_id": "mal_59174",
+      "canonical_title": "劇場版 魔法科高校の劣等生 四葉継承編",
+      "season": "2026-spring",
+      "aliases": [
+        "劇場版 魔法科高校の劣等生 四葉継承編",
+        "Mahouka Koukou no Rettousei: Yotsuba Keishou-hen",
+        "The Irregular at Magic High School THE MOVIE -Yotsuba Succession Arc-",
+        "Непутёвый ученик в школе магии: Наследование Йоцубы"
+      ]
+    },
+    {
+      "canonical_id": "mal_59176",
+      "canonical_title": "魔法の姉妹ルルットリリィ",
+      "season": "2026-spring",
+      "aliases": [
+        "魔法の姉妹ルルットリリィ",
+        "Mahou no Shimai LuluttoLilly",
+        "Magical Sisters LuluttoLilly",
+        "るるりり",
+        "MSLL"
+      ]
+    },
+    {
       "canonical_id": "mal_59193",
       "canonical_title": "無職転生Ⅲ ～異世界行ったら本気だす～",
       "season": "2026-summer",
@@ -1175,6 +1347,17 @@
       ]
     },
     {
+      "canonical_id": "mal_59393",
+      "canonical_title": "ニワトリ・ファイター",
+      "season": "2026-spring",
+      "aliases": [
+        "ニワトリ・ファイター",
+        "Niwatori Fighter",
+        "Rooster Fighter",
+        "ยอดไก่นักสู้กู้โลก"
+      ]
+    },
+    {
       "canonical_id": "mal_59406",
       "canonical_title": "美男高校地球防衛部ETERNAL LOVE！",
       "season": "2025-winter",
@@ -1224,6 +1407,20 @@
       ]
     },
     {
+      "canonical_id": "mal_59443",
+      "canonical_title": "リィンカーネーションの花弁",
+      "season": "2026-spring",
+      "aliases": [
+        "リィンカーネーションの花弁",
+        "Reincarnation no Kaben",
+        "Petals of Reincarnation",
+        "リンネ",
+        "มหาศึกวีรชนข้ามภพ",
+        "輪迴的花瓣",
+        "Cánh Hoa Luân Hồi"
+      ]
+    },
+    {
       "canonical_id": "mal_59458",
       "canonical_title": "Duel Masters LOST ～月下の死神～",
       "season": "2025-winter",
@@ -1268,6 +1465,17 @@
       ]
     },
     {
+      "canonical_id": "mal_59551",
+      "canonical_title": "ガンバレ！中村くん！！",
+      "season": "2026-spring",
+      "aliases": [
+        "ガンバレ！中村くん！！",
+        "Ganbare! Nakamura-kun!!",
+        "Go For It, Nakamura-kun!!",
+        "Go For It, Nakamura!"
+      ]
+    },
+    {
       "canonical_id": "mal_59561",
       "canonical_title": "アラフォー男の異世界通販生活",
       "season": "2025-winter",
@@ -1277,6 +1485,26 @@
         "The Daily Life of a Middle-Aged Online Shopper in Another World",
         "Around 40 Otoko no Isekai Tsuuhan Seikatsu",
         "ทะลุมิติไปเป็นยอดนักขายออนไลน์ในต่างโลกของชายวัยสี่สิบ"
+      ]
+    },
+    {
+      "canonical_id": "mal_59708",
+      "canonical_title": "ようこそ実力至上主義の教室へ 4th Season 2年生編1学期",
+      "season": "2026-spring",
+      "aliases": [
+        "ようこそ実力至上主義の教室へ 4th Season 2年生編1学期",
+        "Youkoso Jitsuryoku Shijou Shugi no Kyoushitsu e 4th Season 2-nensei-hen Ichi Gakki",
+        "Classroom of the Elite 4th Season: Second Year, First Semester",
+        "Youkoso Jitsuryoku Shijou Shugi no Kyoushitsu e: 2-nensei-hen",
+        "ようこそ実力至上主義の教室へ ２年生編",
+        "Classroom of the Elite: Year 2",
+        "Classroom of the Elite Season 4",
+        "ようこそ実力至上主義の教室へ 4th Season 2年生1学期",
+        "Classroom of the Elite 2nd Year",
+        "ขอต้อนรับสู่ห้องเรียนนิยม (เฉพาะ) ยอดคน ซีซั่น 4 ภาค ปี 2 เทอม 1",
+        "Youjitsu",
+        "You-Zitsu",
+        "Cote 4"
       ]
     },
     {
@@ -1345,6 +1573,18 @@
       ]
     },
     {
+      "canonical_id": "mal_59835",
+      "canonical_title": "霧尾ファンクラブ",
+      "season": "2026-spring",
+      "aliases": [
+        "霧尾ファンクラブ",
+        "Kirio Fanclub",
+        "Kirio Fan Club",
+        "KirioFC",
+        "คิริโอะแฟนคลับ"
+      ]
+    },
+    {
       "canonical_id": "mal_59843",
       "canonical_title": "アルドノア・ゼロ 雨の断章 -The Penultimate Truth-",
       "season": "2025-winter",
@@ -1371,6 +1611,17 @@
         "DARK MOON: Darui Jedan",
         "DARK MOON: THE BLOOD ALTAR with ENHYPEN",
         "DARK MOON: แท่นบูชาพระจันทร์"
+      ]
+    },
+    {
+      "canonical_id": "mal_59889",
+      "canonical_title": "機動警察パトレイバー EZY File 1",
+      "season": "2026-spring",
+      "aliases": [
+        "機動警察パトレイバー EZY File 1",
+        "Kidou Keisatsu Patlabor EZY File 1",
+        "パトレイバー EZY File 1",
+        "パトレイバー EZY"
       ]
     },
     {
@@ -1405,6 +1656,24 @@
         "Senpai wa Otokonoko Movie",
         "Senpai is an Otokonoko Movie",
         "this is him (can’t be anyone else)"
+      ]
+    },
+    {
+      "canonical_id": "mal_59970",
+      "canonical_title": "転生したらスライムだった件 第4期 第1・2クール",
+      "season": "2026-spring",
+      "aliases": [
+        "転生したらスライムだった件 第4期 第1・2クール",
+        "Tensei Shitara Slime Datta Ken 4th Season Part 1 & 2",
+        "That Time I Got Reincarnated as a Slime Season 4",
+        "Tensura 4",
+        "転スラ 4",
+        "เกิดใหม่ทั้งทีก็เป็นสไลม์ไปซะแล้ว ซีซั่น 4",
+        "О моём перерождении в слизь 4",
+        "Aquella vez que me convertí en slime - Temporada 4",
+        "Moi, quand je me réincarne en Slime Saison 4",
+        "転スラ 第4期 第1・2クール",
+        "Tensura 4th Season Part 1 & Part 2"
       ]
     },
     {
@@ -1444,6 +1713,18 @@
       ]
     },
     {
+      "canonical_id": "mal_59983",
+      "canonical_title": "杖と剣のウィストリア Season2",
+      "season": "2026-spring",
+      "aliases": [
+        "杖と剣のウィストリア Season2",
+        "Tsue to Tsurugi no Wistoria Season 2",
+        "Wistoria: Wand and Sword Season 2",
+        "ตำนานดาบและคทาแห่งวิสตอเรีย ซีซั่น 2",
+        "Tongkat Sihir dan Pedang Wistoria Season 2"
+      ]
+    },
+    {
       "canonical_id": "mal_59985",
       "canonical_title": "劇場版 僕の心のヤバイやつ",
       "season": "2026-winter",
@@ -1457,12 +1738,38 @@
       ]
     },
     {
+      "canonical_id": "mal_60028",
+      "canonical_title": "姫騎士は蛮族の嫁",
+      "season": "2026-spring",
+      "aliases": [
+        "姫騎士は蛮族の嫁",
+        "Hime Kishi wa Barbaroi no Yome",
+        "The Warrior Princess and the Barbaric King",
+        "The Barbarian’s Bride",
+        "The Bride of Barbaroi",
+        "Himekishi wa Barbaroi no Yome",
+        "バルよめ",
+        "BaruYome",
+        "Принцесса-рыцарь — невеста варвара"
+      ]
+    },
+    {
       "canonical_id": "mal_60045",
       "canonical_title": "アイドルマスター シャイニーカラーズ 2nd season SHHis",
       "season": "2025-winter",
       "aliases": [
         "アイドルマスター シャイニーカラーズ 2nd season SHHis",
         "The iDOLM@STER: Shiny Colors 2nd season - SHHis"
+      ]
+    },
+    {
+      "canonical_id": "mal_60055",
+      "canonical_title": "夜桜さんちの大作戦 第2期",
+      "season": "2026-spring",
+      "aliases": [
+        "夜桜さんちの大作戦 第2期",
+        "Yozakura-san Chi no Daisakusen 2nd Season",
+        "Mission: Yozakura Family Season 2"
       ]
     },
     {
@@ -1525,6 +1832,24 @@
         "Eris no Seihai",
         "The Holy Grail of Eris",
         "ผีนางร้ายจับคู่สาวซื่อ รื้อคดีใหญ่"
+      ]
+    },
+    {
+      "canonical_id": "mal_60153",
+      "canonical_title": "リラックマ",
+      "season": "2026-spring",
+      "aliases": [
+        "リラックマ",
+        "Rilakkuma",
+        "RILAKKUMA",
+        "リラックマ アニメ",
+        "Rilakkuma Anime",
+        "Rilakkuma: A Leisurely Dream Journey",
+        "Rilakkuma: Goyururi Yume no Tabi",
+        "リラックマ ～ごゆるり夢の旅～",
+        "Rilakkuma: Tekuteku Sekai Ryokou",
+        "リラックマ てくてく世界旅行",
+        "Rilakkuma: A Fine Day for a Full Tummy"
       ]
     },
     {
@@ -1605,6 +1930,17 @@
         "Sakuna: Of Rice and Ruin (Sequel)",
         "Sakuna: Of Rice and Ruin บันทึกการทำนาของเจ้าหญิงโคโคโรวะ",
         "Sakuna: Of Rice and Ruin - Kokorowa's Rice-Farming Diary"
+      ]
+    },
+    {
+      "canonical_id": "mal_60310",
+      "canonical_title": "魔入りました！入間くん 第4シリーズ",
+      "season": "2026-spring",
+      "aliases": [
+        "魔入りました！入間くん 第4シリーズ",
+        "Mairimashita! Iruma-kun 4",
+        "Welcome to Demon School! Iruma-kun Season 4",
+        "อิรุมะคุง ผจญในแดนปีศาจ ซีซั่น 4"
       ]
     },
     {
@@ -1746,6 +2082,18 @@
         "Jiaonang Jihua Yingxiong",
         "CAPSULES: Hero",
         "Capsules Project Hero"
+      ]
+    },
+    {
+      "canonical_id": "mal_60444",
+      "canonical_title": "よわよわ先生",
+      "season": "2026-spring",
+      "aliases": [
+        "よわよわ先生",
+        "Yowa Yowa Sensei",
+        "Yowayowa Sensei",
+        "YowaYowa Teacher",
+        "คุณครูมาดหลอน หัวใจอ่อนแอ"
       ]
     },
     {
@@ -1990,6 +2338,16 @@
       ]
     },
     {
+      "canonical_id": "mal_60571",
+      "canonical_title": "将夜",
+      "season": "2026-spring",
+      "aliases": [
+        "将夜",
+        "Jiang Ye",
+        "Ever Night"
+      ]
+    },
+    {
       "canonical_id": "mal_60574",
       "canonical_title": "深空彼岸",
       "season": "2026-winter",
@@ -2010,6 +2368,26 @@
         "B.King",
         "Tamers",
         "Spirit Master"
+      ]
+    },
+    {
+      "canonical_id": "mal_60588",
+      "canonical_title": "开拍啦！怪兽大电影",
+      "season": "2026-spring",
+      "aliases": [
+        "开拍啦！怪兽大电影",
+        "Kai Pai La! Guaishou Da Dianying",
+        "Action Monster Big Movie"
+      ]
+    },
+    {
+      "canonical_id": "mal_60592",
+      "canonical_title": "大道独行之蝶龙变",
+      "season": "2026-spring",
+      "aliases": [
+        "大道独行之蝶龙变",
+        "Da Dao Du Xing: Die Long Bian",
+        "Walking the Way All Alone"
       ]
     },
     {
@@ -2316,6 +2694,19 @@
       ]
     },
     {
+      "canonical_id": "mal_60852",
+      "canonical_title": "氷の城壁",
+      "season": "2026-spring",
+      "aliases": [
+        "氷の城壁",
+        "Koori no Jouheki",
+        "The Ramparts of Ice",
+        "Parede de Gelo",
+        "Стены изо льда",
+        "ปราการน้ำแข็งแห่งหัวใจ"
+      ]
+    },
+    {
       "canonical_id": "mal_60855",
       "canonical_title": "天都异录",
       "season": "2025-winter",
@@ -2402,6 +2793,18 @@
         "Tian Guan Ci Fu Short Films",
         "天官赐福 全新动画短片",
         "Tian Guan Ci Fu Quanxin Donghua Duanpian"
+      ]
+    },
+    {
+      "canonical_id": "mal_61013",
+      "canonical_title": "レプリカだって、恋をする",
+      "season": "2026-spring",
+      "aliases": [
+        "レプリカだって、恋をする",
+        "Replica Datte, Koi wo Suru.",
+        "Even a Replica Can Fall in Love",
+        "Даже копия способна влюбиться",
+        "รักฉันเทียมเธอ"
       ]
     },
     {
@@ -2632,6 +3035,20 @@
       ]
     },
     {
+      "canonical_id": "mal_61186",
+      "canonical_title": "上伊那ぼたん、酔へる姿は百合の花",
+      "season": "2026-spring",
+      "aliases": [
+        "上伊那ぼたん、酔へる姿は百合の花",
+        "Kamiina Botan, Yoeru Sugata wa Yuri no Hana",
+        "Botan Kamiina Fully Blossoms When Drunk",
+        "โบตั๋น คามิอินะ งดงามดุจดอกลิลลี่ยามลอยละล่อง",
+        "Kamiina Botan - Dáng Say Tựa Đoá Bách Hợp",
+        "Ботан Камиина расцветает подшофе",
+        "上伊那牡丹，醉姿如百合"
+      ]
+    },
+    {
       "canonical_id": "mal_61192",
       "canonical_title": "ALL YOU NEED IS KILL",
       "season": "2026-winter",
@@ -2661,6 +3078,19 @@
         "はーい！ミャクミャクです",
         "Haai! Myakumyaku desu",
         "Ha-i! Myaku Myaku Desu"
+      ]
+    },
+    {
+      "canonical_id": "mal_61202",
+      "canonical_title": "モノノ怪 蛇神",
+      "season": "2026-spring",
+      "aliases": [
+        "モノノ怪 蛇神",
+        "Mononoke: Hebigami",
+        "Mononoke The Movie: Chapter Ⅲ - The Curse of the Serpent",
+        "Mononoke: Dai San Shou - Hebigami",
+        "Mononoke — film: rozdział 3 — Klątwa Węża",
+        "Mononoke - O Filme: Capítulo 3 - A Maldição da Serpente"
       ]
     },
     {
@@ -2709,6 +3139,17 @@
       ]
     },
     {
+      "canonical_id": "mal_61230",
+      "canonical_title": "最終楽章 響け！ユーフォニアム 前編",
+      "season": "2026-spring",
+      "aliases": [
+        "最終楽章 響け！ユーフォニアム 前編",
+        "Saishuu Gakushou Hibike! Euphonium - Zenpen",
+        "Sound! Euphonium, The Final Movie Part 1",
+        "Final Movement: Sound! Euphonium"
+      ]
+    },
+    {
       "canonical_id": "mal_61240",
       "canonical_title": "ふつつかな悪女ではございますが ~雛宮蝶鼠とりかえ伝~",
       "season": "2026-summer",
@@ -2743,6 +3184,18 @@
         "Gambar Ini, Lalu Mati Sana!",
         "วาดเรื่องนี้ก่อนแล้วค่อยตาย",
         "畫完這個再去死"
+      ]
+    },
+    {
+      "canonical_id": "mal_61316",
+      "canonical_title": "Re:ゼロから始める異世界生活 4th season",
+      "season": "2026-spring",
+      "aliases": [
+        "Re:ゼロから始める異世界生活 4th season",
+        "Re:Zero kara Hajimeru Isekai Seikatsu 4th Season",
+        "Re:ZERO -Starting Life in Another World- Season 4",
+        "Re:ZERO รีเซทชีวิต ฝ่าวิกฤตต่างโลก ซีซั่น 4",
+        "Re:ZERO – Жизнь с нуля в альтернативном мире 4"
       ]
     },
     {
@@ -2849,6 +3302,20 @@
       ]
     },
     {
+      "canonical_id": "mal_61425",
+      "canonical_title": "ポンコツ風紀委員とスカート丈が不適切なJKの話",
+      "season": "2026-spring",
+      "aliases": [
+        "ポンコツ風紀委員とスカート丈が不適切なJKの話",
+        "Ponkotsu Fuuki Iin to Skirt take ga Futekisetsu na JK no Hanashi",
+        "The Klutzy Class Monitor and the Girl with the Short Skirt",
+        "The Story Between a Dumb Prefect and a High School Girl with an Inappropriate Skirt Length",
+        "PonSuka",
+        "ポンスカ",
+        "Бесполезный дежурный и школьница со слишком короткой юбкой"
+      ]
+    },
+    {
       "canonical_id": "mal_61440",
       "canonical_title": "わたしの幸せな結婚 特別篇",
       "season": "2026-fall",
@@ -2856,6 +3323,22 @@
         "わたしの幸せな結婚 特別篇",
         "Watashi no Shiawase na Kekkon Tokubetsu-hen",
         "My Happy Marriage Special Episodes"
+      ]
+    },
+    {
+      "canonical_id": "mal_61443",
+      "canonical_title": "春夏秋冬代行者 春の舞",
+      "season": "2026-spring",
+      "aliases": [
+        "春夏秋冬代行者 春の舞",
+        "Shunkashuutou Daikousha: Haru no Mai",
+        "Agents of the Four Seasons: Dance of Spring",
+        "4 Seasons",
+        "Utusan Empat Musim: Tarian Musim Semi",
+        "Gli Agenti delle Quattro Stagioni: La Danza della Primavera",
+        "ลำนำรักผู้พิทักษ์ฤดูกาล ภาควสันตลีลา",
+        "Sứ giả bốn mùa: Vũ Điệu Mùa Xuân",
+        "Агенты Времён года: Весенний танец"
       ]
     },
     {
@@ -2891,6 +3374,33 @@
       ]
     },
     {
+      "canonical_id": "mal_61492",
+      "canonical_title": "えんとつ町のプペル 〜約束の時計台〜",
+      "season": "2026-spring",
+      "aliases": [
+        "えんとつ町のプペル 〜約束の時計台〜",
+        "Entotsu-machi no Poupelle: Yakusoku no Tokei-dai",
+        "Chimney Town: Frozen in Time",
+        "Poupelle of Chimney Town: The Clock Tower of Promise",
+        "Poupelle z Miasta Kominów: Zatrzymani w czasie"
+      ]
+    },
+    {
+      "canonical_id": "mal_61501",
+      "canonical_title": "カナン様はあくまでチョロい",
+      "season": "2026-spring",
+      "aliases": [
+        "カナン様はあくまでチョロい",
+        "Kanan-sama wa Akumade Choroi",
+        "Mistress Kanan is Devilishly Easy",
+        "Kanan-sama Is Easy as Hell!",
+        "KanaChoro",
+        "カナチョロ",
+        "ท่านคานัน ปีศาจต๊อง บ๊องไม่มีใครเกิน",
+        "Канан до чёртиков проста"
+      ]
+    },
+    {
       "canonical_id": "mal_61546",
       "canonical_title": "Star Wars：ビジョンズ 九人目のジェダイ",
       "season": "2026-summer",
@@ -2922,6 +3432,19 @@
         "大主宰 第二季",
         "Da Zhuzai 2",
         "The Great Ruler 2nd Season"
+      ]
+    },
+    {
+      "canonical_id": "mal_61557",
+      "canonical_title": "逆天邪神 年番",
+      "season": "2026-spring",
+      "aliases": [
+        "逆天邪神 年番",
+        "Nitian Xie Shen: Nian Fan",
+        "Against the Gods 2",
+        "逆天邪神3D 第2季",
+        "Nitian Xie Shen 2",
+        "逆天邪神 第2季"
       ]
     },
     {
@@ -3016,6 +3539,17 @@
       ]
     },
     {
+      "canonical_id": "mal_61626",
+      "canonical_title": "搜神记",
+      "season": "2026-spring",
+      "aliases": [
+        "搜神记",
+        "Soushen Ji",
+        "In Search of Gods",
+        "Anecdotes about Spirits and Immortals"
+      ]
+    },
+    {
       "canonical_id": "mal_61634",
       "canonical_title": "成也萧河",
       "season": "2026-summer",
@@ -3097,6 +3631,18 @@
       ]
     },
     {
+      "canonical_id": "mal_61687",
+      "canonical_title": "自称悪役令嬢な婚約者の観察記録。",
+      "season": "2026-spring",
+      "aliases": [
+        "自称悪役令嬢な婚約者の観察記録。",
+        "Jishou Akuyaku Reijou na Konyakusha no Kansatsu Kiroku.",
+        "An Observation Log of My Fiancée Who Calls Herself a Villainess",
+        "Observation Records of My Fiancée: The Misadventures of a Self-Proclaimed Villainess",
+        "บันทึกสังเกตการณ์คู่หมั้นผู้ประกาศตัวเป็นนางร้าย"
+      ]
+    },
+    {
       "canonical_id": "mal_61694",
       "canonical_title": "アンドロイドは経験人数に入りますか？？",
       "season": "2026-winter",
@@ -3125,6 +3671,15 @@
       ]
     },
     {
+      "canonical_id": "mal_61806",
+      "canonical_title": "ラブライブ！蓮ノ空女学院スクールアイドルクラブ Bloom Garden Party",
+      "season": "2026-spring",
+      "aliases": [
+        "ラブライブ！蓮ノ空女学院スクールアイドルクラブ Bloom Garden Party",
+        "Love Live! Hasunosora Jogakuin School Idol Club: Bloom Garden Party"
+      ]
+    },
+    {
       "canonical_id": "mal_61814",
       "canonical_title": "鬼の花嫁",
       "season": "2026-summer",
@@ -3145,6 +3700,28 @@
         "Yoroi Shinden Samurai Troopers",
         "Yoroi-Shinden Samurai Troopers",
         "ตำนานใหม่ ซามูไรทรูปเปอร์"
+      ]
+    },
+    {
+      "canonical_id": "mal_61831",
+      "canonical_title": "最強の王様、二度目の人生は 何をする? 第2期",
+      "season": "2026-spring",
+      "aliases": [
+        "最強の王様、二度目の人生は 何をする? 第2期",
+        "Saikyou no Ousama, Nidome no Jinsei wa Nani wo Suru? 2nd Season",
+        "The Beginning After the End Season 2",
+        "TBATE S2",
+        "Начало после конца 2"
+      ]
+    },
+    {
+      "canonical_id": "mal_61839",
+      "canonical_title": "愛してるゲームを終わらせたい",
+      "season": "2026-spring",
+      "aliases": [
+        "愛してるゲームを終わらせたい",
+        "Aishiteru Game wo Owarasetai",
+        "I Want to End this Love Game"
       ]
     },
     {
@@ -3183,6 +3760,19 @@
       ]
     },
     {
+      "canonical_id": "mal_61931",
+      "canonical_title": "悲劇の元凶となる最強外道ラスボス女王は民の為に尽くします。Season2",
+      "season": "2026-spring",
+      "aliases": [
+        "悲劇の元凶となる最強外道ラスボス女王は民の為に尽くします。Season2",
+        "Higeki no Genkyou to Naru Saikyou Gedou Last Boss Joou wa Tami no Tame ni Tsukushimasu. Season 2",
+        "The Most Heretical Last Boss Queen: From Villainess to Savior Season 2",
+        "LasTame 2",
+        "ラス為 2",
+        "โศกนาฏกรรมของตัวร้ายสุดแกร่งอย่างราชินีลาสบอสจะขอถวายตัวเพื่อปวงชน ซีซั่น 2"
+      ]
+    },
+    {
       "canonical_id": "mal_61942",
       "canonical_title": "ヴィジランテ -僕のヒーローアカデミア ILLEGALS- 第2期",
       "season": "2026-winter",
@@ -3192,6 +3782,18 @@
         "My Hero Academia: Vigilantes Season 2",
         "MHA Vigilantes 2",
         "BNHA Vigilantes 2"
+      ]
+    },
+    {
+      "canonical_id": "mal_61943",
+      "canonical_title": "灰原くんの強くて青春ニューゲーム",
+      "season": "2026-spring",
+      "aliases": [
+        "灰原くんの強くて青春ニューゲーム",
+        "Haibara-kun no Tsuyokute Seishun New Game",
+        "Haibara's Teenage New Game+",
+        "Haibara’s Teenage New Game+",
+        "Вторая юность Хайбары"
       ]
     },
     {
@@ -3305,6 +3907,36 @@
       ]
     },
     {
+      "canonical_id": "mal_62001",
+      "canonical_title": "黄泉のツガイ",
+      "season": "2026-spring",
+      "aliases": [
+        "黄泉のツガイ",
+        "Yomi no Tsugai",
+        "Daemons of the Shadow Realm",
+        "ヨミツガ",
+        "YomiTsuga",
+        "Pasangan dari Alam Baka",
+        "ยมลแห่งยมโลก",
+        "Yomi no Tsugai - Daemons do Reino das Sombras",
+        "Espíritus del Inframundo",
+        "Цугаи загробного мира",
+        "Kontraduety z zaświatów",
+        "Цуґаї потойбіччя",
+        "黃泉使者"
+      ]
+    },
+    {
+      "canonical_id": "mal_62018",
+      "canonical_title": "一畳間まんきつ暮らし！",
+      "season": "2026-spring",
+      "aliases": [
+        "一畳間まんきつ暮らし！",
+        "Ichijouma Mankitsu-gurashi!",
+        "Ichijyoma Mankitsu Gurashi!"
+      ]
+    },
+    {
       "canonical_id": "mal_62031",
       "canonical_title": "炎の闘球女 ドッジ弾子",
       "season": "2026-summer",
@@ -3328,6 +3960,28 @@
       ]
     },
     {
+      "canonical_id": "mal_62048",
+      "canonical_title": "MAO",
+      "season": "2026-spring",
+      "aliases": [
+        "MAO",
+        "マオ",
+        "MAO หาญสู้พลิกชะตาอาถรรพณ์"
+      ]
+    },
+    {
+      "canonical_id": "mal_62050",
+      "canonical_title": "神の庭付き楠木邸",
+      "season": "2026-spring",
+      "aliases": [
+        "神の庭付き楠木邸",
+        "Kami no Niwatsuki Kusunoki-tei",
+        "Kusunoki's Garden of Gods",
+        "บ้านพักคุสึโนกิกับสวนเทพเจ้า",
+        "Божественный сад у поместья Кусуноки"
+      ]
+    },
+    {
       "canonical_id": "mal_62051",
       "canonical_title": "グロウアップショウ ～ひまわりのサーカス団～",
       "season": "2026-summer",
@@ -3337,6 +3991,18 @@
         "Grow Up Show",
         "GROW UP SHOW -คณะเซอร์คัสดอกทานตะวัน-",
         "GROW UP SHOW ~Sunflower Circus~"
+      ]
+    },
+    {
+      "canonical_id": "mal_62068",
+      "canonical_title": "スノウボールアース",
+      "season": "2026-spring",
+      "aliases": [
+        "スノウボールアース",
+        "Snowball Earth",
+        "SNOWBALL EARTH",
+        "สโนว์บอลเอิร์ธ",
+        "Земля-снежок"
       ]
     },
     {
@@ -3404,6 +4070,28 @@
       ]
     },
     {
+      "canonical_id": "mal_62146",
+      "canonical_title": "異世界のんびり農家２",
+      "season": "2026-spring",
+      "aliases": [
+        "異世界のんびり農家２",
+        "Isekai Nonbiri Nouka 2",
+        "Farming Life in Another World 2"
+      ]
+    },
+    {
+      "canonical_id": "mal_62155",
+      "canonical_title": "嫌な顔されながらおパンツ見せてもらいたいR（リターンズ）",
+      "season": "2026-spring",
+      "aliases": [
+        "嫌な顔されながらおパンツ見せてもらいたいR（リターンズ）",
+        "Iya na Kao sare nagara Opantsu Misete Moraitai Returns",
+        "I Want You To Show Me Your Panties With a Disgusted Face Returns",
+        "I Want You To Make a Disgusted Face and Show Me Your Underwear 4",
+        "Iyapan 4"
+      ]
+    },
+    {
       "canonical_id": "mal_62157",
       "canonical_title": "광장",
       "season": "2025-winter",
@@ -3412,6 +4100,31 @@
         "Gwangjang",
         "The Square",
         "ノルドコレアの恋"
+      ]
+    },
+    {
+      "canonical_id": "mal_62164",
+      "canonical_title": "あかね噺",
+      "season": "2026-spring",
+      "aliases": [
+        "あかね噺",
+        "Akane-banashi",
+        "อาคาเนะ พลิกตำนานวงการราคุโกะ",
+        "Сказание об Аканэ",
+        "Chuyện Kể Akane",
+        "朱音落語"
+      ]
+    },
+    {
+      "canonical_id": "mal_62171",
+      "canonical_title": "黒猫と魔女の教室",
+      "season": "2026-spring",
+      "aliases": [
+        "黒猫と魔女の教室",
+        "Kuroneko to Majo no Kyoushitsu",
+        "The Classroom of the Black Cat and a Witch",
+        "The Classroom of a Black Cat and a Witch",
+        "Чёрная кошка и класс ведьм"
       ]
     },
     {
@@ -3455,6 +4168,18 @@
       ]
     },
     {
+      "canonical_id": "mal_62241",
+      "canonical_title": "镖人 第二季",
+      "season": "2026-spring",
+      "aliases": [
+        "镖人 第二季",
+        "Biaoren 2",
+        "Blades of the Guardians 2",
+        "ヒョウ人-BLADES OF THE GUARDIANS 2",
+        "鏢人2"
+      ]
+    },
+    {
       "canonical_id": "mal_62246",
       "canonical_title": "一人之下 6",
       "season": "2026-winter",
@@ -3487,6 +4212,18 @@
         "Ave Mujica - prima aurora -",
         "BanG Dream! Ave Mujica Movie",
         "Ave Mujica - The Die is Cast - Movie"
+      ]
+    },
+    {
+      "canonical_id": "mal_62276",
+      "canonical_title": "诡秘之主 特别篇",
+      "season": "2026-spring",
+      "aliases": [
+        "诡秘之主 特别篇",
+        "Guimi Zhi Zhu Specials",
+        "Lord of Mysteries Specials",
+        "City of Silver",
+        "The Marked Hunt"
       ]
     },
     {
@@ -3534,6 +4271,16 @@
       ]
     },
     {
+      "canonical_id": "mal_62331",
+      "canonical_title": "LIAR GAME",
+      "season": "2026-spring",
+      "aliases": [
+        "LIAR GAME",
+        "ライアーゲーム",
+        "Игра лжецов"
+      ]
+    },
+    {
       "canonical_id": "mal_62340",
       "canonical_title": "光阴之外",
       "season": "2026-winter",
@@ -3544,6 +4291,44 @@
         "เหนือกาลเวลา",
         "Más allá de la Mirada del Tiempo",
         "Beyond the Timescape"
+      ]
+    },
+    {
+      "canonical_id": "mal_62342",
+      "canonical_title": "メイドさんは食べるだけ",
+      "season": "2026-spring",
+      "aliases": [
+        "メイドさんは食べるだけ",
+        "Maid-san wa Taberu dake",
+        "The Food Diary of Miss Maid",
+        "メイ食べ",
+        "Гастрономические заметки горничной"
+      ]
+    },
+    {
+      "canonical_id": "mal_62387",
+      "canonical_title": "名探偵コナン ハイウェイの堕天使",
+      "season": "2026-spring",
+      "aliases": [
+        "名探偵コナン ハイウェイの堕天使",
+        "Meitantei Conan: Highway no Datenshi",
+        "Detective Conan: Fallen Angel of the Highway",
+        "Meitantei Conan Movie 29",
+        "Detective Conan Movie 29",
+        "Detective Conan: El ángel caído de la carretera",
+        "Detectiu Conan: L'ángel caigut de la carretera"
+      ]
+    },
+    {
+      "canonical_id": "mal_62391",
+      "canonical_title": "キルアオ",
+      "season": "2026-spring",
+      "aliases": [
+        "キルアオ",
+        "Kill Ao",
+        "KILL BLUE",
+        "คิลบลู",
+        "Убивая юность"
       ]
     },
     {
@@ -3620,6 +4405,28 @@
       ]
     },
     {
+      "canonical_id": "mal_62485",
+      "canonical_title": "彼女、お借りします 第5期",
+      "season": "2026-spring",
+      "aliases": [
+        "彼女、お借りします 第5期",
+        "Kanojo, Okarishimasu 5th Season",
+        "Rent-a-Girlfriend Season 5",
+        "かのかり 5",
+        "KanoKari 5"
+      ]
+    },
+    {
+      "canonical_id": "mal_62495",
+      "canonical_title": "ねずみくんのチョッキ (TV)",
+      "season": "2026-spring",
+      "aliases": [
+        "ねずみくんのチョッキ (TV)",
+        "Nezumi-kun no Chokki (TV)",
+        "Little Mouse's Red Vest"
+      ]
+    },
+    {
       "canonical_id": "mal_62508",
       "canonical_title": "映画ドラえもん 新・のび太の海底鬼岩城",
       "season": "2026-winter",
@@ -3628,6 +4435,18 @@
         "Doraemon: Shin Nobita no Kaitei Kiganjou",
         "Doraemon the Movie: New Nobita's Undersea Fortress",
         "Doraemon the Movie: New Nobita and the Castle of the Undersea Devil"
+      ]
+    },
+    {
+      "canonical_id": "mal_62512",
+      "canonical_title": "自動販売機に生まれ変わった俺は迷宮を彷徨う 3rd Season",
+      "season": "2026-spring",
+      "aliases": [
+        "自動販売機に生まれ変わった俺は迷宮を彷徨う 3rd Season",
+        "Jidou Hanbaiki ni Umarekawatta Ore wa Meikyuu wo Samayou 3rd Season",
+        "Reborn as a Vending Machine, I Now Wander the Dungeon Season 3",
+        "Jihanki 3",
+        "自販機 3"
       ]
     },
     {
@@ -3725,6 +4544,18 @@
       ]
     },
     {
+      "canonical_id": "mal_62568",
+      "canonical_title": "Dr.STONE SCIENCE FUTURE 3クール",
+      "season": "2026-spring",
+      "aliases": [
+        "Dr.STONE SCIENCE FUTURE 3クール",
+        "Dr. STONE: SCIENCE FUTURE Part 3",
+        "Dr. STONE SCIENCE FUTURE Cour 3",
+        "Dr.STONE Season 4 Part 3",
+        "ドクターストーン"
+      ]
+    },
+    {
       "canonical_id": "mal_62582",
       "canonical_title": "青春ブタ野郎はディアフレンドの夢を見ない",
       "season": "2026-fall",
@@ -3745,6 +4576,31 @@
         "Hotel Inhumans 2nd Season",
         "HOTEL INHUMANS Season 2",
         "โรงแรมเพชฌฆาต ซีซัน 2"
+      ]
+    },
+    {
+      "canonical_id": "mal_62601",
+      "canonical_title": "マリッジトキシン",
+      "season": "2026-spring",
+      "aliases": [
+        "マリッジトキシン",
+        "MARRIAGETOXIN",
+        "Marriage Toxin",
+        "วิวาห์แต้มพิษ",
+        "Брачный токсин"
+      ]
+    },
+    {
+      "canonical_id": "mal_62604",
+      "canonical_title": "オタクに優しいギャルはいない!?",
+      "season": "2026-spring",
+      "aliases": [
+        "オタクに優しいギャルはいない!?",
+        "Otaku ni Yasashii Gal wa Inai!?",
+        "Gals Can't Be Kind to Otaku!?",
+        "OtaGal",
+        "オタギャル",
+        "OtaGyaru"
       ]
     },
     {
@@ -3779,6 +4635,17 @@
         "カードファイト!! ヴァンガード Divinez 幻真星戦編",
         "Cardfight!! Vanguard: Divinez - Genma Seisen-hen",
         "CARDFIGHT!! VANGUARD Divinez Parallactic Clash"
+      ]
+    },
+    {
+      "canonical_id": "mal_62651",
+      "canonical_title": "沧元图 第三季",
+      "season": "2026-spring",
+      "aliases": [
+        "沧元图 第三季",
+        "Cang Yuan Tu 3",
+        "The Demon Hunter 3",
+        "沧元图3"
       ]
     },
     {
@@ -3866,6 +4733,33 @@
       ]
     },
     {
+      "canonical_id": "mal_62718",
+      "canonical_title": "星辰变 最终季",
+      "season": "2026-spring",
+      "aliases": [
+        "星辰变 最终季",
+        "Xingchen Bian Final",
+        "星辰变 天尊之战",
+        "Xingchen Bian: Tianzun Zhi Zhan",
+        "Legend of Immortals 7th Season",
+        "星辰变 第七季",
+        "Xingchen Bian 7"
+      ]
+    },
+    {
+      "canonical_id": "mal_62719",
+      "canonical_title": "全职法师 第7季",
+      "season": "2026-spring",
+      "aliases": [
+        "全职法师 第7季",
+        "Quanzhi Fashi 7",
+        "Versatile Mage Season 7",
+        "Full-Time Magister 7th Season",
+        "Versatile Mage 7th Season",
+        "Almighty Mage 7th Season"
+      ]
+    },
+    {
       "canonical_id": "mal_62723",
       "canonical_title": "完美世界剧场版 九劫焚天",
       "season": "2026-summer",
@@ -3876,6 +4770,16 @@
         "Perfect World Movie 2",
         "​完美世界剧场版 第二部",
         "Wanmei Shijie Movie: 2"
+      ]
+    },
+    {
+      "canonical_id": "mal_62726",
+      "canonical_title": "吞噬星空剧场版 决战原始星",
+      "season": "2026-spring",
+      "aliases": [
+        "吞噬星空剧场版 决战原始星",
+        "Tunshi Xingkong Movie: Juezhan Yuanshi Xing",
+        "Swallowed Star Movie 2"
       ]
     },
     {
@@ -3945,6 +4849,18 @@
       ]
     },
     {
+      "canonical_id": "mal_62825",
+      "canonical_title": "最強の職業は勇者でも賢者でもなく鑑定士（仮）らしいですよ？",
+      "season": "2026-spring",
+      "aliases": [
+        "最強の職業は勇者でも賢者でもなく鑑定士（仮）らしいですよ？",
+        "Saikyou no Shokugyou wa Yuusha demo Kenja demo Naku Kanteishi (Kari) Rashii desu yo?",
+        "The strongest job is apparently not a hero or a sage, but an appraiser (provisional)!",
+        "The Strongest Occupation Is Not a Hero or a Sage, but an Appraiser (Provisional)!",
+        "Kanteishikari"
+      ]
+    },
+    {
       "canonical_id": "mal_62844",
       "canonical_title": "薬屋のひとりごと 亡妃の秘宝",
       "season": "2026-fall",
@@ -3954,6 +4870,17 @@
         "The Apothecary Diaries: The Late Lady’s Treasure",
         "The Apothecary Diaries Movie",
         "Diários de uma Apotecária: O Tesouro da Falecida Dama"
+      ]
+    },
+    {
+      "canonical_id": "mal_62852",
+      "canonical_title": "ゴーストコンサート: missing Songs",
+      "season": "2026-spring",
+      "aliases": [
+        "ゴーストコンサート: missing Songs",
+        "Ghost Concert: missing Songs",
+        "GHOST CONCERT : missing Songs",
+        "โกสต์คอนเสิร์ต : บทเพลงที่หายไป"
       ]
     },
     {
@@ -4006,6 +4933,24 @@
         "Bungo Stray Dogs WAN! 2",
         "Bungo Stray Dogs WAN! TWO",
         "คณะประพันธกรจรจัด โฮ่ง! 2"
+      ]
+    },
+    {
+      "canonical_id": "mal_62893",
+      "canonical_title": "逃がした魚は大きかったが釣りあげた魚が大きすぎた件",
+      "season": "2026-spring",
+      "aliases": [
+        "逃がした魚は大きかったが釣りあげた魚が大きすぎた件",
+        "Nigashita Sakana wa Ookikatta ga Tsuriageta Sakana ga Ookisugita Ken",
+        "Always a Catch!",
+        "逃がした魚は大きかったが釣り上げた魚が大きすぎた件",
+        "Always a Catch!: How I Punched My Way into Marrying a Prince",
+        "The Fish I Missed Was Big, but the Fish I Caught Was Too Big",
+        "Nigetsuri",
+        "逃げ釣り",
+        "Ikan yang Lepas Dari Pancingku Memang Besar, Tapi Ikan yang Kutangkap Setelahnya Malah Terlalu Besar",
+        "ปล่อยปลาตัวใหญ่หลุดมือไปก็จริง แต่ไหงถึงได้ปลาตัวใหญ่กว่ามาแทนกันล่ะคะ",
+        "Để xổng mất là cá to, nhưng cá tôi câu được lại còn to hơn"
       ]
     },
     {
@@ -4068,6 +5013,17 @@
       ]
     },
     {
+      "canonical_id": "mal_62913",
+      "canonical_title": "NEEDY GIRL OVERDOSE",
+      "season": "2026-spring",
+      "aliases": [
+        "NEEDY GIRL OVERDOSE",
+        "ニーディガール オーバードーズ",
+        "NEEDY STREAMER OVERLOAD",
+        "NEEDY GIRL OVERDOSE -OVERTURE-"
+      ]
+    },
+    {
       "canonical_id": "mal_62922",
       "canonical_title": "貸した魔力は【リボ払い】で強制徴収",
       "season": "2026-fall",
@@ -4091,6 +5047,15 @@
         "Fangkai Nage Nüwu",
         "Release that Witch",
         "Fangkai Nage Nuwu"
+      ]
+    },
+    {
+      "canonical_id": "mal_62933",
+      "canonical_title": "小3アシベ QQゴマちゃん",
+      "season": "2026-spring",
+      "aliases": [
+        "小3アシベ QQゴマちゃん",
+        "Shou 3 Ashibe QQ Goma-chan"
       ]
     },
     {
@@ -4150,6 +5115,19 @@
       ]
     },
     {
+      "canonical_id": "mal_62964",
+      "canonical_title": "また殺されてしまったのですね、探偵様",
+      "season": "2026-spring",
+      "aliases": [
+        "また殺されてしまったのですね、探偵様",
+        "Mata Korosarete Shimatta no desu ne, Tantei-sama",
+        "Killed again, Mr. Detective.",
+        "またころ",
+        "Matakoro",
+        "Killed Again, Mr. Detective?"
+      ]
+    },
+    {
       "canonical_id": "mal_62973",
       "canonical_title": "我々は宇宙人",
       "season": "2026-summer",
@@ -4157,6 +5135,29 @@
         "我々は宇宙人",
         "Wareware wa Uchuujin",
         "We Are Aliens"
+      ]
+    },
+    {
+      "canonical_id": "mal_62981",
+      "canonical_title": "神の雫",
+      "season": "2026-spring",
+      "aliases": [
+        "神の雫",
+        "Kami no Shizuku",
+        "The Drops of God",
+        "Les Gouttes de Dieu",
+        "신의물방울",
+        "สืบมรดกข้ามชาติ หยาดเทวะ"
+      ]
+    },
+    {
+      "canonical_id": "mal_62983",
+      "canonical_title": "茉莉花ちゃんの好感度はぶっ壊れている",
+      "season": "2026-spring",
+      "aliases": [
+        "茉莉花ちゃんの好感度はぶっ壊れている",
+        "Marika-chan no Koukando wa Bukkowareteiru",
+        "Marika's Love Meter Malfunction"
       ]
     },
     {
@@ -4192,6 +5193,16 @@
         "ちいかわ セイレーン編",
         "Chiikawa: Siren Arc",
         "劇場版 CHIIKAWA 人魚島的秘密"
+      ]
+    },
+    {
+      "canonical_id": "mal_63014",
+      "canonical_title": "ただいま、おじゃまされます！",
+      "season": "2026-spring",
+      "aliases": [
+        "ただいま、おじゃまされます！",
+        "Tadaima, Ojamasaremasu!",
+        "Pardon the Intrusion, I'm Home!"
       ]
     },
     {
@@ -4232,6 +5243,16 @@
       "season": "2026-winter",
       "aliases": [
         "L'amour fou de l'automate"
+      ]
+    },
+    {
+      "canonical_id": "mal_63033",
+      "canonical_title": "ひみつのアイプリ まんかいバズリウムライブ！",
+      "season": "2026-spring",
+      "aliases": [
+        "ひみつのアイプリ まんかいバズリウムライブ！",
+        "Himitsu no AiPri: Mankai Buzzrium Live!",
+        "Himitsu no AiPri Movie"
       ]
     },
     {
@@ -4393,6 +5414,29 @@
       ]
     },
     {
+      "canonical_id": "mal_63125",
+      "canonical_title": "おでかけ子ザメ シーズン2",
+      "season": "2026-spring",
+      "aliases": [
+        "おでかけ子ザメ シーズン2",
+        "Odekake Kozame Season 2",
+        "Little Shark's Day Out Season 2",
+        "A Little Shark Going Out. Season 2",
+        "Little Shark's Outings Season 2"
+      ]
+    },
+    {
+      "canonical_id": "mal_63130",
+      "canonical_title": "僕のヒーローアカデミア No. 170+1 「More」",
+      "season": "2026-spring",
+      "aliases": [
+        "僕のヒーローアカデミア No. 170+1 「More」",
+        "Boku no Hero Academia No. 170+1: More",
+        "My Hero Academia More",
+        "My Hero Academia No. 170+1: “More”"
+      ]
+    },
+    {
       "canonical_id": "mal_63138",
       "canonical_title": "怪獣８号 鳴海の平日",
       "season": "2026-summer",
@@ -4423,6 +5467,19 @@
       ]
     },
     {
+      "canonical_id": "mal_63149",
+      "canonical_title": "云深不知梦 特别篇：逐冥之役",
+      "season": "2026-spring",
+      "aliases": [
+        "云深不知梦 特别篇：逐冥之役",
+        "Yun Shen Buzhi Meng Special: Zhu Ming Zhi Yi",
+        "Eclipse of Illusion SP: The Miasma War",
+        "云深不知梦 特别篇",
+        "Yun Shen Buzhi Meng Specials",
+        "Eclipse of Illusion Special: The Battle of Qiumina"
+      ]
+    },
+    {
       "canonical_id": "mal_63150",
       "canonical_title": "乙女怪獣キャラメリゼ",
       "season": "2026-summer",
@@ -4443,6 +5500,15 @@
       ]
     },
     {
+      "canonical_id": "mal_63153",
+      "canonical_title": "百姓貴族 3rd Season OVA",
+      "season": "2026-spring",
+      "aliases": [
+        "百姓貴族 3rd Season OVA",
+        "Hyakushou Kizoku 3rd Season OVA"
+      ]
+    },
+    {
       "canonical_id": "mal_63157",
       "canonical_title": "ケロロ軍曹☆",
       "season": "2026-fall",
@@ -4460,6 +5526,15 @@
       "aliases": [
         "蛇と蜘蛛",
         "Hebi to Kumo"
+      ]
+    },
+    {
+      "canonical_id": "mal_63159",
+      "canonical_title": "アナルマニアオタクとアナニー大好きなお嬢様～奇跡のマッチング～",
+      "season": "2026-spring",
+      "aliases": [
+        "アナルマニアオタクとアナニー大好きなお嬢様～奇跡のマッチング～",
+        "Anal Mania Otaku to Ananie Daisuki na Ojou-sama: Kiseki no Matching"
       ]
     },
     {
@@ -4526,12 +5601,44 @@
       ]
     },
     {
+      "canonical_id": "mal_63248",
+      "canonical_title": "大きい女の子は好きですか？",
+      "season": "2026-spring",
+      "aliases": [
+        "大きい女の子は好きですか？",
+        "Ookii Onnanoko wa Suki desu ka?",
+        "Do You Like Big Girls?"
+      ]
+    },
+    {
+      "canonical_id": "mal_63266",
+      "canonical_title": "転生悪女の黒歴史 OVA",
+      "season": "2026-spring",
+      "aliases": [
+        "転生悪女の黒歴史 OVA",
+        "Tensei Akujo no Kuro Rekishi OVA",
+        "The Dark History of the Reincarnated Villainess: Yomi, Jealousy, and a Birthday / Iana and Sol's Feverish Day",
+        "The Dark History of the Reincarnated Villainess OVA",
+        "TenKuro OVA",
+        "The Dark History of the Reincarnated Villainess Episode 13"
+      ]
+    },
+    {
       "canonical_id": "mal_63275",
       "canonical_title": "ブラックジャックやねん",
       "season": "2026-winter",
       "aliases": [
         "ブラックジャックやねん",
         "Black Jack Yanen"
+      ]
+    },
+    {
+      "canonical_id": "mal_63276",
+      "canonical_title": "キャンディーカリエス",
+      "season": "2026-spring",
+      "aliases": [
+        "キャンディーカリエス",
+        "Candy Caries"
       ]
     },
     {
@@ -4556,6 +5663,28 @@
         "Firefly Wedding",
         "Les Noces des Lucioles",
         "วิวาห์แห่งหิ่งห้อย"
+      ]
+    },
+    {
+      "canonical_id": "mal_63304",
+      "canonical_title": "魔物喰らいの冒険者 ~俺だけ魔物を喰らって強くなる~",
+      "season": "2026-spring",
+      "aliases": [
+        "魔物喰らいの冒険者 ~俺だけ魔物を喰らって強くなる~",
+        "Mamonogurai no Boukensha: Ore Dake Mamono wo Kuratte Tsuyoku Naru",
+        "Monster Eater"
+      ]
+    },
+    {
+      "canonical_id": "mal_63310",
+      "canonical_title": "インゴクダンチ",
+      "season": "2026-spring",
+      "aliases": [
+        "インゴクダンチ",
+        "Ingoku Danchi",
+        "Ingoku Danchi:Deviant's Apartment Complex",
+        "Perverts' Apartment Complex",
+        "淫獄団地"
       ]
     },
     {
@@ -4629,6 +5758,15 @@
       ]
     },
     {
+      "canonical_id": "mal_63345",
+      "canonical_title": "ラブはギャルから始まる運命",
+      "season": "2026-spring",
+      "aliases": [
+        "ラブはギャルから始まる運命",
+        "Love wa Gal kara Hajimaru Unmei"
+      ]
+    },
+    {
       "canonical_id": "mal_63347",
       "canonical_title": "ワールド イズ ダンシング",
       "season": "2026-summer",
@@ -4636,6 +5774,15 @@
         "ワールド イズ ダンシング",
         "World Is Dancing",
         "The World Is Dancing"
+      ]
+    },
+    {
+      "canonical_id": "mal_63352",
+      "canonical_title": "おねがいアイプリ",
+      "season": "2026-spring",
+      "aliases": [
+        "おねがいアイプリ",
+        "Onegai AiPri"
       ]
     },
     {
@@ -4683,6 +5830,38 @@
       ]
     },
     {
+      "canonical_id": "mal_63375",
+      "canonical_title": "日本三國",
+      "season": "2026-spring",
+      "aliases": [
+        "日本三國",
+        "Nippon Sangoku",
+        "NIPPON SANGOKU: The Three Nations of the Crimson Sun",
+        "Nippon Sangoku: Trzy Narody Wschodzącego Słońca",
+        "Les Nations du Soleil Sanglant",
+        "NIPPON SANGOKU: สามก๊กญี่ปุ่น",
+        "Nippon Sangoku: A Guerra das Três Nações",
+        "NIPPON SANGOKU: Kızıl Güneşin Üç Ulusu",
+        "Nippon Sangoku: Las tres naciones del sol carmesí"
+      ]
+    },
+    {
+      "canonical_id": "mal_63376",
+      "canonical_title": "女神「異世界転生何になりたいですか」 俺「勇者の肋骨で」",
+      "season": "2026-spring",
+      "aliases": [
+        "女神「異世界転生何になりたいですか」 俺「勇者の肋骨で」",
+        "Megami \"Isekai Tensei Nani ni Naritai Desu ka\" Ore \"Yuusha no Rokkotsu de\"",
+        "My Ribdiculous Reincarnation",
+        "Goddess: \"What Do You Want to Turn Into When You're Reincarnated in Another World?\" Me: \"Into a Hero's Rib\"",
+        "勇者の肋骨",
+        "Yuusha no Rokkotsu",
+        "Reinkarnasiku... Ingin Jadi Tulang Rusuk Pahlawan!",
+        "ท่านเทพธิดาจัดมา ผมก็จัดไป ขอเกิดใหม่เป็นซี่โครงผู้กล้าละกันครับ",
+        "Перерождение ребром"
+      ]
+    },
+    {
       "canonical_id": "mal_63381",
       "canonical_title": "マウスカーソルで現実を操作できるようになったので、女の子をいっぱいクリックしまーす",
       "season": "2026-fall",
@@ -4706,6 +5885,15 @@
       ]
     },
     {
+      "canonical_id": "mal_63383",
+      "canonical_title": "クマーバシーズン3",
+      "season": "2026-spring",
+      "aliases": [
+        "クマーバシーズン3",
+        "Kumarba Season 3"
+      ]
+    },
+    {
       "canonical_id": "mal_63392",
       "canonical_title": "エヴァンゲリオン放送30周年記念特別興行",
       "season": "2026-winter",
@@ -4719,6 +5907,15 @@
         "Evangelion 30th Anniversary Special",
         "エヴァ30",
         "EVA 30"
+      ]
+    },
+    {
+      "canonical_id": "mal_63394",
+      "canonical_title": "痴魅悶凌",
+      "season": "2026-spring",
+      "aliases": [
+        "痴魅悶凌",
+        "Chimimouryou"
       ]
     },
     {
@@ -4841,6 +6038,27 @@
       ]
     },
     {
+      "canonical_id": "mal_63433",
+      "canonical_title": "大賢者リドルの時間逆行",
+      "season": "2026-spring",
+      "aliases": [
+        "大賢者リドルの時間逆行",
+        "Daikenja Riddle no Jikan Gyakko",
+        "The Great Sage Riddle's Time Reversal",
+        "การย้อนเวลาของมหาปราชญ์ริดเดิล"
+      ]
+    },
+    {
+      "canonical_id": "mal_63439",
+      "canonical_title": "盗妖行",
+      "season": "2026-spring",
+      "aliases": [
+        "盗妖行",
+        "Dao Yao Xing",
+        "Aliens Among Immortals"
+      ]
+    },
+    {
       "canonical_id": "mal_63468",
       "canonical_title": "うしろの正面カムイさん",
       "season": "2026-summer",
@@ -4851,6 +6069,23 @@
         "Kamui-san Directly Behind You",
         "從後面來的神威先生",
         "คุณคามุยลุยหลังผี"
+      ]
+    },
+    {
+      "canonical_id": "mal_63469",
+      "canonical_title": "百鬼夜行抄",
+      "season": "2026-spring",
+      "aliases": [
+        "百鬼夜行抄",
+        "Hyakki Yakou Shou",
+        "Hyakki Yakoushou",
+        "Selected Pandemonium",
+        "Tales of a Hundred Ghosts Traveling by the Night",
+        "Hyakkiyakou Shou",
+        "Beyond Twilight",
+        "Le Cortège des cent démons",
+        "La Corte dei Cento Demoni",
+        "บันทึกขบวนร้อยอสูรแห่งรัตติกาล"
       ]
     },
     {
@@ -4872,6 +6107,21 @@
         "Sora wa Akai Kawa no Hotori",
         "Red River",
         "Anatolia Story"
+      ]
+    },
+    {
+      "canonical_id": "mal_63503",
+      "canonical_title": "異世界の沙汰は社畜次第 思いを馳せました",
+      "season": "2026-spring",
+      "aliases": [
+        "異世界の沙汰は社畜次第 思いを馳せました",
+        "Isekai no Sata wa Shachiku Shidai: Omoi wo Hasemashita",
+        "Isekai Office Worker: The Other World's Books Depend on the Bean Counter - I Let My Thoughts Wander",
+        "Isekai Office Worker: The Other World's Books Depend on the Bean Counter OVA",
+        "The Other World's Books Depend on the Bean Counter OVA",
+        "異世界の沙汰は社畜次第 OVA",
+        "Isekai no Sata wa Shachiku Shidai OVA",
+        "Isekai Office Worker: The Other World's Books Depend on the Bean Counter Episode 13"
       ]
     },
     {
@@ -4927,6 +6177,15 @@
       ]
     },
     {
+      "canonical_id": "mal_63520",
+      "canonical_title": "とどの妻り",
+      "season": "2026-spring",
+      "aliases": [
+        "とどの妻り",
+        "Todo no Tsumari"
+      ]
+    },
+    {
       "canonical_id": "mal_63533",
       "canonical_title": "呼唤少女特别篇 想做的事到底是什么",
       "season": "2026-winter",
@@ -4949,6 +6208,31 @@
       ]
     },
     {
+      "canonical_id": "mal_63572",
+      "canonical_title": "だんでらいおん",
+      "season": "2026-spring",
+      "aliases": [
+        "だんでらいおん",
+        "Dandelion",
+        "Dente-de-Leão",
+        "Одуванчик",
+        "ダンデライオン",
+        "Diente de León",
+        "Pampelišky"
+      ]
+    },
+    {
+      "canonical_id": "mal_63582",
+      "canonical_title": "巨乳が2人いないと勃起しない夫のために友達を連れてきた妻",
+      "season": "2026-spring",
+      "aliases": [
+        "巨乳が2人いないと勃起しない夫のために友達を連れてきた妻",
+        "Kyonyuu ga Futari Inai to Bokki Shinai Otto no tame ni Tomodachi wo Tsuretekita Tsuma",
+        "Kyonyuu ga 2-nin Inai to Bokki Shinai Otto no tame ni Tomodachi wo Tsuretekita Tsuma",
+        "I Can't Get it Up Without Two Pairs of Big Breasts, So My Wife Brought Her Friend!"
+      ]
+    },
+    {
       "canonical_id": "mal_63595",
       "canonical_title": "沧元图前传 东宁府的夏天",
       "season": "2026-winter",
@@ -4956,6 +6240,18 @@
         "沧元图前传 东宁府的夏天",
         "Cang Yuan Tu Qianzhuan: Dongning Fu de Xiatian",
         "Prelude of The Demon Hunter: Dongning Prefecture in Summer"
+      ]
+    },
+    {
+      "canonical_id": "mal_63606",
+      "canonical_title": "遮天剧场版 背棺战王腾",
+      "season": "2026-spring",
+      "aliases": [
+        "遮天剧场版 背棺战王腾",
+        "Zhe Tian Movie: Bei Guan Zhan Wang Teng",
+        "Shrounding the Heavens Movie: Fighting Against Wang Teng with Copper Coffin",
+        "Zhe Tian Juchang Ban: Bei Guan Zhan Wang Teng",
+        "Shrouding the Heavens: The Imperial Path"
       ]
     },
     {
@@ -4982,6 +6278,15 @@
       ]
     },
     {
+      "canonical_id": "mal_63657",
+      "canonical_title": "性指導員のお仕事 The Animation",
+      "season": "2026-spring",
+      "aliases": [
+        "性指導員のお仕事 The Animation",
+        "Seishidouin no Oshigoto The Animation"
+      ]
+    },
+    {
       "canonical_id": "mal_63667",
       "canonical_title": "魔法の姉妹ルルットリリィ 第2クール",
       "season": "2026-fall",
@@ -4991,6 +6296,16 @@
         "Magical Sisters LuluttoLilly Part 2",
         "るるりり",
         "MSLL"
+      ]
+    },
+    {
+      "canonical_id": "mal_63709",
+      "canonical_title": "こめかみっ！Girls",
+      "season": "2026-spring",
+      "aliases": [
+        "こめかみっ！Girls",
+        "Komekami! Girls",
+        "こめかみっ！ガールズ"
       ]
     },
     {
@@ -5085,6 +6400,15 @@
       ]
     },
     {
+      "canonical_id": "mal_63765",
+      "canonical_title": "ヌきヌき♡ずっぽしイズム",
+      "season": "2026-spring",
+      "aliases": [
+        "ヌきヌき♡ずっぽしイズム",
+        "Nuki Nuki ♡ Zupposism"
+      ]
+    },
+    {
       "canonical_id": "mal_63772",
       "canonical_title": "劇場版 前橋ウィッチーズ ～魔女見習いのエモエモリーズ～",
       "season": "2026-fall",
@@ -5097,6 +6421,16 @@
       ]
     },
     {
+      "canonical_id": "mal_63773",
+      "canonical_title": "ぷちきゅあ～Precure Fairies～ シーズン3",
+      "season": "2026-spring",
+      "aliases": [
+        "ぷちきゅあ～Precure Fairies～ シーズン3",
+        "PetitCure: Precure Fairies Season 3",
+        "PuchiCure 3"
+      ]
+    },
+    {
       "canonical_id": "mal_63780",
       "canonical_title": "花ざかりの君たちへ 第2期",
       "season": "2026-summer",
@@ -5106,6 +6440,18 @@
         "Hana-Kimi Season 2",
         "Hana-Kimi",
         "Hana-Kimi: For You in Full Blossom"
+      ]
+    },
+    {
+      "canonical_id": "mal_63788",
+      "canonical_title": "非人哉 第三季 第二部分",
+      "season": "2026-spring",
+      "aliases": [
+        "非人哉 第三季 第二部分",
+        "Fei Ren Zai 3 Part 2",
+        "Non-human 3rd Season Part 2",
+        "Fei Ren Zai: Bailu Pian",
+        "非人哉 白露篇"
       ]
     },
     {
@@ -5128,6 +6474,26 @@
         "Project Anima",
         "Mobius Dust",
         "Möbius Dust"
+      ]
+    },
+    {
+      "canonical_id": "mal_63806",
+      "canonical_title": "Fate/Grand Order 藤丸立香はわからない Season3 特別",
+      "season": "2026-spring",
+      "aliases": [
+        "Fate/Grand Order 藤丸立香はわからない Season3 特別",
+        "Fate/Grand Order: Fujimaru Ritsuka wa Wakaranai Season 3 Specials"
+      ]
+    },
+    {
+      "canonical_id": "mal_63810",
+      "canonical_title": "パイハメ家族",
+      "season": "2026-spring",
+      "aliases": [
+        "パイハメ家族",
+        "Paihame Kazoku",
+        "Paihame Family",
+        "Titfuck Family"
       ]
     },
     {
@@ -5166,6 +6532,16 @@
       ]
     },
     {
+      "canonical_id": "mal_63830",
+      "canonical_title": "Re:ゼロから始める休憩時間(ブレイクタイム) 4th Season",
+      "season": "2026-spring",
+      "aliases": [
+        "Re:ゼロから始める休憩時間(ブレイクタイム) 4th Season",
+        "Re:Zero kara Hajimeru Kyuukei Jikan (Break Time) 4th Season",
+        "Re:ZERO ~Starting Break Time From Zero~ Season 4"
+      ]
+    },
+    {
       "canonical_id": "mal_63832",
       "canonical_title": "正反対な君と僕 第2期",
       "season": "2026-summer",
@@ -5175,6 +6551,29 @@
         "You and I Are Polar Opposites Season 2",
         "ลุ้นรักฉบับคู่ต่างขั้ว ซีซัน 2",
         "Przeciwieństwa do szaleństwa Sezon 2"
+      ]
+    },
+    {
+      "canonical_id": "mal_63833",
+      "canonical_title": "刃牙道 第2クール",
+      "season": "2026-spring",
+      "aliases": [
+        "刃牙道 第2クール",
+        "BAKI-DOU Part 2",
+        "BAKI-DOU: The Invincible Samurai Part 2",
+        "BAKI-DOU: The Invincible Samurai Season 2",
+        "BAKI-DOU: O Samurai Invencível Parte 2"
+      ]
+    },
+    {
+      "canonical_id": "mal_63846",
+      "canonical_title": "はーとまーく多め。",
+      "season": "2026-spring",
+      "aliases": [
+        "はーとまーく多め。",
+        "Heart Mark Oome.",
+        "Lotsa Hearts",
+        "Plenty of Heart Marks."
       ]
     },
     {
@@ -5214,6 +6613,45 @@
         "カードファイト!! ヴァンガード Divinez 運命星戦編",
         "Cardfight!! Vanguard Divinez Unmei Seisen-hen",
         "CARDFIGHT!! VANGUARD Divinez: Parallactic Fate"
+      ]
+    },
+    {
+      "canonical_id": "mal_63957",
+      "canonical_title": "时光代理人小剧场2",
+      "season": "2026-spring",
+      "aliases": [
+        "时光代理人小剧场2",
+        "Shiguang Dailiren: Xiao Juchang 2",
+        "LINK CLICK (Shorts) Season 2",
+        "Mini Link Click",
+        "Shiguang Zhaoxiangguan De Richang 2",
+        "时光照相馆的日常2",
+        "The Daily Routine of Time Photo Studio Season 2",
+        "LINK CLICK Mini Theater Season 2",
+        "The Daily Life in Lighttime Season 2",
+        "时光代理人2",
+        "Shiguang Xiao Juchang 2"
+      ]
+    },
+    {
+      "canonical_id": "mal_63964",
+      "canonical_title": "청춘블라썸 : 우리의 봄",
+      "season": "2026-spring",
+      "aliases": [
+        "청춘블라썸 : 우리의 봄",
+        "Cheongchun Blossom: Uriui Bom",
+        "Seasons of Blossom"
+      ]
+    },
+    {
+      "canonical_id": "mal_63967",
+      "canonical_title": "盘龙",
+      "season": "2026-spring",
+      "aliases": [
+        "盘龙",
+        "Pan Long",
+        "Coiling Dragon",
+        "Coiled Dragon"
       ]
     },
     {
@@ -5292,6 +6730,26 @@
       ]
     },
     {
+      "canonical_id": "mal_64070",
+      "canonical_title": "フラチ",
+      "season": "2026-spring",
+      "aliases": [
+        "フラチ",
+        "Furachi",
+        "Outrageous",
+        "Unforgivable"
+      ]
+    },
+    {
+      "canonical_id": "mal_64079",
+      "canonical_title": "るーにー・てゅーんずごっこ",
+      "season": "2026-spring",
+      "aliases": [
+        "るーにー・てゅーんずごっこ",
+        "Looney Tunes Gokko"
+      ]
+    },
+    {
       "canonical_id": "mal_64084",
       "canonical_title": "世界最強の魔女、始めました",
       "season": "2026-fall",
@@ -5330,6 +6788,15 @@
       ]
     },
     {
+      "canonical_id": "mal_64128",
+      "canonical_title": "オタクの僕が一軍ギャルと付き合えるまでの話",
+      "season": "2026-spring",
+      "aliases": [
+        "オタクの僕が一軍ギャルと付き合えるまでの話",
+        "Otaku no Boku ga Ichigun Gal to Tsukiaeru Made no Hanashi"
+      ]
+    },
+    {
       "canonical_id": "mal_64131",
       "canonical_title": "彼女の友達",
       "season": "2026-fall",
@@ -5337,6 +6804,15 @@
         "彼女の友達",
         "Kanojo no Tomodachi",
         "My Girlfriend's Friend"
+      ]
+    },
+    {
+      "canonical_id": "mal_64146",
+      "canonical_title": "彼の知らない秘密を入れて。 The Animation",
+      "season": "2026-spring",
+      "aliases": [
+        "彼の知らない秘密を入れて。 The Animation",
+        "Kare no Shiranai Himitsu wo Irete. The Animation"
       ]
     },
     {
@@ -5348,6 +6824,27 @@
         "Kizu darake Seijo yori Houfuku wo Komete Season2",
         "With Vengeance, Sincerely, Your Broken Saintess Season 2",
         "เมื่อนักบุญกลายเป็นนางร้าย ซีซัน 2"
+      ]
+    },
+    {
+      "canonical_id": "mal_64181",
+      "canonical_title": "トランスフォーマー ワイルドキングW",
+      "season": "2026-spring",
+      "aliases": [
+        "トランスフォーマー ワイルドキングW",
+        "Transformers: Wild King W",
+        "Transformers: Wild King Double",
+        "トランスフォーマー ワイルドキングダブル"
+      ]
+    },
+    {
+      "canonical_id": "mal_64205",
+      "canonical_title": "少年とガンダム｜機動戦士ガンダム50周年 -Road to 50- プロローグムービー",
+      "season": "2026-spring",
+      "aliases": [
+        "少年とガンダム｜機動戦士ガンダム50周年 -Road to 50- プロローグムービー",
+        "Shounen to Gundam - Kidou Senshi Gundam 50-shuunen: Road to 50 - Prologue Movie",
+        "A boy with GUNDAM | Mobile Suit Gundam 50th Anniversary - Road to 50 - Prologue Movie"
       ]
     },
     {
@@ -5369,6 +6866,16 @@
       "aliases": [
         "ポップパップポルターズ",
         "Pop Pap Polters"
+      ]
+    },
+    {
+      "canonical_id": "mal_64217",
+      "canonical_title": "にけにち！のんのん前哨基地",
+      "season": "2026-spring",
+      "aliases": [
+        "にけにち！のんのん前哨基地",
+        "Nikke Nichi! Non Non Zenshou Kichi",
+        "NIKKE Outpost: Off-Duty Tales"
       ]
     },
     {
@@ -5496,6 +7003,16 @@
       ]
     },
     {
+      "canonical_id": "mal_64359",
+      "canonical_title": "名探偵コナン はなまるな真実(アンサー)",
+      "season": "2026-spring",
+      "aliases": [
+        "名探偵コナン はなまるな真実(アンサー)",
+        "Meitantei Conan: Hanamaru na Answer",
+        "Detective Conan: The Gold-Star Answer"
+      ]
+    },
+    {
       "canonical_id": "mal_64373",
       "canonical_title": "田舎にはこれくらいしか娯楽がない",
       "season": "2026-summer",
@@ -5503,6 +7020,15 @@
         "田舎にはこれくらいしか娯楽がない",
         "Inaka ni wa Kore Kurai Shika Goraku ga nai",
         "Not Much Else to Do in the Countryside"
+      ]
+    },
+    {
+      "canonical_id": "mal_64375",
+      "canonical_title": "城隍录",
+      "season": "2026-spring",
+      "aliases": [
+        "城隍录",
+        "Cheng Huang Lu"
       ]
     },
     {
@@ -5552,6 +7078,18 @@
         "光阴之外2",
         "Guangyin Zhi Wai 2",
         "Beyond Time's Gaze 2"
+      ]
+    },
+    {
+      "canonical_id": "mal_64403",
+      "canonical_title": "原神 最后的遗产",
+      "season": "2026-spring",
+      "aliases": [
+        "原神 最后的遗产",
+        "Yuanshen: Zuì​hou de Yí​chan",
+        "Genshin Impact: \"The Final Gift\"",
+        "原神 最後の遺産",
+        "마지막 유산"
       ]
     },
     {
@@ -5951,6 +7489,15 @@
         "ヘタリア World★Stars (2026)",
         "Hetalia World★Stars (2026)",
         "Hetalia World Stars Episodes 16-19"
+      ]
+    },
+    {
+      "canonical_id": "mal_64866",
+      "canonical_title": "친하게 지내자",
+      "season": "2026-spring",
+      "aliases": [
+        "친하게 지내자",
+        "Chinhage Jinaeja"
       ]
     },
     {
