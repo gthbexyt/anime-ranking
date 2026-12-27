@@ -194,7 +194,7 @@ def fetch_anilist_trending_top10(season_str: str, normalizer: WorkNormalizer):
     """AniList 公式 GraphQL API から今期放送中のトレンド順 TOP10 を取得"""
     year_str, season_name = season_str.split("-")
     year = int(year_str)
-    season_enum = season_name.upper()  # WINTER / SPRING / SUMMER / FALL
+    season_enum = season_name.upper()
     id_to_ja = {w["canonical_id"]: w["canonical_title"] for w in normalizer.works if w.get("canonical_id")}
 
     query = """
@@ -291,7 +291,6 @@ def fetch_anime_corner_top10(normalizer: WorkNormalizer):
         items = []
         seen = set()
 
-        # パターン1: table 内のランキング行
         for row in art_soup.select("article table tbody tr, .entry-content table tbody tr"):
             cells = row.select("td")
             if len(cells) >= 2:
@@ -312,7 +311,6 @@ def fetch_anime_corner_top10(normalizer: WorkNormalizer):
                     if len(items) >= 10:
                         break
 
-        # パターン2: 記事内の h2/h3/ol li
         if not items:
             for el in art_soup.select(".entry-content ol li, .entry-content h3, .entry-content h2"):
                 raw = el.get_text(" ", strip=True)
@@ -738,6 +736,19 @@ def main():
         )
         browser.close()
 
+    # 既存の latest.json にデータがあり、今回0件だったPFは消さずに引き継ぐ
+    latest_path = os.path.join(DATA_DIR, "latest.json")
+    if os.path.exists(latest_path):
+        try:
+            with open(latest_path, "r", encoding="utf-8") as f:
+                existing_platforms = json.load(f).get("platforms", {})
+            for pk, pdata in platforms.items():
+                if len(pdata.get("items", [])) == 0 and existing_platforms.get(pk, {}).get("items"):
+                    pdata["items"] = existing_platforms[pk]["items"]
+                    print(f"[INFO] Preserved existing items for {pk}")
+        except Exception as e:
+            print(f"[WARN] Could not merge existing latest.json: {e}")
+
     prev_platforms = load_previous_data()
     for key, pdata in platforms.items():
         pdata["items"] = apply_diff_marks(pdata["items"], prev_platforms.get(key, {}).get("items", []))
@@ -757,7 +768,7 @@ def main():
         "available_dates": archive_dates[:60],
         "platforms": platforms,
     }
-    with open(os.path.join(DATA_DIR, "latest.json"), "w", encoding="utf-8") as f:
+    with open(latest_path, "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
     with open(os.path.join(ARCHIVE_DIR, f"{TODAY}.json"), "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
