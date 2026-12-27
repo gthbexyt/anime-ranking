@@ -263,7 +263,7 @@ def fetch_anilist_trending_top10(season_str: str, normalizer: WorkNormalizer):
 
 
 def fetch_anime_corner_top10(normalizer: WorkNormalizer):
-    """Anime Corner の最新週次 Anime Rankings 記事から TOP10 を抽出（10件取得強化版）"""
+    """Anime Corner の最新週次 Anime Rankings 記事から TOP10 を抽出（ノイズ除去強化版）"""
     headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
     }
@@ -297,6 +297,14 @@ def fetch_anime_corner_top10(normalizer: WorkNormalizer):
         for noisy in art_soup.select("header, footer, nav, aside, .author, .byline, .post-author, .sharedaddy"):
             noisy.decompose()
 
+        skip_words = (
+            "anime corner", "poll", "vote", "rankings", "chart", "week ",
+            "share", "tweet", "graphic", "banner", "logo", "zeerak",
+            "author", "avatar", "trending", "read more", "percentage",
+            "new anime", "sequel", "watch in", "topped the", "points",
+            "winter", "spring", "summer", "fall 20", "episode",
+        )
+
         items = []
         seen = set()
 
@@ -306,17 +314,13 @@ def fetch_anime_corner_top10(normalizer: WorkNormalizer):
             t = re.sub(r"\s+", " ", raw_title).strip()
             t = re.sub(r"^(?:#?\d{1,2}[\.\)\:\s\-]+)", "", t).strip()
             t = re.sub(r"\s*\d+(?:\.\d+)?%.*$", "", t).strip()
-            if not t or len(t) < 2 or len(t) > 120 or t in seen:
+            if not t or len(t) < 2 or len(t) > 90 or t in seen:
                 return
             low = t.lower()
-            if any(
-                skip in low
-                for skip in (
-                    "anime corner", "poll", "vote", "rankings", "chart",
-                    "week ", "share", "tweet", "graphic", "banner", "logo",
-                    "zeerak", "author", "avatar", "trending", "read more",
-                )
-            ):
+            if any(w in low for w in skip_words):
+                return
+            # 単語数が多すぎる文章（説明文）は除外
+            if len(t.split()) > 12:
                 return
             seen.add(t)
             cid, ctitle, _ = resolve_with_fallback(t, normalizer)
@@ -330,7 +334,7 @@ def fetch_anime_corner_top10(normalizer: WorkNormalizer):
                 "url": article_url,
             })
 
-        # パターン1: table 行（順位 / 作品名）
+        # パターン1: table 行（最優先・一番正確）
         for row in art_soup.select("table tbody tr, table tr"):
             cells = row.select("td")
             if len(cells) >= 2:
@@ -340,22 +344,22 @@ def fetch_anime_corner_top10(normalizer: WorkNormalizer):
                     if len(items) >= 10:
                         break
 
-        # パターン2: 記事本文内の "1. 作品名" / "#1 作品名" または "作品名 8.45%" 行
-        if len(items) < 10:
-            content = art_soup.select_one(".entry-content, article, main") or art_soup
-            lines = [ln.strip() for ln in content.get_text("\n", strip=True).splitlines() if ln.strip()]
-            for ln in lines:
-                if re.match(r"^(?:#?\d{1,2}[\.\)\:\s]+)[A-Za-z0-9]", ln):
-                    add_item(ln)
-                elif re.search(r"\b\d{1,2}\.\d{2}%", ln) and len(ln) <= 100:
-                    add_item(ln)
-                if len(items) >= 10:
-                    break
-
-        print(f"[OK] Anime Corner ({article_url}): {len(items)} items")
+        # パターン2: 記事本文の「#1 作品名」「1. 作品名」のみ（曖昧な%行は使わない）
         if len(items) < 5:
             content = art_soup.select_one(".entry-content, article, main") or art_soup
-            print(f"  [DEBUG] Anime Corner snippet: {content.get_text(' ', strip=True)[:350]}")
+            for ln in content.get_text("\n", strip=True).splitlines():
+                ln = ln.strip()
+                if re.match(r"^(?:#?\d{1,2}[\.\)\:])\s+[A-Za-z0-9]", ln):
+                    add_item(ln)
+                    if len(items) >= 10:
+                        break
+
+        # 5件未満しか取れなかった場合はゴミデータ防止のため空にする
+        if len(items) < 5:
+            print(f"[WARN] Anime Corner ({article_url}): 順位表を正確に抽出できませんでした（候補 {len(items)} 件 -> スキップ）")
+            return []
+
+        print(f"[OK] Anime Corner ({article_url}): {len(items)} items")
         return items
     except Exception as e:
         print(f"[ERROR] Anime Corner: {e}")
