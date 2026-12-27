@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T17:38:37.388506+09:00",
+  "updated_at": "2026-12-27T17:52:27.655234+09:00",
   "date": "2026-12-27",
   "season": "2026-fall",
   "available_dates": [
@@ -758,11 +758,11 @@
       "items": [
         {
           "rank": 1,
-          "canonical_id": null,
+          "canonical_id": "tokyo_revengers",
           "canonical_title": "東京リベンジャーズ",
           "title": "東京リベンジャーズ",
           "raw_title": "東京リベンジャーズ",
-          "is_anime": false,
+          "is_anime": true,
           "url": ""
         },
         {
@@ -776,11 +776,11 @@
         },
         {
           "rank": 3,
-          "canonical_id": null,
-          "canonical_title": "ディズニー ツイステッドワンダーランド ザ アニメーション ～エピソード オブ サバナクロー～",
-          "title": "ディズニー ツイステッドワンダーランド ザ アニメーション ～エピソード オブ サバナクロー～",
+          "canonical_id": "twisted_wonderland",
+          "canonical_title": "ディズニー ツイステッドワンダーランド ザ アニメーション",
+          "title": "ディズニー ツイステッドワンダーランド ザ アニメーション",
           "raw_title": "ディズニー ツイステッドワンダーランド ザ アニメーション ～エピソード オブ サバナクロー～",
-          "is_anime": false,
+          "is_anime": true,
           "url": ""
         },
         {
