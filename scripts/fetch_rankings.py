@@ -15,7 +15,6 @@ ARCHIVE_DIR = os.path.join(DATA_DIR, "archive")
 os.makedirs(ARCHIVE_DIR, exist_ok=True)
 
 # 辞書（works_master.json）に未登録の長期・定番アニメ用の補完リスト
-# (キーワード, canonical_id, 統一日本語タイトル)
 KNOWN_ANIME_FALLBACK = [
     ("名探偵コナン", "mal_235", "名探偵コナン"),
     ("ダイヤのA", "mal_18689", "ダイヤのA"),
@@ -76,7 +75,6 @@ def resolve_with_fallback(raw: str, normalizer: WorkNormalizer):
         if matched:
             return cid, ctitle, True
 
-    # 「総集編」などの接頭辞がある場合は別シリーズ（_recap）として認識
     recap_match = re.match(r"^(総集編|特別総集編|ダイジェスト)[\s ]*(.+)$", cleaned)
     if recap_match:
         prefix = recap_match.group(1)
@@ -85,7 +83,6 @@ def resolve_with_fallback(raw: str, normalizer: WorkNormalizer):
         if base_matched:
             return f"{base_cid}_recap", f"{prefix} {base_title}", True
 
-    # 長期・定番アニメの補完リストを優先チェック
     for keyword, fb_cid, fb_title in KNOWN_ANIME_FALLBACK:
         if keyword in cleaned:
             return fb_cid, fb_title, True
@@ -214,6 +211,62 @@ def fetch_with_playwright(page, name, url, wait_selector, parser_fn, wait_ms=700
         return []
 
 
+def fetch_danime_via_api_or_page(page, normalizer, unmatched):
+    """dアニメストアのランキングを公式API(WS000105)→ページ遷移の順で取得"""
+    # 1. 公式REST API（rankingType=1: デイリーランキング）を試行
+    api_urls = [
+        "https://animestore.docomo.ne.jp/animestore/rest/WS000105?rankingType=1&length=10",
+        "https://animestore.docomo.ne.jp/animestore/rest/WS000105?rankingType=2&length=10",
+    ]
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+        "Referer": "https://animestore.docomo.ne.jp/animestore/CF/ranking_daily",
+    }
+    for api_url in api_urls:
+        try:
+            res = requests.get(api_url, headers=headers, timeout=15)
+            if res.status_code == 200:
+                data = res.json()
+                work_list = (
+                    data.get("data", {}).get("workList")
+                    or data.get("workList")
+                    or []
+                )
+                if work_list:
+                    items = []
+                    for w in work_list[:10]:
+                        raw = (
+                            w.get("workInfo", {}).get("workTitle")
+                            or w.get("workTitle")
+                            or w.get("title")
+                            or ""
+                        ).strip()
+                        if not raw:
+                            continue
+                        cid, ctitle, matched = resolve_with_fallback(raw, normalizer)
+                        items.append({
+                            "rank": len(items) + 1,
+                            "canonical_id": cid,
+                            "canonical_title": ctitle,
+                            "title": ctitle,
+                            "raw_title": raw,
+                            "is_anime": True,
+                            "url": "",
+                        })
+                    if items:
+                        print(f"[OK] dアニメストア (API): {len(items)} items")
+                        return items
+        except Exception as e:
+            print(f"  [DEBUG] dアニメストア API failed ({api_url}): {e}")
+
+    # 2. フォールバック：Playwright でページ取得
+    return fetch_with_playwright(
+        page, "dアニメストア", "https://animestore.docomo.ne.jp/animestore/CF/ranking_daily", "a[href*='workId']",
+        lambda s: parse_danime_ranking(s, normalizer, unmatched),
+        wait_ms=8000, scroll=True,
+    )
+
+
 def parse_generic_top10(soup, selector, normalizer, unmatched, is_all_anime=False, exclude_words=None):
     exclude_words = exclude_words or []
     items = []
@@ -245,7 +298,6 @@ def parse_generic_top10(soup, selector, normalizer, unmatched, is_all_anime=Fals
 
 def parse_hulu_ranking(soup, normalizer, unmatched):
     """Hulu の /Ranking/15548?period=daily から総合ランキングTOP10を抽出"""
-    # 完全一致で除外するメニュー・UI文字（作品タイトル内の部分一致による誤除外を防ぐ）
     exclude_exact = {
         "すべて見る", "総合ランキング", "ランキング", "ログイン", "新規登録",
         "Hulu", "ヘルプ", "ご利用", "お知らせ", "お探しのページが見つかりません", "トップ",
@@ -495,11 +547,7 @@ def main():
             lambda s: parse_generic_top10(s, "a[href*='/video/title/'], h3", normalizer, unmatched),
             wait_ms=4000, scroll=False,
         )
-        platforms["danime"]["items"] = fetch_with_playwright(
-            page, "dアニメストア", "https://animestore.docomo.ne.jp/animestore/CF/ranking", "a[href*='workId']",
-            lambda s: parse_danime_ranking(s, normalizer, unmatched),
-            wait_ms=8000, scroll=True,
-        )
+        platforms["danime"]["items"] = fetch_danime_via_api_or_page(page, normalizer, unmatched)
         platforms["hulu"]["items"] = fetch_with_playwright(
             page, "Hulu", "https://www.hulu.jp/Ranking/15548?period=daily", "a[href]",
             lambda s: parse_hulu_ranking(s, normalizer, unmatched),
