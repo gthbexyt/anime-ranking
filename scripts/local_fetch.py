@@ -21,7 +21,9 @@ os.makedirs(PROFILE_DIR, exist_ok=True)
 KNOWN_ANIME_FALLBACK = [
     ("名探偵コナン", "mal_235", "名探偵コナン"),
     ("ダイヤのA", "mal_18689", "ダイヤのA"),
-    ("東京リベンジャーズ", "tokyo_revengers", "東京リベンジャーズ"),
+    ("東京リベンジャーズ 三天戦争編", "tokyo_revengers", "東京リベンジャーズ 三天戦争編"),
+    ("東京リベンジャーズ", "tokyo_revengers", "東京リベンジャーズ 三天戦争編"),
+    ("Tokyo Revengers", "tokyo_revengers", "東京リベンジャーズ 三天戦争編"),
     ("ツイステッドワンダーランド", "twisted_wonderland", "ディズニー ツイステッドワンダーランド ザ アニメーション"),
     ("Twisted Wonderland", "twisted_wonderland", "ディズニー ツイステッドワンダーランド ザ アニメーション"),
     ("らんま1/2", "ranma_half", "らんま1/2"),
