@@ -263,12 +263,16 @@ def fetch_anilist_trending_top10(season_str: str, normalizer: WorkNormalizer):
 
 
 def fetch_anime_corner_top10(normalizer: WorkNormalizer):
-    """Anime Corner の最新週次 Anime Rankings 記事から TOP10 を抽出"""
+    """Anime Corner の最新週次 Anime Rankings 記事から TOP10 を抽出（複数HTMLパターン対応）"""
     headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
     }
     try:
-        index_res = requests.get("https://animecorner.me/category/anime-corner/rankings/anime-of-the-week/", headers=headers, timeout=20)
+        index_res = requests.get(
+            "https://animecorner.me/category/anime-corner/rankings/anime-of-the-week/",
+            headers=headers,
+            timeout=20,
+        )
         index_res.raise_for_status()
         index_soup = BeautifulSoup(index_res.text, "html.parser")
 
@@ -276,7 +280,9 @@ def fetch_anime_corner_top10(normalizer: WorkNormalizer):
         for a in index_soup.select("a[href]"):
             href = a.get("href", "")
             text = a.get_text(" ", strip=True)
-            if "anime-rankings" in href.lower() and ("week" in href.lower() or "week" in text.lower() or "top 10" in text.lower()):
+            if "anime-rankings" in href.lower() and (
+                "week" in href.lower() or "week" in text.lower() or "top 10" in text.lower()
+            ):
                 article_url = href
                 break
 
@@ -291,50 +297,78 @@ def fetch_anime_corner_top10(normalizer: WorkNormalizer):
         items = []
         seen = set()
 
-        for row in art_soup.select("article table tbody tr, .entry-content table tbody tr"):
+        def add_item(raw_title):
+            if not raw_title:
+                return
+            t = re.sub(r"\s+", " ", raw_title).strip()
+            t = re.sub(r"^(?:#?\d{1,2}[\.\)\:\s\-]+)", "", t).strip()
+            t = re.sub(r"\s*\d+(?:\.\d+)?%.*$", "", t).strip()
+            if not t or len(t) < 2 or len(t) > 120 or t in seen:
+                return
+            low = t.lower()
+            if any(
+                skip in low
+                for skip in (
+                    "anime corner",
+                    "poll",
+                    "vote",
+                    "rankings",
+                    "chart",
+                    "week ",
+                    "share",
+                    "tweet",
+                    "graphic",
+                    "banner",
+                    "logo",
+                )
+            ):
+                return
+            seen.add(t)
+            cid, ctitle, _ = resolve_with_fallback(t, normalizer)
+            items.append({
+                "rank": len(items) + 1,
+                "canonical_id": cid,
+                "canonical_title": ctitle,
+                "title": ctitle,
+                "raw_title": t,
+                "is_anime": True,
+                "url": article_url,
+            })
+
+        # パターン1: table 行
+        for row in art_soup.select("table tbody tr"):
             cells = row.select("td")
             if len(cells) >= 2:
-                rank_txt = cells[0].get_text(strip=True)
-                title_txt = cells[1].get_text(" ", strip=True)
-                if rank_txt.isdigit() and title_txt and title_txt not in seen:
-                    seen.add(title_txt)
-                    cid, ctitle, _ = resolve_with_fallback(title_txt, normalizer)
-                    items.append({
-                        "rank": len(items) + 1,
-                        "canonical_id": cid,
-                        "canonical_title": ctitle,
-                        "title": ctitle,
-                        "raw_title": title_txt,
-                        "is_anime": True,
-                        "url": article_url,
-                    })
+                rank_txt = cells[0].get_text(strip=True).replace("#", "")
+                if rank_txt.isdigit():
+                    add_item(cells[1].get_text(" ", strip=True))
                     if len(items) >= 10:
                         break
 
-        if not items:
-            for el in art_soup.select(".entry-content ol li, .entry-content h3, .entry-content h2"):
+        # パターン2: figcaption / 見出し / リスト
+        if len(items) < 5:
+            for el in art_soup.select(
+                ".entry-content table td, .entry-content ol li, .entry-content h3, .entry-content h2, .entry-content figcaption"
+            ):
                 raw = el.get_text(" ", strip=True)
-                m = re.match(r"^(?:#?\d{1,2}[\.\)\:\s]+)(.+)$", raw)
-                title_txt = m.group(1).strip() if m else raw
-                if not title_txt or len(title_txt) < 2 or len(title_txt) > 120 or title_txt in seen:
-                    continue
-                if any(skip in title_txt.lower() for skip in ("anime corner", "poll", "vote", "rankings", "chart", "week")):
-                    continue
-                seen.add(title_txt)
-                cid, ctitle, _ = resolve_with_fallback(title_txt, normalizer)
-                items.append({
-                    "rank": len(items) + 1,
-                    "canonical_id": cid,
-                    "canonical_title": ctitle,
-                    "title": ctitle,
-                    "raw_title": title_txt,
-                    "is_anime": True,
-                    "url": article_url,
-                })
-                if len(items) >= 10:
-                    break
+                if re.match(r"^#?\d{1,2}[\.\)\:\s]", raw):
+                    add_item(raw)
+                    if len(items) >= 10:
+                        break
+
+        # パターン3: 記事内画像 alt
+        if len(items) < 5:
+            for img in art_soup.select(".entry-content img[alt], article img[alt]"):
+                alt = img.get("alt", "").strip()
+                if alt and not re.search(r"(logo|banner|icon|avatar)", alt, re.I):
+                    add_item(alt)
+                    if len(items) >= 10:
+                        break
 
         print(f"[OK] Anime Corner ({article_url}): {len(items)} items")
+        if len(items) == 0:
+            snippet = art_soup.get_text(" ", strip=True)[:300]
+            print(f"  [DEBUG] Anime Corner snippet: {snippet}")
         return items
     except Exception as e:
         print(f"[ERROR] Anime Corner: {e}")
@@ -723,16 +757,23 @@ def main():
             wait_ms=8000, scroll=True,
         )
         platforms["crunchyroll"]["items"] = fetch_with_playwright(
-            page, "Crunchyroll", "https://www.crunchyroll.com/videos/popular", "a[href*='/series/']",
+            page,
+            "Crunchyroll",
+            "https://www.crunchyroll.com/videos/popular",
+            "a[href*='/series/'], h4, [data-t='browse-card']",
             lambda s: parse_generic_top10(
                 s,
-                ".browse-card__title-link, a[href*='/series/'], h4[class*='browse-card']",
+                "[data-t='browse-card'] h4, .browse-card__title-link, a[href*='/series/'], h4[class*='browse-card']",
                 normalizer,
                 unmatched,
                 is_all_anime=True,
-                exclude_words=["Watch", "Popular", "Sign In", "Log In", "Cookie", "Cookies", "Privacy"],
+                exclude_words=[
+                    "Watch", "Popular", "Sign In", "Log In", "Cookie", "Cookies",
+                    "Privacy", "Simulcast", "Browse All", "Categories", "Music Videos",
+                ],
             ),
-            wait_ms=8000, scroll=True,
+            wait_ms=12000,
+            scroll=True,
         )
         browser.close()
 
