@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T14:56:25.184304+09:00",
+  "updated_at": "2026-12-27T15:02:25.247588+09:00",
   "date": "2026-12-27",
   "season": "2026-fall",
   "available_dates": [
@@ -270,7 +270,118 @@
     "hulu": {
       "name": "Hulu",
       "type": "overall",
-      "items": []
+      "items": [
+        {
+          "rank": 1,
+          "canonical_id": null,
+          "canonical_title": "検索",
+          "title": "検索",
+          "raw_title": "検索",
+          "is_anime": false,
+          "url": "",
+          "status": "excluded",
+          "diff": 0
+        },
+        {
+          "rank": 2,
+          "canonical_id": null,
+          "canonical_title": "ハリー･ポッターと賢者の石",
+          "title": "ハリー･ポッターと賢者の石",
+          "raw_title": "ハリー･ポッターと賢者の石",
+          "is_anime": false,
+          "url": "/harry-potter-and-the-philosophers-stone-hbo-original-series",
+          "status": "excluded",
+          "diff": 0
+        },
+        {
+          "rank": 3,
+          "canonical_id": null,
+          "canonical_title": "ダウンタウンのガキの使いやあらへんで! 絶対に笑ってはいけない／罰ゲーム シリーズ",
+          "title": "ダウンタウンのガキの使いやあらへんで! 絶対に笑ってはいけない／罰ゲーム シリーズ",
+          "raw_title": "ダウンタウンのガキの使いやあらへんで! 絶対に笑ってはいけない／罰ゲーム シリーズ",
+          "is_anime": false,
+          "url": "/downtown-no-gaki-no-tsukai-ya-arahende-zettai-ni-waratte-wa-ikenai-batsugeemu-series",
+          "status": "excluded",
+          "diff": 0
+        },
+        {
+          "rank": 4,
+          "canonical_id": "mal_64359",
+          "canonical_title": "名探偵コナン はなまるな真実(アンサー)",
+          "title": "名探偵コナン はなまるな真実(アンサー)",
+          "raw_title": "名探偵コナン",
+          "is_anime": true,
+          "url": "/conan",
+          "status": "new",
+          "diff": 0
+        },
+        {
+          "rank": 5,
+          "canonical_id": "mal_61987",
+          "canonical_title": "薬屋のひとりごと 第3期",
+          "title": "薬屋のひとりごと 第3期",
+          "raw_title": "薬屋のひとりごと 第3期",
+          "is_anime": true,
+          "url": "/the-apothecary-diaries-season-3",
+          "status": "new",
+          "diff": 0
+        },
+        {
+          "rank": 6,
+          "canonical_id": null,
+          "canonical_title": "白銀山荘占拠",
+          "title": "白銀山荘占拠",
+          "raw_title": "白銀山荘占拠",
+          "is_anime": false,
+          "url": "/hakugin-sansou-senkyo",
+          "status": "excluded",
+          "diff": 0
+        },
+        {
+          "rank": 7,
+          "canonical_id": null,
+          "canonical_title": "ダウト －15年目の復讐－",
+          "title": "ダウト －15年目の復讐－",
+          "raw_title": "ダウト －15年目の復讐－",
+          "is_anime": false,
+          "url": "/doubt-tv",
+          "status": "excluded",
+          "diff": 0
+        },
+        {
+          "rank": 8,
+          "canonical_id": "mal_63431",
+          "canonical_title": "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。　～俺は武器だけじゃなく、あらゆるものに『強化ポイント』を付与できるし、俺の意思でいつでも効果を解除できるけど、残った人たち大丈夫？～",
+          "title": "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。　～俺は武器だけじゃなく、あらゆるものに『強化ポイント』を付与できるし、俺の意思でいつでも効果を解除できるけど、残った人たち大丈夫？～",
+          "raw_title": "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。 ～俺は武器だけじゃなく、あらゆるものに『強化ポイント』を付与できるし、俺の意思でいつでも効果を解除できるけど、残った人たち大丈夫? ～",
+          "is_anime": true,
+          "url": "/the-laid-off-cheat-granting-mage-enjoys-a-second-lease-on-life",
+          "status": "new",
+          "diff": 0
+        },
+        {
+          "rank": 9,
+          "canonical_id": "mal_63293",
+          "canonical_title": "ホタルの嫁入り",
+          "title": "ホタルの嫁入り",
+          "raw_title": "ホタルの嫁入り",
+          "is_anime": true,
+          "url": "/firefly-wedding",
+          "status": "new",
+          "diff": 0
+        },
+        {
+          "rank": 10,
+          "canonical_id": "mal_60948",
+          "canonical_title": "目覚めたら最強装備と宇宙船持ちだったので、一戸建て目指して傭兵として自由に生きたい",
+          "title": "目覚めたら最強装備と宇宙船持ちだったので、一戸建て目指して傭兵として自由に生きたい",
+          "raw_title": "目覚めたら最強装備と宇宙船持ちだったので、一戸建て目指して傭兵として自由に生きたい",
+          "is_anime": true,
+          "url": "/reborn-as-a-space-mercenary-i-woke-up-piloting-the-strongest-starship",
+          "status": "new",
+          "diff": 0
+        }
+      ]
     },
     "danime": {
       "name": "dアニメストア",
@@ -288,9 +399,9 @@
       "items": [
         {
           "rank": 1,
-          "canonical_id": null,
-          "canonical_title": "Ranma1/2 S3",
-          "title": "Ranma1/2 S3",
+          "canonical_id": "mal_63801",
+          "canonical_title": "らんま1/2 (2024) 第3期",
+          "title": "らんま1/2 (2024) 第3期",
           "raw_title": "Ranma1/2 S3",
           "is_anime": true,
           "url": "",
