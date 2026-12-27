@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>作品別データ | アニメ総合ランキング・トラッカー</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen">
+  <header class="border-b border-slate-800 bg-slate-900/90 sticky top-0 z-20 backdrop-blur">
+    <div class="max-w-[1400px] mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-4">
+        <div>
+          <h1 class="text-lg font-bold tracking-tight">作品別データ（ランクイン数・順位推移）</h1>
+          <p id="meta-info" class="text-xs text-slate-400">全アーカイブを読み込み中...</p>
+        </div>
+        <a href="./index.html" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100 rounded px-3 py-1.5 text-xs font-semibold transition-colors">
+          ← 日別ランキングへ戻る
+        </a>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <input id="search-input" type="text" placeholder="作品名で絞り込み" class="bg-slate-800 border border-slate-700 rounded px-3 py-1.5 text-sm w-60" />
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-[1400px] mx-auto px-4 py-5 space-y-6">
+    <!-- 作品別のPFランクイン数一覧 -->
+    <section class="bg-slate-900 border border-slate-800 rounded-lg overflow-hidden">
+      <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between">
+        <h2 class="font-bold text-sm">当該クール 各プラットフォーム別 ランクイン日数</h2>
+        <span class="text-xs text-slate-400">作品をクリックすると下に順位推移が表示されます</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs text-left border-collapse">
+          <thead id="works-thead" class="bg-slate-800/70 text-slate-300"></thead>
+          <tbody id="works-tbody" class="divide-y divide-slate-800/70"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 選択した作品の順位推移（グラフ＆表） -->
+    <section id="detail-section" class="bg-slate-900 border border-slate-800 rounded-lg p-4 hidden">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-2 border-b border-slate-800">
+        <div>
+          <h3 id="detail-title" class="font-bold text-base text-indigo-300"></h3>
+          <p id="detail-sub" class="text-xs text-slate-400 mt-0.5"></p>
+        </div>
+        <button id="close-detail" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded px-2.5 py-1 text-xs">閉じる</button>
+      </div>
+      <div class="w-full h-72 mb-4">
+        <canvas id="trend-chart"></canvas>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs text-left border-collapse">
+          <thead id="detail-thead" class="bg-slate-800/70 text-slate-300"></thead>
+          <tbody id="detail-tbody" class="divide-y divide-slate-800/70"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let allDates = [];          // 昇順（古い日 -> 新しい日）
+    let activeSeason = '';
+    let pfMeta = [];            // [{key, name}]
+    let worksMap = new Map();   // key -> { id, title, counts: {pfKey: n}, total: n, history: {date: {pfKey: rank}} }
+    let searchQuery = '';
+    let chartInstance = null;
+
+    const COLORS = [
+      '#60a5fa', '#34d399', '#fbbf24', '#f87171', '#a78bfa',
+      '#f472b6', '#2dd4bf', '#fb923c', '#94a3b8', '#4ade80'
+    ];
+
+    async function loadAllArchives() {
+      const metaEl = document.getElementById('meta-info');
+      try {
+        const latestRes = await fetch('./data/latest.json');
+        if (!latestRes.ok) throw new Error('latest.json not found');
+        const latest = await latestRes.json();
+        activeSeason = latest.season || '';
+
+        const dateList = (latest.available_dates || [latest.date]).slice().sort();
+        const snapshots = [];
+
+        for (const d of dateList) {
+          try {
+            const res = await fetch(`./data/archive/${d}.json`);
+            if (!res.ok) continue;
+            const json = await res.json();
+            if (!activeSeason || !json.season || json.season === activeSeason) {
+              snapshots.push(json);
+            }
+          } catch (_) {}
+        }
+
+        allDates = snapshots.map(s => s.date);
+        const pfSet = new Map();
+
+        snapshots.forEach(snap => {
+          const d = snap.date;
+          Object.entries(snap.platforms || {}).forEach(([pfKey, pf]) => {
+            const items = pf.items || [];
+            if (items.length > 0 && !pfSet.has(pfKey)) {
+              pfSet.set(pfKey, pf.name || pfKey);
+            }
+            items.forEach(item => {
+              if (!item.is_anime) return;
+              const workKey = item.canonical_id || item.title;
+              if (!worksMap.has(workKey)) {
+                worksMap.set(workKey, {
+                  id: workKey,
+                  title: item.title,
+                  counts: {},
+                  total: 0,
+                  history: {}
+                });
+              }
+              const w = worksMap.get(workKey);
+              if (!w.history[d]) w.history[d] = {};
+              w.history[d][pfKey] = item.rank;
+              w.counts[pfKey] = (w.counts[pfKey] || 0) + 1;
+              w.total += 1;
+            });
+          });
+        });
+
+        pfMeta = Array.from(pfSet.entries()).map(([key, name]) => ({ key, name }));
+        metaEl.textContent = `対象クール: ${activeSeason || '-'} / 集計日数: ${allDates.length}日 / 対象作品数: ${worksMap.size}作品`;
+        renderTable();
+      } catch (e) {
+        metaEl.textContent = 'データ読み込みエラー（data/latest.json が見つかりません）';
+      }
+    }
+
+    function renderTable() {
+      const thead = document.getElementById('works-thead');
+      const tbody = document.getElementById('works-tbody');
+
+      thead.innerHTML = `<tr>
+        <th class="px-3 py-2.5 font-semibold sticky left-0 bg-slate-800/95">作品名</th>
+        <th class="px-3 py-2.5 font-semibold text-center text-amber-300">合計延べ回数</th>
+        ${pfMeta.map(pf => `<th class="px-3 py-2.5 font-semibold text-center whitespace-nowrap">${pf.name}</th>`).join('')}
+      </tr>`;
+
+      const list = Array.from(worksMap.values())
+        .filter(w => !searchQuery || w.title.toLowerCase().includes(searchQuery))
+        .sort((a, b) => b.total - a.total || a.title.localeCompare(b.title, 'ja'));
+
+      tbody.innerHTML = list.map(w => `
+        <tr class="hover:bg-slate-800/60 cursor-pointer transition-colors" data-work-id="${w.id}">
+          <td class="px-3 py-2 font-medium text-slate-100 sticky left-0 bg-slate-900 hover:bg-slate-800/60 max-w-xs truncate" title="${w.title}">${w.title}</td>
+          <td class="px-3 py-2 text-center font-bold font-mono text-amber-300">${w.total}</td>
+          ${pfMeta.map(pf => {
+            const c = w.counts[pf.key] || 0;
+            return `<td class="px-3 py-2 text-center font-mono ${c > 0 ? 'text-emerald-300 font-semibold' : 'text-slate-600'}">${c > 0 ? c : '-'}</td>`;
+          }).join('')}
+        </tr>
+      `).join('');
+
+      tbody.querySelectorAll('tr[data-work-id]').forEach(tr => {
+        tr.addEventListener('click', () => showDetail(tr.getAttribute('data-work-id')));
+      });
+    }
+
+    function showDetail(workId) {
+      const w = worksMap.get(workId);
+      if (!w) return;
+
+      const sec = document.getElementById('detail-section');
+      sec.classList.remove('hidden');
+      document.getElementById('detail-title').textContent = w.title;
+      document.getElementById('detail-sub').textContent = `合計ランクイン延べ回数: ${w.total}回（集計期間: ${allDates[0] || '-'} 〜 ${allDates[allDates.length - 1] || '-'}）`;
+
+      // グラフ描画
+      const datasets = pfMeta
+        .filter(pf => (w.counts[pf.key] || 0) > 0)
+        .map((pf, idx) => ({
+          label: pf.name,
+          data: allDates.map(d => (w.history[d] && w.history[d][pf.key]) ? w.history[d][pf.key] : null),
+          borderColor: COLORS[idx % COLORS.length],
+          backgroundColor: COLORS[idx % COLORS.length],
+          spanGaps: false,
+          tension: 0.15,
+          pointRadius: 4,
+          borderWidth: 2,
+        }));
+
+      const ctx = document.getElementById('trend-chart').getContext('2d');
+      if (chartInstance) chartInstance.destroy();
+      chartInstance = new Chart(ctx, {
+        type: 'line',
+        data: { labels: allDates, datasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: {
+              reverse: true,
+              min: 1,
+              max: 10,
+              ticks: { stepSize: 1, color: '#94a3b8' },
+              grid: { color: '#1e293b' },
+              title: { display: true, text: '順位', color: '#94a3b8' }
+            },
+            x: {
+              ticks: { color: '#94a3b8' },
+              grid: { color: '#1e293b' }
+            }
+          },
+          plugins: {
+            legend: { labels: { color: '#e2e8f0', boxWidth: 12 } }
+          }
+        }
+      });
+
+      // 日付別テーブル
+      document.getElementById('detail-thead').innerHTML = `<tr>
+        <th class="px-3 py-2 font-semibold">日付</th>
+        ${pfMeta.map(pf => `<th class="px-3 py-2 font-semibold text-center whitespace-nowrap">${pf.name}</th>`).join('')}
+      </tr>`;
+
+      document.getElementById('detail-tbody').innerHTML = allDates.slice().reverse().map(d => `
+        <tr>
+          <td class="px-3 py-1.5 font-mono text-slate-300 whitespace-nowrap">${d}</td>
+          ${pfMeta.map(pf => {
+            const r = w.history[d] && w.history[d][pf.key];
+            return `<td class="px-3 py-1.5 text-center font-mono ${r ? 'text-indigo-300 font-bold' : 'text-slate-600'}">${r ? r + '位' : '-'}</td>`;
+          }).join('')}
+        </tr>
+      `).join('');
+
+      sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    document.getElementById('search-input').addEventListener('input', e => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      renderTable();
+    });
+    document.getElementById('close-detail').addEventListener('click', () => {
+      document.getElementById('detail-section').classList.add('hidden');
+    });
+
+    loadAllArchives();
+  </script>
+</body>
+</html>
