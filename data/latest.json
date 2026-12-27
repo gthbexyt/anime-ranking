@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T15:43:01.271661+09:00",
+  "updated_at": "2026-12-27T16:33:55.965060+09:00",
   "date": "2026-12-27",
   "season": "2026-fall",
   "available_dates": [
@@ -149,7 +149,62 @@
     "abema": {
       "name": "ABEMA",
       "type": "overall",
-      "items": []
+      "items": [
+        {
+          "rank": 1,
+          "canonical_id": null,
+          "canonical_title": "新着 最新話無料",
+          "title": "新着 最新話無料",
+          "raw_title": "新着 最新話無料",
+          "is_anime": false,
+          "url": ""
+        },
+        {
+          "rank": 2,
+          "canonical_id": null,
+          "canonical_title": "全話無料",
+          "title": "全話無料",
+          "raw_title": "全話無料",
+          "is_anime": false,
+          "url": ""
+        },
+        {
+          "rank": 3,
+          "canonical_id": null,
+          "canonical_title": "最新話無料",
+          "title": "最新話無料",
+          "raw_title": "最新話無料",
+          "is_anime": false,
+          "url": ""
+        },
+        {
+          "rank": 4,
+          "canonical_id": null,
+          "canonical_title": "新着 全話無料",
+          "title": "新着 全話無料",
+          "raw_title": "新着 全話無料",
+          "is_anime": false,
+          "url": ""
+        },
+        {
+          "rank": 5,
+          "canonical_id": null,
+          "canonical_title": "新着",
+          "title": "新着",
+          "raw_title": "新着",
+          "is_anime": false,
+          "url": ""
+        },
+        {
+          "rank": 6,
+          "canonical_id": null,
+          "canonical_title": "無料",
+          "title": "無料",
+          "raw_title": "無料",
+          "is_anime": false,
+          "url": ""
+        }
+      ]
     },
     "unext": {
       "name": "U-NEXT",
