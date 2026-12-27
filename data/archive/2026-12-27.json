@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T07:30:49.002403+09:00",
+  "updated_at": "2026-12-27T14:01:16.852074+09:00",
   "date": "2026-12-27",
   "season": "2026-fall",
   "available_dates": [
@@ -34,7 +34,7 @@
           "raw_title": "Black Clover 2nd Season",
           "is_anime": true,
           "url": "https://myanimelist.net/anime/61967/Black_Clover_2nd_Season",
-          "score": "8.94",
+          "score": "8.93",
           "diff": 0,
           "status": "stay"
         },
@@ -46,7 +46,7 @@
           "raw_title": "Tempal: Item no Chikara",
           "is_anime": true,
           "url": "https://myanimelist.net/anime/64340/Tempal__Item_no_Chikara",
-          "score": "7.83",
+          "score": "7.82",
           "diff": 0,
           "status": "stay"
         },
@@ -94,24 +94,12 @@
           "raw_title": "Seitokai ni mo Ana wa Aru!",
           "is_anime": true,
           "url": "https://myanimelist.net/anime/61578/Seitokai_ni_mo_Ana_wa_Aru",
-          "score": "8.03",
+          "score": "8.06",
           "diff": 0,
           "status": "stay"
         },
         {
           "rank": 8,
-          "canonical_id": "mal_59088",
-          "canonical_title": "東京リベンジャーズ 三天戦争編",
-          "title": "東京リベンジャーズ 三天戦争編",
-          "raw_title": "Tokyo Revengers: Santen Sensou-hen",
-          "is_anime": true,
-          "url": "https://myanimelist.net/anime/59088/Tokyo_Revengers__Santen_Sensou-hen",
-          "score": "7.63",
-          "diff": 0,
-          "status": "stay"
-        },
-        {
-          "rank": 9,
           "canonical_id": "mal_64534",
           "canonical_title": "氷の城壁 第2期",
           "title": "氷の城壁 第2期",
@@ -119,8 +107,20 @@
           "is_anime": true,
           "url": "https://myanimelist.net/anime/64534/Koori_no_Jouheki_2nd_Season",
           "score": "8.59",
-          "diff": 0,
-          "status": "stay"
+          "diff": 1,
+          "status": "up"
+        },
+        {
+          "rank": 9,
+          "canonical_id": "mal_59088",
+          "canonical_title": "東京リベンジャーズ 三天戦争編",
+          "title": "東京リベンジャーズ 三天戦争編",
+          "raw_title": "Tokyo Revengers: Santen Sensou-hen",
+          "is_anime": true,
+          "url": "https://myanimelist.net/anime/59088/Tokyo_Revengers__Santen_Sensou-hen",
+          "score": "7.61",
+          "diff": -1,
+          "status": "down"
         },
         {
           "rank": 10,
@@ -190,13 +190,13 @@
         },
         {
           "rank": 4,
-          "canonical_id": null,
-          "canonical_title": "薬屋のひとりごと 第3期 4",
-          "title": "薬屋のひとりごと 第3期 4",
+          "canonical_id": "mal_61987",
+          "canonical_title": "薬屋のひとりごと 第3期",
+          "title": "薬屋のひとりごと 第3期",
           "raw_title": "薬屋のひとりごと 第3期 4",
-          "is_anime": false,
+          "is_anime": true,
           "url": "",
-          "status": "excluded",
+          "status": "new",
           "diff": 0
         },
         {
@@ -234,35 +234,35 @@
         },
         {
           "rank": 8,
-          "canonical_id": null,
-          "canonical_title": "どうも、好きな人に惚れ薬を依頼された魔女です。 8",
-          "title": "どうも、好きな人に惚れ薬を依頼された魔女です。 8",
+          "canonical_id": "mal_63409",
+          "canonical_title": "どうも、好きな人に惚れ薬を依頼された魔女です。",
+          "title": "どうも、好きな人に惚れ薬を依頼された魔女です。",
           "raw_title": "どうも、好きな人に惚れ薬を依頼された魔女です。 8",
-          "is_anime": false,
+          "is_anime": true,
           "url": "",
-          "status": "excluded",
+          "status": "new",
           "diff": 0
         },
         {
           "rank": 9,
-          "canonical_id": null,
-          "canonical_title": "凶乱令嬢ニア・リストン 病弱令嬢に転生した神殺しの武人の華麗なる無双録 9",
-          "title": "凶乱令嬢ニア・リストン 病弱令嬢に転生した神殺しの武人の華麗なる無双録 9",
+          "canonical_id": "mal_63382",
+          "canonical_title": "凶乱令嬢ニア・リストン",
+          "title": "凶乱令嬢ニア・リストン",
           "raw_title": "凶乱令嬢ニア・リストン 病弱令嬢に転生した神殺しの武人の華麗なる無双録 9",
-          "is_anime": false,
+          "is_anime": true,
           "url": "",
-          "status": "excluded",
+          "status": "new",
           "diff": 0
         },
         {
           "rank": 10,
-          "canonical_id": null,
-          "canonical_title": "転生した大聖女は、聖女であることをひた隠す 10",
-          "title": "転生した大聖女は、聖女であることをひた隠す 10",
+          "canonical_id": "mal_61153",
+          "canonical_title": "転生した大聖女は、聖女であることをひた隠す",
+          "title": "転生した大聖女は、聖女であることをひた隠す",
           "raw_title": "転生した大聖女は、聖女であることをひた隠す 10",
-          "is_anime": false,
+          "is_anime": true,
           "url": "",
-          "status": "excluded",
+          "status": "new",
           "diff": 0
         }
       ]
@@ -274,9 +274,108 @@
         {
           "rank": 1,
           "canonical_id": null,
-          "canonical_title": "お探しのページが見つかりません",
-          "title": "お探しのページが見つかりません",
-          "raw_title": "お探しのページが見つかりません",
+          "canonical_title": "総合ランキング すべて見る",
+          "title": "総合ランキング すべて見る",
+          "raw_title": "総合ランキング すべて見る",
+          "is_anime": false,
+          "url": "",
+          "status": "excluded",
+          "diff": 0
+        },
+        {
+          "rank": 2,
+          "canonical_id": null,
+          "canonical_title": "総合ランキング",
+          "title": "総合ランキング",
+          "raw_title": "総合ランキング",
+          "is_anime": false,
+          "url": "",
+          "status": "excluded",
+          "diff": 0
+        },
+        {
+          "rank": 3,
+          "canonical_id": null,
+          "canonical_title": "謎とき冒険バラエティー 世界の果てまでイッテＱ!",
+          "title": "謎とき冒険バラエティー 世界の果てまでイッテＱ!",
+          "raw_title": "謎とき冒険バラエティー 世界の果てまでイッテＱ!",
+          "is_anime": false,
+          "url": "",
+          "status": "excluded",
+          "diff": 0
+        },
+        {
+          "rank": 4,
+          "canonical_id": null,
+          "canonical_title": "名探偵コナン",
+          "title": "名探偵コナン",
+          "raw_title": "名探偵コナン",
+          "is_anime": false,
+          "url": "",
+          "status": "excluded",
+          "diff": 0
+        },
+        {
+          "rank": 5,
+          "canonical_id": null,
+          "canonical_title": "しゃべくり007",
+          "title": "しゃべくり007",
+          "raw_title": "しゃべくり007",
+          "is_anime": false,
+          "url": "",
+          "status": "excluded",
+          "diff": 0
+        },
+        {
+          "rank": 6,
+          "canonical_id": null,
+          "canonical_title": "ダウンタウンのガキの使いやあらへんで! 絶対に笑ってはいけない／罰ゲーム シリーズ",
+          "title": "ダウンタウンのガキの使いやあらへんで! 絶対に笑ってはいけない／罰ゲーム シリーズ",
+          "raw_title": "ダウンタウンのガキの使いやあらへんで! 絶対に笑ってはいけない／罰ゲーム シリーズ",
+          "is_anime": false,
+          "url": "",
+          "status": "excluded",
+          "diff": 0
+        },
+        {
+          "rank": 7,
+          "canonical_id": null,
+          "canonical_title": "パンチドランク･ウーマン −脱獄まであと××日−",
+          "title": "パンチドランク･ウーマン −脱獄まであと××日−",
+          "raw_title": "パンチドランク･ウーマン −脱獄まであと××日−",
+          "is_anime": false,
+          "url": "",
+          "status": "excluded",
+          "diff": 0
+        },
+        {
+          "rank": 8,
+          "canonical_id": null,
+          "canonical_title": "告白―25年目の秘密―",
+          "title": "告白―25年目の秘密―",
+          "raw_title": "告白―25年目の秘密―",
+          "is_anime": false,
+          "url": "",
+          "status": "excluded",
+          "diff": 0
+        },
+        {
+          "rank": 9,
+          "canonical_id": null,
+          "canonical_title": "呪術廻戦 死滅回游 前編",
+          "title": "呪術廻戦 死滅回游 前編",
+          "raw_title": "呪術廻戦 死滅回游 前編",
+          "is_anime": false,
+          "url": "",
+          "status": "excluded",
+          "diff": 0
+        },
+        {
+          "rank": 10,
+          "canonical_id": null,
+          "canonical_title": "時計館の殺人",
+          "title": "時計館の殺人",
+          "raw_title": "時計館の殺人",
           "is_anime": false,
           "url": "",
           "status": "excluded",
@@ -302,52 +401,7 @@
     "crunchyroll": {
       "name": "Crunchyroll",
       "type": "anime_only",
-      "items": [
-        {
-          "rank": 1,
-          "canonical_id": null,
-          "canonical_title": "Strictly Necessary Cookies",
-          "title": "Strictly Necessary Cookies",
-          "raw_title": "Strictly Necessary Cookies",
-          "is_anime": true,
-          "url": "",
-          "diff": 0,
-          "status": "stay"
-        },
-        {
-          "rank": 2,
-          "canonical_id": null,
-          "canonical_title": "Functional Cookies",
-          "title": "Functional Cookies",
-          "raw_title": "Functional Cookies",
-          "is_anime": true,
-          "url": "",
-          "diff": 0,
-          "status": "stay"
-        },
-        {
-          "rank": 3,
-          "canonical_id": null,
-          "canonical_title": "Performance Cookies",
-          "title": "Performance Cookies",
-          "raw_title": "Performance Cookies",
-          "is_anime": true,
-          "url": "",
-          "diff": 0,
-          "status": "stay"
-        },
-        {
-          "rank": 4,
-          "canonical_id": null,
-          "canonical_title": "Targeting Cookies",
-          "title": "Targeting Cookies",
-          "raw_title": "Targeting Cookies",
-          "is_anime": true,
-          "url": "",
-          "diff": 0,
-          "status": "stay"
-        }
-      ]
+      "items": []
     }
   }
 }
