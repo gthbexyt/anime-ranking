@@ -53,11 +53,11 @@
     <!-- サマリー & 分析ダッシュボード -->
     <section id="analytics-section" class="hidden space-y-4">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <!-- ① 全9PF 総合スコア TOP10 -->
+        <!-- ① 全12PF 総合スコア TOP10 -->
         <div class="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
           <div class="flex items-center justify-between mb-3">
             <h2 class="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
-              <span>🏆</span><span>全9PF 総合スコア TOP10</span>
+              <span>🏆</span><span>全12PF 総合スコア TOP10</span>
             </h2>
             <span class="text-[11px] text-slate-500 dark:text-slate-400">1位=10pt … 10位=1pt 合算</span>
           </div>
@@ -106,7 +106,7 @@
     <section class="space-y-4">
       <!-- 国内 7PF -->
       <div>
-        <div class="flex items-center gap-2 mb-2.5">
+        <div class="flex items-center gap-2 mb-2.5 flex-wrap">
           <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900">
             🇯🇵 国内ランキング（7PF）
           </span>
@@ -115,13 +115,13 @@
         <div id="grid-domestic" class="flex gap-3 overflow-x-auto pb-3 items-start thin-scroll"></div>
       </div>
 
-      <!-- 海外 2PF -->
+      <!-- 海外 5PF -->
       <div class="rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/80 dark:border-indigo-900/60 p-4">
-        <div class="flex items-center gap-2 mb-2.5">
+        <div class="flex items-center gap-2 mb-2.5 flex-wrap">
           <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-600 text-white">
-            🌏 海外ランキング（2PF）
+            🌏 海外ランキング（5PF）
           </span>
-          <span class="text-xs text-indigo-700/80 dark:text-indigo-300/80">Anime Trending / MyAnimeList</span>
+          <span class="text-xs text-indigo-700/80 dark:text-indigo-300/80">MyAnimeList / AniList / Anime Trending / Anime Corner / Crunchyroll</span>
         </div>
         <div id="grid-overseas" class="flex gap-3 overflow-x-auto pb-2 items-start thin-scroll"></div>
       </div>
@@ -144,26 +144,29 @@
         </div>
       </div>
       <div class="overflow-x-auto thin-scroll">
-        <table id="heatmap-table" class="w-full text-xs border-collapse min-w-[820px]"></table>
+        <table id="heatmap-table" class="w-full text-xs border-collapse min-w-[960px]"></table>
       </div>
     </section>
   </main>
 
   <script>
     const DOMESTIC_ORDER = ['netflix', 'prime_video', 'disney_plus', 'hulu', 'unext', 'abema', 'danime'];
-    const OVERSEAS_ORDER = ['anime_trending', 'myanimelist'];
+    const OVERSEAS_ORDER = ['myanimelist', 'anilist', 'anime_trending', 'anime_corner', 'crunchyroll'];
     const ALL_ORDER = [...DOMESTIC_ORDER, ...OVERSEAS_ORDER];
 
     const PF_META = {
-      netflix:        { label: 'Netflix',        short: 'Netflix', color: 'bg-red-600',      text: 'text-red-600 dark:text-red-400' },
-      prime_video:    { label: 'Prime Video',    short: 'Prime',   color: 'bg-sky-500',      text: 'text-sky-600 dark:text-sky-400' },
-      disney_plus:    { label: 'Disney+',        short: 'Disney+', color: 'bg-blue-700',     text: 'text-blue-700 dark:text-blue-400' },
-      hulu:           { label: 'Hulu',           short: 'Hulu',    color: 'bg-emerald-500',  text: 'text-emerald-600 dark:text-emerald-400' },
-      unext:          { label: 'U-NEXT',         short: 'U-NEXT',  color: 'bg-teal-600',     text: 'text-teal-600 dark:text-teal-400' },
-      abema:          { label: 'ABEMA',          short: 'ABEMA',   color: 'bg-lime-500',     text: 'text-lime-600 dark:text-lime-400' },
-      danime:         { label: 'dアニメストア',  short: 'dアニメ', color: 'bg-orange-500',   text: 'text-orange-600 dark:text-orange-400' },
-      anime_trending: { label: 'Anime Trending', short: 'ATrend',  color: 'bg-indigo-500',   text: 'text-indigo-600 dark:text-indigo-300' },
-      myanimelist:    { label: 'MyAnimeList',    short: 'MAL',     color: 'bg-blue-600',     text: 'text-blue-600 dark:text-blue-300' },
+      netflix:        { label: 'Netflix',        short: 'Netflix',  color: 'bg-red-600',      text: 'text-red-600 dark:text-red-400' },
+      prime_video:    { label: 'Prime Video',    short: 'Prime',    color: 'bg-sky-500',      text: 'text-sky-600 dark:text-sky-400' },
+      disney_plus:    { label: 'Disney+',        short: 'Disney+',  color: 'bg-blue-700',     text: 'text-blue-700 dark:text-blue-400' },
+      hulu:           { label: 'Hulu',           short: 'Hulu',     color: 'bg-emerald-500',  text: 'text-emerald-600 dark:text-emerald-400' },
+      unext:          { label: 'U-NEXT',         short: 'U-NEXT',   color: 'bg-teal-600',     text: 'text-teal-600 dark:text-teal-400' },
+      abema:          { label: 'ABEMA',          short: 'ABEMA',    color: 'bg-lime-500',     text: 'text-lime-600 dark:text-lime-400' },
+      danime:         { label: 'dアニメストア',  short: 'dアニメ',  color: 'bg-orange-500',   text: 'text-orange-600 dark:text-orange-400' },
+      myanimelist:    { label: 'MyAnimeList',    short: 'MAL',      color: 'bg-blue-600',     text: 'text-blue-600 dark:text-blue-300' },
+      anilist:        { label: 'AniList',        short: 'AniList',  color: 'bg-sky-600',      text: 'text-sky-600 dark:text-sky-300' },
+      anime_trending: { label: 'Anime Trending', short: 'ATrend',   color: 'bg-indigo-500',   text: 'text-indigo-600 dark:text-indigo-300', isWeekly: true },
+      anime_corner:   { label: 'Anime Corner',   short: 'ACorner',  color: 'bg-rose-500',     text: 'text-rose-600 dark:text-rose-300',     isWeekly: true },
+      crunchyroll:    { label: 'Crunchyroll',    short: 'CRoll',    color: 'bg-orange-500',   text: 'text-orange-600 dark:text-orange-300' },
     };
 
     let currentData = null;
@@ -294,7 +297,7 @@
             ${rankBadge(idx + 1)}
             <span class="font-semibold text-slate-900 dark:text-slate-100 truncate flex-1" title="${escapeHtml(w.title)}">${escapeHtml(w.title)}${streakHtml}</span>
             <span class="text-[11px] font-bold text-indigo-600 dark:text-indigo-300 shrink-0">${w.totalScore}pt</span>
-            <span class="text-[10px] text-slate-500 dark:text-slate-400 shrink-0">(${pfCount}/9PF)</span>
+            <span class="text-[10px] text-slate-500 dark:text-slate-400 shrink-0">(${pfCount}/${ALL_ORDER.length}PF)</span>
           </div>
           <div class="h-1.5 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden ml-7">
             <div class="h-full bg-indigo-500 dark:bg-indigo-400 rounded-full" style="width:${pct}%"></div>
@@ -448,12 +451,19 @@
         ? 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
         : 'bg-orange-100 text-orange-700 dark:bg-orange-900/50 dark:text-orange-300';
 
+      const weeklyBadge = meta.isWeekly
+        ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-purple-100 text-purple-700 dark:bg-purple-900/50 dark:text-purple-300">週次</span>`
+        : '';
+
       const html = `<section class="w-[272px] shrink-0 border ${cardBg} rounded-xl overflow-hidden shadow-sm">
         <div class="h-1.5 w-full ${meta.color}"></div>
         <div class="p-3">
-          <div class="flex items-center justify-between mb-2.5 pb-2 border-b border-slate-100 dark:border-slate-800">
-            <h2 class="font-extrabold text-sm tracking-tight text-slate-900 dark:text-white">${escapeHtml(meta.label)}</h2>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${typeBadge}">${pf.type === 'overall' ? '総合' : 'アニメ特化'}</span>
+          <div class="flex items-center justify-between gap-1 mb-2.5 pb-2 border-b border-slate-100 dark:border-slate-800">
+            <h2 class="font-extrabold text-sm tracking-tight text-slate-900 dark:text-white truncate">${escapeHtml(meta.label)}</h2>
+            <div class="flex items-center gap-1 shrink-0">
+              ${weeklyBadge}
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${typeBadge}">${pf.type === 'overall' ? '総合' : 'アニメ特化'}</span>
+            </div>
           </div>
           <div class="space-y-1.5">${itemsHtml || '<div class="text-xs text-slate-400 py-4 text-center">データなし</div>'}</div>
         </div>
