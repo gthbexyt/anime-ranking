@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T22:22:44.002109+09:00",
+  "updated_at": "2026-12-27T22:30:59.326222+09:00",
   "date": "2026-12-27",
   "season": "2026-fall",
   "available_dates": [
@@ -265,7 +265,19 @@
     "anime_corner": {
       "name": "Anime Corner",
       "type": "anime_only",
-      "items": []
+      "items": [
+        {
+          "rank": 1,
+          "canonical_id": null,
+          "canonical_title": "Zeerak",
+          "title": "Zeerak",
+          "raw_title": "Zeerak",
+          "is_anime": true,
+          "url": "https://animecorner.me/fall-2026-anime-rankings-week-12/",
+          "status": "new",
+          "diff": 0
+        }
+      ]
     },
     "netflix": {
       "name": "Netflix",
