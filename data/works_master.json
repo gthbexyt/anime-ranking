@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T05:07:11+09:00",
-  "total_works": 408,
+  "updated_at": "2026-12-27T05:07:41+09:00",
+  "total_works": 546,
   "works": [
     {
       "canonical_id": "mal_38716",
@@ -65,6 +65,18 @@
       ]
     },
     {
+      "canonical_id": "mal_49363",
+      "canonical_title": "SK∞ エスケーエイト EXTRA PART",
+      "season": "2025-winter",
+      "aliases": [
+        "SK∞ エスケーエイト EXTRA PART",
+        "SK∞ Extra Part",
+        "SK8 the Infinity EXTRA PART",
+        "Sk8 the Infinity OVA",
+        "SK∞ エスケーエイト OVA EXTRA PART"
+      ]
+    },
+    {
       "canonical_id": "mal_50668",
       "canonical_title": "魔法使いの夜",
       "season": "2026-fall",
@@ -74,6 +86,15 @@
         "Witch on the Holy Night",
         "Mahoyo",
         "Witch on the Holy Night - O Filme"
+      ]
+    },
+    {
+      "canonical_id": "mal_51119",
+      "canonical_title": "グリザイア：ファントムトリガー",
+      "season": "2025-winter",
+      "aliases": [
+        "グリザイア：ファントムトリガー",
+        "Grisaia: Phantom Trigger"
       ]
     },
     {
@@ -88,6 +109,19 @@
         "Tanmoshi 2",
         "นักสืบตายเเล้ว ภาค 2",
         "たんもし 2"
+      ]
+    },
+    {
+      "canonical_id": "mal_52967",
+      "canonical_title": "劇場版 ベルサイユのばら",
+      "season": "2025-winter",
+      "aliases": [
+        "劇場版 ベルサイユのばら",
+        "Versailles no Bara Movie",
+        "The Rose of Versailles",
+        "The Rose of Versailles Movie",
+        "Róża Wersalu",
+        "Rosa de Versalhes"
       ]
     },
     {
@@ -106,6 +140,17 @@
       ]
     },
     {
+      "canonical_id": "mal_53924",
+      "canonical_title": "地縛少年花子くん２",
+      "season": "2025-winter",
+      "aliases": [
+        "地縛少年花子くん２",
+        "Jibaku Shounen Hanako-kun 2",
+        "Toilet-bound Hanako-kun Season 2",
+        "ฮานาโกะคุง วิญญาณติดที่ ซีซั่น 2"
+      ]
+    },
+    {
       "canonical_id": "mal_54000",
       "canonical_title": "乙女ゲー世界はモブに厳しい世界です2",
       "season": "2026-summer",
@@ -118,6 +163,16 @@
         "Otome Game Sekai wa Mob ni Kibishii Sekai desu 2",
         "Otomege 2",
         "モブせか 2"
+      ]
+    },
+    {
+      "canonical_id": "mal_54144",
+      "canonical_title": "カードファイト!! ヴァンガード Divinez デラックス編",
+      "season": "2025-winter",
+      "aliases": [
+        "カードファイト!! ヴァンガード Divinez デラックス編",
+        "Cardfight!! Vanguard: Divinez - Deluxe-hen",
+        "CARDFIGHT!! VANGUARD Divinez DELUXE Arc"
       ]
     },
     {
@@ -153,6 +208,44 @@
       ]
     },
     {
+      "canonical_id": "mal_54717",
+      "canonical_title": "魔法つかいプリキュア！！～MIRAI DAYS～",
+      "season": "2025-winter",
+      "aliases": [
+        "魔法つかいプリキュア！！～MIRAI DAYS～",
+        "Mahoutsukai Precure!! MIRAI DAYS",
+        "Witchy Precure!! ~MIRAI DAYS~",
+        "Mahoutsukai Precure! 2",
+        "MahoPuri 2 (まほプリ2)",
+        "Maho Girls Precure! 2",
+        "Witchy PreCure! 2"
+      ]
+    },
+    {
+      "canonical_id": "mal_54740",
+      "canonical_title": "メイクアガール",
+      "season": "2025-winter",
+      "aliases": [
+        "メイクアガール",
+        "MAKE A GIRL",
+        "Создай девушку",
+        "Un amor artificial"
+      ]
+    },
+    {
+      "canonical_id": "mal_54769",
+      "canonical_title": "想星のアクエリオン Myth of Emotions",
+      "season": "2025-winter",
+      "aliases": [
+        "想星のアクエリオン Myth of Emotions",
+        "Sousei no Aquarion: Myth of Emotions",
+        "AQUARION: Myth of Emotions",
+        "Genesis of Aquarion Myth of Emotions",
+        "AQUARION MOE",
+        "AqMoe"
+      ]
+    },
+    {
       "canonical_id": "mal_54863",
       "canonical_title": "TRIGUN STARGAZE",
       "season": "2026-winter",
@@ -161,6 +254,16 @@
         "トライガン スタンピード 完結編",
         "TRIGUN STAMPEDE: Kanketsu-hen",
         "トライガン スターゲイズ"
+      ]
+    },
+    {
+      "canonical_id": "mal_55318",
+      "canonical_title": "メダリスト",
+      "season": "2025-winter",
+      "aliases": [
+        "メダリスト",
+        "Medalist",
+        "金牌得主"
       ]
     },
     {
@@ -198,6 +301,32 @@
       ]
     },
     {
+      "canonical_id": "mal_55842",
+      "canonical_title": "沖縄で好きになった子が方言すぎてツラすぎる",
+      "season": "2025-winter",
+      "aliases": [
+        "沖縄で好きになった子が方言すぎてツラすぎる",
+        "Okinawa de Suki ni Natta Ko ga Hougen Sugite Tsura Sugiru",
+        "OKITSURA: Fell in Love with an Okinawan Girl, but I Just Wish I Know What She's Saying",
+        "沖ツラ",
+        "Okitsura"
+      ]
+    },
+    {
+      "canonical_id": "mal_55997",
+      "canonical_title": "ギルドの受付嬢ですが、残業は嫌なのでボスをソロ討伐しようと思います",
+      "season": "2025-winter",
+      "aliases": [
+        "ギルドの受付嬢ですが、残業は嫌なのでボスをソロ討伐しようと思います",
+        "Guild no Uketsukejou desu ga, Zangyou wa Iya nanode Boss wo Solo Toubatsu Shiyou to Omoimasu",
+        "I May Be a Guild Receptionist, but I’ll Solo Any Boss to Clock Out on Time",
+        "Uketsukejou Saikyou",
+        "Girumasu",
+        "ギルます",
+        "雖然是公會的櫃檯小姐，但因為不想加班所以打算獨自討伐迷宮頭目"
+      ]
+    },
+    {
       "canonical_id": "mal_56009",
       "canonical_title": "勇者刑に処す 懲罰勇者9004隊刑務記録",
       "season": "2026-winter",
@@ -210,12 +339,33 @@
       ]
     },
     {
+      "canonical_id": "mal_56135",
+      "canonical_title": "UniteUp! -Uni:Birth-",
+      "season": "2025-winter",
+      "aliases": [
+        "UniteUp! -Uni:Birth-",
+        "UniteUp!: Uni:Birth",
+        "UniteUp! 2nd Season",
+        "UniteUp! 第2期"
+      ]
+    },
+    {
       "canonical_id": "mal_56234",
       "canonical_title": "花仙子之魔法香对论",
       "season": "2026-summer",
       "aliases": [
         "花仙子之魔法香对论",
         "Hua Xianzi: Mofa Xiang Dui Lun"
+      ]
+    },
+    {
+      "canonical_id": "mal_56335",
+      "canonical_title": "映画しまじろうしまじろうと ゆうきのうた",
+      "season": "2025-winter",
+      "aliases": [
+        "映画しまじろうしまじろうと ゆうきのうた",
+        "Shimajirou: Shimajirou to Yuuki no Uta",
+        "Shimajiro the Movie: Shimajiro and the Song of Courage"
       ]
     },
     {
@@ -228,6 +378,36 @@
         "Anime AzurLane: Slow Ahead! Season 2",
         "AzurLane: Slow Ahead! Season 2",
         "Azur Lane: Bisoku Zenshin! 2nd Season"
+      ]
+    },
+    {
+      "canonical_id": "mal_56653",
+      "canonical_title": "BanG Dream! Ave Mujica",
+      "season": "2025-winter",
+      "aliases": [
+        "BanG Dream! Ave Mujica",
+        "Ave Mujica - The Die is Cast -",
+        "バンドリ！アヴェムジカ"
+      ]
+    },
+    {
+      "canonical_id": "mal_56701",
+      "canonical_title": "わたしの幸せな結婚 第二期",
+      "season": "2025-winter",
+      "aliases": [
+        "わたしの幸せな結婚 第二期",
+        "Watashi no Shiawase na Kekkon 2nd Season",
+        "My Happy Marriage Season 2",
+        "WataKon 2",
+        "ขอให้รักเรานี้ได้มีความสุข",
+        "Moje szczęśliwe małżeństwo. Sezon 2",
+        "Hôn nhân hạnh phúc của tôi",
+        "Meu Casamento Feliz",
+        "Il mio matrimonio felice",
+        "Мій щасливий шлюб",
+        "Mi feliz matrimonio",
+        "わた婚２",
+        "Мой счастливый брак 2"
       ]
     },
     {
@@ -270,6 +450,19 @@
       ]
     },
     {
+      "canonical_id": "mal_56752",
+      "canonical_title": "时光代理人英都篇",
+      "season": "2025-winter",
+      "aliases": [
+        "时光代理人英都篇",
+        "Shiguang Dailiren: Yingdu Pian",
+        "Link Click: Bridon Arc",
+        "Time Agent",
+        "ข้ามเวลาพิชิตภารกิจ ภาคเมืองไบรดอน",
+        "時光代理人-LINK CLICK- 英都篇"
+      ]
+    },
+    {
       "canonical_id": "mal_56906",
       "canonical_title": "異世界でチート能力を手にした俺は、現実世界をも無双する ～レベルアップは人生を変えた～",
       "season": "2026-winter",
@@ -278,6 +471,43 @@
         "Isekai de Cheat Skill wo Te ni Shita Ore wa, Genjitsu Sekai wo mo Musou Suru: Level Up wa Jinsei wo Kaeta",
         "I Got a Cheat Skill in Another World and Became Unrivaled in The Real World, Too (Special) - The Legendary Dragon—Awakens",
         "สกิลโกงไร้เทียมทาน สร้างตำนานในสองโลก -ชีวิตพลิกผันด้วยการอัปเลเวล- TVSP"
+      ]
+    },
+    {
+      "canonical_id": "mal_57050",
+      "canonical_title": "妃教育から逃げたい私",
+      "season": "2025-winter",
+      "aliases": [
+        "妃教育から逃げたい私",
+        "Kisaki Kyouiku kara Nigetai Watashi",
+        "I Want to Escape from Princess Lessons",
+        "Saya Ingin Melarikan Diri dari Pendidikan Sang Putri"
+      ]
+    },
+    {
+      "canonical_id": "mal_57152",
+      "canonical_title": "魔法使いの約束",
+      "season": "2025-winter",
+      "aliases": [
+        "魔法使いの約束",
+        "Mahoutsukai no Yakusoku",
+        "Promise of Wizard",
+        "MahoYaku",
+        "まほやく",
+        "Mhyk"
+      ]
+    },
+    {
+      "canonical_id": "mal_57592",
+      "canonical_title": "Dr.STONE SCIENCE FUTURE",
+      "season": "2025-winter",
+      "aliases": [
+        "Dr.STONE SCIENCE FUTURE",
+        "Dr. STONE: SCIENCE FUTURE",
+        "Dr. STONE SCIENCE FUTURE",
+        "Dr.STONE Season 4",
+        "Dr.STONE 第4期",
+        "ドクターストーン"
       ]
     },
     {
@@ -295,6 +525,30 @@
       ]
     },
     {
+      "canonical_id": "mal_57616",
+      "canonical_title": "君のことが大大大大大好きな100人の彼女 第2期",
+      "season": "2025-winter",
+      "aliases": [
+        "君のことが大大大大大好きな100人の彼女 第2期",
+        "Kimi no Koto ga Dai Dai Dai Dai Daisuki na 100-nin no Kanojo 2nd Season",
+        "The 100 Girlfriends Who Really, Really, Really, Really, REALLY Love You Season 2",
+        "100 Kanojo 2",
+        "100Kano 2",
+        "Hyakkano 2"
+      ]
+    },
+    {
+      "canonical_id": "mal_57648",
+      "canonical_title": "日本へようこそエルフさん。",
+      "season": "2025-winter",
+      "aliases": [
+        "日本へようこそエルフさん。",
+        "Nihon e Youkoso Elf-san.",
+        "Welcome to Japan, Ms. Elf!",
+        "歡迎來到日本，妖精小姐。"
+      ]
+    },
+    {
       "canonical_id": "mal_57658",
       "canonical_title": "呪術廻戦 死滅回游 前編",
       "season": "2026-winter",
@@ -306,6 +560,31 @@
         "呪術廻戦 第3期",
         "JJK3",
         "มหาเวทย์ผนึกมาร จรดลล้างบาง พาร์ต 1"
+      ]
+    },
+    {
+      "canonical_id": "mal_57719",
+      "canonical_title": "悪役令嬢転生おじさん",
+      "season": "2025-winter",
+      "aliases": [
+        "悪役令嬢転生おじさん",
+        "Akuyaku Reijou Tensei Oji-san",
+        "From Bureaucrat to Villainess: Dad's Been Reincarnated!",
+        "The Middle-Aged Man that Reincarnated as a Villainess",
+        "Om-om yang Bereinkarnasi Menjadi Putri Jahat",
+        "中年大叔轉生反派千金"
+      ]
+    },
+    {
+      "canonical_id": "mal_57827",
+      "canonical_title": "魔神創造伝ワタル",
+      "season": "2025-winter",
+      "aliases": [
+        "魔神創造伝ワタル",
+        "Mashin Souzouden Wataru",
+        "MASHIN CREATOR WATARU",
+        "MACHINE GENESIS WATARU",
+        "วาตารุ ผู้สร้างเทพจักรกล"
       ]
     },
     {
@@ -321,6 +600,118 @@
       ]
     },
     {
+      "canonical_id": "mal_58066",
+      "canonical_title": "空色ユーティリティ (TV)",
+      "season": "2025-winter",
+      "aliases": [
+        "空色ユーティリティ (TV)",
+        "Sora-iro Utility (TV)",
+        "Sorairo Utility (TV)",
+        "Sky Blue Utility"
+      ]
+    },
+    {
+      "canonical_id": "mal_58082",
+      "canonical_title": "ニートくノ一となぜか同棲はじめました",
+      "season": "2025-winter",
+      "aliases": [
+        "ニートくノ一となぜか同棲はじめました",
+        "NEET Kunoichi to Naze ka Dousei Hajimemashita",
+        "I'm Living With a Otaku NEET Kunoichi?!",
+        "Somehow, I Started Living With a NEET Otaku Kunoichi",
+        "NEET de Otaku na Kunoichi to Naze ka Dousei Hajimemashita"
+      ]
+    },
+    {
+      "canonical_id": "mal_58216",
+      "canonical_title": "Übel Blatt～ユーベルブラット～",
+      "season": "2025-winter",
+      "aliases": [
+        "Übel Blatt～ユーベルブラット～",
+        "Übel Blatt"
+      ]
+    },
+    {
+      "canonical_id": "mal_58259",
+      "canonical_title": "どうせ、恋してしまうんだ。",
+      "season": "2025-winter",
+      "aliases": [
+        "どうせ、恋してしまうんだ。",
+        "Douse, Koishite Shimaunda.",
+        "Anyway, I'm Falling in Love with You.",
+        "В любом случае я влюблюсь в тебя",
+        "恋しま",
+        "Koishima"
+      ]
+    },
+    {
+      "canonical_id": "mal_58265",
+      "canonical_title": "ババンババンバンバンパイア",
+      "season": "2025-winter",
+      "aliases": [
+        "ババンババンバンバンパイア",
+        "Baban Baban Ban Vampire",
+        "Babanba Banban Vampire"
+      ]
+    },
+    {
+      "canonical_id": "mal_58271",
+      "canonical_title": "ハニーレモンソーダ",
+      "season": "2025-winter",
+      "aliases": [
+        "ハニーレモンソーダ",
+        "Honey Lemon Soda",
+        "Soda Chanh Mật Ong"
+      ]
+    },
+    {
+      "canonical_id": "mal_58437",
+      "canonical_title": "没落予定の貴族だけど、暇だったから魔法を極めてみた",
+      "season": "2025-winter",
+      "aliases": [
+        "没落予定の貴族だけど、暇だったから魔法を極めてみた",
+        "Botsuraku Yotei no Kizoku dakedo, Hima Datta kara Mahou wo Kiwamete mita",
+        "I’m a Noble on the Brink of Ruin, So I Might as Well Try Mastering Magic",
+        "BotsurakuKizoku",
+        "没落貴族"
+      ]
+    },
+    {
+      "canonical_id": "mal_58473",
+      "canonical_title": "Ｓランクモンスターの《ベヒーモス》だけど、猫と間違われてエルフ娘の騎士（ペット）として暮らしてます",
+      "season": "2025-winter",
+      "aliases": [
+        "Ｓランクモンスターの《ベヒーモス》だけど、猫と間違われてエルフ娘の騎士（ペット）として暮らしてます",
+        "S-Rank Monster no \"Behemoth\" Dakedo, Neko to Machigawarete Elf Musume no Pet to Shite Kurashitemasu",
+        "Beheneko: The Elf-Girl's Cat is Secretly an S-Ranked Monster!",
+        "I'm a \"Behemoth,\" an S-Ranked Monster, but Mistaken for a Cat, I Live as an Elf Girl's Pet",
+        "べヒ猫",
+        "BeheNeko",
+        "S 級怪獸《貝希摩斯》被誤認成小貓，成為精靈女孩的騎士（寵物）一起生活"
+      ]
+    },
+    {
+      "canonical_id": "mal_58484",
+      "canonical_title": "異修羅 第2期",
+      "season": "2025-winter",
+      "aliases": [
+        "異修羅 第2期",
+        "Ishura 2nd Season",
+        "ISHURA Season 2"
+      ]
+    },
+    {
+      "canonical_id": "mal_58502",
+      "canonical_title": "全修。",
+      "season": "2025-winter",
+      "aliases": [
+        "全修。",
+        "Zenshuu.",
+        "ZENSHU",
+        "เซ็นชู"
+      ]
+    },
+    {
       "canonical_id": "mal_58505",
       "canonical_title": "魔都精兵のスレイブ2",
       "season": "2026-winter",
@@ -333,6 +724,23 @@
         "Mato Seihei no Slave 2nd Season",
         "ทาสสุดแกร่งแห่งหน่วยป้องกันอสูร ซีซั่น 2",
         "Demon Slave Temporada 2"
+      ]
+    },
+    {
+      "canonical_id": "mal_58514",
+      "canonical_title": "薬屋のひとりごと 第2期",
+      "season": "2025-winter",
+      "aliases": [
+        "薬屋のひとりごと 第2期",
+        "Kusuriya no Hitorigoto 2nd Season",
+        "The Apothecary Diaries Season 2",
+        "Die Tagebücher der Apothekerin Season 2",
+        "Diários de uma Apotecária 2ª Temporada",
+        "Монолог фармацевта 2",
+        "Les Carnets de l'apothicaire Saison 2",
+        "Los diarios de la boticaria temporada 2",
+        "Dược sư tự sự",
+        "สืบคดีปริศนา หมอยาตำรับโคมแดง ซีซั่น 2"
       ]
     },
     {
@@ -364,6 +772,22 @@
       ]
     },
     {
+      "canonical_id": "mal_58567",
+      "canonical_title": "俺だけレベルアップな件 Season 2 -Arise from the Shadow-",
+      "season": "2025-winter",
+      "aliases": [
+        "俺だけレベルアップな件 Season 2 -Arise from the Shadow-",
+        "Ore dake Level Up na Ken: Season 2 - Arise from the Shadow",
+        "Solo Leveling Season 2 -Arise from the Shadow-",
+        "Na Honjaman Level Up 2",
+        "나 혼자만 레벨업 2",
+        "俺だけレベルアップな件 第2期",
+        "Ore dake Level Up na Ken 2nd Season",
+        "Solo Leveling 2ª Temporada -Ergam-se das Sombras-",
+        "나 혼자만 레벨업 -ARISE FROM THE SHADOW-"
+      ]
+    },
+    {
       "canonical_id": "mal_58573",
       "canonical_title": "刃牙道",
       "season": "2026-winter",
@@ -373,6 +797,19 @@
         "BAKI-DOU: The Invincible Samurai",
         "Путь Баки: непобедимый самурай",
         "BAKI-DOU: O Samurai Invencível"
+      ]
+    },
+    {
+      "canonical_id": "mal_58600",
+      "canonical_title": "天久鷹央の推理カルテ",
+      "season": "2025-winter",
+      "aliases": [
+        "天久鷹央の推理カルテ",
+        "Ameku Takao no Suiri Karte",
+        "Ameku M.D.: Doctor Detective",
+        "Ameku Takao's Detective Karte",
+        "Ameku Takao no Suiri Karute",
+        "天久鷹央的推理病歷表"
       ]
     },
     {
@@ -386,6 +823,17 @@
         "Răsărit verde smarald",
         "Une aube nouvelle",
         "И наступит рассвет"
+      ]
+    },
+    {
+      "canonical_id": "mal_58739",
+      "canonical_title": "もめんたりー・リリィ",
+      "season": "2025-winter",
+      "aliases": [
+        "もめんたりー・リリィ",
+        "Momentary Lily",
+        "もめりり",
+        "MomeLily"
       ]
     },
     {
@@ -403,6 +851,31 @@
         "مذكرات من بلد آخر",
         "Entre les lignes",
         "위국일기"
+      ]
+    },
+    {
+      "canonical_id": "mal_58822",
+      "canonical_title": "いずれ最強の錬金術師？",
+      "season": "2025-winter",
+      "aliases": [
+        "いずれ最強の錬金術師？",
+        "Izure Saikyou no Renkinjutsushi?",
+        "Possibly the Greatest Alchemist of All Time",
+        "Someday Will I Be The Greatest Alchemist?",
+        "遲早是最強的鍊金術師？"
+      ]
+    },
+    {
+      "canonical_id": "mal_58853",
+      "canonical_title": "黒岩メダカに私の可愛いが通じない",
+      "season": "2025-winter",
+      "aliases": [
+        "黒岩メダカに私の可愛いが通じない",
+        "Kuroiwa Medaka ni Watashi no Kawaii ga Tsuujinai",
+        "Medaka Kuroiwa is Impervious to My Charms",
+        "メダかわ",
+        "Medakawa",
+        "Мэдака Куроива не понимает моей привлекательности"
       ]
     },
     {
@@ -460,6 +933,43 @@
       ]
     },
     {
+      "canonical_id": "mal_58939",
+      "canonical_title": "SAKAMOTO DAYS",
+      "season": "2025-winter",
+      "aliases": [
+        "SAKAMOTO DAYS",
+        "サカモト デイズ",
+        "أيام ساكاموتو",
+        "사카모토 데이즈",
+        "坂本日常",
+        "Дни Сакамото"
+      ]
+    },
+    {
+      "canonical_id": "mal_58964",
+      "canonical_title": "ニンジャバットマン対ヤクザリーグ",
+      "season": "2025-winter",
+      "aliases": [
+        "ニンジャバットマン対ヤクザリーグ",
+        "Ninja Batman vs. Yakuza League",
+        "Batman Ninja vs. Yakuza League",
+        "Ninja Batman tai Yakuza League",
+        "Batman Ninja vs. Liga da Yakuza",
+        "Batman Ninja kontra Liga Yakuzy"
+      ]
+    },
+    {
+      "canonical_id": "mal_59002",
+      "canonical_title": "外れスキル《木の実マスター》~スキルの実(食べたら死ぬ)を無限に食べられるようになった件について~",
+      "season": "2025-winter",
+      "aliases": [
+        "外れスキル《木の実マスター》~スキルの実(食べたら死ぬ)を無限に食べられるようになった件について~",
+        "Hazure Skill «Kinomi Master»: Skill no Mi (Tabetara Shinu) wo Mugen ni Taberareru You ni Natta Ken Nitsuite",
+        "Bogus Skill <<Fruitmaster>> ~About that time I became able to eat unlimited numbers of Skill Fruits (that kill you)~",
+        "Kinomi Master"
+      ]
+    },
+    {
       "canonical_id": "mal_59047",
       "canonical_title": "多聞くん今どっち！？",
       "season": "2026-winter",
@@ -473,6 +983,19 @@
       ]
     },
     {
+      "canonical_id": "mal_59055",
+      "canonical_title": "花は咲く、修羅の如く",
+      "season": "2025-winter",
+      "aliases": [
+        "花は咲く、修羅の如く",
+        "Hana wa Saku, Shura no Gotoku",
+        "Flower and Asura",
+        "花修羅",
+        "Hanashura",
+        "群花綻放、彷如修羅"
+      ]
+    },
+    {
       "canonical_id": "mal_59088",
       "canonical_title": "東京リベンジャーズ 三天戦争編",
       "season": "2026-fall",
@@ -482,6 +1005,67 @@
         "Tokyo Revengers: War of the Three Titans Arc",
         "Tokyo Revengers (Sequel)",
         "Tokyo Revengers: Wojna trzech tytanów"
+      ]
+    },
+    {
+      "canonical_id": "mal_59113",
+      "canonical_title": "ファーマギア",
+      "season": "2025-winter",
+      "aliases": [
+        "ファーマギア",
+        "FARMAGIA",
+        "Farmagia"
+      ]
+    },
+    {
+      "canonical_id": "mal_59135",
+      "canonical_title": "クラスの大嫌いな女子と結婚することになった。",
+      "season": "2025-winter",
+      "aliases": [
+        "クラスの大嫌いな女子と結婚することになった。",
+        "Class no Daikirai na Joshi to Kekkon Suru Koto ni Natta.",
+        "I'm Getting Married to a Girl I Hate in My Class",
+        "Kurakon",
+        "クラ婚",
+        "クラコン",
+        "Cla-Kon"
+      ]
+    },
+    {
+      "canonical_id": "mal_59136",
+      "canonical_title": "誰ソ彼ホテル",
+      "season": "2025-winter",
+      "aliases": [
+        "誰ソ彼ホテル",
+        "Tasokare Hotel",
+        "TASOKARE HOTEL",
+        "Отель Тасокарэ",
+        "黃昏旅店"
+      ]
+    },
+    {
+      "canonical_id": "mal_59142",
+      "canonical_title": "Unnamed Memory Act.2",
+      "season": "2025-winter",
+      "aliases": [
+        "Unnamed Memory Act.2",
+        "Unnamed Memory Season 2",
+        "Unnamed Memory 第2期",
+        "Unnamed Memory 2nd Season",
+        "アンネームドメモリー Act.2"
+      ]
+    },
+    {
+      "canonical_id": "mal_59144",
+      "canonical_title": "不遇職【鑑定士】が実は最強だった～奈落で鍛えた最強の【神眼】で無双する～",
+      "season": "2025-winter",
+      "aliases": [
+        "不遇職【鑑定士】が実は最強だった～奈落で鍛えた最強の【神眼】で無双する～",
+        "Fuguushoku [Kanteishi] ga Jitsu wa Saikyou Datta: Naraku de Kitaeta Saikyou no [Shingan] de Musou Suru",
+        "Even Given the Worthless “Appraiser” Class, I’m Actually the Strongest",
+        "FuguKan",
+        "ふぐ鑑",
+        "Đen đủi khi có nghề [Giám định sĩ] nhưng tôi lại là người mạnh nhất"
       ]
     },
     {
@@ -530,6 +1114,17 @@
       ]
     },
     {
+      "canonical_id": "mal_59226",
+      "canonical_title": "青の祓魔師 終夜篇",
+      "season": "2025-winter",
+      "aliases": [
+        "青の祓魔師 終夜篇",
+        "Ao no Exorcist: Yosuga-hen",
+        "Blue Exorcist -The Blue Night Saga-",
+        "Blue Exorcist Season 5"
+      ]
+    },
+    {
       "canonical_id": "mal_59229",
       "canonical_title": "炎炎ノ消防隊 参ノ章 第2クール",
       "season": "2026-winter",
@@ -542,6 +1137,67 @@
       ]
     },
     {
+      "canonical_id": "mal_59265",
+      "canonical_title": "マジック・メイカー　～異世界魔法の作り方～",
+      "season": "2025-winter",
+      "aliases": [
+        "マジック・メイカー　～異世界魔法の作り方～",
+        "Magic Maker: Isekai Mahou no Tsukurikata",
+        "Magic Maker: How to Make Magic in Another World"
+      ]
+    },
+    {
+      "canonical_id": "mal_59349",
+      "canonical_title": "サラリーマンが異世界に行ったら四天王になった話",
+      "season": "2025-winter",
+      "aliases": [
+        "サラリーマンが異世界に行ったら四天王になった話",
+        "Salaryman ga Isekai ni Ittara Shitennou ni Natta Hanashi",
+        "Headhunted to Another World: From Salaryman to Big Four!",
+        "Salaryman Big 4",
+        "Nhân viên Văn phòng được Triệu hồi thành Tứ Đại Thiên Vương ở Thế giới khác",
+        "平凡上班族到異世界當上了四天王的故事"
+      ]
+    },
+    {
+      "canonical_id": "mal_59361",
+      "canonical_title": "この会社に好きな人がいます",
+      "season": "2025-winter",
+      "aliases": [
+        "この会社に好きな人がいます",
+        "Kono Kaisha ni Suki na Hito ga Imasu",
+        "I Have a Crush at Work",
+        "Can You Keep a Secret?",
+        "บริษัทนี้มีความรัก",
+        "KonoSuki",
+        "Ты умеешь хранить секреты?",
+        "Bí mật Tình yêu nơi Công sở"
+      ]
+    },
+    {
+      "canonical_id": "mal_59406",
+      "canonical_title": "美男高校地球防衛部ETERNAL LOVE！",
+      "season": "2025-winter",
+      "aliases": [
+        "美男高校地球防衛部ETERNAL LOVE！",
+        "Binan Koukou Chikyuu Bouei-bu ETERNAL LOVE!",
+        "Cute High Earth Defense Club ETERNAL LOVE!"
+      ]
+    },
+    {
+      "canonical_id": "mal_59408",
+      "canonical_title": "モノノ怪 火鼠",
+      "season": "2025-winter",
+      "aliases": [
+        "モノノ怪 火鼠",
+        "Mononoke: Hinezumi",
+        "Mononoke The Movie: Chapter II - The Ashes of Rage",
+        "Mononoke: Dai Ni Shou - Hinezumi",
+        "Mononoke — film: rozdział 2 — Popioły gniewu",
+        "Mononoke - O Filme: Capítulo 2 - As Cinzas da Ira"
+      ]
+    },
+    {
       "canonical_id": "mal_59415",
       "canonical_title": "DARK MACHINE -The Animation-",
       "season": "2026-fall",
@@ -549,6 +1205,78 @@
         "DARK MACHINE -The Animation-",
         "DARK MACHINE: The Animation",
         "DARK MACHINE THE ANIMATION"
+      ]
+    },
+    {
+      "canonical_id": "mal_59419",
+      "canonical_title": "プロジェクトセカイ 壊れたセカイと歌えないミク",
+      "season": "2025-winter",
+      "aliases": [
+        "プロジェクトセカイ 壊れたセカイと歌えないミク",
+        "Project Sekai: Kowareta SEKAI to Utaenai MIKU",
+        "COLORFUL STAGE! The Movie: A Miku Who Can't Sing",
+        "Project Sekai Movie",
+        "劇場版 プロセカ",
+        "Gekijouban Proseka",
+        "Colorful Stage La Película: Miku no puede cantar",
+        "Colorful Stage! เดอะมูฟวี่: มิกุที่ไร้เสียงเพลง",
+        "Colorful Stage! O Filme: Uma Miku Que Não Sabe Cantar"
+      ]
+    },
+    {
+      "canonical_id": "mal_59458",
+      "canonical_title": "Duel Masters LOST ～月下の死神～",
+      "season": "2025-winter",
+      "aliases": [
+        "Duel Masters LOST ～月下の死神～",
+        "Duel Masters LOST: Gekka no Shinigami"
+      ]
+    },
+    {
+      "canonical_id": "mal_59489",
+      "canonical_title": "怪獣8号 第1期総集編",
+      "season": "2025-winter",
+      "aliases": [
+        "怪獣8号 第1期総集編",
+        "Kaijuu 8-gou Movie",
+        "Kaiju No. 8: Mission Recon",
+        "Kaijuu 8-gou Recap",
+        "Kaiju No. 8 Season 1 Compilation",
+        "Kaiju No. 8: Missão de Reconhecimento"
+      ]
+    },
+    {
+      "canonical_id": "mal_59490",
+      "canonical_title": "怪獣8号 保科の休日",
+      "season": "2025-winter",
+      "aliases": [
+        "怪獣8号 保科の休日",
+        "Kaijuu 8-gou: Hoshina no Kyuujitsu",
+        "Kaiju No.8: Hoshina's Day Off",
+        "Kaiju No. 8: A Folga de Hoshina"
+      ]
+    },
+    {
+      "canonical_id": "mal_59514",
+      "canonical_title": "戦隊レッド異世界で冒険者になる",
+      "season": "2025-winter",
+      "aliases": [
+        "戦隊レッド異世界で冒険者になる",
+        "Sentai Red Isekai de Boukensha ni Naru",
+        "The Red Ranger Becomes an Adventurer in Another World",
+        "THE RED RANGER Becomes an Adventurer in Another World"
+      ]
+    },
+    {
+      "canonical_id": "mal_59561",
+      "canonical_title": "アラフォー男の異世界通販生活",
+      "season": "2025-winter",
+      "aliases": [
+        "アラフォー男の異世界通販生活",
+        "Arafou Otoko no Isekai Tsuuhan Seikatsu",
+        "The Daily Life of a Middle-Aged Online Shopper in Another World",
+        "Around 40 Otoko no Isekai Tsuuhan Seikatsu",
+        "ทะลุมิติไปเป็นยอดนักขายออนไลน์ในต่างโลกของชายวัยสี่สิบ"
       ]
     },
     {
@@ -570,6 +1298,21 @@
         "SHIBOYUGI : Survivre est mon métier",
         "사망 유희로 밥을 먹는다.",
         "Bermain Game Kematian untuk Sesuap Nasi."
+      ]
+    },
+    {
+      "canonical_id": "mal_59730",
+      "canonical_title": "Aランクパーティを離脱した俺は、元教え子たちと迷宮深部を目指す。",
+      "season": "2025-winter",
+      "aliases": [
+        "Aランクパーティを離脱した俺は、元教え子たちと迷宮深部を目指す。",
+        "A-Rank Party wo Ridatsu Shita Ore wa, Moto Oshiegotachi to Meikyuu Shinbu wo Mezasu.",
+        "I Left My A-Rank Party to Help My Former Students Reach the Dungeon Depths!",
+        "After Leaving the A-Rank Party, I Aim for the Deep Part of the Labyrinth With My Former Students",
+        "Aparida",
+        "Покинув группу А-ранга, я направился вместе со своими бывшими учениками в глубины лабиринта",
+        "Aku Meninggalkan Regu Peringkat-A untuk Membantu Mantan Muridku",
+        "Sau khi rời khỏi Tổ đội hạng A, Tôi thám hiểm Mê cung cùng Đệ tử cũ"
       ]
     },
     {
@@ -602,6 +1345,21 @@
       ]
     },
     {
+      "canonical_id": "mal_59843",
+      "canonical_title": "アルドノア・ゼロ 雨の断章 -The Penultimate Truth-",
+      "season": "2025-winter",
+      "aliases": [
+        "アルドノア・ゼロ 雨の断章 -The Penultimate Truth-",
+        "Aldnoah.Zero: Ame no Danshou - The Penultimate Truth",
+        "ALDNOAH.ZERO: The Penultimate Truth",
+        "Aldnoah.Zero EP 24.5",
+        "アルドノア・ゼロ EP24.5",
+        "ALDNOAH.ZERO OVA",
+        "A/Z OVA",
+        "ALDNOAH.ZERO: Let Justice Be Done, Though The Heavens Fall."
+      ]
+    },
+    {
       "canonical_id": "mal_59853",
       "canonical_title": "DARK MOON　-黒の月: 月の祭壇-",
       "season": "2026-winter",
@@ -616,6 +1374,16 @@
       ]
     },
     {
+      "canonical_id": "mal_59914",
+      "canonical_title": "キン肉マン 完璧超人始祖編 Season 2",
+      "season": "2025-winter",
+      "aliases": [
+        "キン肉マン 完璧超人始祖編 Season 2",
+        "Kinnikuman: Kanpeki Choujin Shiso-hen Season 2",
+        "Kinnikuman Perfect Origin Arc Season 2"
+      ]
+    },
+    {
       "canonical_id": "mal_59953",
       "canonical_title": "牧神记5",
       "season": "2026-fall",
@@ -624,6 +1392,19 @@
         "Mu Shen Ji 5",
         "Tales of Herding Gods 5",
         "牧神记 伍"
+      ]
+    },
+    {
+      "canonical_id": "mal_59957",
+      "canonical_title": "先輩はおとこのこ あめのち晴れ",
+      "season": "2025-winter",
+      "aliases": [
+        "先輩はおとこのこ あめのち晴れ",
+        "Senpai wa Otokonoko: Ame Nochi Hare",
+        "Senpai is an Otokonoko Movie: Sunshine After the Rain",
+        "Senpai wa Otokonoko Movie",
+        "Senpai is an Otokonoko Movie",
+        "this is him (can’t be anyone else)"
       ]
     },
     {
@@ -653,6 +1434,16 @@
       ]
     },
     {
+      "canonical_id": "mal_59980",
+      "canonical_title": "映画ドラえもん のび太の絵世界物語",
+      "season": "2025-winter",
+      "aliases": [
+        "映画ドラえもん のび太の絵世界物語",
+        "Doraemon: Nobita no E Sekai Monogatari",
+        "Doraemon: The Tale of Nobita's Picture World"
+      ]
+    },
+    {
       "canonical_id": "mal_59985",
       "canonical_title": "劇場版 僕の心のヤバイやつ",
       "season": "2026-winter",
@@ -663,6 +1454,15 @@
         "BokuYaba Movie",
         "僕ヤバ",
         "Czarne chmury w moim sercu. Film"
+      ]
+    },
+    {
+      "canonical_id": "mal_60045",
+      "canonical_title": "アイドルマスター シャイニーカラーズ 2nd season SHHis",
+      "season": "2025-winter",
+      "aliases": [
+        "アイドルマスター シャイニーカラーズ 2nd season SHHis",
+        "The iDOLM@STER: Shiny Colors 2nd season - SHHis"
       ]
     },
     {
@@ -706,6 +1506,17 @@
       ]
     },
     {
+      "canonical_id": "mal_60094",
+      "canonical_title": "監禁区域レベルX 続編",
+      "season": "2025-winter",
+      "aliases": [
+        "監禁区域レベルX 続編",
+        "Kankin Kuiki Level X 2nd Season",
+        "Lockdown Zone: Level X Season 2",
+        "Lockdown Zone: Level X Sequel"
+      ]
+    },
+    {
       "canonical_id": "mal_60151",
       "canonical_title": "エリスの聖杯",
       "season": "2026-winter",
@@ -724,6 +1535,15 @@
         "成何体统 第2季",
         "Cheng He Titong 2",
         "How Dare You!? 2nd Season"
+      ]
+    },
+    {
+      "canonical_id": "mal_60216",
+      "canonical_title": "彼女フェイス THE ANIMATION",
+      "season": "2025-winter",
+      "aliases": [
+        "彼女フェイス THE ANIMATION",
+        "Kanojo Face THE ANIMATION"
       ]
     },
     {
@@ -763,6 +1583,18 @@
       ]
     },
     {
+      "canonical_id": "mal_60273",
+      "canonical_title": "映画 ヒプノシスマイク -Division Rap Battle-",
+      "season": "2025-winter",
+      "aliases": [
+        "映画 ヒプノシスマイク -Division Rap Battle-",
+        "Hypnosis Mic -Division Rap Battle- Movie",
+        "Eiga Hypnosis Mic: Division Rap Battle",
+        "HipMovie",
+        "ヒプムビ"
+      ]
+    },
+    {
       "canonical_id": "mal_60294",
       "canonical_title": "天穂のサクナヒメ ココロワ稲作日誌",
       "season": "2026-winter",
@@ -773,6 +1605,17 @@
         "Sakuna: Of Rice and Ruin (Sequel)",
         "Sakuna: Of Rice and Ruin บันทึกการทำนาของเจ้าหญิงโคโคโรวะ",
         "Sakuna: Of Rice and Ruin - Kokorowa's Rice-Farming Diary"
+      ]
+    },
+    {
+      "canonical_id": "mal_60351",
+      "canonical_title": "イクイク♡サキュバス再教育",
+      "season": "2025-winter",
+      "aliases": [
+        "イクイク♡サキュバス再教育",
+        "Iku Iku ♡ Succubus Saikyouiku",
+        "イクイク★サキュバス再教育～落第淫魔の交姦留学日誌～",
+        "Cumming, Cumming: Failed Succubus' Retraining & Foreign Study Program"
       ]
     },
     {
@@ -790,6 +1633,16 @@
       ]
     },
     {
+      "canonical_id": "mal_60390",
+      "canonical_title": "知らないこと知りたいの？ The Animation",
+      "season": "2025-winter",
+      "aliases": [
+        "知らないこと知りたいの？ The Animation",
+        "Shiranai Koto Shiritai no? The Animation",
+        "Don't you wanna learn something new? The Animation"
+      ]
+    },
+    {
       "canonical_id": "mal_60395",
       "canonical_title": "透明男と人間女～そのうち夫婦になるふたり～",
       "season": "2026-winter",
@@ -798,6 +1651,69 @@
         "Toumei Otoko to Ningen Onna: Sonouchi Fuufu ni Naru Futari",
         "The Invisible Man and His Soon-to-Be Wife",
         "รักใส ใจละมุน กับคุณที่มองไม่เห็น"
+      ]
+    },
+    {
+      "canonical_id": "mal_60407",
+      "canonical_title": "キミとアイドルプリキュア♪",
+      "season": "2025-winter",
+      "aliases": [
+        "キミとアイドルプリキュア♪",
+        "Kimi to Idol Precure♪",
+        "You and Idol Precure ♪"
+      ]
+    },
+    {
+      "canonical_id": "mal_60410",
+      "canonical_title": "闇芝居 十四期",
+      "season": "2025-winter",
+      "aliases": [
+        "闇芝居 十四期",
+        "Yami Shibai 14",
+        "Theatre of Darkness: Yamishibai 14",
+        "Yamishibai: Japanese Ghost Stories Fourteenth Season"
+      ]
+    },
+    {
+      "canonical_id": "mal_60415",
+      "canonical_title": "左手上篮 第二季",
+      "season": "2025-winter",
+      "aliases": [
+        "左手上篮 第二季",
+        "Zuoshou Shanglan 2",
+        "Left-Hand Layup! Season 2"
+      ]
+    },
+    {
+      "canonical_id": "mal_60416",
+      "canonical_title": "武炼巅峰",
+      "season": "2025-winter",
+      "aliases": [
+        "武炼巅峰",
+        "Wu Lian Dianfeng",
+        "Martial Peak"
+      ]
+    },
+    {
+      "canonical_id": "mal_60420",
+      "canonical_title": "沧元图 第二季",
+      "season": "2025-winter",
+      "aliases": [
+        "沧元图 第二季",
+        "Cang Yuan Tu 2",
+        "The Demon Hunter 2nd Season",
+        "沧元图2"
+      ]
+    },
+    {
+      "canonical_id": "mal_60425",
+      "canonical_title": "0歳児スタートダッシュ物語 シーズン2",
+      "season": "2025-winter",
+      "aliases": [
+        "0歳児スタートダッシュ物語 シーズン2",
+        "0-saiji Start Dash Monogatari Season 2",
+        "HEAD START AT BIRTH - Season 2",
+        "0 years old child starting dash story season2"
       ]
     },
     {
@@ -812,6 +1728,27 @@
       ]
     },
     {
+      "canonical_id": "mal_60436",
+      "canonical_title": "人间最得意 第二季",
+      "season": "2025-winter",
+      "aliases": [
+        "人间最得意 第二季",
+        "Renjian Zui Deyi 2",
+        "Proud Swordsman 2nd Season"
+      ]
+    },
+    {
+      "canonical_id": "mal_60442",
+      "canonical_title": "胶囊计划 英雄",
+      "season": "2025-winter",
+      "aliases": [
+        "胶囊计划 英雄",
+        "Jiaonang Jihua Yingxiong",
+        "CAPSULES: Hero",
+        "Capsules Project Hero"
+      ]
+    },
+    {
       "canonical_id": "mal_60460",
       "canonical_title": "ヘルモード ～やり込み好きのゲーマーは廃設定の異世界で無双する～",
       "season": "2026-winter",
@@ -823,6 +1760,44 @@
       ]
     },
     {
+      "canonical_id": "mal_60470",
+      "canonical_title": "肉園",
+      "season": "2025-winter",
+      "aliases": [
+        "肉園",
+        "Nikuen"
+      ]
+    },
+    {
+      "canonical_id": "mal_60480",
+      "canonical_title": "ミニっと！かいじゅう８号",
+      "season": "2025-winter",
+      "aliases": [
+        "ミニっと！かいじゅう８号",
+        "minute! kaiju no. 8",
+        "minute! Kaiju No. 8"
+      ]
+    },
+    {
+      "canonical_id": "mal_60494",
+      "canonical_title": "インモラルーティーン The Animation",
+      "season": "2025-winter",
+      "aliases": [
+        "インモラルーティーン The Animation",
+        "Immoral Routine The Animation"
+      ]
+    },
+    {
+      "canonical_id": "mal_60495",
+      "canonical_title": "完堕ちX寝取られ家族 The Animation 〜アナタ、許して。私たち、浮気セックスに本気でハマっちゃったの〜",
+      "season": "2025-winter",
+      "aliases": [
+        "完堕ちX寝取られ家族 The Animation 〜アナタ、許して。私たち、浮気セックスに本気でハマっちゃったの〜",
+        "Kan'ochi x Netorare Kazoku The Animation: Anata, Yurushite. Watakushitachi, Uwaki Sex ni Honki de Hamacchatta no",
+        "Sex-Loving Family"
+      ]
+    },
+    {
       "canonical_id": "mal_60509",
       "canonical_title": "シャンピニオンの魔女",
       "season": "2026-winter",
@@ -831,6 +1806,15 @@
         "Champignon no Majo",
         "Champignon Witch",
         "Champignon's Witch"
+      ]
+    },
+    {
+      "canonical_id": "mal_60513",
+      "canonical_title": "全职高手荣耀小剧场",
+      "season": "2025-winter",
+      "aliases": [
+        "全职高手荣耀小剧场",
+        "Quanzhi Gaoshou: Rongyao Xiao Juchang"
       ]
     },
     {
@@ -846,6 +1830,60 @@
       ]
     },
     {
+      "canonical_id": "mal_60526",
+      "canonical_title": "全球高武",
+      "season": "2025-winter",
+      "aliases": [
+        "全球高武",
+        "Quanqiu Gao Wu",
+        "World's Best Martial Artist",
+        "Global Martial Arts"
+      ]
+    },
+    {
+      "canonical_id": "mal_60529",
+      "canonical_title": "永恒剑祖",
+      "season": "2025-winter",
+      "aliases": [
+        "永恒剑祖",
+        "Yongheng Jian Zu",
+        "Eternal Sword Ancestor",
+        "Rebirth of the Sword Patriarch"
+      ]
+    },
+    {
+      "canonical_id": "mal_60537",
+      "canonical_title": "モンポケ",
+      "season": "2025-winter",
+      "aliases": [
+        "モンポケ",
+        "Monpoké"
+      ]
+    },
+    {
+      "canonical_id": "mal_60541",
+      "canonical_title": "武动乾坤 第五季",
+      "season": "2025-winter",
+      "aliases": [
+        "武动乾坤 第五季",
+        "Wu Dong Qiankun 5"
+      ]
+    },
+    {
+      "canonical_id": "mal_60544",
+      "canonical_title": "哪吒之魔童闹海",
+      "season": "2025-winter",
+      "aliases": [
+        "哪吒之魔童闹海",
+        "Nezha: Zhi Mo Tong Nao Hai",
+        "Ne Zha 2",
+        "Ne Zha: The Devil Boy in the Sea",
+        "Ne Zha 2: W krainie potworów",
+        "Ne Zha 2: O Renascer da Alma",
+        "Nézhā zhī Mótóng nào hǎi"
+      ]
+    },
+    {
       "canonical_id": "mal_60552",
       "canonical_title": "株式会社マジルミエ 第2期",
       "season": "2026-summer",
@@ -856,6 +1894,37 @@
       ]
     },
     {
+      "canonical_id": "mal_60553",
+      "canonical_title": "野々原柚花のヒミツのハイシン",
+      "season": "2025-winter",
+      "aliases": [
+        "野々原柚花のヒミツのハイシン",
+        "Nonohara Yuka no Himitsu no Haishin",
+        "Yuka Nonohara's Secret Livestream"
+      ]
+    },
+    {
+      "canonical_id": "mal_60557",
+      "canonical_title": "凡人修仙传 第四季",
+      "season": "2025-winter",
+      "aliases": [
+        "凡人修仙传 第四季",
+        "Fanren Xiu Xian Zhuan Di Si Ji",
+        "A Record of Mortal's Journey to Immortality Season 4",
+        "Fanren Xiu Xian Chuan 4th Season"
+      ]
+    },
+    {
+      "canonical_id": "mal_60558",
+      "canonical_title": "火凤燎原 第二季",
+      "season": "2025-winter",
+      "aliases": [
+        "火凤燎原 第二季",
+        "Huo Feng Liao Yuan 2",
+        "The Ravages of Time 2"
+      ]
+    },
+    {
       "canonical_id": "mal_60560",
       "canonical_title": "仙王的日常生活 第五季",
       "season": "2026-winter",
@@ -863,6 +1932,40 @@
         "仙王的日常生活 第五季",
         "Xian Wang de Richang Shenghuo 5",
         "The Daily Life of the Immortal King Season 5"
+      ]
+    },
+    {
+      "canonical_id": "mal_60561",
+      "canonical_title": "少年歌行 血染天启篇",
+      "season": "2025-winter",
+      "aliases": [
+        "少年歌行 血染天启篇",
+        "Shaonian Ge Xing: Xue Ran Tianqi Pian",
+        "Great Journey of Teenagers 4th Season",
+        "Shaonian Ge Xing 4th Season",
+        "少年歌行 第四季"
+      ]
+    },
+    {
+      "canonical_id": "mal_60565",
+      "canonical_title": "君子无疾",
+      "season": "2025-winter",
+      "aliases": [
+        "君子无疾",
+        "Junzi Wu Ji",
+        "Everything is Fine with the Emperor"
+      ]
+    },
+    {
+      "canonical_id": "mal_60567",
+      "canonical_title": "长歌行",
+      "season": "2025-winter",
+      "aliases": [
+        "长歌行",
+        "Chang Ge Xing",
+        "The Legend of Princess Chang-Ge",
+        "The Legend of Princess Chang Ge",
+        "สตรีหาญฉางเกอ"
       ]
     },
     {
@@ -955,6 +2058,28 @@
       ]
     },
     {
+      "canonical_id": "mal_60613",
+      "canonical_title": "おしりたんてい スター・アンド・ムーン",
+      "season": "2025-winter",
+      "aliases": [
+        "おしりたんてい スター・アンド・ムーン",
+        "Oshiri Tantei: STAR AND MOON"
+      ]
+    },
+    {
+      "canonical_id": "mal_60629",
+      "canonical_title": "「1分間だけ挿れてもいいよ…」シェアハウスの秘密ルール。",
+      "season": "2025-winter",
+      "aliases": [
+        "「1分間だけ挿れてもいいよ…」シェアハウスの秘密ルール。",
+        "\"1-punkan dake Furete mo Ii yo…\" Share House no Himitsu Rule.",
+        "The Share House's Secret Rule",
+        "\"You Can Insert it for Only One minute...\" Share House's Secret Rules.",
+        "La Regla Secreta De La Casa Compartida",
+        "La règle secrète de la coloc'"
+      ]
+    },
+    {
       "canonical_id": "mal_60636",
       "canonical_title": "BLEACH 千年血戦篇-禍進譚-",
       "season": "2026-summer",
@@ -980,6 +2105,66 @@
       ]
     },
     {
+      "canonical_id": "mal_60642",
+      "canonical_title": "勇者ちゃんの冒険は終わってしまった！",
+      "season": "2025-winter",
+      "aliases": [
+        "勇者ちゃんの冒険は終わってしまった！",
+        "Yuusha-chan no Bouken wa Owatte Shimatta!",
+        "This Hero Girl's Adventure is OVER!"
+      ]
+    },
+    {
+      "canonical_id": "mal_60645",
+      "canonical_title": "僕のヒーローアカデミア THE MOVIE ユアネクスト《A PIECE OF CAKE》",
+      "season": "2025-winter",
+      "aliases": [
+        "僕のヒーローアカデミア THE MOVIE ユアネクスト《A PIECE OF CAKE》",
+        "Boku no Hero Academia THE MOVIE: YOU'RE NEXT - A PIECE OF CAKE"
+      ]
+    },
+    {
+      "canonical_id": "mal_60662",
+      "canonical_title": "猫になりたい田万川くん",
+      "season": "2025-winter",
+      "aliases": [
+        "猫になりたい田万川くん",
+        "Neko ni Naritai Tamagawa-kun"
+      ]
+    },
+    {
+      "canonical_id": "mal_60666",
+      "canonical_title": "アルドノア・ゼロ（Re+）",
+      "season": "2025-winter",
+      "aliases": [
+        "アルドノア・ゼロ（Re+）",
+        "Aldnoah.Zero (Re+)",
+        "ALDNOAH.ZERO Movie",
+        "A/Z Movie",
+        "ALDNOAH.ZERO: Let Justice Be Done, Though The Heavens Fall.",
+        "A/Z (Re+)"
+      ]
+    },
+    {
+      "canonical_id": "mal_60690",
+      "canonical_title": "猫行东方",
+      "season": "2025-winter",
+      "aliases": [
+        "猫行东方",
+        "Mao Xing Dongfang",
+        "Cat God"
+      ]
+    },
+    {
+      "canonical_id": "mal_60691",
+      "canonical_title": "光影天炎战甲",
+      "season": "2025-winter",
+      "aliases": [
+        "光影天炎战甲",
+        "Guangying Tian Yan Zhan Jia"
+      ]
+    },
+    {
       "canonical_id": "mal_60692",
       "canonical_title": "貴族転生 ～恵まれた生まれから最強の力を得る～",
       "season": "2026-winter",
@@ -991,6 +2176,110 @@
       ]
     },
     {
+      "canonical_id": "mal_60712",
+      "canonical_title": "喜羊羊与灰太狼之奇侠大营救",
+      "season": "2025-winter",
+      "aliases": [
+        "喜羊羊与灰太狼之奇侠大营救",
+        "Xi Yangyang Yu Hui Tailang: Qi Xia da Yingjiu",
+        "Pleasant Goat and Big Big Wolf: Martial World Rescue"
+      ]
+    },
+    {
+      "canonical_id": "mal_60720",
+      "canonical_title": "亜人がお好きなんですね♡",
+      "season": "2025-winter",
+      "aliases": [
+        "亜人がお好きなんですね♡",
+        "Ajin ga Osuki nan desu ne♡"
+      ]
+    },
+    {
+      "canonical_id": "mal_60749",
+      "canonical_title": "猫猫のひとりごと 第2期",
+      "season": "2025-winter",
+      "aliases": [
+        "猫猫のひとりごと 第2期",
+        "Maomao no Hitorigoto 2nd Season",
+        "Kusuriya no Hitorigoto 2nd Season Mini Anime",
+        "The Apothecary Diaries Season 2 Mini Anime",
+        "薬屋のひとりごと 第2期 ミニアニメ"
+      ]
+    },
+    {
+      "canonical_id": "mal_60766",
+      "canonical_title": "天命大主宰",
+      "season": "2025-winter",
+      "aliases": [
+        "天命大主宰",
+        "Tianming Da Zhuzai",
+        "Lord of Destiny",
+        "The Destiny Ruler"
+      ]
+    },
+    {
+      "canonical_id": "mal_60772",
+      "canonical_title": "向火而生",
+      "season": "2025-winter",
+      "aliases": [
+        "向火而生",
+        "Xiang Huo Er Sheng",
+        "Rising in the Fire",
+        "Born to Fire"
+      ]
+    },
+    {
+      "canonical_id": "mal_60782",
+      "canonical_title": "いつかの私より",
+      "season": "2025-winter",
+      "aliases": [
+        "いつかの私より",
+        "Itsuka no Watashi yori",
+        "Whispers of Tomorrow",
+        "Ｚ会グループ × loundraw × FLAT STUDIO　応援ムービー"
+      ]
+    },
+    {
+      "canonical_id": "mal_60784",
+      "canonical_title": "夕顔",
+      "season": "2025-winter",
+      "aliases": [
+        "夕顔",
+        "Yuugao",
+        "Moonflower"
+      ]
+    },
+    {
+      "canonical_id": "mal_60787",
+      "canonical_title": "星辰变 第六季",
+      "season": "2025-winter",
+      "aliases": [
+        "星辰变 第六季",
+        "Xingchen Bian 6",
+        "Legend of Immortals 6",
+        "Stellar Transformations 6"
+      ]
+    },
+    {
+      "canonical_id": "mal_60790",
+      "canonical_title": "ONE PIECE オリジナルエピソード／ルフィ、ロー",
+      "season": "2025-winter",
+      "aliases": [
+        "ONE PIECE オリジナルエピソード／ルフィ、ロー",
+        "ONE PIECE: Original Episode/Luffy, Law"
+      ]
+    },
+    {
+      "canonical_id": "mal_60797",
+      "canonical_title": "斗战天下",
+      "season": "2025-winter",
+      "aliases": [
+        "斗战天下",
+        "Douzhan Tianxia",
+        "Fight For The Throne"
+      ]
+    },
+    {
       "canonical_id": "mal_60810",
       "canonical_title": "魔術師クノンは見えている",
       "season": "2026-winter",
@@ -999,6 +2288,76 @@
         "Majutsushi Kunon wa Mieteiru",
         "Kunon the Sorcerer Can See",
         "จอมเวทผู้มองเห็นทุกสิ่ง คุนอน"
+      ]
+    },
+    {
+      "canonical_id": "mal_60818",
+      "canonical_title": "风物妖厨",
+      "season": "2025-winter",
+      "aliases": [
+        "风物妖厨",
+        "Fengwu Yao Chu",
+        "Fengwu Demon Chef",
+        "Demon Chef of Folk Tales",
+        "The Magic Chef"
+      ]
+    },
+    {
+      "canonical_id": "mal_60821",
+      "canonical_title": "失业魔王",
+      "season": "2025-winter",
+      "aliases": [
+        "失业魔王",
+        "Shiye Mowang",
+        "The Laid Off Demon",
+        "The Laid Off Demon King",
+        "The Demon King Who Lost His Job",
+        "The Unemployed Devil"
+      ]
+    },
+    {
+      "canonical_id": "mal_60855",
+      "canonical_title": "天都异录",
+      "season": "2025-winter",
+      "aliases": [
+        "天都异录",
+        "Tiandu Yilu"
+      ]
+    },
+    {
+      "canonical_id": "mal_60891",
+      "canonical_title": "星卡梦少女3星界传说",
+      "season": "2025-winter",
+      "aliases": [
+        "星卡梦少女3星界传说",
+        "Xing Qia Meng Shao Nu 3: Xing Jie Chuanshuo",
+        "Shining Cardsprites Season 3",
+        "Star Card Dream Girls 3",
+        "Shining Cardsprites 3"
+      ]
+    },
+    {
+      "canonical_id": "mal_60902",
+      "canonical_title": "​是王者啊？ 第4季",
+      "season": "2025-winter",
+      "aliases": [
+        "​是王者啊？ 第4季",
+        "Shi Wang Zhe A? 4",
+        "是王者啊？ 第4季 牡丹香幽大理寺",
+        "Shi Wang Zhe A? 4: Mudan Xiang You Dalisi",
+        "是王者啊？ 第四季"
+      ]
+    },
+    {
+      "canonical_id": "mal_60946",
+      "canonical_title": "カイリューとゆうびんやさん",
+      "season": "2025-winter",
+      "aliases": [
+        "カイリューとゆうびんやさん",
+        "Kairyuu to Yuubinya-san",
+        "Pokémon: Dragonite and the Special Delivery",
+        "Dragonite and the Postman",
+        "Pokémon: Dragonite e a Entrega Especial"
       ]
     },
     {
@@ -1015,6 +2374,37 @@
       ]
     },
     {
+      "canonical_id": "mal_60984",
+      "canonical_title": "空色ユーティリティ × BIRDIE WING スペシャルコラボ ミニアニメ",
+      "season": "2025-winter",
+      "aliases": [
+        "空色ユーティリティ × BIRDIE WING スペシャルコラボ ミニアニメ",
+        "Sora-iro Utility × BIRDIE WING: Golf Girls' Story Mini Anime"
+      ]
+    },
+    {
+      "canonical_id": "mal_60987",
+      "canonical_title": "プリンセスコネクト！ 導きの初花　- Fiore Storia -",
+      "season": "2025-winter",
+      "aliases": [
+        "プリンセスコネクト！ 導きの初花　- Fiore Storia -",
+        "Princess Connect! Michibiki no Hatsuhana: Fiore Storia"
+      ]
+    },
+    {
+      "canonical_id": "mal_60988",
+      "canonical_title": "天官賜福 短片",
+      "season": "2025-winter",
+      "aliases": [
+        "天官賜福 短片",
+        "Tian Guan Ci Fu Duanpian",
+        "Heaven Official's Blessing Short Films",
+        "Tian Guan Ci Fu Short Films",
+        "天官赐福 全新动画短片",
+        "Tian Guan Ci Fu Quanxin Donghua Duanpian"
+      ]
+    },
+    {
       "canonical_id": "mal_61014",
       "canonical_title": "とある暗部の少女共棲",
       "season": "2026-fall",
@@ -1024,6 +2414,61 @@
         "A Certain Dark Item",
         "A Certain Dark Side's Item",
         "ไอเทม ปฏิบัติการลับด้านมืด"
+      ]
+    },
+    {
+      "canonical_id": "mal_61016",
+      "canonical_title": "アルプスの老人ハイジのおじいさん",
+      "season": "2025-winter",
+      "aliases": [
+        "アルプスの老人ハイジのおじいさん",
+        "Alps no Roujin Heidi no Ojii-san"
+      ]
+    },
+    {
+      "canonical_id": "mal_61038",
+      "canonical_title": "ギャラクシーアパート★コスモヒルズ",
+      "season": "2025-winter",
+      "aliases": [
+        "ギャラクシーアパート★コスモヒルズ",
+        "Galaxy Apartment★Cosmo Hills",
+        "Young Animator Training Project 2025",
+        "Anime no Tane 2025"
+      ]
+    },
+    {
+      "canonical_id": "mal_61039",
+      "canonical_title": "星の子どもとはじまりの樹",
+      "season": "2025-winter",
+      "aliases": [
+        "星の子どもとはじまりの樹",
+        "Hoshi no Kodomo to Hajimari no Ki",
+        "Young Animator Training Project 2025",
+        "Anime no Tane 2025",
+        "Yume no Shima",
+        "夢の島",
+        "Sora and the Big Tree"
+      ]
+    },
+    {
+      "canonical_id": "mal_61040",
+      "canonical_title": "TRUST",
+      "season": "2025-winter",
+      "aliases": [
+        "TRUST",
+        "Young Animator Training Project 2025",
+        "Anime no Tane 2025"
+      ]
+    },
+    {
+      "canonical_id": "mal_61041",
+      "canonical_title": "DIVE IN!",
+      "season": "2025-winter",
+      "aliases": [
+        "DIVE IN!",
+        "Young Animator Training Project 2025",
+        "Anime no Tane 2025",
+        "ダイブイン！"
       ]
     },
     {
@@ -1046,6 +2491,16 @@
         "Hikuidori",
         "Oedo Fire Slayer -The Legend of Phoenix-",
         "วิหคกินเพลิง: หน่วยพิทักษ์เพลิงแห่งเอโดะ"
+      ]
+    },
+    {
+      "canonical_id": "mal_61090",
+      "canonical_title": "最强升级",
+      "season": "2025-winter",
+      "aliases": [
+        "最强升级",
+        "Zui Qiang Shengji",
+        "The Strongest Upgrade"
       ]
     },
     {
@@ -1110,6 +2565,15 @@
       ]
     },
     {
+      "canonical_id": "mal_61151",
+      "canonical_title": "レッツロール！シナモロール",
+      "season": "2025-winter",
+      "aliases": [
+        "レッツロール！シナモロール",
+        "Let's Roll, Cinnamoroll!"
+      ]
+    },
+    {
       "canonical_id": "mal_61153",
       "canonical_title": "転生した大聖女は、聖女であることをひた隠す",
       "season": "2026-fall",
@@ -1133,6 +2597,21 @@
       ]
     },
     {
+      "canonical_id": "mal_61167",
+      "canonical_title": "Fate/Grand Order 藤丸立香はわからない Season 2 特別",
+      "season": "2025-winter",
+      "aliases": [
+        "Fate/Grand Order 藤丸立香はわからない Season 2 特別",
+        "Fate/Grand Order: Fujimaru Ritsuka wa Wakaranai Season 2 Specials",
+        "その布の色は…",
+        "Sono Nuno no Iro wa...",
+        "前任者の思い出は…",
+        "Zeninsha no Omoide wa...",
+        "You’ve Lost Ritsuka Fujimaru Season 2 Specials",
+        "Fate/Grand Order: You've Lost Ritsuka Fujimaru Season 2 Specials"
+      ]
+    },
+    {
       "canonical_id": "mal_61169",
       "canonical_title": "BLACK TORCH",
       "season": "2026-summer",
@@ -1140,6 +2619,16 @@
         "BLACK TORCH",
         "ブラックトーチ",
         "Tocha Negra"
+      ]
+    },
+    {
+      "canonical_id": "mal_61183",
+      "canonical_title": "普通の生活",
+      "season": "2025-winter",
+      "aliases": [
+        "普通の生活",
+        "Futsuu no Seikatsu",
+        "Ordinary Life"
       ]
     },
     {
@@ -1162,6 +2651,16 @@
         "Dead Account",
         "デドアカ",
         "เดดแอ็กเคานต์ พิฆาตบัญชีมรณะ"
+      ]
+    },
+    {
+      "canonical_id": "mal_61197",
+      "canonical_title": "はーい！ミャクミャクです",
+      "season": "2025-winter",
+      "aliases": [
+        "はーい！ミャクミャクです",
+        "Haai! Myakumyaku desu",
+        "Ha-i! Myaku Myaku Desu"
       ]
     },
     {
@@ -1224,6 +2723,16 @@
       ]
     },
     {
+      "canonical_id": "mal_61271",
+      "canonical_title": "ニートくノ一となぜか同棲はじめました OVA",
+      "season": "2025-winter",
+      "aliases": [
+        "ニートくノ一となぜか同棲はじめました OVA",
+        "NEET Kunoichi to Naze ka Dousei Hajimemashita OVA",
+        "I'm Living With a Otaku NEET Kunoichi?! Specials"
+      ]
+    },
+    {
       "canonical_id": "mal_61280",
       "canonical_title": "これ描いて死ね",
       "season": "2026-summer",
@@ -1262,6 +2771,16 @@
       ]
     },
     {
+      "canonical_id": "mal_61327",
+      "canonical_title": "ノモの国",
+      "season": "2025-winter",
+      "aliases": [
+        "ノモの国",
+        "Nomo no Kuni",
+        "The Land of NOMO"
+      ]
+    },
+    {
       "canonical_id": "mal_61333",
       "canonical_title": "青のミブロ 芹沢暗殺編",
       "season": "2026-winter",
@@ -1273,6 +2792,18 @@
       ]
     },
     {
+      "canonical_id": "mal_61334",
+      "canonical_title": "もめんたりー・リリィ 続いていく割烹、割烹！",
+      "season": "2025-winter",
+      "aliases": [
+        "もめんたりー・リリィ 続いていく割烹、割烹！",
+        "Momentary Lily: Tsuzuite iku Kappou, Kappou!",
+        "Momentary Lily: Kappou On and On",
+        "Momentary Lily Episode 14",
+        "もめんたりー・リリィ 特別版"
+      ]
+    },
+    {
       "canonical_id": "mal_61335",
       "canonical_title": "メダリスト 第2期",
       "season": "2026-winter",
@@ -1280,6 +2811,15 @@
         "メダリスト 第2期",
         "Medalist 2nd Season",
         "Medalist Season 2"
+      ]
+    },
+    {
+      "canonical_id": "mal_61353",
+      "canonical_title": "ハメツの誘惑",
+      "season": "2025-winter",
+      "aliases": [
+        "ハメツの誘惑",
+        "Hametsu no Yuuwaku"
       ]
     },
     {
@@ -1382,6 +2922,16 @@
         "大主宰 第二季",
         "Da Zhuzai 2",
         "The Great Ruler 2nd Season"
+      ]
+    },
+    {
+      "canonical_id": "mal_61561",
+      "canonical_title": "苍兰诀 第二季",
+      "season": "2025-winter",
+      "aliases": [
+        "苍兰诀 第二季",
+        "Cang Lan Jue 2",
+        "Love Between Fairy and Devil 2"
       ]
     },
     {
@@ -1851,6 +3401,17 @@
         "My Mother-in-Law and Sister-in-Law Who Don't Bully Me",
         "Keluarga Tiriku Manis dan Memanja",
         "IbiKona: Mi Madrastra y Mis Hermanastras No Son Malvadas"
+      ]
+    },
+    {
+      "canonical_id": "mal_62157",
+      "canonical_title": "광장",
+      "season": "2025-winter",
+      "aliases": [
+        "광장",
+        "Gwangjang",
+        "The Square",
+        "ノルドコレアの恋"
       ]
     },
     {
