@@ -58,39 +58,57 @@
   <main class="max-w-[1680px] mx-auto px-4 py-5 space-y-6">
     <!-- サマリー & 分析ダッシュボード -->
     <section id="analytics-section" class="hidden space-y-4">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <!-- ① 全11PF 総合スコア TOP10（重み付け） -->
-        <div class="lg:col-span-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
+      <!-- ① TOP10 3カラム（全11PF ／ 国内7PF ／ 海外4PF） -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <!-- 全11PF 総合スコア TOP10 -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
           <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
             <h2 class="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
               <span>🏆</span><span>全11PF 総合スコア TOP10</span>
             </h2>
-            <span class="text-[10px] text-slate-500 dark:text-slate-400">重み付け合算（小数第1位）</span>
+            <span class="text-[10px] text-slate-500 dark:text-slate-400">重み付け合算</span>
           </div>
           <p class="text-[10px] text-slate-500 dark:text-slate-400 mb-3">
-            日次PF=<span class="font-bold">×1.0</span>（1位10pt） ／ <span class="text-purple-600 dark:text-purple-300 font-bold">週次</span>=<span class="font-bold">×0.5</span>（1位5pt） ／ <span class="text-slate-600 dark:text-slate-300 font-bold">累計</span>=<span class="font-bold">×0.3</span>（1位3pt）
+            日次=<span class="font-bold">×1.0</span> ／ <span class="text-purple-600 dark:text-purple-300 font-bold">週次</span>=<span class="font-bold">×0.5</span> ／ <span class="text-slate-600 dark:text-slate-300 font-bold">累計</span>=<span class="font-bold">×0.3</span>
           </p>
           <div id="overall-score-list" class="space-y-1.5"></div>
         </div>
 
-        <!-- ② 急上昇 & 総合PF食い込み数 -->
-        <div class="lg:col-span-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-          <!-- 急上昇TOP3 -->
-          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
-            <h2 class="text-sm font-extrabold text-slate-900 dark:text-white mb-2.5 flex items-center gap-1.5">
-              <span>🚀</span><span>本日の急上昇 TOP3</span>
+        <!-- 国内7PF 総合スコア TOP10 -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
+            <h2 class="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
+              <span>🇯🇵</span><span>国内7PF 総合スコア TOP10</span>
             </h2>
-            <div id="surge-list" class="space-y-2 text-xs"></div>
+            <span class="text-[10px] text-slate-500 dark:text-slate-400">すべて日次×1.0</span>
           </div>
-
-          <!-- 総合ランキング食い込み数 -->
-          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
-            <h2 class="text-sm font-extrabold text-slate-900 dark:text-white mb-2.5 flex items-center gap-1.5">
-              <span>📊</span><span>総合PF アニメ食い込み数</span>
-            </h2>
-            <div id="penetration-bars" class="space-y-2 text-xs"></div>
-          </div>
+          <p class="text-[10px] text-slate-500 dark:text-slate-400 mb-3">
+            Netflix / Prime / Disney+ / Hulu / U-NEXT / ABEMA / dアニメ
+          </p>
+          <div id="domestic-score-list" class="space-y-1.5"></div>
         </div>
+
+        <!-- 海外4PF 総合スコア TOP10 -->
+        <div class="bg-white dark:bg-slate-900 border border-indigo-200/80 dark:border-indigo-900/60 rounded-xl p-4 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
+            <h2 class="text-sm font-extrabold text-indigo-900 dark:text-indigo-200 flex items-center gap-1.5">
+              <span>🌏</span><span>海外4PF 総合スコア TOP10</span>
+            </h2>
+            <span class="text-[10px] text-indigo-600 dark:text-indigo-300">重み付け合算</span>
+          </div>
+          <p class="text-[10px] text-indigo-600/80 dark:text-indigo-300/80 mb-3">
+            AniList(×1.0) / ATrend(×0.5) / ACorner(×0.5) / MAL(×0.3)
+          </p>
+          <div id="overseas-score-list" class="space-y-1.5"></div>
+        </div>
+      </div>
+
+      <!-- ② 本日の急上昇 TOP3 -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
+        <h2 class="text-sm font-extrabold text-slate-900 dark:text-white mb-2.5 flex items-center gap-1.5">
+          <span>🚀</span><span>本日の急上昇 TOP3</span>
+        </h2>
+        <div id="surge-list" class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs"></div>
       </div>
     </section>
 
@@ -119,7 +137,7 @@
       </div>
     </section>
 
-    <!-- ④ 全PF横串チェック表（ヒートマップ） -->
+    <!-- 全PF横串チェック表（ヒートマップ） -->
     <section id="heatmap-section" class="hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
         <div>
@@ -328,6 +346,8 @@
               key,
               title: item.title,
               totalScore: 0,
+              jpScore: 0,
+              globalScore: 0,
               jpCount: 0,
               globalCount: 0,
               ranks: {},
@@ -337,9 +357,15 @@
           }
           const w = workMap.get(key);
           const basePt = Math.max(0, 11 - item.rank);
-          w.totalScore = Math.round((w.totalScore + basePt * meta.weight) * 10) / 10;
-          if (isGlobal) w.globalCount++;
-          else w.jpCount++;
+          const pt = basePt * meta.weight;
+          w.totalScore = Math.round((w.totalScore + pt) * 10) / 10;
+          if (isGlobal) {
+            w.globalScore = Math.round((w.globalScore + pt) * 10) / 10;
+            w.globalCount++;
+          } else {
+            w.jpScore = Math.round((w.jpScore + pt) * 10) / 10;
+            w.jpCount++;
+          }
           if (!w.ranks[pk] || item.rank < w.ranks[pk]) {
             w.ranks[pk] = item.rank;
           }
@@ -351,6 +377,37 @@
       const works = Array.from(workMap.values());
       works.sort((a, b) => b.totalScore - a.totalScore || (b.jpCount + b.globalCount) - (a.jpCount + a.globalCount));
       return works;
+    }
+
+    function renderTop10List(containerId, list, scoreKey, countKey, totalPfCount, barColorClass, seasonParam) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      if (list.length === 0) {
+        el.innerHTML = '<div class="text-xs text-slate-400 py-4 text-center">データなし</div>';
+        return;
+      }
+      const maxScore = list[0]?.[scoreKey] || 1;
+      el.innerHTML = list.map((w, idx) => {
+        const score = w[scoreKey];
+        const pfCount = countKey === 'all' ? (w.jpCount + w.globalCount) : w[countKey];
+        const pct = Math.round((score / maxScore) * 100);
+        const streak = streakMap[w.key] || 0;
+        const streakHtml = streak >= 2
+          ? `<span class="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300 font-semibold">🔥${streak}日連続</span>`
+          : '';
+        const url = `./works.html?season=${seasonParam}&work=${encodeURIComponent(w.key)}`;
+        return `<a href="${url}" class="block rounded-lg p-1.5 hover:bg-slate-50 dark:hover:bg-slate-800/70 transition-colors">
+          <div class="flex items-center gap-2 text-xs mb-1">
+            ${rankBadge(idx + 1)}
+            <span class="font-semibold text-slate-900 dark:text-slate-100 truncate flex-1" title="${escapeHtml(w.title)}">${escapeHtml(w.title)}${streakHtml}</span>
+            <span class="text-[11px] font-bold text-indigo-600 dark:text-indigo-300 shrink-0">${formatPt(score)}pt</span>
+            <span class="text-[10px] text-slate-500 dark:text-slate-400 shrink-0">(${pfCount}/${totalPfCount}PF)</span>
+          </div>
+          <div class="h-1.5 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden ml-7">
+            <div class="h-full ${barColorClass} rounded-full" style="width:${pct}%"></div>
+          </div>
+        </a>`;
+      }).join('');
     }
 
     function renderAnalytics(works, platforms) {
@@ -366,29 +423,25 @@
 
       const seasonParam = encodeURIComponent(currentData.season || '');
 
-      const top10 = works.slice(0, 10);
-      const maxScore = top10[0]?.totalScore || 1;
-      document.getElementById('overall-score-list').innerHTML = top10.map((w, idx) => {
-        const pct = Math.round((w.totalScore / maxScore) * 100);
-        const pfCount = w.jpCount + w.globalCount;
-        const streak = streakMap[w.key] || 0;
-        const streakHtml = streak >= 2
-          ? `<span class="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300 font-semibold">🔥${streak}日連続</span>`
-          : '';
-        const url = `./works.html?season=${seasonParam}&work=${encodeURIComponent(w.key)}`;
-        return `<a href="${url}" class="block rounded-lg p-1.5 hover:bg-slate-50 dark:hover:bg-slate-800/70 transition-colors">
-          <div class="flex items-center gap-2 text-xs mb-1">
-            ${rankBadge(idx + 1)}
-            <span class="font-semibold text-slate-900 dark:text-slate-100 truncate flex-1" title="${escapeHtml(w.title)}">${escapeHtml(w.title)}${streakHtml}</span>
-            <span class="text-[11px] font-bold text-indigo-600 dark:text-indigo-300 shrink-0">${formatPt(w.totalScore)}pt</span>
-            <span class="text-[10px] text-slate-500 dark:text-slate-400 shrink-0">(${pfCount}/${ALL_ORDER.length}PF)</span>
-          </div>
-          <div class="h-1.5 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden ml-7">
-            <div class="h-full bg-indigo-500 dark:bg-indigo-400 rounded-full" style="width:${pct}%"></div>
-          </div>
-        </a>`;
-      }).join('');
+      // 全11PF TOP10
+      const allTop10 = [...works].slice(0, 10);
+      renderTop10List('overall-score-list', allTop10, 'totalScore', 'all', ALL_ORDER.length, 'bg-indigo-500 dark:bg-indigo-400', seasonParam);
 
+      // 国内7PF TOP10
+      const jpTop10 = works
+        .filter(w => w.jpScore > 0)
+        .sort((a, b) => b.jpScore - a.jpScore || b.jpCount - a.jpCount)
+        .slice(0, 10);
+      renderTop10List('domestic-score-list', jpTop10, 'jpScore', 'jpCount', DOMESTIC_ORDER.length, 'bg-slate-700 dark:bg-slate-300', seasonParam);
+
+      // 海外4PF TOP10
+      const glTop10 = works
+        .filter(w => w.globalScore > 0)
+        .sort((a, b) => b.globalScore - a.globalScore || b.globalCount - a.globalCount)
+        .slice(0, 10);
+      renderTop10List('overseas-score-list', glTop10, 'globalScore', 'globalCount', OVERSEAS_ORDER.length, 'bg-purple-500 dark:bg-purple-400', seasonParam);
+
+      // 本日の急上昇 TOP3
       const surgeWorks = [...works]
         .filter(w => w.maxUp > 0 || w.newCount > 0)
         .sort((a, b) => (b.maxUp * 10 + b.newCount) - (a.maxUp * 10 + a.newCount))
@@ -399,32 +452,14 @@
             const badge = w.maxUp > 0
               ? `<span class="px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300 font-bold text-[10px]">最大▲${w.maxUp}</span>`
               : `<span class="px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-300 font-bold text-[10px]">NEW×${w.newCount}</span>`;
-            return `<a href="${url}" class="flex items-center justify-between gap-2 p-2 rounded-lg bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200/70 dark:border-slate-700/70">
+            return `<a href="${url}" class="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200/70 dark:border-slate-700/70">
               <span class="truncate font-medium text-slate-800 dark:text-slate-100" title="${escapeHtml(w.title)}">${escapeHtml(w.title)}</span>
               ${badge}
             </a>`;
           }).join('')
         : '<div class="text-slate-400 text-xs py-2">前日比の上昇データはまだありません</div>';
 
-      const overallKeys = ['netflix', 'prime_video', 'disney_plus', 'hulu', 'unext', 'abema'];
-      document.getElementById('penetration-bars').innerHTML = overallKeys.map(pk => {
-        const pf = platforms[pk];
-        if (!pf || !pf.items || pf.items.length === 0) return '';
-        const animeCount = pf.items.filter(i => i.is_anime).length;
-        const total = pf.items.length;
-        const pct = Math.round((animeCount / total) * 100);
-        const meta = PF_META[pk] || { short: pf.name, color: 'bg-slate-500' };
-        return `<div>
-          <div class="flex items-center justify-between text-[11px] mb-0.5">
-            <span class="font-semibold text-slate-700 dark:text-slate-200">${meta.short}</span>
-            <span class="font-bold text-slate-600 dark:text-slate-300">${animeCount}/${total} 作品</span>
-          </div>
-          <div class="h-2 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-            <div class="h-full ${meta.color} rounded-full" style="width:${pct}%"></div>
-          </div>
-        </div>`;
-      }).join('');
-
+      // ヒートマップ
       const activePfs = ALL_ORDER.filter(pk => platforms[pk] && platforms[pk].items && platforms[pk].items.length > 0);
       const headCols = activePfs.map(pk => {
         const meta = PF_META[pk] || { short: pk, cycle: 'daily', weight: 1.0 };
