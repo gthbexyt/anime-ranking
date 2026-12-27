@@ -60,7 +60,7 @@
     <section id="analytics-section" class="hidden space-y-4">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
         <!-- ① 全11PF 総合スコア TOP10（重み付け） -->
-        <div class="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
+        <div class="lg:col-span-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
           <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
             <h2 class="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
               <span>🏆</span><span>全11PF 総合スコア TOP10</span>
@@ -73,8 +73,8 @@
           <div id="overall-score-list" class="space-y-1.5"></div>
         </div>
 
-        <!-- ② 国内 vs 海外ギャップ ＆ ③ 総合PF食い込み数 ＆ ⑤ 急上昇 -->
-        <div class="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- ② 急上昇 & 総合PF食い込み数 -->
+        <div class="lg:col-span-6 grid grid-cols-1 md:grid-cols-2 gap-4">
           <!-- 急上昇TOP3 -->
           <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
             <h2 class="text-sm font-extrabold text-slate-900 dark:text-white mb-2.5 flex items-center gap-1.5">
@@ -89,23 +89,6 @@
               <span>📊</span><span>総合PF アニメ食い込み数</span>
             </h2>
             <div id="penetration-bars" class="space-y-2 text-xs"></div>
-          </div>
-
-          <!-- 国内 vs 海外ギャップ -->
-          <div class="md:col-span-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
-            <h2 class="text-sm font-extrabold text-slate-900 dark:text-white mb-2.5 flex items-center gap-1.5">
-              <span>🗾⇄🌏</span><span>国内 vs 海外ギャップ分析</span>
-            </h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-              <div class="rounded-lg bg-slate-50 dark:bg-slate-800/60 p-3 border border-slate-200/80 dark:border-slate-700/80">
-                <div class="font-bold text-slate-700 dark:text-slate-200 mb-1.5">🗾 国内で人気（海外圏外）</div>
-                <div id="gap-jp-only" class="space-y-1"></div>
-              </div>
-              <div class="rounded-lg bg-indigo-50/70 dark:bg-indigo-950/40 p-3 border border-indigo-200/80 dark:border-indigo-800/60">
-                <div class="font-bold text-indigo-800 dark:text-indigo-200 mb-1.5">🌏 海外で人気（国内圏外）</div>
-                <div id="gap-global-only" class="space-y-1"></div>
-              </div>
-            </div>
           </div>
         </div>
       </div>
@@ -166,7 +149,6 @@
     const OVERSEAS_ORDER = ['myanimelist', 'anilist', 'anime_trending', 'anime_corner'];
     const ALL_ORDER = [...DOMESTIC_ORDER, ...OVERSEAS_ORDER];
 
-    // cycle: 'daily' | 'weekly' | 'cumulative'
     const PF_META = {
       netflix:        { label: 'Netflix',        short: 'Netflix',  color: 'bg-red-600',      text: 'text-red-600 dark:text-red-400',     cycle: 'daily',      weight: 1.0 },
       prime_video:    { label: 'Prime Video',    short: 'Prime',    color: 'bg-sky-500',      text: 'text-sky-600 dark:text-sky-400',     cycle: 'daily',      weight: 1.0 },
@@ -442,22 +424,6 @@
           </div>
         </div>`;
       }).join('');
-
-      const jpOnly = works.filter(w => w.jpCount > 0 && w.globalCount === 0).slice(0, 5);
-      const globalOnly = works.filter(w => w.globalCount > 0 && w.jpCount === 0).slice(0, 5);
-      document.getElementById('gap-jp-only').innerHTML = jpOnly.length
-        ? jpOnly.map(w => `<div class="flex items-center justify-between gap-2">
-            <span class="truncate text-slate-800 dark:text-slate-100" title="${escapeHtml(w.title)}">${escapeHtml(w.title)}</span>
-            <span class="text-[10px] font-bold text-slate-500 dark:text-slate-400 shrink-0">${w.jpCount}PF</span>
-          </div>`).join('')
-        : '<div class="text-slate-400">該当なし</div>';
-
-      document.getElementById('gap-global-only').innerHTML = globalOnly.length
-        ? globalOnly.map(w => `<div class="flex items-center justify-between gap-2">
-            <span class="truncate text-indigo-950 dark:text-indigo-100" title="${escapeHtml(w.title)}">${escapeHtml(w.title)}</span>
-            <span class="text-[10px] font-bold text-indigo-600 dark:text-indigo-300 shrink-0">${w.globalCount}PF</span>
-          </div>`).join('')
-        : '<div class="text-indigo-400">該当なし</div>';
 
       const activePfs = ALL_ORDER.filter(pk => platforms[pk] && platforms[pk].items && platforms[pk].items.length > 0);
       const headCols = activePfs.map(pk => {
