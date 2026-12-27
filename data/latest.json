@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T17:27:46.197536+09:00",
+  "updated_at": "2026-12-27T17:30:32.090152+09:00",
   "date": "2026-12-27",
   "season": "2026-fall",
   "available_dates": [
@@ -696,15 +696,6 @@
         {
           "rank": 1,
           "canonical_id": null,
-          "canonical_title": "1位 シーズン最終話のバッジ 東京リベンジャーズ 年齢制限：15+ 公開年：2021年。 ジャンルはアクション＆アドベンチャー、 アニメーションです。 この作品の作品詳細を確認するにはこれを選択します。",
-          "title": "1位 シーズン最終話のバッジ 東京リベンジャーズ 年齢制限：15+ 公開年：2021年。 ジャンルはアクション＆アドベンチャー、 アニメーションです。 この作品の作品詳細を確認するにはこれを選択します。",
-          "raw_title": "1位 シーズン最終話のバッジ 東京リベンジャーズ 年齢制限：15+ 公開年：2021年。 ジャンルはアクション＆アドベンチャー、 アニメーションです。 この作品の作品詳細を確認するにはこれを選択します。",
-          "is_anime": false,
-          "url": ""
-        },
-        {
-          "rank": 2,
-          "canonical_id": null,
           "canonical_title": "東京リベンジャーズ",
           "title": "東京リベンジャーズ",
           "raw_title": "東京リベンジャーズ",
@@ -712,25 +703,16 @@
           "url": ""
         },
         {
+          "rank": 2,
+          "canonical_id": null,
+          "canonical_title": "シーズン最終話のバッジ 赤灯えれじい",
+          "title": "シーズン最終話のバッジ 赤灯えれじい",
+          "raw_title": "シーズン最終話のバッジ 赤灯えれじい",
+          "is_anime": false,
+          "url": ""
+        },
+        {
           "rank": 3,
-          "canonical_id": null,
-          "canonical_title": "15+",
-          "title": "15+",
-          "raw_title": "15+",
-          "is_anime": false,
-          "url": ""
-        },
-        {
-          "rank": 4,
-          "canonical_id": null,
-          "canonical_title": "2位 STAR Original シーズン最終話のバッジ 赤灯えれじい 年齢制限：15+ 公開年：2026年。 ジャンルはラブコメ、 コメディです。 この作品の作品詳細を確認するにはこれを選択します。",
-          "title": "2位 STAR Original シーズン最終話のバッジ 赤灯えれじい 年齢制限：15+ 公開年：2026年。 ジャンルはラブコメ、 コメディです。 この作品の作品詳細を確認するにはこれを選択します。",
-          "raw_title": "2位 STAR Original シーズン最終話のバッジ 赤灯えれじい 年齢制限：15+ 公開年：2026年。 ジャンルはラブコメ、 コメディです。 この作品の作品詳細を確認するにはこれを選択します。",
-          "is_anime": false,
-          "url": ""
-        },
-        {
-          "rank": 5,
           "canonical_id": null,
           "canonical_title": "赤灯えれじい",
           "title": "赤灯えれじい",
@@ -739,7 +721,7 @@
           "url": ""
         },
         {
-          "rank": 6,
+          "rank": 4,
           "canonical_id": null,
           "canonical_title": "ディズニー ツイステッドワンダーランド ザ アニメーション ～エピソード オブ サバナクロー～",
           "title": "ディズニー ツイステッドワンダーランド ザ アニメーション ～エピソード オブ サバナクロー～",
@@ -748,25 +730,7 @@
           "url": ""
         },
         {
-          "rank": 7,
-          "canonical_id": null,
-          "canonical_title": "PG",
-          "title": "PG",
-          "raw_title": "PG",
-          "is_anime": false,
-          "url": ""
-        },
-        {
-          "rank": 8,
-          "canonical_id": null,
-          "canonical_title": "4位 新シリーズのバッジ 君のグラウンド 年齢制限：12+ 公開年：2026年。 ジャンルはドラマ、 ロマンスです。 この作品の作品詳細を確認するにはこれを選択します。",
-          "title": "4位 新シリーズのバッジ 君のグラウンド 年齢制限：12+ 公開年：2026年。 ジャンルはドラマ、 ロマンスです。 この作品の作品詳細を確認するにはこれを選択します。",
-          "raw_title": "4位 新シリーズのバッジ 君のグラウンド 年齢制限：12+ 公開年：2026年。 ジャンルはドラマ、 ロマンスです。 この作品の作品詳細を確認するにはこれを選択します。",
-          "is_anime": false,
-          "url": ""
-        },
-        {
-          "rank": 9,
+          "rank": 5,
           "canonical_id": null,
           "canonical_title": "君のグラウンド",
           "title": "君のグラウンド",
@@ -775,11 +739,47 @@
           "url": ""
         },
         {
+          "rank": 6,
+          "canonical_id": null,
+          "canonical_title": "ロキ",
+          "title": "ロキ",
+          "raw_title": "ロキ",
+          "is_anime": false,
+          "url": ""
+        },
+        {
+          "rank": 7,
+          "canonical_id": null,
+          "canonical_title": "新シーズン ブルーイ コンピレーション",
+          "title": "新シーズン ブルーイ コンピレーション",
+          "raw_title": "新シーズン ブルーイ コンピレーション",
+          "is_anime": false,
+          "url": ""
+        },
+        {
+          "rank": 8,
+          "canonical_id": null,
+          "canonical_title": "ブルーイ コンピレーション",
+          "title": "ブルーイ コンピレーション",
+          "raw_title": "ブルーイ コンピレーション",
+          "is_anime": false,
+          "url": ""
+        },
+        {
+          "rank": 9,
+          "canonical_id": "mal_61987",
+          "canonical_title": "薬屋のひとりごと 第3期",
+          "title": "薬屋のひとりごと 第3期",
+          "raw_title": "薬屋のひとりごと",
+          "is_anime": true,
+          "url": ""
+        },
+        {
           "rank": 10,
           "canonical_id": null,
-          "canonical_title": "12+",
-          "title": "12+",
-          "raw_title": "12+",
+          "canonical_title": "再婚承認を要求します",
+          "title": "再婚承認を要求します",
+          "raw_title": "再婚承認を要求します",
           "is_anime": false,
           "url": ""
         }
