@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T16:57:51.310364+09:00",
+  "updated_at": "2026-12-27T17:00:37.625248+09:00",
   "date": "2026-12-27",
   "season": "2026-fall",
   "available_dates": [
@@ -477,7 +477,98 @@
     "danime": {
       "name": "dアニメストア",
       "type": "anime_only",
-      "items": []
+      "items": [
+        {
+          "rank": 1,
+          "canonical_id": "mal_61153",
+          "canonical_title": "転生した大聖女は、聖女であることをひた隠す",
+          "title": "転生した大聖女は、聖女であることをひた隠す",
+          "raw_title": "転生した大聖女は、聖女であることをひた隠す",
+          "is_anime": true,
+          "url": ""
+        },
+        {
+          "rank": 2,
+          "canonical_id": "mal_63293",
+          "canonical_title": "ホタルの嫁入り",
+          "title": "ホタルの嫁入り",
+          "raw_title": "ホタルの嫁入り",
+          "is_anime": true,
+          "url": ""
+        },
+        {
+          "rank": 3,
+          "canonical_id": "mal_61578",
+          "canonical_title": "生徒会にも穴はある！",
+          "title": "生徒会にも穴はある！",
+          "raw_title": "生徒会にも穴はある！【規制解除版】",
+          "is_anime": true,
+          "url": ""
+        },
+        {
+          "rank": 4,
+          "canonical_id": "mal_61987",
+          "canonical_title": "薬屋のひとりごと 第3期",
+          "title": "薬屋のひとりごと 第3期",
+          "raw_title": "薬屋のひとりごと 4",
+          "is_anime": true,
+          "url": ""
+        },
+        {
+          "rank": 5,
+          "canonical_id": "mal_61014",
+          "canonical_title": "とある暗部の少女共棲",
+          "title": "とある暗部の少女共棲",
+          "raw_title": "とある暗部の少女共棲 5",
+          "is_anime": true,
+          "url": ""
+        },
+        {
+          "rank": 6,
+          "canonical_id": "mal_64084",
+          "canonical_title": "世界最強の魔女、始めました",
+          "title": "世界最強の魔女、始めました",
+          "raw_title": "世界最強の魔女、始めました 7",
+          "is_anime": true,
+          "url": ""
+        },
+        {
+          "rank": 7,
+          "canonical_id": "mal_63382",
+          "canonical_title": "凶乱令嬢ニア・リストン",
+          "title": "凶乱令嬢ニア・リストン",
+          "raw_title": "凶乱令嬢ニア・リストン 病弱令嬢に転生した神殺しの武人の華麗なる無双録 8",
+          "is_anime": true,
+          "url": ""
+        },
+        {
+          "rank": 8,
+          "canonical_id": "mal_64254",
+          "canonical_title": "冰剣の魔術師が世界を統べるⅡ",
+          "title": "冰剣の魔術師が世界を統べるⅡ",
+          "raw_title": "冰剣の魔術師が世界を統べるⅡ 9",
+          "is_anime": true,
+          "url": ""
+        },
+        {
+          "rank": 9,
+          "canonical_id": "mal_64534",
+          "canonical_title": "氷の城壁 第2期",
+          "title": "氷の城壁 第2期",
+          "raw_title": "氷の城壁 10",
+          "is_anime": true,
+          "url": ""
+        },
+        {
+          "rank": 10,
+          "canonical_id": "mal_58877",
+          "canonical_title": "ダイヤのA actII -Second Season-",
+          "title": "ダイヤのA actII -Second Season-",
+          "raw_title": "ダイヤのA actⅡ -Second Season- 11",
+          "is_anime": true,
+          "url": ""
+        }
+      ]
     },
     "disney_plus": {
       "name": "Disney+",
