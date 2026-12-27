@@ -95,8 +95,10 @@ def resolve_with_fallback(raw: str, normalizer: WorkNormalizer):
                 if cand_lower in t.lower() and len(candidate) > best_len:
                     best_match = w
                     best_len = len(candidate)
+            # 誤爆防止（例:「名探偵コナン」が別のサブタイトル付き作品に吸われるのを防ぐ）
+            # 辞書側の文字列が対象文字列に含まれている（cand_norm in nt）か、完全一致のみ許可
             for nt in norm_targets:
-                if len(cand_norm) >= 4 and (cand_norm in nt or nt in cand_norm) and len(cand_norm) > best_len:
+                if len(cand_norm) >= 4 and (cand_norm == nt or cand_norm in nt) and len(cand_norm) > best_len:
                     best_match = w
                     best_len = len(cand_norm)
     if best_match:
@@ -244,6 +246,7 @@ def parse_hulu_ranking(soup, normalizer, unmatched):
         "よくある質問", "お問い合わせ", "採用", "プレスリリース", "権利",
         "資金決済法", "heroImage", "ABJ Mark", "ABJ", "検索",
         "次へ", "前へ", "もっと見る", "デイリー", "ウィークリー", "マンスリー",
+        "今日の人気順", "今週の人気順", "今月の人気順", "人気順",
     ]
     items = []
     seen = set()
