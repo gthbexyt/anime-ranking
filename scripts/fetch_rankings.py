@@ -64,12 +64,19 @@ def normalize_for_fuzzy(text: str) -> str:
 
 
 def resolve_with_fallback(raw: str, normalizer: WorkNormalizer):
-    """通常の辞書一致に加え、クリーニング後・総集編・英語シーズン除去・定番アニメ補完・あいまい一致で名寄せ"""
+    cleaned = clean_title_noise(raw)
+    norm_raw = normalize_for_fuzzy(cleaned)
+
+    # 1. 最優先で定番アニメ・表記揺れ補完リストをチェック（英語名で辞書ヒットするのを防ぐ）
+    for keyword, fb_cid, fb_title in KNOWN_ANIME_FALLBACK:
+        if keyword.lower() in cleaned.lower() or normalize_for_fuzzy(keyword) in norm_raw:
+            return fb_cid, fb_title, True
+
+    # 2. 通常の辞書一致
     cid, ctitle, matched = normalizer.resolve(raw)
     if matched:
         return cid, ctitle, True
 
-    cleaned = clean_title_noise(raw)
     if cleaned != raw:
         cid, ctitle, matched = normalizer.resolve(cleaned)
         if matched:
@@ -88,10 +95,6 @@ def resolve_with_fallback(raw: str, normalizer: WorkNormalizer):
         base_cid, base_title, base_matched = resolve_with_fallback(base_raw, normalizer)
         if base_matched:
             return f"{base_cid}_recap", f"{prefix} {base_title}", True
-
-    for keyword, fb_cid, fb_title in KNOWN_ANIME_FALLBACK:
-        if keyword.lower() in cleaned.lower():
-            return fb_cid, fb_title, True
 
     targets = [cleaned]
     if en_base and en_base != cleaned:
