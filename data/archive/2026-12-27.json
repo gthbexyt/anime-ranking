@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T17:21:02.840942+09:00",
+  "updated_at": "2026-12-27T17:23:33.802840+09:00",
   "date": "2026-12-27",
   "season": "2026-fall",
   "available_dates": [
@@ -176,60 +176,6 @@
         {
           "rank": 1,
           "canonical_id": null,
-          "canonical_title": "劇場版「Fate/stay night [Heaven’s Feel]」Ⅰ.presage flower",
-          "title": "劇場版「Fate/stay night [Heaven’s Feel]」Ⅰ.presage flower",
-          "raw_title": "劇場版「Fate/stay night [Heaven’s Feel]」Ⅰ.presage flower",
-          "is_anime": false,
-          "url": ""
-        },
-        {
-          "rank": 2,
-          "canonical_id": null,
-          "canonical_title": "続けて観る",
-          "title": "続けて観る",
-          "raw_title": "続けて観る",
-          "is_anime": false,
-          "url": ""
-        },
-        {
-          "rank": 3,
-          "canonical_id": null,
-          "canonical_title": "劇場版「Fate/stay night [Heaven’s Feel]」Ⅰ.presage flowerの詳細",
-          "title": "劇場版「Fate/stay night [Heaven’s Feel]」Ⅰ.presage flowerの詳細",
-          "raw_title": "劇場版「Fate/stay night [Heaven’s Feel]」Ⅰ.presage flowerの詳細",
-          "is_anime": false,
-          "url": ""
-        },
-        {
-          "rank": 4,
-          "canonical_id": null,
-          "canonical_title": "地雷グリコ",
-          "title": "地雷グリコ",
-          "raw_title": "地雷グリコ",
-          "is_anime": false,
-          "url": ""
-        },
-        {
-          "rank": 5,
-          "canonical_id": null,
-          "canonical_title": "エピソード1 今すぐ観る",
-          "title": "エピソード1 今すぐ観る",
-          "raw_title": "エピソード1 今すぐ観る",
-          "is_anime": false,
-          "url": ""
-        },
-        {
-          "rank": 6,
-          "canonical_id": null,
-          "canonical_title": "地雷グリコの詳細",
-          "title": "地雷グリコの詳細",
-          "raw_title": "地雷グリコの詳細",
-          "is_anime": false,
-          "url": ""
-        },
-        {
-          "rank": 7,
-          "canonical_id": null,
           "canonical_title": "Michael／マイケル（字幕／吹替）",
           "title": "Michael／マイケル（字幕／吹替）",
           "raw_title": "Michael／マイケル（字幕／吹替）",
@@ -237,29 +183,74 @@
           "url": ""
         },
         {
+          "rank": 2,
+          "canonical_id": "mal_63293",
+          "canonical_title": "ホタルの嫁入り",
+          "title": "ホタルの嫁入り",
+          "raw_title": "ホタルの嫁入り",
+          "is_anime": true,
+          "url": ""
+        },
+        {
+          "rank": 3,
+          "canonical_id": null,
+          "canonical_title": "９時から６時",
+          "title": "９時から６時",
+          "raw_title": "９時から６時",
+          "is_anime": false,
+          "url": ""
+        },
+        {
+          "rank": 4,
+          "canonical_id": "mal_61987",
+          "canonical_title": "薬屋のひとりごと 第3期",
+          "title": "薬屋のひとりごと 第3期",
+          "raw_title": "薬屋のひとりごと",
+          "is_anime": true,
+          "url": ""
+        },
+        {
+          "rank": 5,
+          "canonical_id": "mal_63431",
+          "canonical_title": "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。　～俺は武器だけじゃなく、あらゆるものに『強化ポイント』を付与できるし、俺の意思でいつでも効果を解除できるけど、残った人たち大丈夫？～",
+          "title": "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。　～俺は武器だけじゃなく、あらゆるものに『強化ポイント』を付与できるし、俺の意思でいつでも効果を解除できるけど、残った人たち大丈夫？～",
+          "raw_title": "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。～俺は武器だけじゃなく、あらゆるものに『強化ポイント』を付与できるし、俺の意思でいつでも効果を解除できるけど、残った人たち大丈夫？～",
+          "is_anime": true,
+          "url": ""
+        },
+        {
+          "rank": 6,
+          "canonical_id": null,
+          "canonical_title": "神のクイズ",
+          "title": "神のクイズ",
+          "raw_title": "神のクイズ",
+          "is_anime": false,
+          "url": ""
+        },
+        {
+          "rank": 7,
+          "canonical_id": null,
+          "canonical_title": "HANA 1st TOUR 2026 \"Born to Bloom\" TOUR FINAL at NIPPON BUDOKAN",
+          "title": "HANA 1st TOUR 2026 \"Born to Bloom\" TOUR FINAL at NIPPON BUDOKAN",
+          "raw_title": "HANA 1st TOUR 2026 \"Born to Bloom\" TOUR FINAL at NIPPON BUDOKAN",
+          "is_anime": false,
+          "url": ""
+        },
+        {
           "rank": 8,
           "canonical_id": null,
-          "canonical_title": "今すぐ観る",
-          "title": "今すぐ観る",
-          "raw_title": "今すぐ観る",
+          "canonical_title": "VIVANT",
+          "title": "VIVANT",
+          "raw_title": "VIVANT",
           "is_anime": false,
           "url": ""
         },
         {
           "rank": 9,
           "canonical_id": null,
-          "canonical_title": "Michael／マイケル（字幕／吹替）の詳細",
-          "title": "Michael／マイケル（字幕／吹替）の詳細",
-          "raw_title": "Michael／マイケル（字幕／吹替）の詳細",
-          "is_anime": false,
-          "url": ""
-        },
-        {
-          "rank": 10,
-          "canonical_id": null,
-          "canonical_title": "M-1グランプリ",
-          "title": "M-1グランプリ",
-          "raw_title": "M-1グランプリ",
+          "canonical_title": "5 -嵐という時間-",
+          "title": "5 -嵐という時間-",
+          "raw_title": "5 -嵐という時間-",
           "is_anime": false,
           "url": ""
         }
