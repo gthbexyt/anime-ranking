@@ -241,12 +241,11 @@ def parse_hulu_ranking(soup, normalizer, unmatched):
         "ドキュメンタリー", "対応機種", "視聴方法", "アプリ設定", "ニュース",
         "インフォメーション", "会社概要", "特定商取引法", "プライバシー", "利用規約",
         "よくある質問", "お問い合わせ", "採用", "プレスリリース", "権利",
-        "資金決済法", "heroImage", "ABJ Mark", "ABJ",
+        "資金決済法", "heroImage", "ABJ Mark", "ABJ", "検索",
     ]
     items = []
     seen = set()
 
-    # aria-label / title 属性からも探す
     for el in soup.select("[aria-label], a[href]"):
         raw = (el.get("aria-label") or el.get_text(" ", strip=True) or "").strip()
         href = el.get("href", "") if el.name == "a" else ""
