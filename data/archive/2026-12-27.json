@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T15:09:18.749804+09:00",
+  "updated_at": "2026-12-27T15:15:46.509380+09:00",
   "date": "2026-12-27",
   "season": "2026-fall",
   "available_dates": [
@@ -373,11 +373,11 @@
         {
           "rank": 10,
           "canonical_id": null,
-          "canonical_title": "次へ",
-          "title": "次へ",
-          "raw_title": "次へ",
+          "canonical_title": "シカゴ P.D.",
+          "title": "シカゴ P.D.",
+          "raw_title": "シカゴ P.D.",
           "is_anime": false,
-          "url": "",
+          "url": "/chicago-pd",
           "status": "excluded",
           "diff": 0
         }
