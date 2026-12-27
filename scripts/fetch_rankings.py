@@ -36,8 +36,16 @@ def clean_title_noise(text: str) -> str:
     return t.strip()
 
 
+def strip_english_season_suffix(text: str) -> str:
+    """英語タイトル末尾の 'S3', 'S3 P1', 'Season 3', 'Part 1' などを取り除く"""
+    t = text.strip()
+    t = re.sub(r"\s+(S\d+|Season\s*\d+)(\s+(P\d+|Part\s*\d+|Cour\s*\d+))?$", "", t, flags=re.IGNORECASE)
+    t = re.sub(r"\s+(Part|Cour)\s*\d+$", "", t, flags=re.IGNORECASE)
+    return t.strip()
+
+
 def resolve_with_fallback(raw: str, normalizer: WorkNormalizer):
-    """通常の辞書一致に加え、クリーニング後・総集編・部分一致でも名寄せを行う"""
+    """通常の辞書一致に加え、クリーニング後・総集編・英語シーズン除去・部分一致で名寄せ"""
     cid, ctitle, matched = normalizer.resolve(raw)
     if matched:
         return cid, ctitle, True
@@ -48,6 +56,14 @@ def resolve_with_fallback(raw: str, normalizer: WorkNormalizer):
         if matched:
             return cid, ctitle, True
 
+    # 英語のシーズン表記 (S3 P1 等) を削って辞書検索
+    en_base = strip_english_season_suffix(cleaned)
+    if en_base and en_base != cleaned:
+        cid, ctitle, matched = normalizer.resolve(en_base)
+        if matched:
+            return cid, ctitle, True
+
+    # 「総集編」などの接頭辞がある場合は別シリーズ（_recap）として認識
     recap_match = re.match(r"^(総集編|特別総集編|ダイジェスト)[\s ]*(.+)$", cleaned)
     if recap_match:
         prefix = recap_match.group(1)
@@ -56,15 +72,22 @@ def resolve_with_fallback(raw: str, normalizer: WorkNormalizer):
         if base_matched:
             return f"{base_cid}_recap", f"{prefix} {base_title}", True
 
+    # 部分一致（辞書のタイトル/エイリアスが cleaned または en_base に含まれるか）
+    targets = [cleaned]
+    if en_base and en_base != cleaned:
+        targets.append(en_base)
+
     best_match = None
     best_len = 0
     for w in normalizer.works:
         for candidate in [w.get("canonical_title", "")] + list(w.get("aliases", [])):
             if not candidate or len(candidate) < 3:
                 continue
-            if candidate in cleaned and len(candidate) > best_len:
-                best_match = w
-                best_len = len(candidate)
+            cand_lower = candidate.lower()
+            for t in targets:
+                if cand_lower in t.lower() and len(candidate) > best_len:
+                    best_match = w
+                    best_len = len(candidate)
     if best_match:
         return best_match.get("canonical_id"), best_match.get("canonical_title"), True
 
@@ -72,7 +95,6 @@ def resolve_with_fallback(raw: str, normalizer: WorkNormalizer):
 
 
 def fetch_myanimelist_top10(season_str: str, normalizer: WorkNormalizer):
-    """MyAnimeList のシーズン別ページからTOP10を取得し、辞書で日本語表記に統一する"""
     year, season_name = season_str.split("-")
     url = f"https://myanimelist.net/anime/season/{year}/{season_name}"
     headers = {
@@ -199,7 +221,6 @@ def parse_generic_top10(soup, selector, normalizer, unmatched, is_all_anime=Fals
 
 
 def parse_hulu_ranking(soup, normalizer, unmatched):
-    """Hulu の /display/Ranking から総合ランキングTOP10を抽出（メニュー/フッター徹底除外）"""
     exclude_words = [
         "すべて見る", "総合ランキング", "ランキング", "ログイン", "新規登録",
         "Hulu", "ヘルプ", "ご利用", "お知らせ", "お探しのページ", "トップ",
@@ -209,6 +230,7 @@ def parse_hulu_ranking(soup, normalizer, unmatched):
         "ドキュメンタリー", "対応機種", "視聴方法", "アプリ設定", "ニュース",
         "インフォメーション", "会社概要", "特定商取引法", "プライバシー", "利用規約",
         "よくある質問", "お問い合わせ", "採用", "プレスリリース", "権利",
+        "資金決済法", "heroImage", "ABJ Mark", "ABJ",
     ]
     items = []
     seen = set()
@@ -263,7 +285,6 @@ def parse_hulu_ranking(soup, normalizer, unmatched):
 
 
 def parse_danime_ranking(soup, normalizer, unmatched):
-    """dアニメストアのランキングから抽出（お知らせバナー等を除外）"""
     exclude_words = [
         "ログイン", "新規会員登録", "ポイント", "アプリダウンロード", "メニュー",
         "dアニメストア", "マイページ", "エンタメ", "いちおし", "スゴ得", "さがす",
@@ -303,7 +324,6 @@ def parse_danime_ranking(soup, normalizer, unmatched):
 
 
 def parse_anime_trending(soup, normalizer, unmatched):
-    """Anime Trending の TOP ANIME チャートから抽出（Icon除外・Thumbnail除去）"""
     exclude_words = [
         "ANIME TRENDING", "CHARTS", "POLLS", "AWARDS", "NEWS", "HOME",
         "TOP ANIME", "BEST BOY", "BEST GIRL", "COUPLE", "SHIP", "CHARACTER",
@@ -318,7 +338,6 @@ def parse_anime_trending(soup, normalizer, unmatched):
             continue
         if any(w in raw.upper() for w in exclude_words):
             continue
-        # 末尾の " Thumbnail" を削除
         cleaned = re.sub(r"\s+Thumbnail$", "", raw, flags=re.IGNORECASE).strip()
         if not cleaned or cleaned in seen:
             continue
@@ -431,9 +450,13 @@ def main():
     }
 
     with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True)
+        browser = p.chromium.launch(
+            headless=True,
+            args=["--disable-blink-features=AutomationControlled"],
+        )
         context = browser.new_context(
             locale="ja-JP",
+            viewport={"width": 1280, "height": 900},
             user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
         )
         page = context.new_page()
@@ -467,7 +490,7 @@ def main():
             wait_ms=4000, scroll=False,
         )
         platforms["danime"]["items"] = fetch_with_playwright(
-            page, "dアニメストア", "https://animestore.docomo.ne.jp/animestore/CF/ranking_daily", "a[href*='workId']",
+            page, "dアニメストア", "https://animestore.docomo.ne.jp/animestore/CF/ranking", "a[href*='workId']",
             lambda s: parse_danime_ranking(s, normalizer, unmatched),
             wait_ms=8000, scroll=True,
         )
