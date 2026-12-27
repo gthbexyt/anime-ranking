@@ -31,14 +31,12 @@ def get_current_season(dt: datetime.datetime) -> str:
 def clean_title_noise(text: str) -> str:
     """末尾の話数や余計な空白・記号を取り除く（例: '薬屋のひとりごと 第3期 4' -> '薬屋のひとりごと 第3期'）"""
     t = re.sub(r"\s+", " ", text).strip()
-    # 末尾の「 4」や「 #4」「 第4話」などを削除
     t = re.sub(r"[\s ]+(第?\d+話|#\d+|\d+)$", "", t)
-    # 末尾の「 1」などの前にある全角/半角スペースを整理
     return t.strip()
 
 
 def resolve_with_fallback(raw: str, normalizer: WorkNormalizer):
-    """通常の辞書一致に加え、クリーニング後・部分一致でも名寄せを行う"""
+    """通常の辞書一致に加え、クリーニング後・総集編・部分一致でも名寄せを行う"""
     # 1. そのまま照合
     cid, ctitle, matched = normalizer.resolve(raw)
     if matched:
@@ -51,7 +49,16 @@ def resolve_with_fallback(raw: str, normalizer: WorkNormalizer):
         if matched:
             return cid, ctitle, True
 
-    # 3. 辞書の日本語タイトル/エイリアスが raw の中に含まれていれば一致（長いタイトル優先）
+    # 3. 「総集編」などの接頭辞がある場合は、別シリーズ（_recap）としてアニメ判定
+    recap_match = re.match(r"^(総集編|特別総集編|ダイジェスト)[\s ]*(.+)$", cleaned)
+    if recap_match:
+        prefix = recap_match.group(1)
+        base_raw = recap_match.group(2).strip()
+        base_cid, base_title, base_matched = resolve_with_fallback(base_raw, normalizer)
+        if base_matched:
+            return f"{base_cid}_recap", f"{prefix} {base_title}", True
+
+    # 4. 辞書の日本語タイトル/エイリアスが cleaned の中に含まれていれば一致（長いタイトル優先）
     best_match = None
     best_len = 0
     for w in normalizer.works:
