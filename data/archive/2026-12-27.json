@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T23:15:20.614923+09:00",
+  "updated_at": "2026-12-27T23:20:38.009902+09:00",
   "date": "2026-12-27",
   "season": "2026-fall",
   "available_dates": [
@@ -265,7 +265,128 @@
     "anime_corner": {
       "name": "Anime Corner",
       "type": "anime_only",
-      "items": []
+      "items": [
+        {
+          "rank": 1,
+          "canonical_id": "mal_63293",
+          "canonical_title": "ホタルの嫁入り",
+          "title": "ホタルの嫁入り",
+          "raw_title": "Firefly Wedding",
+          "is_anime": true,
+          "url": "https://animecorner.me/fall-2026-anime-rankings-week-12/",
+          "score": "12.39%",
+          "status": "new",
+          "diff": 0
+        },
+        {
+          "rank": 2,
+          "canonical_id": "mal_61578",
+          "canonical_title": "生徒会にも穴はある！",
+          "title": "生徒会にも穴はある！",
+          "raw_title": "Even the Student Council Has Its Holes!",
+          "is_anime": true,
+          "url": "https://animecorner.me/fall-2026-anime-rankings-week-12/",
+          "score": "10.40%",
+          "status": "new",
+          "diff": 0
+        },
+        {
+          "rank": 3,
+          "canonical_id": "mal_61987",
+          "canonical_title": "薬屋のひとりごと 第3期",
+          "title": "薬屋のひとりごと 第3期",
+          "raw_title": "The Apothecary Diaries Season 3",
+          "is_anime": true,
+          "url": "https://animecorner.me/fall-2026-anime-rankings-week-12/",
+          "score": "9.13%",
+          "status": "new",
+          "diff": 0
+        },
+        {
+          "rank": 4,
+          "canonical_id": "mal_64534",
+          "canonical_title": "氷の城壁 第2期",
+          "title": "氷の城壁 第2期",
+          "raw_title": "The Ramparts of Ice Season 2",
+          "is_anime": true,
+          "url": "https://animecorner.me/fall-2026-anime-rankings-week-12/",
+          "score": "8.15%",
+          "status": "new",
+          "diff": 0
+        },
+        {
+          "rank": 5,
+          "canonical_id": "mal_61323",
+          "canonical_title": "アオのハコ Season２",
+          "title": "アオのハコ Season２",
+          "raw_title": "Blue Box Season 2",
+          "is_anime": true,
+          "url": "https://animecorner.me/fall-2026-anime-rankings-week-12/",
+          "score": "7.91%",
+          "status": "new",
+          "diff": 0
+        },
+        {
+          "rank": 6,
+          "canonical_id": "mal_61967",
+          "canonical_title": "ブラッククローバー 第2期",
+          "title": "ブラッククローバー 第2期",
+          "raw_title": "Black Clover Season 2",
+          "is_anime": true,
+          "url": "https://animecorner.me/fall-2026-anime-rankings-week-12/",
+          "score": "3.76%",
+          "status": "new",
+          "diff": 0
+        },
+        {
+          "rank": 7,
+          "canonical_id": "ranma_half",
+          "canonical_title": "らんま1/2",
+          "title": "らんま1/2",
+          "raw_title": "Ranma ½ (2024) Season 3",
+          "is_anime": true,
+          "url": "https://animecorner.me/fall-2026-anime-rankings-week-12/",
+          "score": "3.14%",
+          "status": "new",
+          "diff": 0
+        },
+        {
+          "rank": 8,
+          "canonical_id": "mal_54344",
+          "canonical_title": "魔法少女育成計画 restart",
+          "title": "魔法少女育成計画 restart",
+          "raw_title": "Magical Girl Raising Project restart",
+          "is_anime": true,
+          "url": "https://animecorner.me/fall-2026-anime-rankings-week-12/",
+          "score": "2.95%",
+          "status": "new",
+          "diff": 0
+        },
+        {
+          "rank": 9,
+          "canonical_id": "mal_59787",
+          "canonical_title": "ロメリア戦記 〜魔王を倒した後も人類やばそうだから軍隊組織した〜",
+          "title": "ロメリア戦記 〜魔王を倒した後も人類やばそうだから軍隊組織した〜",
+          "raw_title": "Romelia War Chronicle",
+          "is_anime": true,
+          "url": "https://animecorner.me/fall-2026-anime-rankings-week-12/",
+          "score": "2.80%",
+          "status": "new",
+          "diff": 0
+        },
+        {
+          "rank": 10,
+          "canonical_id": "mal_63409",
+          "canonical_title": "どうも、好きな人に惚れ薬を依頼された魔女です。",
+          "title": "どうも、好きな人に惚れ薬を依頼された魔女です。",
+          "raw_title": "I’m a Witch Who’s Crush Requested a Love Potion",
+          "is_anime": true,
+          "url": "https://animecorner.me/fall-2026-anime-rankings-week-12/",
+          "score": "2.47%",
+          "status": "new",
+          "diff": 0
+        }
+      ]
     },
     "netflix": {
       "name": "Netflix",
