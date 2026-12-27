@@ -38,6 +38,14 @@
     let hideEmpty = true;
     let highlightQuery = '';
 
+    function formatSeasonLabel(seasonStr) {
+      if (!seasonStr) return '-';
+      const m = seasonStr.match(/^(\d{4})-(winter|spring|summer|fall)$/i);
+      if (!m) return seasonStr;
+      const map = { winter: '冬', spring: '春', summer: '夏', fall: '秋' };
+      return `${m[1]}年${map[m[2].toLowerCase()]}`;
+    }
+
     function diffBadge(status, diff) {
       if (status === 'up') return `<span class="text-emerald-400 font-semibold text-xs">▲${diff}</span>`;
       if (status === 'down') return `<span class="text-rose-400 font-semibold text-xs">▼${Math.abs(diff)}</span>`;
@@ -53,8 +61,9 @@
         grid.innerHTML = '<div class="text-slate-400 text-sm">data/latest.json が見つかりません。GitHub Actions を実行してください。</div>';
         return;
       }
+      const seasonLabel = formatSeasonLabel(currentData.season);
       document.getElementById('meta-info').textContent =
-        `対象日: ${currentData.date} / クール: ${currentData.season || '-'} / 最終更新: ${currentData.updated_at}`;
+        `対象日: ${currentData.date} / クール: ${seasonLabel} / 最終更新: ${currentData.updated_at}`;
 
       let totalHits = 0;
 
@@ -76,11 +85,15 @@
           const cls = matched
             ? 'bg-indigo-600/40 border-indigo-400 ring-1 ring-indigo-400 text-white'
             : (highlightQuery ? 'bg-slate-800/40 border-slate-800 text-slate-400' : 'bg-slate-800/80 border-slate-700 text-slate-100');
-          return `<div class="border rounded p-2 text-xs flex items-center gap-2 transition-colors ${cls}">
+
+          const workKey = item.canonical_id || item.title;
+          const workUrl = `./works.html?season=${encodeURIComponent(currentData.season || '')}&work=${encodeURIComponent(workKey)}`;
+
+          return `<a href="${workUrl}" class="border rounded p-2 text-xs flex items-center gap-2 transition-colors hover:border-indigo-400 hover:bg-slate-700/70 ${cls}">
             <span class="w-5 text-center font-bold font-mono ${matched ? 'text-indigo-200' : 'text-slate-200'}">${item.rank}</span>
-            <div class="flex-1 min-w-0 truncate" title="${item.title}">${item.title}</div>
+            <div class="flex-1 min-w-0 truncate underline-offset-2 hover:underline" title="${item.title} の推移を見る">${item.title}</div>
             <div class="shrink-0">${diffBadge(item.status, item.diff)}</div>
-          </div>`;
+          </a>`;
         }).join('');
 
         return `<section class="w-72 shrink-0 bg-slate-900 border border-slate-800 rounded-lg p-3 shadow-sm">
