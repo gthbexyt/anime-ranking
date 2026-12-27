@@ -103,92 +103,90 @@ def resolve_with_fallback(raw: str, normalizer: WorkNormalizer):
     return None, cleaned, False
 
 
-def fetch_with_playwright(page, name, url, wait_selector, parser_fn, wait_ms=8000, scroll=True):
+def fetch_abema_ranking(page, normalizer):
+    """ABEMA の総合ランキングを取得"""
+    url = "https://abema.tv/video/genre/ranking"
     try:
         page.goto(url, wait_until="domcontentloaded", timeout=35000)
-        page.wait_for_timeout(wait_ms)
-        if scroll:
-            try:
-                page.evaluate("window.scrollTo(0, 800)")
-                page.wait_for_timeout(1500)
-                page.evaluate("window.scrollTo(0, 1600)")
-                page.wait_for_timeout(1500)
-            except Exception:
-                pass
-        if wait_selector:
-            try:
-                page.wait_for_selector(wait_selector, timeout=10000)
-            except Exception:
-                pass
+        page.wait_for_timeout(6000)
+        page.evaluate("window.scrollTo(0, 1000)")
+        page.wait_for_timeout(2000)
         soup = BeautifulSoup(page.content(), "html.parser")
-        items = parser_fn(soup)
+        exclude_words = ["ABEMA", "ランキング", "総合", "すべて見る", "ログイン", "登録", "プレミアム"]
+        items = []
+        seen = set()
+        for el in soup.select("a[href*='/video/title/'], h3"):
+            raw = el.get_text(" ", strip=True)
+            if not raw or len(raw) < 2 or len(raw) > 100 or raw in seen:
+                continue
+            if any(w in raw for w in exclude_words):
+                continue
+            seen.add(raw)
+            cid, ctitle, matched = resolve_with_fallback(raw, normalizer)
+            items.append({
+                "rank": len(items) + 1,
+                "canonical_id": cid,
+                "canonical_title": ctitle,
+                "title": ctitle,
+                "raw_title": raw,
+                "is_anime": matched,
+                "url": "",
+            })
+            if len(items) >= 10:
+                break
         page_title = soup.title.string.strip() if soup.title and soup.title.string else "N/A"
-        print(f"[OK] {name}: {len(items)} items (page_title={page_title})")
+        print(f"[OK] ABEMA: {len(items)} items (page_title={page_title})")
         return items
     except Exception as e:
-        print(f"[ERROR] {name}: {e}")
+        print(f"[ERROR] ABEMA: {e}")
         return []
 
 
-def parse_flixpatrol_tv(soup, normalizer):
-    target_table = None
-    for heading in soup.select("h2, h3, h4"):
-        if "TV Shows" in heading.get_text():
-            target_table = heading.find_next("table")
-            if target_table:
+def fetch_danime_ranking(page, normalizer):
+    """dアニメストア：トップページからランキングへ遷移して取得"""
+    try:
+        page.goto("https://animestore.docomo.ne.jp/animestore/tp_pc", wait_until="domcontentloaded", timeout=35000)
+        page.wait_for_timeout(5000)
+        ranking_link = page.locator("a:has-text('ランキング')").first
+        if ranking_link.count() > 0:
+            ranking_link.click()
+            page.wait_for_timeout(6000)
+        else:
+            page.goto("https://animestore.docomo.ne.jp/animestore/CF/ranking_daily", wait_until="domcontentloaded", timeout=35000)
+            page.wait_for_timeout(6000)
+
+        page.evaluate("window.scrollTo(0, 800)")
+        page.wait_for_timeout(2000)
+        soup = BeautifulSoup(page.content(), "html.parser")
+
+        exclude_words = ["ログイン", "新規会員登録", "ポイント", "アプリダウンロード", "メニュー", "dアニメストア", "マイページ", "選べる特典"]
+        items = []
+        seen = set()
+        for el in soup.select(".itemModule a .title, a[href*='workId'] .title, a[href*='workId'], .textContainer h3, .itemName"):
+            raw = el.get_text(" ", strip=True)
+            if not raw or len(raw) < 2 or len(raw) > 100 or raw in seen:
+                continue
+            if any(w in raw for w in exclude_words):
+                continue
+            seen.add(raw)
+            cid, ctitle, matched = resolve_with_fallback(raw, normalizer)
+            items.append({
+                "rank": len(items) + 1,
+                "canonical_id": cid,
+                "canonical_title": ctitle,
+                "title": ctitle,
+                "raw_title": raw,
+                "is_anime": True,
+                "url": "",
+            })
+            if len(items) >= 10:
                 break
-    if target_table is None:
-        tables = soup.select("table")
-        target_table = tables[1] if len(tables) > 1 else (tables[0] if tables else None)
-    if not target_table:
+        page_title = soup.title.string.strip() if soup.title and soup.title.string else "N/A"
+        print(f"[OK] dアニメストア: {len(items)} items (page_title={page_title})")
+        return items
+    except Exception as e:
+        print(f"[ERROR] dアニメストア: {e}")
         return []
-    items = []
-    for row in target_table.select("tbody tr"):
-        link = row.select_one("td:nth-child(3) a") or row.select_one("a")
-        if not link:
-            continue
-        raw = link.get_text(strip=True)
-        if not raw:
-            continue
-        cid, ctitle, matched = resolve_with_fallback(raw, normalizer)
-        items.append({
-            "rank": len(items) + 1,
-            "canonical_id": cid,
-            "canonical_title": ctitle,
-            "title": ctitle,
-            "raw_title": raw,
-            "is_anime": matched,
-            "url": "",
-        })
-        if len(items) >= 10:
-            break
-    return items
-
-
-def parse_generic_top10(soup, selector, normalizer, is_all_anime=False, exclude_words=None):
-    exclude_words = exclude_words or []
-    items = []
-    seen = set()
-    for el in soup.select(selector):
-        raw = el.get_text(" ", strip=True)
-        if not raw or len(raw) < 2 or len(raw) > 120 or raw in seen:
-            continue
-        if any(w in raw for w in exclude_words):
-            continue
-        seen.add(raw)
-        cid, ctitle, matched = resolve_with_fallback(raw, normalizer)
-        items.append({
-            "rank": len(items) + 1,
-            "canonical_id": cid,
-            "canonical_title": ctitle,
-            "title": ctitle,
-            "raw_title": raw,
-            "is_anime": True if is_all_anime else matched,
-            "url": "",
-        })
-        if len(items) >= 10:
-            break
-    return items
 
 
 def main():
@@ -210,11 +208,7 @@ def main():
     platforms = data.get("platforms", {})
 
     with sync_playwright() as p:
-        # 普段のGoogle Chromeを優先して使用し、自動操作の検知を回避する設定を追加
-        launch_args = [
-            "--disable-blink-features=AutomationControlled",
-            "--no-sandbox",
-        ]
+        launch_args = ["--disable-blink-features=AutomationControlled", "--no-sandbox"]
         try:
             browser = p.chromium.launch(headless=False, channel="chrome", args=launch_args)
         except Exception:
@@ -225,29 +219,16 @@ def main():
             viewport={"width": 1280, "height": 900},
             user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
         )
-        # webdriverフラグを隠す
         context.add_init_script("Object.defineProperty(navigator, 'webdriver', {get: () => undefined})")
         page = context.new_page()
 
-        targets = [
-            ("netflix", "Netflix", "overall", "https://flixpatrol.com/top10/netflix/japan/", "table",
-             lambda s: parse_flixpatrol_tv(s, normalizer)),
-            ("prime_video", "Prime Video", "overall", "https://flixpatrol.com/top10/amazon-prime/japan/", "table",
-             lambda s: parse_flixpatrol_tv(s, normalizer)),
-            ("disney_plus", "Disney+", "overall", "https://flixpatrol.com/top10/disney/japan/", "table",
-             lambda s: parse_flixpatrol_tv(s, normalizer)),
-            ("abema", "ABEMA", "overall", "https://abema.tv/video/genre/ranking", "a[href*='/video/title/']",
-             lambda s: parse_generic_top10(s, "a[href*='/video/title/'], h3", normalizer, is_all_anime=False)),
-            ("danime", "dアニメストア", "anime_only", "https://animestore.docomo.ne.jp/animestore/CF/ranking_daily", "a[href*='workId']",
-             lambda s: parse_generic_top10(s, ".itemModule a .title, a[href*='workId'] .title, a[href*='workId']", normalizer, is_all_anime=True)),
-            ("crunchyroll", "Crunchyroll", "anime_only", "https://www.crunchyroll.com/videos/popular", "a[href*='/series/']",
-             lambda s: parse_generic_top10(s, ".browse-card__title-link, a[href*='/series/']", normalizer, is_all_anime=True, exclude_words=["Watch", "Popular", "Sign In", "Log In", "Cookie", "Cookies"])),
-        ]
+        abema_items = fetch_abema_ranking(page, normalizer)
+        if abema_items:
+            platforms["abema"] = {"name": "ABEMA", "type": "overall", "items": abema_items}
 
-        for key, name, ptype, url, wait_sel, parser_fn in targets:
-            items = fetch_with_playwright(page, name, url, wait_sel, parser_fn)
-            if items:
-                platforms[key] = {"name": name, "type": ptype, "items": items}
+        danime_items = fetch_danime_ranking(page, normalizer)
+        if danime_items:
+            platforms["danime"] = {"name": "dアニメストア", "type": "anime_only", "items": danime_items}
 
         browser.close()
 
