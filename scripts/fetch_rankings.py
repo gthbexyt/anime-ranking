@@ -263,7 +263,7 @@ def fetch_anilist_trending_top10(season_str: str, normalizer: WorkNormalizer):
 
 
 def fetch_anime_corner_top10(normalizer: WorkNormalizer):
-    """Anime Corner の最新週次 Anime Rankings 記事から TOP10 を抽出（table.has-fixed-layout 対応）"""
+    """Anime Corner の最新週次 Anime Rankings 記事から TOP10 を抽出（table.has-fixed-layout 完全対応）"""
     headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
     }
@@ -294,27 +294,42 @@ def fetch_anime_corner_top10(normalizer: WorkNormalizer):
         art_res.raise_for_status()
         art_soup = BeautifulSoup(art_res.text, "html.parser")
 
+        table = art_soup.select_one("figure.wp-block-table table") or art_soup.select_one("table.has-fixed-layout") or art_soup.select_one("table")
+        if not table:
+            print(f"[WARN] Anime Corner ({article_url}): table が見つかりません")
+            return []
+
+        all_rows = table.select("tbody tr") or table.select("tr")
         items = []
         seen = set()
 
-        # 実際のHTML構造: figure.wp-block-table > table.has-fixed-layout > tbody > tr
-        rows = art_soup.select("figure.wp-block-table table.has-fixed-layout tbody tr")
-        if not rows:
-            rows = art_soup.select("figure.wp-block-table table tbody tr, table.has-fixed-layout tbody tr")
-
-        for row in rows:
-            cells = row.select("td")
+        for row in all_rows:
+            cells = row.select("td, th")
             if len(cells) < 2:
                 continue
-            rank_txt = cells[0].get_text(strip=True).replace("#", "").strip()
-            title_txt = re.sub(r"\s+", " ", cells[1].get_text(" ", strip=True)).strip()
-            if not rank_txt.isdigit() or not title_txt or title_txt in seen:
+            c0 = re.sub(r"\s+", " ", cells[0].get_text(" ", strip=True)).strip()
+            c1 = re.sub(r"\s+", " ", cells[1].get_text(" ", strip=True)).strip()
+            if c0.lower() in ("rank", "#", "no", "position") or c1.lower() in ("title", "anime", "name"):
+                continue
+
+            # 数字部分を抽出（例: "#1", "1.", "1" -> 1）
+            m_rank = re.search(r"(\d{1,2})", c0)
+            if m_rank:
+                rank_num = int(m_rank.group(1))
+                title_txt = c1
+            else:
+                # もし1列目に順位がない場合でも行の順番で補完
+                rank_num = len(items) + 1
+                title_txt = c0 if len(c0) >= 2 and not c0.isdigit() else c1
+
+            if not title_txt or title_txt in seen:
                 continue
             seen.add(title_txt)
+
             cid, ctitle, _ = resolve_with_fallback(title_txt, normalizer)
-            score_txt = cells[2].get_text(strip=True) if len(cells) >= 3 else None
+            score_txt = cells[2].get_text(" ", strip=True) if len(cells) >= 3 else None
             items.append({
-                "rank": int(rank_txt),
+                "rank": rank_num,
                 "canonical_id": cid,
                 "canonical_title": ctitle,
                 "title": ctitle,
@@ -328,7 +343,8 @@ def fetch_anime_corner_top10(normalizer: WorkNormalizer):
 
         print(f"[OK] Anime Corner ({article_url}): {len(items)} items")
         if len(items) == 0:
-            print(f"  [DEBUG] Anime Corner table count={len(art_soup.select('table'))}")
+            sample = [r.get_text(" | ", strip=True)[:80] for r in all_rows[:3]]
+            print(f"  [DEBUG] Anime Corner rows_count={len(all_rows)} sample={sample}")
         return items
     except Exception as e:
         print(f"[ERROR] Anime Corner: {e}")
@@ -725,7 +741,7 @@ def main():
                 existing_platforms = json.load(f).get("platforms", {})
             for pk, pdata in platforms.items():
                 if pk == "anime_corner":
-                    continue  # ゴミデータが残っている間は引き継がずクリアする
+                    continue
                 if len(pdata.get("items", [])) == 0 and existing_platforms.get(pk, {}).get("items"):
                     pdata["items"] = existing_platforms[pk]["items"]
                     print(f"[INFO] Preserved existing items for {pk}")
