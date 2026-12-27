@@ -119,7 +119,7 @@ def _make_item(rank, raw, normalizer, is_all_anime=False):
     }
 
 
-def _scroll_slowly(page, steps=6, px=600, wait_ms=800):
+def _scroll_slowly(page, steps=10, px=600, wait_ms=800):
     for i in range(1, steps + 1):
         try:
             page.evaluate(f"window.scrollTo(0, {px * i})")
@@ -129,10 +129,10 @@ def _scroll_slowly(page, steps=6, px=600, wait_ms=800):
 
 
 def _extract_top10_from_js(page, keywords):
-    """ブラウザ上で見出し要素を直接探し、その見出しが属するセクション内のタイトル候補だけを取り出す"""
+    """ブラウザ上で見出し要素を探し、その直後のカルーセル/セクション内のタイトルを抽出"""
     js_code = """
     (keywords) => {
-      const all = Array.from(document.querySelectorAll('h1, h2, h3, h4, span, div, p'));
+      const all = Array.from(document.querySelectorAll('h1, h2, h3, h4, span, div, p, a'));
       let matchedHeading = null;
       for (const kw of keywords) {
         for (const el of all) {
@@ -148,28 +148,42 @@ def _extract_top10_from_js(page, keywords):
         if (matchedHeading) break;
       }
       if (!matchedHeading) {
-        return { found: false, heading: '', titles: [] };
+        const headings = Array.from(document.querySelectorAll('h1, h2, h3, h4'))
+          .map(h => (h.innerText || '').replace(/\\s+/g, ' ').trim())
+          .filter(t => t.length > 0 && t.length <= 40);
+        return { found: false, heading: '', titles: [], sample_headings: headings.slice(0, 15) };
       }
+
+      // 見出しから上へ遡り、画像またはリンクが5個以上ある一番小さいセクションを探す
       let section = matchedHeading;
-      for (let i = 0; i < 6; i++) {
+      for (let i = 0; i < 10; i++) {
         if (!section.parentElement) break;
         section = section.parentElement;
-        const count = section.querySelectorAll('a[aria-label], img[alt], a[href]').length;
-        if (count >= 5) break;
+        const count = section.querySelectorAll('img, a[href]').length;
+        if (count >= 8) break;
       }
+
       const candidates = [];
       const seen = new Set();
-      section.querySelectorAll('a[aria-label], img[alt]').forEach(el => {
-        const val = (el.getAttribute('aria-label') || el.getAttribute('alt') || '').trim();
+      section.querySelectorAll('a[aria-label], img[alt], a[href]').forEach(el => {
+        const val = (
+          el.getAttribute('aria-label') ||
+          el.getAttribute('alt') ||
+          el.getAttribute('title') ||
+          el.innerText ||
+          ''
+        ).replace(/\\s+/g, ' ').trim();
         if (val && val.length >= 2 && val.length <= 100 && !seen.has(val)) {
           seen.add(val);
           candidates.push(val);
         }
       });
+
       return {
         found: true,
         heading: (matchedHeading.innerText || '').trim(),
-        titles: candidates.slice(0, 25)
+        titles: candidates.slice(0, 25),
+        sample_headings: []
       };
     }
     """
@@ -190,12 +204,15 @@ def fetch_netflix_home(page, normalizer):
         if profile_link.count() > 0:
             print("  [INFO] Netflix: プロフィール選択画面を検知 -> 最初のプロフィールを自動選択します")
             profile_link.click()
-            page.wait_for_timeout(5000)
+            page.wait_for_timeout(6000)
 
-        _scroll_slowly(page, steps=8, px=550, wait_ms=800)
+        _scroll_slowly(page, steps=10, px=600, wait_ms=800)
 
-        res = _extract_top10_from_js(page, ["今日のシリーズTOP10", "シリーズTOP10", "今日のTOP10", "TOP10（日本）", "TOP10(日本)"])
-        print(f"  [DEBUG] Netflix heading found={res['found']} heading='{res['heading']}' raw_candidates={res['titles'][:12]}")
+        res = _extract_top10_from_js(page, ["今日のシリーズTOP10", "シリーズTOP10", "今日のTOP10", "TOP10（日本）", "TOP10(日本)", "TOP10"])
+        if not res["found"]:
+            print(f"  [DEBUG] Netflix url={page.url} headings={res['sample_headings']}")
+        else:
+            print(f"  [DEBUG] Netflix heading='{res['heading']}' raw_candidates={res['titles'][:12]}")
 
         titles = [t for t in res["titles"] if t not in exclude and not t.isdigit()][:10]
         items = [_make_item(i + 1, t, normalizer) for i, t in enumerate(titles)]
@@ -223,10 +240,13 @@ def fetch_disney_home(page, normalizer):
                 profile_btn.click()
                 page.wait_for_timeout(6000)
 
-        _scroll_slowly(page, steps=8, px=550, wait_ms=900)
+        _scroll_slowly(page, steps=10, px=600, wait_ms=900)
 
-        res = _extract_top10_from_js(page, ["今日のシリーズTOP10", "シリーズTOP10", "TOP10（日本）", "TOP10(日本)", "トップ10"])
-        print(f"  [DEBUG] Disney+ heading found={res['found']} heading='{res['heading']}' raw_candidates={res['titles'][:12]}")
+        res = _extract_top10_from_js(page, ["今日のシリーズTOP10", "シリーズTOP10", "TOP10（日本）", "TOP10(日本)", "トップ10", "TOP10"])
+        if not res["found"]:
+            print(f"  [DEBUG] Disney+ url={page.url} headings={res['sample_headings']}")
+        else:
+            print(f"  [DEBUG] Disney+ heading='{res['heading']}' raw_candidates={res['titles'][:12]}")
 
         titles = [t for t in res["titles"] if t not in exclude and not t.isdigit()][:10]
         items = [_make_item(i + 1, t, normalizer) for i, t in enumerate(titles)]
@@ -239,17 +259,17 @@ def fetch_disney_home(page, normalizer):
 
 def fetch_prime_home(page, normalizer):
     url = "https://www.amazon.co.jp/gp/video/storefront?tr=jp"
-    exclude_contains = ["続けて観る", "今すぐ観る", "の詳細", "エピソード", "すべて見る", "プライム", "Prime Video", "Amazon"]
+    exclude_contains = ["続けて観る", "今すぐ観る", "の詳細", "エピソード", "すべて見る", "プライム", "Prime Video", "Amazon", "トップ10"]
     try:
         page.goto(url, wait_until="domcontentloaded", timeout=40000)
         page.wait_for_timeout(5000)
         if "signin" in page.url.lower() or "ap/signin" in page.url.lower():
             print("[WARN] Prime Video: 未ログイン状態です。login_setup.bat でログインしてください。")
             return []
-        _scroll_slowly(page, steps=8, px=550, wait_ms=800)
+        _scroll_slowly(page, steps=10, px=600, wait_ms=800)
 
         res = _extract_top10_from_js(page, ["トップ10（日本）", "TOP10（日本）", "TOP10(日本)", "日本のトップ10", "トップ10"])
-        print(f"  [DEBUG] Prime heading found={res['found']} heading='{res['heading']}' raw_candidates={res['titles'][:12]}")
+        print(f"  [DEBUG] Prime heading found={res['found']} heading='{res['heading']}' raw_candidates={res['titles'][:15]}")
 
         titles = [
             t for t in res["titles"]
