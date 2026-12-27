@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T16:46:55.205012+09:00",
+  "updated_at": "2026-12-27T16:51:12.666353+09:00",
   "date": "2026-12-27",
   "season": "2026-fall",
   "available_dates": [
@@ -153,55 +153,91 @@
         {
           "rank": 1,
           "canonical_id": null,
-          "canonical_title": "新着 最新話無料",
-          "title": "新着 最新話無料",
-          "raw_title": "新着 最新話無料",
+          "canonical_title": "この最低な夫婦の終わり | この最低な夫婦の終わり",
+          "title": "この最低な夫婦の終わり | この最低な夫婦の終わり",
+          "raw_title": "この最低な夫婦の終わり | この最低な夫婦の終わり",
           "is_anime": false,
           "url": ""
         },
         {
           "rank": 2,
-          "canonical_id": null,
-          "canonical_title": "全話無料",
-          "title": "全話無料",
-          "raw_title": "全話無料",
-          "is_anime": false,
+          "canonical_id": "mal_61987",
+          "canonical_title": "薬屋のひとりごと 第3期",
+          "title": "薬屋のひとりごと 第3期",
+          "raw_title": "薬屋のひとりごと",
+          "is_anime": true,
           "url": ""
         },
         {
           "rank": 3,
           "canonical_id": null,
-          "canonical_title": "最新話無料",
-          "title": "最新話無料",
-          "raw_title": "最新話無料",
+          "canonical_title": "有吉弘行のこの世に毒は必要なのか？",
+          "title": "有吉弘行のこの世に毒は必要なのか？",
+          "raw_title": "有吉弘行のこの世に毒は必要なのか？",
           "is_anime": false,
           "url": ""
         },
         {
           "rank": 4,
           "canonical_id": null,
-          "canonical_title": "新着 全話無料",
-          "title": "新着 全話無料",
-          "raw_title": "新着 全話無料",
+          "canonical_title": "すーぱーのびしろたいむ by 今日、好きになりました。",
+          "title": "すーぱーのびしろたいむ by 今日、好きになりました。",
+          "raw_title": "すーぱーのびしろたいむ by 今日、好きになりました。",
           "is_anime": false,
           "url": ""
         },
         {
           "rank": 5,
-          "canonical_id": null,
-          "canonical_title": "新着",
-          "title": "新着",
-          "raw_title": "新着",
-          "is_anime": false,
+          "canonical_id": "mal_63382",
+          "canonical_title": "凶乱令嬢ニア・リストン",
+          "title": "凶乱令嬢ニア・リストン",
+          "raw_title": "凶乱令嬢ニア・リストン 病弱令嬢に転生した神殺しの武人の華麗なる無双録",
+          "is_anime": true,
           "url": ""
         },
         {
           "rank": 6,
           "canonical_id": null,
-          "canonical_title": "無料",
-          "title": "無料",
-          "raw_title": "無料",
+          "canonical_title": "しくじり先生 俺みたいになるな!!",
+          "title": "しくじり先生 俺みたいになるな!!",
+          "raw_title": "しくじり先生 俺みたいになるな!!",
           "is_anime": false,
+          "url": ""
+        },
+        {
+          "rank": 7,
+          "canonical_id": "mal_62922",
+          "canonical_title": "貸した魔力は【リボ払い】で強制徴収",
+          "title": "貸した魔力は【リボ払い】で強制徴収",
+          "raw_title": "貸した魔力は【リボ払い】で強制徴収",
+          "is_anime": true,
+          "url": ""
+        },
+        {
+          "rank": 8,
+          "canonical_id": null,
+          "canonical_title": "チャンスの時間",
+          "title": "チャンスの時間",
+          "raw_title": "チャンスの時間",
+          "is_anime": false,
+          "url": ""
+        },
+        {
+          "rank": 9,
+          "canonical_id": "mal_61014",
+          "canonical_title": "とある暗部の少女共棲",
+          "title": "とある暗部の少女共棲",
+          "raw_title": "とある暗部の少女共棲",
+          "is_anime": true,
+          "url": ""
+        },
+        {
+          "rank": 10,
+          "canonical_id": "mal_63293",
+          "canonical_title": "ホタルの嫁入り",
+          "title": "ホタルの嫁入り",
+          "raw_title": "ホタルの嫁入り",
+          "is_anime": true,
           "url": ""
         }
       ]
