@@ -12,7 +12,15 @@ NOW = datetime.datetime.now(JST)
 TODAY = NOW.strftime("%Y-%m-%d")
 DATA_DIR = "data"
 ARCHIVE_DIR = os.path.join(DATA_DIR, "archive")
+TV_ASAHI_PATH = os.path.join(DATA_DIR, "tv_asahi_works.json")
 os.makedirs(ARCHIVE_DIR, exist_ok=True)
+
+TV_ASAHI_URLS = [
+    "https://www.tv-asahi.co.jp/anime/",
+    "https://www.tv-asahi.co.jp/numanimation/",
+    "https://www.tv-asahi.co.jp/imanimation/",
+    "https://www.tv-asahi.co.jp/imanimation_w/",
+]
 
 # 辞書（works_master.json）に未登録の長期・定番アニメ・表記揺れ用の補完リスト
 KNOWN_ANIME_FALLBACK = [
@@ -69,12 +77,10 @@ def resolve_with_fallback(raw: str, normalizer: WorkNormalizer):
     cleaned = clean_title_noise(raw)
     norm_raw = normalize_for_fuzzy(cleaned)
 
-    # 1. 最優先で定番アニメ・表記揺れ補完リストをチェック（英語名で辞書ヒットするのを防ぐ）
     for keyword, fb_cid, fb_title in KNOWN_ANIME_FALLBACK:
         if keyword.lower() in cleaned.lower() or normalize_for_fuzzy(keyword) in norm_raw:
             return fb_cid, fb_title, True
 
-    # 2. 通常の辞書一致
     cid, ctitle, matched = normalizer.resolve(raw)
     if matched:
         return cid, ctitle, True
@@ -123,6 +129,100 @@ def resolve_with_fallback(raw: str, normalizer: WorkNormalizer):
         return best_match.get("canonical_id"), best_match.get("canonical_title"), True
 
     return None, cleaned, False
+
+
+def update_tv_asahi_works(normalizer: WorkNormalizer):
+    """テレビ朝日公式4ページから放送中・バックナンバー作品名を自動収集して data/tv_asahi_works.json を更新"""
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+        "Accept-Language": "ja-JP,ja;q=0.9",
+    }
+    noise_words = (
+        "テレビ朝日", "tv asahi", "numanimation", "imanimation", "アニメ", "バックナンバー",
+        "backnumber", "back number", "放送", "毎週", "土曜", "金曜", "日曜", "深夜",
+        "公式サイト", "公式", "特設", "ニュース", "news", "一覧", "もっと見る", "more",
+        "詳しく", "はこちら", "トップ", "top", "home", "ホーム", "番組表", "tver",
+        "abema", "telasa", "テラサ", "プライバシー", "利用規約", "お問い合わせ",
+        "著作権", "コピーライト", "sns", "twitter", "x", "youtube", "tiktok",
+        "instagram", "シェア", "share", "メニュー", "menu", "閉じる", "close",
+    )
+
+    keywords = set()
+    # 既存ファイルの内容を引き継ぐ（過去作品を消さない）
+    if os.path.exists(TV_ASAHI_PATH):
+        try:
+            with open(TV_ASAHI_PATH, "r", encoding="utf-8") as f:
+                existing = json.load(f)
+                for kw in existing.get("keywords", []):
+                    k = str(kw).strip()
+                    if len(k) >= 2:
+                        keywords.add(k)
+        except Exception as e:
+            print(f"[WARN] Could not load existing {TV_ASAHI_PATH}: {e}")
+
+    def _clean_kw(raw: str) -> str:
+        t = re.sub(r"\s+", " ", raw).strip()
+        t = re.sub(r"^(?:TVアニメ|アニメ|映画|劇場版|『|「)", "", t).strip()
+        t = re.sub(r"(?:』|」|公式サイト|公式|TVアニメ)$", "", t).strip()
+        return t
+
+    def _is_valid_kw(t: str) -> bool:
+        if not t or len(t) < 2 or len(t) > 60:
+            return False
+        low = t.lower()
+        if any(nw == low for nw in noise_words):
+            return False
+        if any(p in low for p in ("http://", "https://", "毎週", "よる", "あさ", "深夜", "著作権", "copyright", "©")):
+            return False
+        if re.fullmatch(r"[\d\s\./\-:：年月日時分秒クール]+", t):
+            return False
+        return True
+
+    before_count = len(keywords)
+    for url in TV_ASAHI_URLS:
+        try:
+            res = requests.get(url, headers=headers, timeout=20)
+            res.raise_for_status()
+            res.encoding = res.apparent_encoding or "utf-8"
+            soup = BeautifulSoup(res.text, "html.parser")
+
+            candidates = []
+            for el in soup.select("h1, h2, h3, h4, .title, .name, a[href], img[alt]"):
+                if el.name == "img":
+                    raw = el.get("alt", "")
+                else:
+                    raw = el.get_text(" ", strip=True)
+                t = _clean_kw(raw)
+                if _is_valid_kw(t):
+                    candidates.append(t)
+
+            # 辞書（works_master.json）に一致するもの、またはタイトルらしいものを追加
+            for cand in candidates:
+                cid, ctitle, matched = resolve_with_fallback(cand, normalizer)
+                if matched and ctitle:
+                    keywords.add(ctitle)
+                    keywords.add(cand)
+                elif len(cand) <= 40 and not any(nw in cand.lower() for nw in ("バックナンバー", "番組", "こちら", "一覧", "詳しく")):
+                    # バックナンバーや枠ページで明確なタイトル候補を保持
+                    if el_matches_title := re.search(r"[ぁ-んァ-ヶ一-龥A-Za-z]", cand):
+                        keywords.add(cand)
+
+            print(f"[OK] TV Asahi scan ({url}): scanned {len(candidates)} candidates")
+        except Exception as e:
+            print(f"[WARN] TV Asahi scan failed ({url}): {e}")
+
+    sorted_keywords = sorted(keywords)
+    payload = {
+        "sources": TV_ASAHI_URLS,
+        "updated_at": TODAY,
+        "keywords": sorted_keywords,
+    }
+    try:
+        with open(TV_ASAHI_PATH, "w", encoding="utf-8") as f:
+            json.dump(payload, f, ensure_ascii=False, indent=2)
+        print(f"[OK] Saved {TV_ASAHI_PATH}: {len(sorted_keywords)} keywords (+{len(sorted_keywords) - before_count} new)")
+    except Exception as e:
+        print(f"[ERROR] Failed to save {TV_ASAHI_PATH}: {e}")
 
 
 def fetch_myanimelist_top10(season_str: str, normalizer: WorkNormalizer):
@@ -312,13 +412,11 @@ def fetch_anime_corner_top10(normalizer: WorkNormalizer):
             if c0.lower() in ("rank", "#", "no", "position") or c1.lower() in ("title", "anime", "name"):
                 continue
 
-            # 数字部分を抽出（例: "#1", "1.", "1" -> 1）
             m_rank = re.search(r"(\d{1,2})", c0)
             if m_rank:
                 rank_num = int(m_rank.group(1))
                 title_txt = c1
             else:
-                # もし1列目に順位がない場合でも行の順番で補完
                 rank_num = len(items) + 1
                 title_txt = c0 if len(c0) >= 2 and not c0.isdigit() else c1
 
@@ -664,6 +762,9 @@ def main():
     normalizer = WorkNormalizer()
     unmatched = []
 
+    # テレビ朝日公式4ページから自動で tv_asahi_works.json を更新
+    update_tv_asahi_works(normalizer)
+
     platforms = {
         "myanimelist": {"name": "MyAnimeList", "type": "anime_only", "items": fetch_myanimelist_top10(season, normalizer)},
         "anilist": {"name": "AniList", "type": "anime_only", "items": fetch_anilist_trending_top10(season, normalizer)},
@@ -740,8 +841,6 @@ def main():
             with open(latest_path, "r", encoding="utf-8") as f:
                 existing_platforms = json.load(f).get("platforms", {})
             for pk, pdata in platforms.items():
-                if pk == "anime_corner":
-                    continue
                 if len(pdata.get("items", [])) == 0 and existing_platforms.get(pk, {}).get("items"):
                     pdata["items"] = existing_platforms[pk]["items"]
                     print(f"[INFO] Preserved existing items for {pk}")
