@@ -19,6 +19,7 @@
         <p id="period-info" class="text-xs text-slate-500 dark:text-slate-400">読み込み中...</p>
       </div>
       <div class="flex items-center gap-2 flex-wrap">
+        <span class="text-[11px] font-bold text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-900 rounded-full px-2 py-1">赤文字: テレビ朝日</span>
         <a href="./index.html" class="bg-slate-200 hover:bg-slate-300 text-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-100 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors">
           ← 日別ランキングへ
         </a>
@@ -85,7 +86,14 @@
   <script>
     const DOMESTIC_KEYS = ['netflix', 'prime_video', 'disney_plus', 'hulu', 'unext', 'abema', 'danime'];
     const OVERSEAS_DAILY_KEYS = ['anilist'];
-    const NON_DAILY_KEYS = ['anime_trending', 'anime_corner', 'myanimelist']; // 最新1回分のみ加算
+    const NON_DAILY_KEYS = ['anime_trending', 'anime_corner', 'myanimelist'];
+    let tvAsahiKeywords = [];
+
+    function isTvAsahi(title, rawTitle = '') {
+      if (!tvAsahiKeywords.length) return false;
+      const target = `${title || ''} ${rawTitle || ''}`.toLowerCase();
+      return tvAsahiKeywords.some(kw => kw && target.includes(kw));
+    }
 
     const savedTheme = localStorage.getItem('anime_tracker_theme') || 'light';
     function applyTheme(theme) {
@@ -112,14 +120,13 @@
 
     function aggregatePeriod(daysData) {
       const map = new Map();
-      const ensure = (key, title) => {
+      const ensure = (key, title, rawTitle) => {
         if (!map.has(key)) {
-          map.set(key, { key, title, total: 0, jp: 0, glDaily: 0, glFixed: 0, maxPf: 0 });
+          map.set(key, { key, title, rawTitle: rawTitle || '', total: 0, jp: 0, glDaily: 0, glFixed: 0, maxPf: 0 });
         }
         return map.get(key);
       };
 
-      // 1. 日次PF（全期間を合算）
       daysData.forEach(day => {
         if (!day || !day.platforms) return;
         const pfCountMap = new Map();
@@ -130,7 +137,7 @@
             if (!it.is_anime) return;
             const wk = it.canonical_id || it.title;
             const pt = Math.max(0, 11 - it.rank);
-            const rec = ensure(wk, it.title);
+            const rec = ensure(wk, it.title, it.raw_title);
             rec.total += pt;
             if (DOMESTIC_KEYS.includes(pk)) rec.jp += pt;
             else if (OVERSEAS_DAILY_KEYS.includes(pk)) rec.glDaily += pt;
@@ -145,7 +152,6 @@
         });
       });
 
-      // 2. 非日次PF（最新1回分だけ加算：案C）
       const latestDay = daysData[0];
       if (latestDay && latestDay.platforms) {
         NON_DAILY_KEYS.forEach(pk => {
@@ -155,7 +161,7 @@
             if (!it.is_anime) return;
             const wk = it.canonical_id || it.title;
             const pt = Math.max(0, 11 - it.rank);
-            const rec = ensure(wk, it.title);
+            const rec = ensure(wk, it.title, it.raw_title);
             rec.total += pt;
             rec.glFixed += pt;
           });
@@ -169,6 +175,14 @@
 
     async function loadWeekly() {
       try {
+        try {
+          const tvRes = await fetch('./data/tv_asahi_works.json');
+          if (tvRes.ok) {
+            const tvJson = await tvRes.json();
+            tvAsahiKeywords = (tvJson.keywords || []).map(k => String(k).toLowerCase().trim()).filter(Boolean);
+          }
+        } catch {}
+
         const res = await fetch('./data/latest.json');
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const latest = await res.json();
@@ -200,7 +214,13 @@
             : '集計データなし';
 
         document.getElementById('kpi-days').textContent = `${curData.length} 日分`;
-        document.getElementById('kpi-top').textContent = curList[0] ? curList[0].title : '-';
+        const topEl = document.getElementById('kpi-top');
+        if (curList[0]) {
+          topEl.textContent = curList[0].title;
+          topEl.className = `text-base font-extrabold mt-1 truncate ${isTvAsahi(curList[0].title, curList[0].rawTitle) ? 'text-red-600 dark:text-red-400' : 'text-indigo-600 dark:text-indigo-300'}`;
+        } else {
+          topEl.textContent = '-';
+        }
         document.getElementById('kpi-unique').textContent = `${curList.length} 作品`;
 
         const maxPt = curList[0]?.total || 1;
@@ -220,11 +240,12 @@
           const jpW = Math.round((w.jp / maxPt) * 100);
           const glDW = Math.round((w.glDaily / maxPt) * 100);
           const glFW = Math.round((w.glFixed / maxPt) * 100);
+          const tCls = isTvAsahi(w.title, w.rawTitle) ? 'font-bold text-red-600 dark:text-red-400' : 'font-semibold text-slate-900 dark:text-slate-100';
           const url = `./works.html?season=${seasonParam}&work=${encodeURIComponent(w.key)}`;
 
           return `<tr class="border-b border-slate-100 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
             <td class="px-3 py-2.5 text-center font-extrabold text-slate-700 dark:text-slate-200">${rank}</td>
-            <td class="px-3 py-2.5 font-semibold text-slate-900 dark:text-slate-100">
+            <td class="px-3 py-2.5 ${tCls}">
               <a href="${url}" class="hover:underline">${escapeHtml(w.title)}</a>
             </td>
             <td class="px-3 py-2.5 text-center">${diffHtml}</td>
