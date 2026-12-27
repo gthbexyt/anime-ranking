@@ -33,8 +33,8 @@
   <main class="max-w-7xl mx-auto px-4 py-5 space-y-5">
     <!-- 集計ルールの説明 -->
     <div class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3.5 text-xs text-slate-600 dark:text-slate-300 shadow-sm flex flex-wrap items-center gap-x-4 gap-y-1">
-      <span class="font-extrabold text-slate-900 dark:text-white">⚖ 公平性ルール（案C）：</span>
-      <span><span class="font-bold text-slate-800 dark:text-slate-100">日次PF</span>（国内7PF＋AniList・Crunchyroll）＝直近7日間を合算（最大70pt/PF）</span>
+      <span class="font-extrabold text-slate-900 dark:text-white">⚖ 公平性ルール（案C・全11PF）：</span>
+      <span><span class="font-bold text-slate-800 dark:text-slate-100">日次PF</span>（国内7PF＋AniList）＝直近7日間を合算（最大70pt/PF）</span>
       <span><span class="px-1.5 py-0.5 rounded-full bg-purple-100 text-purple-700 dark:bg-purple-900/60 dark:text-purple-300 font-bold text-[10px]">週次</span>（Anime Trending・Anime Corner）＆ <span class="px-1.5 py-0.5 rounded-full bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200 font-bold text-[10px]">累計</span>（MyAnimeList）＝<b>最新1回分のみ加算</b>（最大10pt/PF）</span>
     </div>
 
@@ -84,7 +84,7 @@
 
   <script>
     const DOMESTIC_KEYS = ['netflix', 'prime_video', 'disney_plus', 'hulu', 'unext', 'abema', 'danime'];
-    const OVERSEAS_DAILY_KEYS = ['anilist', 'crunchyroll'];
+    const OVERSEAS_DAILY_KEYS = ['anilist'];
     const NON_DAILY_KEYS = ['anime_trending', 'anime_corner', 'myanimelist']; // 最新1回分のみ加算
 
     const savedTheme = localStorage.getItem('anime_tracker_theme') || 'light';
@@ -125,7 +125,7 @@
         const pfCountMap = new Map();
 
         Object.entries(day.platforms).forEach(([pk, pf]) => {
-          if (NON_DAILY_KEYS.includes(pk)) return;
+          if (NON_DAILY_KEYS.includes(pk) || pk === 'crunchyroll') return;
           (pf.items || []).forEach(it => {
             if (!it.is_anime) return;
             const wk = it.canonical_id || it.title;
