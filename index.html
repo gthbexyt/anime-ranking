@@ -59,11 +59,11 @@
     <!-- サマリー & 分析ダッシュボード -->
     <section id="analytics-section" class="hidden space-y-4">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <!-- ① 全12PF 総合スコア TOP10（重み付け） -->
+        <!-- ① 全11PF 総合スコア TOP10（重み付け） -->
         <div class="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
           <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
             <h2 class="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
-              <span>🏆</span><span>全12PF 総合スコア TOP10</span>
+              <span>🏆</span><span>全11PF 総合スコア TOP10</span>
             </h2>
             <span class="text-[10px] text-slate-500 dark:text-slate-400">重み付け合算（小数第1位）</span>
           </div>
@@ -124,13 +124,13 @@
         <div id="grid-domestic" class="flex gap-3 overflow-x-auto pb-3 items-start thin-scroll"></div>
       </div>
 
-      <!-- 海外 5PF -->
+      <!-- 海外 4PF -->
       <div class="rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/80 dark:border-indigo-900/60 p-4">
         <div class="flex items-center gap-2 mb-2.5 flex-wrap">
           <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-600 text-white">
-            🌏 海外ランキング（5PF）
+            🌏 海外ランキング（4PF）
           </span>
-          <span class="text-xs text-indigo-700/80 dark:text-indigo-300/80">MyAnimeList（累計×0.3） / AniList（日次×1.0） / Anime Trending（週次×0.5） / Anime Corner（週次×0.5） / Crunchyroll（日次×1.0）</span>
+          <span class="text-xs text-indigo-700/80 dark:text-indigo-300/80">MyAnimeList（累計×0.3） / AniList（日次×1.0） / Anime Trending（週次×0.5） / Anime Corner（週次×0.5）</span>
         </div>
         <div id="grid-overseas" class="flex gap-3 overflow-x-auto pb-2 items-start thin-scroll"></div>
       </div>
@@ -156,14 +156,14 @@
         </div>
       </div>
       <div class="overflow-x-auto thin-scroll">
-        <table id="heatmap-table" class="w-full text-xs border-collapse min-w-[980px]"></table>
+        <table id="heatmap-table" class="w-full text-xs border-collapse min-w-[920px]"></table>
       </div>
     </section>
   </main>
 
   <script>
     const DOMESTIC_ORDER = ['netflix', 'prime_video', 'disney_plus', 'hulu', 'unext', 'abema', 'danime'];
-    const OVERSEAS_ORDER = ['myanimelist', 'anilist', 'anime_trending', 'anime_corner', 'crunchyroll'];
+    const OVERSEAS_ORDER = ['myanimelist', 'anilist', 'anime_trending', 'anime_corner'];
     const ALL_ORDER = [...DOMESTIC_ORDER, ...OVERSEAS_ORDER];
 
     // cycle: 'daily' | 'weekly' | 'cumulative'
@@ -179,7 +179,6 @@
       anilist:        { label: 'AniList',        short: 'AniList',  color: 'bg-sky-600',      text: 'text-sky-600 dark:text-sky-300',     cycle: 'daily',      weight: 1.0 },
       anime_trending: { label: 'Anime Trending', short: 'ATrend',   color: 'bg-indigo-500',   text: 'text-indigo-600 dark:text-indigo-300', cycle: 'weekly',   weight: 0.5 },
       anime_corner:   { label: 'Anime Corner',   short: 'ACorner',  color: 'bg-rose-500',     text: 'text-rose-600 dark:text-rose-300',   cycle: 'weekly',     weight: 0.5 },
-      crunchyroll:    { label: 'Crunchyroll',    short: 'CRoll',    color: 'bg-orange-500',   text: 'text-orange-600 dark:text-orange-300', cycle: 'daily',    weight: 1.0 },
     };
 
     let currentData = null;
@@ -278,7 +277,7 @@
       btn.disabled = true;
       btn.textContent = '出力中...';
       try {
-        const dates = [...currentData.available_dates].sort(); // 古い順
+        const dates = [...currentData.available_dates].sort();
         const allRows = [CSV_HEADER];
         for (const d of dates) {
           try {
