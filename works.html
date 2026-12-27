@@ -20,28 +20,17 @@
         </a>
       </div>
       <div class="flex flex-wrap items-center gap-2">
-        <input id="search-input" type="text" placeholder="作品名で絞り込み" class="bg-slate-800 border border-slate-700 rounded px-3 py-1.5 text-sm w-60" />
+        <button id="prev-season" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded px-2.5 py-1.5 text-xs disabled:opacity-40 disabled:cursor-not-allowed">← 前クール</button>
+        <span id="current-season-label" class="text-xs font-bold px-2.5 py-1.5 rounded bg-indigo-500/20 text-indigo-200 border border-indigo-500/40 min-w-[110px] text-center">-</span>
+        <button id="next-season" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded px-2.5 py-1.5 text-xs disabled:opacity-40 disabled:cursor-not-allowed">翌クール →</button>
+        <input id="search-input" type="text" placeholder="作品名で絞り込み" class="bg-slate-800 border border-slate-700 rounded px-3 py-1.5 text-sm w-56 ml-1" />
       </div>
     </div>
   </header>
 
   <main class="max-w-[1400px] mx-auto px-4 py-5 space-y-6">
-    <!-- 作品別のPFランクイン数一覧 -->
-    <section class="bg-slate-900 border border-slate-800 rounded-lg overflow-hidden">
-      <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between">
-        <h2 class="font-bold text-sm">当該クール 各プラットフォーム別 ランクイン日数</h2>
-        <span class="text-xs text-slate-400">作品をクリックすると下に順位推移が表示されます</span>
-      </div>
-      <div class="overflow-x-auto">
-        <table class="w-full text-xs text-left border-collapse">
-          <thead id="works-thead" class="bg-slate-800/70 text-slate-300"></thead>
-          <tbody id="works-tbody" class="divide-y divide-slate-800/70"></tbody>
-        </table>
-      </div>
-    </section>
-
     <!-- 選択した作品の順位推移（グラフ＆表） -->
-    <section id="detail-section" class="bg-slate-900 border border-slate-800 rounded-lg p-4 hidden">
+    <section id="detail-section" class="bg-slate-900 border border-indigo-500/40 rounded-lg p-4 hidden">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-2 border-b border-slate-800">
         <div>
           <h3 id="detail-title" class="font-bold text-base text-indigo-300"></h3>
@@ -59,80 +48,157 @@
         </table>
       </div>
     </section>
+
+    <!-- 作品別のPFランクイン数一覧 -->
+    <section class="bg-slate-900 border border-slate-800 rounded-lg overflow-hidden">
+      <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between">
+        <h2 id="table-heading" class="font-bold text-sm">各プラットフォーム別 ランクイン日数</h2>
+        <span class="text-xs text-slate-400">作品をクリックすると上に順位推移が表示されます</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs text-left border-collapse">
+          <thead id="works-thead" class="bg-slate-800/70 text-slate-300"></thead>
+          <tbody id="works-tbody" class="divide-y divide-slate-800/70"></tbody>
+        </table>
+      </div>
+    </section>
   </main>
 
   <script>
-    let allDates = [];          // 昇順（古い日 -> 新しい日）
-    let activeSeason = '';
-    let pfMeta = [];            // [{key, name}]
-    let worksMap = new Map();   // key -> { id, title, counts: {pfKey: n}, total: n, history: {date: {pfKey: rank}} }
-    let searchQuery = '';
-    let chartInstance = null;
+    const NOISE_TITLES = new Set([
+      'Functional Cookies',
+      'Performance Cookies',
+      'Strictly Necessary Cookies',
+      'Targeting Cookies'
+    ]);
 
+    const SEASON_ORDER = { winter: 1, spring: 2, summer: 3, fall: 4 };
     const COLORS = [
       '#60a5fa', '#34d399', '#fbbf24', '#f87171', '#a78bfa',
       '#f472b6', '#2dd4bf', '#fb923c', '#94a3b8', '#4ade80'
     ];
 
+    let allSnapshots = [];      // 全日のJSONデータ
+    let availableSeasons = [];  // 昇順 ['2026-summer', '2026-fall', ...]
+    let activeSeason = '';
+    let allDates = [];          // activeSeason 内の昇順日付
+    let pfMeta = [];            // [{key, name}]
+    let worksMap = new Map();
+    let searchQuery = '';
+    let chartInstance = null;
+
+    function formatSeasonLabel(seasonStr) {
+      if (!seasonStr) return '-';
+      const m = seasonStr.match(/^(\d{4})-(winter|spring|summer|fall)$/i);
+      if (!m) return seasonStr;
+      const map = { winter: '冬', spring: '春', summer: '夏', fall: '秋' };
+      return `${m[1]}年${map[m[2].toLowerCase()]}クール`;
+    }
+
+    function compareSeasons(a, b) {
+      const ma = a.match(/^(\d{4})-(winter|spring|summer|fall)$/i);
+      const mb = b.match(/^(\d{4})-(winter|spring|summer|fall)$/i);
+      if (!ma || !mb) return a.localeCompare(b);
+      if (ma[1] !== mb[1]) return Number(ma[1]) - Number(mb[1]);
+      return (SEASON_ORDER[ma[2].toLowerCase()] || 0) - (SEASON_ORDER[mb[2].toLowerCase()] || 0);
+    }
+
     async function loadAllArchives() {
       const metaEl = document.getElementById('meta-info');
       try {
+        const params = new URLSearchParams(window.location.search);
+        const paramSeason = params.get('season');
+        const paramWork = params.get('work');
+
         const latestRes = await fetch('./data/latest.json');
         if (!latestRes.ok) throw new Error('latest.json not found');
         const latest = await latestRes.json();
-        activeSeason = latest.season || '';
 
         const dateList = (latest.available_dates || [latest.date]).slice().sort();
-        const snapshots = [];
+        const seasonSet = new Set();
 
         for (const d of dateList) {
           try {
             const res = await fetch(`./data/archive/${d}.json`);
             if (!res.ok) continue;
             const json = await res.json();
-            if (!activeSeason || !json.season || json.season === activeSeason) {
-              snapshots.push(json);
-            }
+            allSnapshots.push(json);
+            if (json.season) seasonSet.add(json.season);
           } catch (_) {}
         }
 
-        allDates = snapshots.map(s => s.date);
-        const pfSet = new Map();
+        availableSeasons = Array.from(seasonSet).sort(compareSeasons);
+        if (paramSeason && availableSeasons.includes(paramSeason)) {
+          activeSeason = paramSeason;
+        } else if (latest.season && availableSeasons.includes(latest.season)) {
+          activeSeason = latest.season;
+        } else {
+          activeSeason = availableSeasons[availableSeasons.length - 1] || '';
+        }
 
-        snapshots.forEach(snap => {
-          const d = snap.date;
-          Object.entries(snap.platforms || {}).forEach(([pfKey, pf]) => {
-            const items = pf.items || [];
-            if (items.length > 0 && !pfSet.has(pfKey)) {
-              pfSet.set(pfKey, pf.name || pfKey);
-            }
-            items.forEach(item => {
-              if (!item.is_anime) return;
-              const workKey = item.canonical_id || item.title;
-              if (!worksMap.has(workKey)) {
-                worksMap.set(workKey, {
-                  id: workKey,
-                  title: item.title,
-                  counts: {},
-                  total: 0,
-                  history: {}
-                });
-              }
-              const w = worksMap.get(workKey);
-              if (!w.history[d]) w.history[d] = {};
-              w.history[d][pfKey] = item.rank;
-              w.counts[pfKey] = (w.counts[pfKey] || 0) + 1;
-              w.total += 1;
-            });
-          });
-        });
+        rebuildForSeason(activeSeason);
 
-        pfMeta = Array.from(pfSet.entries()).map(([key, name]) => ({ key, name }));
-        metaEl.textContent = `対象クール: ${activeSeason || '-'} / 集計日数: ${allDates.length}日 / 対象作品数: ${worksMap.size}作品`;
-        renderTable();
+        if (paramWork) {
+          showDetail(paramWork);
+        }
       } catch (e) {
         metaEl.textContent = 'データ読み込みエラー（data/latest.json が見つかりません）';
       }
+    }
+
+    function rebuildForSeason(season) {
+      activeSeason = season;
+      worksMap = new Map();
+      const snapshots = allSnapshots.filter(s => !season || s.season === season);
+      allDates = snapshots.map(s => s.date).sort();
+
+      const pfSet = new Map();
+
+      snapshots.forEach(snap => {
+        const d = snap.date;
+        Object.entries(snap.platforms || {}).forEach(([pfKey, pf]) => {
+          const items = pf.items || [];
+          let hasValidItem = false;
+          items.forEach(item => {
+            if (!item.is_anime) return;
+            if (NOISE_TITLES.has(item.title)) return;
+            hasValidItem = true;
+            const workKey = item.canonical_id || item.title;
+            if (!worksMap.has(workKey)) {
+              worksMap.set(workKey, {
+                id: workKey,
+                title: item.title,
+                counts: {},
+                total: 0,
+                history: {}
+              });
+            }
+            const w = worksMap.get(workKey);
+            if (!w.history[d]) w.history[d] = {};
+            w.history[d][pfKey] = item.rank;
+            w.counts[pfKey] = (w.counts[pfKey] || 0) + 1;
+            w.total += 1;
+          });
+          if (hasValidItem && !pfSet.has(pfKey)) {
+            pfSet.set(pfKey, pf.name || pfKey);
+          }
+        });
+      });
+
+      pfMeta = Array.from(pfSet.entries()).map(([key, name]) => ({ key, name }));
+
+      const label = formatSeasonLabel(activeSeason);
+      document.getElementById('current-season-label').textContent = label;
+      document.getElementById('table-heading').textContent = `${label} 各プラットフォーム別 ランクイン日数`;
+      document.getElementById('meta-info').textContent =
+        `集計日数: ${allDates.length}日 / 対象作品数: ${worksMap.size}作品`;
+
+      const idx = availableSeasons.indexOf(activeSeason);
+      document.getElementById('prev-season').disabled = idx <= 0;
+      document.getElementById('next-season').disabled = idx < 0 || idx >= availableSeasons.length - 1;
+
+      document.getElementById('detail-section').classList.add('hidden');
+      renderTable();
     }
 
     function renderTable() {
@@ -166,15 +232,23 @@
     }
 
     function showDetail(workId) {
-      const w = worksMap.get(workId);
+      let w = worksMap.get(workId);
+      if (!w) {
+        for (const item of worksMap.values()) {
+          if (item.title === workId) {
+            w = item;
+            break;
+          }
+        }
+      }
       if (!w) return;
 
       const sec = document.getElementById('detail-section');
       sec.classList.remove('hidden');
-      document.getElementById('detail-title').textContent = w.title;
-      document.getElementById('detail-sub').textContent = `合計ランクイン延べ回数: ${w.total}回（集計期間: ${allDates[0] || '-'} 〜 ${allDates[allDates.length - 1] || '-'}）`;
+      document.getElementById('detail-title').textContent = `${w.title}（${formatSeasonLabel(activeSeason)}）`;
+      document.getElementById('detail-sub').textContent =
+        `合計ランクイン延べ回数: ${w.total}回（集計期間: ${allDates[0] || '-'} 〜 ${allDates[allDates.length - 1] || '-'}）`;
 
-      // グラフ描画
       const datasets = pfMeta
         .filter(pf => (w.counts[pf.key] || 0) > 0)
         .map((pf, idx) => ({
@@ -216,7 +290,6 @@
         }
       });
 
-      // 日付別テーブル
       document.getElementById('detail-thead').innerHTML = `<tr>
         <th class="px-3 py-2 font-semibold">日付</th>
         ${pfMeta.map(pf => `<th class="px-3 py-2 font-semibold text-center whitespace-nowrap">${pf.name}</th>`).join('')}
@@ -235,6 +308,14 @@
       sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
+    document.getElementById('prev-season').addEventListener('click', () => {
+      const idx = availableSeasons.indexOf(activeSeason);
+      if (idx > 0) rebuildForSeason(availableSeasons[idx - 1]);
+    });
+    document.getElementById('next-season').addEventListener('click', () => {
+      const idx = availableSeasons.indexOf(activeSeason);
+      if (idx >= 0 && idx < availableSeasons.length - 1) rebuildForSeason(availableSeasons[idx + 1]);
+    });
     document.getElementById('search-input').addEventListener('input', e => {
       searchQuery = e.target.value.trim().toLowerCase();
       renderTable();
