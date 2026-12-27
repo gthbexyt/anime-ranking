@@ -232,6 +232,7 @@ def parse_generic_top10(soup, selector, normalizer, unmatched, is_all_anime=Fals
 
 
 def parse_hulu_ranking(soup, normalizer, unmatched):
+    """Hulu の /Ranking/15548?period=daily から総合ランキングTOP10を抽出"""
     exclude_words = [
         "すべて見る", "総合ランキング", "ランキング", "ログイン", "新規登録",
         "Hulu", "ヘルプ", "ご利用", "お知らせ", "お探しのページ", "トップ",
@@ -242,7 +243,7 @@ def parse_hulu_ranking(soup, normalizer, unmatched):
         "インフォメーション", "会社概要", "特定商取引法", "プライバシー", "利用規約",
         "よくある質問", "お問い合わせ", "採用", "プレスリリース", "権利",
         "資金決済法", "heroImage", "ABJ Mark", "ABJ", "検索",
-        "次へ", "前へ", "もっと見る",
+        "次へ", "前へ", "もっと見る", "デイリー", "ウィークリー", "マンスリー",
     ]
     items = []
     seen = set()
@@ -485,7 +486,7 @@ def main():
             wait_ms=8000, scroll=True,
         )
         platforms["hulu"]["items"] = fetch_with_playwright(
-            page, "Hulu", "https://www.hulu.jp/display/Ranking", "a[href]",
+            page, "Hulu", "https://www.hulu.jp/Ranking/15548?period=daily", "a[href]",
             lambda s: parse_hulu_ranking(s, normalizer, unmatched),
             wait_ms=8000, scroll=True,
         )
