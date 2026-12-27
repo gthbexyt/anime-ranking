@@ -319,7 +319,6 @@ def fetch_anime_corner_top10(normalizer: WorkNormalizer):
             low = t.lower()
             if any(w in low for w in skip_words):
                 return
-            # 単語数が多すぎる文章（説明文）は除外
             if len(t.split()) > 12:
                 return
             seen.add(t)
@@ -344,7 +343,7 @@ def fetch_anime_corner_top10(normalizer: WorkNormalizer):
                     if len(items) >= 10:
                         break
 
-        # パターン2: 記事本文の「#1 作品名」「1. 作品名」のみ（曖昧な%行は使わない）
+        # パターン2: 記事本文の「#1 作品名」「1. 作品名」のみ
         if len(items) < 5:
             content = art_soup.select_one(".entry-content, article, main") or art_soup
             for ln in content.get_text("\n", strip=True).splitlines():
@@ -755,6 +754,8 @@ def main():
             with open(latest_path, "r", encoding="utf-8") as f:
                 existing_platforms = json.load(f).get("platforms", {})
             for pk, pdata in platforms.items():
+                if pk == "anime_corner":
+                    continue  # ゴミデータが残っている間は引き継がずクリアする
                 if len(pdata.get("items", [])) == 0 and existing_platforms.get(pk, {}).get("items"):
                     pdata["items"] = existing_platforms[pk]["items"]
                     print(f"[INFO] Preserved existing items for {pk}")
