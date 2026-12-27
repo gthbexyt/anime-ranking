@@ -21,6 +21,12 @@ os.makedirs(PROFILE_DIR, exist_ok=True)
 KNOWN_ANIME_FALLBACK = [
     ("名探偵コナン", "mal_235", "名探偵コナン"),
     ("ダイヤのA", "mal_18689", "ダイヤのA"),
+    ("東京リベンジャーズ", "tokyo_revengers", "東京リベンジャーズ"),
+    ("ツイステッドワンダーランド", "twisted_wonderland", "ディズニー ツイステッドワンダーランド ザ アニメーション"),
+    ("Twisted Wonderland", "twisted_wonderland", "ディズニー ツイステッドワンダーランド ザ アニメーション"),
+    ("らんま1/2", "ranma_half", "らんま1/2"),
+    ("Ranma 1/2", "ranma_half", "らんま1/2"),
+    ("Ranma ½", "ranma_half", "らんま1/2"),
 ]
 
 
@@ -76,7 +82,7 @@ def resolve_with_fallback(raw: str, normalizer: WorkNormalizer):
             return f"{base_cid}_recap", f"{prefix} {base_title}", True
 
     for keyword, fb_cid, fb_title in KNOWN_ANIME_FALLBACK:
-        if keyword in cleaned:
+        if keyword.lower() in cleaned.lower():
             return fb_cid, fb_title, True
 
     targets = [cleaned]
@@ -174,7 +180,7 @@ def _extract_top10_from_js(page, keywords):
           el.innerText ||
           ''
         ).replace(/\\s+/g, ' ').trim();
-        if (val && val.length >= 2 && val.length <= 150 && !seen.has(val)) {
+        if (val && val.length >= 2 && val.length <= 200 && !seen.has(val)) {
           seen.add(val);
           candidates.push(val);
         }
@@ -212,7 +218,7 @@ def _clean_disney_candidates(raw_list):
                     seen.add(title)
                     cleaned.append(title)
             continue
-        if len(t) <= 80 and "この作品の作品詳細" not in t:
+        if len(t) <= 150 and "この作品の作品詳細" not in t:
             title = badge_prefix_pat.sub("", t).strip()
             if title and title not in exclude and title not in seen:
                 seen.add(title)
@@ -233,15 +239,12 @@ def fetch_netflix_home(page, normalizer):
         body_text = page.locator("body").inner_text()
         if "どなたが観ますか" in body_text or "Who's watching" in body_text:
             print("  [INFO] Netflix: プロフィール選択画面を検知 -> 最初のプロフィールを自動選択します")
-            # Cookie同意バナーが出ていれば先に閉じる
             try:
                 page.locator("button:has-text('同意'), button:has-text('Accept')").first.click(timeout=2000)
                 page.wait_for_timeout(1000)
             except Exception:
                 pass
-            # プロフィール画像を直接クリック（複数の方法で試行）
             clicked = page.evaluate("""() => {
-                // 1. 「プロフィールの管理」と同じ画面にある最初のプロフィールリンク/ボタンを探す
                 const candidates = Array.from(document.querySelectorAll('a, button, li, div[role="button"]')).filter(el => {
                     const txt = (el.innerText || '').trim();
                     const rect = el.getBoundingClientRect();
@@ -364,7 +367,7 @@ def fetch_abema_ranking(page, normalizer):
                 raw = el.get("aria-label", "").strip()
             if not raw:
                 raw = el.get_text(" ", strip=True)
-            if not raw or len(raw) < 2 or len(raw) > 100 or raw in seen:
+            if not raw or len(raw) < 2 or len(raw) > 200 or raw in seen:
                 continue
             if raw in badge_exact or re.fullmatch(r"(新着|無料|全話無料|最新話無料|見放題|独占|プレミアム|\s)+", raw):
                 continue
@@ -397,7 +400,7 @@ def fetch_danime_ranking(page, normalizer):
 
         for el in soup.select(".itemModule a .title, .itemModule .textContainer h3, a[href*='workId'] .title, .textContainer h3, .itemName, a[href*='workId']"):
             raw = el.get_text(" ", strip=True)
-            if not raw or len(raw) < 2 or len(raw) > 100 or raw in seen:
+            if not raw or len(raw) < 2 or len(raw) > 200 or raw in seen:
                 continue
             if any(w in raw for w in exclude_words):
                 continue
@@ -409,7 +412,7 @@ def fetch_danime_ranking(page, normalizer):
         if not items:
             for img in soup.select("img[alt]"):
                 raw = img.get("alt", "").strip()
-                if not raw or len(raw) < 2 or len(raw) > 100 or raw in seen:
+                if not raw or len(raw) < 2 or len(raw) > 200 or raw in seen:
                     continue
                 if any(w in raw for w in exclude_words):
                     continue
@@ -510,6 +513,19 @@ def main():
             platforms["danime"] = {"name": "dアニメストア", "type": "anime_only", "items": danime_items}
 
         context.close()
+
+    # 既存データ（Anime TrendingなどGitHub Actions取得分）にも名寄せを再適用
+    for pk, pdata in platforms.items():
+        if pk in ("netflix", "disney_plus", "prime_video", "abema", "danime"):
+            continue
+        for item in pdata.get("items", []):
+            raw = item.get("raw_title") or item.get("title") or ""
+            cid, ctitle, matched = resolve_with_fallback(raw, normalizer)
+            if matched:
+                item["canonical_id"] = cid
+                item["canonical_title"] = ctitle
+                item["title"] = ctitle
+                item["is_anime"] = True
 
     data["updated_at"] = NOW.isoformat()
     data["date"] = TODAY
