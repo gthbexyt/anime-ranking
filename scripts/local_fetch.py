@@ -158,41 +158,20 @@ def fetch_abema_ranking(page, normalizer):
 
 
 def fetch_danime_ranking(page, normalizer):
-    """dアニメストア：トップページから実際のランキングURLを探して取得"""
+    """dアニメストア：デイリーランキングページから直接取得"""
+    url = "https://animestore.docomo.ne.jp/animestore/CR/CR00003005?content_category=danime&ranking_type=daily"
     exclude_words = ["ログイン", "新規会員登録", "ポイント", "アプリダウンロード", "メニュー", "dアニメストア", "マイページ", "選べる特典"]
     try:
-        # まずトップページを開いてランキングのリンクURLを自動探索
-        page.goto("https://animestore.docomo.ne.jp/animestore/tp_pc", wait_until="domcontentloaded", timeout=35000)
-        page.wait_for_timeout(5000)
+        page.goto(url, wait_until="domcontentloaded", timeout=35000)
+        page.wait_for_timeout(6000)
+        page.evaluate("window.scrollTo(0, 800)")
+        page.wait_for_timeout(2000)
         soup = BeautifulSoup(page.content(), "html.parser")
 
-        ranking_links = []
-        for a in soup.select("a[href]"):
-            text = a.get_text(" ", strip=True)
-            href = a.get("href", "")
-            if "ランキング" in text or "ranking" in href.lower():
-                ranking_links.append((text[:30], href))
-        print(f"  [DEBUG] dアニメ ランキング候補リンク: {ranking_links[:10]}")
-
-        # もしトップページ自体に作品リンク（workId）が並んでいる場合もチェック
-        work_links = soup.select("a[href*='workId']")
-        print(f"  [DEBUG] dアニメ トップ内 workId リンク数: {len(work_links)}")
-
-        # ランキングリンクが見つかったら最初のURLへ移動
-        if ranking_links:
-            target_href = ranking_links[0][1]
-            if target_href.startswith("/"):
-                target_href = "https://animestore.docomo.ne.jp" + target_href
-            print(f"  [DEBUG] dアニメ 移動先: {target_href}")
-            page.goto(target_href, wait_until="domcontentloaded", timeout=35000)
-            page.wait_for_timeout(6000)
-            page.evaluate("window.scrollTo(0, 800)")
-            page.wait_for_timeout(1500)
-            soup = BeautifulSoup(page.content(), "html.parser")
-            print(f"  [DEBUG] dアニメ 移動後タイトル: {soup.title.string.strip() if soup.title and soup.title.string else 'N/A'}")
-
+        page_title = soup.title.string.strip() if soup.title and soup.title.string else "N/A"
         items = []
         seen = set()
+
         for el in soup.select(".itemModule a .title, a[href*='workId'] .title, a[href*='workId'], .textContainer h3, .itemName"):
             raw = el.get_text(" ", strip=True)
             if not raw or len(raw) < 2 or len(raw) > 100 or raw in seen:
@@ -213,7 +192,7 @@ def fetch_danime_ranking(page, normalizer):
             if len(items) >= 10:
                 break
 
-        print(f"[OK] dアニメストア: {len(items)} items")
+        print(f"[OK] dアニメストア: {len(items)} items (page_title={page_title})")
         return items
     except Exception as e:
         print(f"[ERROR] dアニメストア: {e}")
