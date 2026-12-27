@@ -1,8 +1,9 @@
 {
-  "updated_at": "2026-12-27T23:45:45.733650+09:00",
-  "date": "2026-12-27",
+  "updated_at": "2026-12-28T00:00:32.083604+09:00",
+  "date": "2026-12-28",
   "season": "2026-fall",
   "available_dates": [
+    "2026-12-28",
     "2026-12-27",
     "2026-12-26",
     "2026-12-25",
@@ -107,8 +108,8 @@
           "is_anime": true,
           "url": "https://myanimelist.net/anime/64534/Koori_no_Jouheki_2nd_Season",
           "score": "8.59",
-          "diff": 1,
-          "status": "up"
+          "diff": 0,
+          "status": "stay"
         },
         {
           "rank": 9,
@@ -119,8 +120,8 @@
           "is_anime": true,
           "url": "https://myanimelist.net/anime/59088/Tokyo_Revengers__Santen_Sensou-hen",
           "score": "7.60",
-          "diff": -1,
-          "status": "down"
+          "diff": 0,
+          "status": "stay"
         },
         {
           "rank": 10,
@@ -149,8 +150,8 @@
           "is_anime": true,
           "url": "https://anilist.co/anime/195604",
           "score": "88",
-          "status": "new",
-          "diff": 0
+          "diff": 0,
+          "status": "stay"
         },
         {
           "rank": 2,
@@ -161,11 +162,23 @@
           "is_anime": true,
           "url": "https://anilist.co/anime/189123",
           "score": "83",
+          "diff": 0,
+          "status": "stay"
+        },
+        {
+          "rank": 3,
+          "canonical_id": "mal_60948",
+          "canonical_title": "目覚めたら最強装備と宇宙船持ちだったので、一戸建て目指して傭兵として自由に生きたい",
+          "title": "目覚めたら最強装備と宇宙船持ちだったので、一戸建て目指して傭兵として自由に生きたい",
+          "raw_title": "目覚めたら最強装備と宇宙船持ちだったので、一戸建て目指して傭兵として自由に生きたい",
+          "is_anime": true,
+          "url": "https://anilist.co/anime/186541",
+          "score": "68",
           "status": "new",
           "diff": 0
         },
         {
-          "rank": 3,
+          "rank": 4,
           "canonical_id": "mal_61578",
           "canonical_title": "生徒会にも穴はある！",
           "title": "生徒会にも穴はある！",
@@ -173,11 +186,11 @@
           "is_anime": true,
           "url": "https://anilist.co/anime/191656",
           "score": "77",
-          "status": "new",
-          "diff": 0
+          "diff": -1,
+          "status": "down"
         },
         {
-          "rank": 4,
+          "rank": 5,
           "canonical_id": "mal_63293",
           "canonical_title": "ホタルの嫁入り",
           "title": "ホタルの嫁入り",
@@ -185,20 +198,8 @@
           "is_anime": true,
           "url": "https://anilist.co/anime/205909",
           "score": "77",
-          "status": "new",
-          "diff": 0
-        },
-        {
-          "rank": 5,
-          "canonical_id": "mal_64534",
-          "canonical_title": "氷の城壁 第2期",
-          "title": "氷の城壁 第2期",
-          "raw_title": "氷の城壁 第2期",
-          "is_anime": true,
-          "url": "https://anilist.co/anime/213805",
-          "score": "86",
-          "status": "new",
-          "diff": 0
+          "diff": -1,
+          "status": "down"
         },
         {
           "rank": 6,
@@ -209,11 +210,35 @@
           "is_anime": true,
           "url": "https://anilist.co/anime/195516",
           "score": "84",
+          "diff": 0,
+          "status": "stay"
+        },
+        {
+          "rank": 7,
+          "canonical_id": "mal_64534",
+          "canonical_title": "氷の城壁 第2期",
+          "title": "氷の城壁 第2期",
+          "raw_title": "氷の城壁 第2期",
+          "is_anime": true,
+          "url": "https://anilist.co/anime/213805",
+          "score": "86",
+          "diff": -2,
+          "status": "down"
+        },
+        {
+          "rank": 8,
+          "canonical_id": "mal_63292",
+          "canonical_title": "信者ゼロの女神サマと始める異世界攻略",
+          "title": "信者ゼロの女神サマと始める異世界攻略",
+          "raw_title": "信者ゼロの女神サマと始める異世界攻略",
+          "is_anime": true,
+          "url": "https://anilist.co/anime/205896",
+          "score": "65",
           "status": "new",
           "diff": 0
         },
         {
-          "rank": 7,
+          "rank": 9,
           "canonical_id": "mal_59088",
           "canonical_title": "東京リベンジャーズ 三天戦争編",
           "title": "東京リベンジャーズ 三天戦争編",
@@ -221,23 +246,11 @@
           "is_anime": true,
           "url": "https://anilist.co/anime/178083",
           "score": "76",
-          "status": "new",
-          "diff": 0
+          "diff": -2,
+          "status": "down"
         },
         {
-          "rank": 8,
-          "canonical_id": "mal_64340",
-          "canonical_title": "テムパル～アイテムの力～",
-          "title": "テムパル～アイテムの力～",
-          "raw_title": "テムパル～アイテムの力～",
-          "is_anime": true,
-          "url": "https://anilist.co/anime/212888",
-          "score": "80",
-          "status": "new",
-          "diff": 0
-        },
-        {
-          "rank": 9,
+          "rank": 10,
           "canonical_id": "mal_64503",
           "canonical_title": "夜桜さんちの大作戦 第2期 第2クール",
           "title": "夜桜さんちの大作戦 第2期 第2クール",
@@ -245,20 +258,8 @@
           "is_anime": true,
           "url": "https://anilist.co/anime/213657",
           "score": "73",
-          "status": "new",
-          "diff": 0
-        },
-        {
-          "rank": 10,
-          "canonical_id": "mal_63431",
-          "canonical_title": "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。　～俺は武器だけじゃなく、あらゆるものに『強化ポイント』を付与できるし、俺の意思でいつでも効果を解除できるけど、残った人たち大丈夫？～",
-          "title": "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。　～俺は武器だけじゃなく、あらゆるものに『強化ポイント』を付与できるし、俺の意思でいつでも効果を解除できるけど、残った人たち大丈夫？～",
-          "raw_title": "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。　～俺は武器だけじゃなく、あらゆるものに『強化ポイント』を付与できるし、俺の意思でいつでも効果を解除できるけど、残った人たち大丈夫？～",
-          "is_anime": true,
-          "url": "https://anilist.co/anime/207329",
-          "score": "74",
-          "status": "new",
-          "diff": 0
+          "diff": -1,
+          "status": "down"
         }
       ]
     },
@@ -275,8 +276,8 @@
           "is_anime": true,
           "url": "https://animecorner.me/fall-2026-anime-rankings-week-12/",
           "score": "12.39%",
-          "status": "new",
-          "diff": 0
+          "diff": 0,
+          "status": "stay"
         },
         {
           "rank": 2,
@@ -287,8 +288,8 @@
           "is_anime": true,
           "url": "https://animecorner.me/fall-2026-anime-rankings-week-12/",
           "score": "10.40%",
-          "status": "new",
-          "diff": 0
+          "diff": 0,
+          "status": "stay"
         },
         {
           "rank": 3,
@@ -299,8 +300,8 @@
           "is_anime": true,
           "url": "https://animecorner.me/fall-2026-anime-rankings-week-12/",
           "score": "9.13%",
-          "status": "new",
-          "diff": 0
+          "diff": 0,
+          "status": "stay"
         },
         {
           "rank": 4,
@@ -311,8 +312,8 @@
           "is_anime": true,
           "url": "https://animecorner.me/fall-2026-anime-rankings-week-12/",
           "score": "8.15%",
-          "status": "new",
-          "diff": 0
+          "diff": 0,
+          "status": "stay"
         },
         {
           "rank": 5,
@@ -323,8 +324,8 @@
           "is_anime": true,
           "url": "https://animecorner.me/fall-2026-anime-rankings-week-12/",
           "score": "7.91%",
-          "status": "new",
-          "diff": 0
+          "diff": 0,
+          "status": "stay"
         },
         {
           "rank": 6,
@@ -335,8 +336,8 @@
           "is_anime": true,
           "url": "https://animecorner.me/fall-2026-anime-rankings-week-12/",
           "score": "3.76%",
-          "status": "new",
-          "diff": 0
+          "diff": 0,
+          "status": "stay"
         },
         {
           "rank": 7,
@@ -347,8 +348,8 @@
           "is_anime": true,
           "url": "https://animecorner.me/fall-2026-anime-rankings-week-12/",
           "score": "3.14%",
-          "status": "new",
-          "diff": 0
+          "diff": 0,
+          "status": "stay"
         },
         {
           "rank": 8,
@@ -359,8 +360,8 @@
           "is_anime": true,
           "url": "https://animecorner.me/fall-2026-anime-rankings-week-12/",
           "score": "2.95%",
-          "status": "new",
-          "diff": 0
+          "diff": 0,
+          "status": "stay"
         },
         {
           "rank": 9,
@@ -371,8 +372,8 @@
           "is_anime": true,
           "url": "https://animecorner.me/fall-2026-anime-rankings-week-12/",
           "score": "2.80%",
-          "status": "new",
-          "diff": 0
+          "diff": 0,
+          "status": "stay"
         },
         {
           "rank": 10,
@@ -383,8 +384,8 @@
           "is_anime": true,
           "url": "https://animecorner.me/fall-2026-anime-rankings-week-12/",
           "score": "2.47%",
-          "status": "new",
-          "diff": 0
+          "diff": 0,
+          "status": "stay"
         }
       ]
     },
@@ -455,7 +456,7 @@
           "raw_title": "ホタルの嫁入り",
           "is_anime": true,
           "url": "",
-          "status": "new",
+          "status": "stay",
           "diff": 0
         },
         {
@@ -466,7 +467,7 @@
           "raw_title": "薬屋のひとりごと",
           "is_anime": true,
           "url": "",
-          "status": "new",
+          "status": "stay",
           "diff": 0
         },
         {
@@ -488,7 +489,7 @@
           "raw_title": "氷の城壁",
           "is_anime": true,
           "url": "",
-          "status": "new",
+          "status": "stay",
           "diff": 0
         },
         {
@@ -549,7 +550,7 @@
           "raw_title": "ホタルの嫁入り",
           "is_anime": true,
           "url": "",
-          "status": "new",
+          "status": "stay",
           "diff": 0
         },
         {
@@ -560,7 +561,7 @@
           "raw_title": "薬屋のひとりごと",
           "is_anime": true,
           "url": "",
-          "status": "new",
+          "status": "stay",
           "diff": 0
         },
         {
@@ -571,7 +572,7 @@
           "raw_title": "どうも、好きな人に惚れ薬を依頼された魔女です。",
           "is_anime": true,
           "url": "",
-          "status": "new",
+          "status": "stay",
           "diff": 0
         },
         {
@@ -593,7 +594,7 @@
           "raw_title": "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。～俺は武器だけじゃなく、あらゆるものに『強化ポイント』を付与できるし、俺の意思でいつでも効果を解除できるけど、残った人たち大丈夫？～",
           "is_anime": true,
           "url": "",
-          "status": "new",
+          "status": "stay",
           "diff": 0
         },
         {
@@ -643,7 +644,7 @@
           "raw_title": "薬屋のひとりごと",
           "is_anime": true,
           "url": "",
-          "status": "new",
+          "status": "stay",
           "diff": 0
         },
         {
@@ -676,7 +677,7 @@
           "raw_title": "凶乱令嬢ニア・リストン 病弱令嬢に転生した神殺しの武人の華麗なる無双録",
           "is_anime": true,
           "url": "",
-          "status": "new",
+          "status": "stay",
           "diff": 0
         },
         {
@@ -698,7 +699,7 @@
           "raw_title": "貸した魔力は【リボ払い】で強制徴収",
           "is_anime": true,
           "url": "",
-          "status": "new",
+          "status": "stay",
           "diff": 0
         },
         {
@@ -720,7 +721,7 @@
           "raw_title": "とある暗部の少女共棲",
           "is_anime": true,
           "url": "",
-          "status": "new",
+          "status": "stay",
           "diff": 0
         },
         {
@@ -731,7 +732,7 @@
           "raw_title": "ホタルの嫁入り",
           "is_anime": true,
           "url": "",
-          "status": "new",
+          "status": "stay",
           "diff": 0
         }
       ]
@@ -781,8 +782,8 @@
           "raw_title": "薬屋のひとりごと 第3期 4",
           "is_anime": true,
           "url": "",
-          "status": "new",
-          "diff": 0
+          "diff": 0,
+          "status": "stay"
         },
         {
           "rank": 5,
@@ -803,8 +804,8 @@
           "raw_title": "総集編 薬屋のひとりごと 6",
           "is_anime": true,
           "url": "",
-          "status": "new",
-          "diff": 0
+          "diff": 0,
+          "status": "stay"
         },
         {
           "rank": 7,
@@ -814,8 +815,8 @@
           "raw_title": "追放された転生重騎士はゲーム知識で無双する 7",
           "is_anime": true,
           "url": "",
-          "status": "new",
-          "diff": 0
+          "diff": 0,
+          "status": "stay"
         },
         {
           "rank": 8,
@@ -825,8 +826,8 @@
           "raw_title": "どうも、好きな人に惚れ薬を依頼された魔女です。 8",
           "is_anime": true,
           "url": "",
-          "status": "new",
-          "diff": 0
+          "diff": 0,
+          "status": "stay"
         },
         {
           "rank": 9,
@@ -836,8 +837,8 @@
           "raw_title": "凶乱令嬢ニア・リストン 病弱令嬢に転生した神殺しの武人の華麗なる無双録 9",
           "is_anime": true,
           "url": "",
-          "status": "new",
-          "diff": 0
+          "diff": 0,
+          "status": "stay"
         },
         {
           "rank": 10,
@@ -847,8 +848,8 @@
           "raw_title": "転生した大聖女は、聖女であることをひた隠す 10",
           "is_anime": true,
           "url": "",
-          "status": "new",
-          "diff": 0
+          "diff": 0,
+          "status": "stay"
         }
       ]
     },
@@ -886,8 +887,8 @@
           "raw_title": "名探偵コナン",
           "is_anime": true,
           "url": "/conan",
-          "status": "new",
-          "diff": 0
+          "diff": 0,
+          "status": "stay"
         },
         {
           "rank": 4,
@@ -897,8 +898,8 @@
           "raw_title": "薬屋のひとりごと 第3期",
           "is_anime": true,
           "url": "/the-apothecary-diaries-season-3",
-          "status": "new",
-          "diff": 0
+          "diff": 0,
+          "status": "stay"
         },
         {
           "rank": 5,
@@ -930,8 +931,8 @@
           "raw_title": "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。 ～俺は武器だけじゃなく、あらゆるものに『強化ポイント』を付与できるし、俺の意思でいつでも効果を解除できるけど、残った人たち大丈夫? ～",
           "is_anime": true,
           "url": "/the-laid-off-cheat-granting-mage-enjoys-a-second-lease-on-life",
-          "status": "new",
-          "diff": 0
+          "diff": 0,
+          "status": "stay"
         },
         {
           "rank": 8,
@@ -941,8 +942,8 @@
           "raw_title": "ホタルの嫁入り",
           "is_anime": true,
           "url": "/firefly-wedding",
-          "status": "new",
-          "diff": 0
+          "diff": 0,
+          "status": "stay"
         },
         {
           "rank": 9,
@@ -963,8 +964,8 @@
           "raw_title": "目覚めたら最強装備と宇宙船持ちだったので、一戸建て目指して傭兵として自由に生きたい",
           "is_anime": true,
           "url": "/reborn-as-a-space-mercenary-i-woke-up-piloting-the-strongest-starship",
-          "status": "new",
-          "diff": 0
+          "diff": 0,
+          "status": "stay"
         }
       ]
     },
@@ -980,7 +981,7 @@
           "raw_title": "転生した大聖女は、聖女であることをひた隠す",
           "is_anime": true,
           "url": "",
-          "status": "new",
+          "status": "stay",
           "diff": 0
         },
         {
@@ -991,7 +992,7 @@
           "raw_title": "ホタルの嫁入り",
           "is_anime": true,
           "url": "",
-          "status": "new",
+          "status": "stay",
           "diff": 0
         },
         {
@@ -1002,7 +1003,7 @@
           "raw_title": "生徒会にも穴はある！【規制解除版】",
           "is_anime": true,
           "url": "",
-          "status": "new",
+          "status": "stay",
           "diff": 0
         },
         {
@@ -1013,7 +1014,7 @@
           "raw_title": "薬屋のひとりごと 4",
           "is_anime": true,
           "url": "",
-          "status": "new",
+          "status": "stay",
           "diff": 0
         },
         {
@@ -1024,7 +1025,7 @@
           "raw_title": "とある暗部の少女共棲 5",
           "is_anime": true,
           "url": "",
-          "status": "new",
+          "status": "stay",
           "diff": 0
         },
         {
@@ -1035,7 +1036,7 @@
           "raw_title": "世界最強の魔女、始めました 7",
           "is_anime": true,
           "url": "",
-          "status": "new",
+          "status": "stay",
           "diff": 0
         },
         {
@@ -1046,7 +1047,7 @@
           "raw_title": "凶乱令嬢ニア・リストン 病弱令嬢に転生した神殺しの武人の華麗なる無双録 8",
           "is_anime": true,
           "url": "",
-          "status": "new",
+          "status": "stay",
           "diff": 0
         },
         {
@@ -1057,7 +1058,7 @@
           "raw_title": "冰剣の魔術師が世界を統べるⅡ 9",
           "is_anime": true,
           "url": "",
-          "status": "new",
+          "status": "stay",
           "diff": 0
         },
         {
@@ -1068,7 +1069,7 @@
           "raw_title": "氷の城壁 10",
           "is_anime": true,
           "url": "",
-          "status": "new",
+          "status": "stay",
           "diff": 0
         },
         {
@@ -1079,7 +1080,7 @@
           "raw_title": "ダイヤのA actⅡ -Second Season- 11",
           "is_anime": true,
           "url": "",
-          "status": "new",
+          "status": "stay",
           "diff": 0
         }
       ]
@@ -1096,7 +1097,7 @@
           "raw_title": "東京リベンジャーズ",
           "is_anime": true,
           "url": "",
-          "status": "new",
+          "status": "stay",
           "diff": 0
         },
         {
@@ -1118,7 +1119,7 @@
           "raw_title": "ディズニー ツイステッドワンダーランド ザ アニメーション ～エピソード オブ サバナクロー～",
           "is_anime": true,
           "url": "",
-          "status": "new",
+          "status": "stay",
           "diff": 0
         },
         {
@@ -1162,7 +1163,7 @@
           "raw_title": "薬屋のひとりごと",
           "is_anime": true,
           "url": "",
-          "status": "new",
+          "status": "stay",
           "diff": 0
         },
         {
@@ -1184,7 +1185,7 @@
           "raw_title": "ホタルの嫁入り",
           "is_anime": true,
           "url": "",
-          "status": "new",
+          "status": "stay",
           "diff": 0
         },
         {
@@ -1212,8 +1213,8 @@
           "raw_title": "Ranma1/2 S3",
           "is_anime": true,
           "url": "",
-          "status": "new",
-          "diff": 0
+          "diff": 0,
+          "status": "stay"
         },
         {
           "rank": 2,
@@ -1223,8 +1224,8 @@
           "raw_title": "Magical Girl Raising Project Restart",
           "is_anime": true,
           "url": "",
-          "status": "new",
-          "diff": 0
+          "diff": 0,
+          "status": "stay"
         },
         {
           "rank": 3,
@@ -1234,8 +1235,8 @@
           "raw_title": "The Apothecary Diaries S3 P1",
           "is_anime": true,
           "url": "",
-          "status": "new",
-          "diff": 0
+          "diff": 0,
+          "status": "stay"
         },
         {
           "rank": 4,
@@ -1245,8 +1246,8 @@
           "raw_title": "Firefly Wedding",
           "is_anime": true,
           "url": "",
-          "status": "new",
-          "diff": 0
+          "diff": 0,
+          "status": "stay"
         },
         {
           "rank": 5,
@@ -1256,8 +1257,8 @@
           "raw_title": "The Ramparts of Ice S2",
           "is_anime": true,
           "url": "",
-          "status": "new",
-          "diff": 0
+          "diff": 0,
+          "status": "stay"
         },
         {
           "rank": 6,
@@ -1267,8 +1268,8 @@
           "raw_title": "Hello, I Am a Witch and My Crush Wants Me to Make a Love Potion!",
           "is_anime": true,
           "url": "",
-          "status": "new",
-          "diff": 0
+          "diff": 0,
+          "status": "stay"
         },
         {
           "rank": 7,
@@ -1278,8 +1279,8 @@
           "raw_title": "Blue Box S2",
           "is_anime": true,
           "url": "",
-          "status": "new",
-          "diff": 0
+          "diff": 0,
+          "status": "stay"
         },
         {
           "rank": 8,
@@ -1289,8 +1290,8 @@
           "raw_title": "Dragon Ball Super: Beerus",
           "is_anime": true,
           "url": "",
-          "status": "new",
-          "diff": 0
+          "diff": 0,
+          "status": "stay"
         },
         {
           "rank": 9,
@@ -1300,8 +1301,8 @@
           "raw_title": "Black Clover S2",
           "is_anime": true,
           "url": "",
-          "status": "new",
-          "diff": 0
+          "diff": 0,
+          "status": "stay"
         },
         {
           "rank": 10,
@@ -1311,8 +1312,8 @@
           "raw_title": "Even the Student Council Has Its Holes!",
           "is_anime": true,
           "url": "",
-          "status": "new",
-          "diff": 0
+          "diff": 0,
+          "status": "stay"
         }
       ]
     }
