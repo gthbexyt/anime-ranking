@@ -190,6 +190,44 @@ def parse_generic_top10(soup, selector, normalizer, unmatched, is_all_anime=Fals
     return items
 
 
+def parse_hulu_ranking(soup, normalizer, unmatched):
+    """Hulu の総合ランキング見出し配下の作品リンクだけからTOP10を抽出"""
+    container = None
+    for heading in soup.select("h1, h2, h3, h4, div, span"):
+        text = heading.get_text(" ", strip=True)
+        if text == "総合ランキング" or text.startswith("総合ランキング"):
+            parent = heading.find_parent("section") or heading.find_parent("div")
+            if parent and parent.select("a[href*='/title/'], a[href*='/watch/']"):
+                container = parent
+                break
+
+    target = container if container else soup
+    items = []
+    seen = set()
+    for a in target.select("a[href*='/title/'], a[href*='/watch/']"):
+        raw = a.get_text(" ", strip=True)
+        if not raw or len(raw) < 2 or len(raw) > 100 or raw in seen:
+            continue
+        if any(w in raw for w in ["すべて見る", "総合ランキング", "ログイン", "登録", "Hulu", "お探しのページが見つかりません"]):
+            continue
+        seen.add(raw)
+        cid, ctitle, matched = resolve_with_fallback(raw, normalizer)
+        if not matched:
+            unmatched.append(raw)
+        items.append({
+            "rank": len(items) + 1,
+            "canonical_id": cid,
+            "canonical_title": ctitle,
+            "title": ctitle,
+            "raw_title": raw,
+            "is_anime": matched,
+            "url": "",
+        })
+        if len(items) >= 10:
+            break
+    return items
+
+
 def parse_flixpatrol_tv(soup, normalizer, unmatched):
     target_table = None
     for heading in soup.select("h2, h3, h4"):
@@ -326,14 +364,8 @@ def main():
             wait_ms=6000,
         )
         platforms["hulu"]["items"] = fetch_with_playwright(
-            page, "Hulu", "https://www.hulu.jp/display/ranking", "a[href*='/title/'], h3",
-            lambda s: parse_generic_top10(
-                s,
-                "a[href*='/title/'], a[href*='/watch/'], .title, h3, [class*='title']",
-                normalizer,
-                unmatched,
-                exclude_words=["Hulu", "ログイン", "登録", "ヘルプ", "お探しのページが見つかりません"],
-            ),
+            page, "Hulu", "https://www.hulu.jp/display/ranking", "a[href*='/title/'], a[href*='/watch/']",
+            lambda s: parse_hulu_ranking(s, normalizer, unmatched),
             wait_ms=6000,
         )
 
