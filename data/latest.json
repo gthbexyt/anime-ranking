@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T17:00:37.625248+09:00",
+  "updated_at": "2026-12-27T17:14:03.363266+09:00",
   "date": "2026-12-27",
   "season": "2026-fall",
   "available_dates": [
@@ -139,12 +139,131 @@
     "netflix": {
       "name": "Netflix",
       "type": "overall",
-      "items": []
+      "items": [
+        {
+          "rank": 1,
+          "canonical_id": "mal_61040",
+          "canonical_title": "TRUST",
+          "title": "TRUST",
+          "raw_title": "Powered by OneTrust 新しいタブで開く",
+          "is_anime": true,
+          "url": ""
+        },
+        {
+          "rank": 2,
+          "canonical_id": null,
+          "canonical_title": "企業ロゴ",
+          "title": "企業ロゴ",
+          "raw_title": "企業ロゴ",
+          "is_anime": false,
+          "url": ""
+        },
+        {
+          "rank": 3,
+          "canonical_id": "mal_61040",
+          "canonical_title": "TRUST",
+          "title": "TRUST",
+          "raw_title": "Powered by Onetrust",
+          "is_anime": true,
+          "url": ""
+        }
+      ]
     },
     "prime_video": {
       "name": "Prime Video",
       "type": "overall",
-      "items": []
+      "items": [
+        {
+          "rank": 1,
+          "canonical_id": null,
+          "canonical_title": "劇場版「Fate/stay night [Heaven’s Feel]」Ⅰ.presage flower",
+          "title": "劇場版「Fate/stay night [Heaven’s Feel]」Ⅰ.presage flower",
+          "raw_title": "劇場版「Fate/stay night [Heaven’s Feel]」Ⅰ.presage flower",
+          "is_anime": false,
+          "url": ""
+        },
+        {
+          "rank": 2,
+          "canonical_id": null,
+          "canonical_title": "続けて観る",
+          "title": "続けて観る",
+          "raw_title": "続けて観る",
+          "is_anime": false,
+          "url": ""
+        },
+        {
+          "rank": 3,
+          "canonical_id": null,
+          "canonical_title": "劇場版「Fate/stay night [Heaven’s Feel]」Ⅰ.presage flowerの詳細",
+          "title": "劇場版「Fate/stay night [Heaven’s Feel]」Ⅰ.presage flowerの詳細",
+          "raw_title": "劇場版「Fate/stay night [Heaven’s Feel]」Ⅰ.presage flowerの詳細",
+          "is_anime": false,
+          "url": ""
+        },
+        {
+          "rank": 4,
+          "canonical_id": null,
+          "canonical_title": "地雷グリコ",
+          "title": "地雷グリコ",
+          "raw_title": "地雷グリコ",
+          "is_anime": false,
+          "url": ""
+        },
+        {
+          "rank": 5,
+          "canonical_id": null,
+          "canonical_title": "エピソード1 今すぐ観る",
+          "title": "エピソード1 今すぐ観る",
+          "raw_title": "エピソード1 今すぐ観る",
+          "is_anime": false,
+          "url": ""
+        },
+        {
+          "rank": 6,
+          "canonical_id": null,
+          "canonical_title": "地雷グリコの詳細",
+          "title": "地雷グリコの詳細",
+          "raw_title": "地雷グリコの詳細",
+          "is_anime": false,
+          "url": ""
+        },
+        {
+          "rank": 7,
+          "canonical_id": null,
+          "canonical_title": "Michael／マイケル（字幕／吹替）",
+          "title": "Michael／マイケル（字幕／吹替）",
+          "raw_title": "Michael／マイケル（字幕／吹替）",
+          "is_anime": false,
+          "url": ""
+        },
+        {
+          "rank": 8,
+          "canonical_id": null,
+          "canonical_title": "今すぐ観る",
+          "title": "今すぐ観る",
+          "raw_title": "今すぐ観る",
+          "is_anime": false,
+          "url": ""
+        },
+        {
+          "rank": 9,
+          "canonical_id": null,
+          "canonical_title": "Michael／マイケル（字幕／吹替）の詳細",
+          "title": "Michael／マイケル（字幕／吹替）の詳細",
+          "raw_title": "Michael／マイケル（字幕／吹替）の詳細",
+          "is_anime": false,
+          "url": ""
+        },
+        {
+          "rank": 10,
+          "canonical_id": null,
+          "canonical_title": "M-1グランプリ",
+          "title": "M-1グランプリ",
+          "raw_title": "M-1グランプリ",
+          "is_anime": false,
+          "url": ""
+        }
+      ]
     },
     "abema": {
       "name": "ABEMA",
@@ -573,7 +692,98 @@
     "disney_plus": {
       "name": "Disney+",
       "type": "overall",
-      "items": []
+      "items": [
+        {
+          "rank": 1,
+          "canonical_id": null,
+          "canonical_title": "お気に入り",
+          "title": "お気に入り",
+          "raw_title": "お気に入り",
+          "is_anime": false,
+          "url": ""
+        },
+        {
+          "rank": 2,
+          "canonical_id": null,
+          "canonical_title": "映画",
+          "title": "映画",
+          "raw_title": "映画",
+          "is_anime": false,
+          "url": ""
+        },
+        {
+          "rank": 3,
+          "canonical_id": null,
+          "canonical_title": "シリーズ",
+          "title": "シリーズ",
+          "raw_title": "シリーズ",
+          "is_anime": false,
+          "url": ""
+        },
+        {
+          "rank": 4,
+          "canonical_id": null,
+          "canonical_title": "オリジナル",
+          "title": "オリジナル",
+          "raw_title": "オリジナル",
+          "is_anime": false,
+          "url": ""
+        },
+        {
+          "rank": 5,
+          "canonical_id": null,
+          "canonical_title": "おすすめ",
+          "title": "おすすめ",
+          "raw_title": "おすすめ",
+          "is_anime": false,
+          "url": ""
+        },
+        {
+          "rank": 6,
+          "canonical_id": null,
+          "canonical_title": "スター",
+          "title": "スター",
+          "raw_title": "スター",
+          "is_anime": false,
+          "url": ""
+        },
+        {
+          "rank": 7,
+          "canonical_id": null,
+          "canonical_title": "君のグラウンド 新シリーズ 配信中 新シリーズのバッジ 年齢制限：12+ 公開年：2026年。 ジャンルはドラマ、 ロマンスです。 この作品の作品詳細を確認するにはこれを選択します。",
+          "title": "君のグラウンド 新シリーズ 配信中 新シリーズのバッジ 年齢制限：12+ 公開年：2026年。 ジャンルはドラマ、 ロマンスです。 この作品の作品詳細を確認するにはこれを選択します。",
+          "raw_title": "君のグラウンド 新シリーズ 配信中 新シリーズのバッジ 年齢制限：12+ 公開年：2026年。 ジャンルはドラマ、 ロマンスです。 この作品の作品詳細を確認するにはこれを選択します。",
+          "is_anime": false,
+          "url": ""
+        },
+        {
+          "rank": 8,
+          "canonical_id": null,
+          "canonical_title": "救命病棟２４時 シーズン6 配信中 新シーズン 年齢制限：12+ 公開年：1999年。 ジャンルはドラマ、 医療です。 この作品の作品詳細を確認するにはこれを選択します。",
+          "title": "救命病棟２４時 シーズン6 配信中 新シーズン 年齢制限：12+ 公開年：1999年。 ジャンルはドラマ、 医療です。 この作品の作品詳細を確認するにはこれを選択します。",
+          "raw_title": "救命病棟２４時 シーズン6 配信中 新シーズン 年齢制限：12+ 公開年：1999年。 ジャンルはドラマ、 医療です。 この作品の作品詳細を確認するにはこれを選択します。",
+          "is_anime": false,
+          "url": ""
+        },
+        {
+          "rank": 9,
+          "canonical_id": null,
+          "canonical_title": "ガンニバル 全話 配信中 年齢制限：18+ 公開年：2022年。 ジャンルはホラー、 スリルです。 STAR Original この作品の作品詳細を確認するにはこれを選択します。",
+          "title": "ガンニバル 全話 配信中 年齢制限：18+ 公開年：2022年。 ジャンルはホラー、 スリルです。 STAR Original この作品の作品詳細を確認するにはこれを選択します。",
+          "raw_title": "ガンニバル 全話 配信中 年齢制限：18+ 公開年：2022年。 ジャンルはホラー、 スリルです。 STAR Original この作品の作品詳細を確認するにはこれを選択します。",
+          "is_anime": false,
+          "url": ""
+        },
+        {
+          "rank": 10,
+          "canonical_id": null,
+          "canonical_title": "ブルーイ コンピレーション 新シーズン 年齢制限：G 公開年：2026年。 ジャンルはコメディ、 アニメーションです。 この作品の作品詳細を確認するにはこれを選択します。",
+          "title": "ブルーイ コンピレーション 新シーズン 年齢制限：G 公開年：2026年。 ジャンルはコメディ、 アニメーションです。 この作品の作品詳細を確認するにはこれを選択します。",
+          "raw_title": "ブルーイ コンピレーション 新シーズン 年齢制限：G 公開年：2026年。 ジャンルはコメディ、 アニメーションです。 この作品の作品詳細を確認するにはこれを選択します。",
+          "is_anime": false,
+          "url": ""
+        }
+      ]
     },
     "anime_trending": {
       "name": "Anime Trending",
