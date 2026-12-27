@@ -158,9 +158,9 @@ def fetch_abema_ranking(page, normalizer):
 
 
 def fetch_danime_ranking(page, normalizer):
-    """dアニメストア：デイリーランキングページから直接取得"""
-    url = "https://animestore.docomo.ne.jp/animestore/CR/CR00003005?content_category=danime&ranking_type=daily"
-    exclude_words = ["ログイン", "新規会員登録", "ポイント", "アプリダウンロード", "メニュー", "dアニメストア", "マイページ", "選べる特典"]
+    """dアニメストア：デイリーランキングページ（CR00000013）から直接取得"""
+    url = "https://animestore.docomo.ne.jp/animestore/CR/CR00000013"
+    exclude_words = ["ログイン", "新規会員登録", "ポイント", "アプリダウンロード", "メニュー", "dアニメストア", "マイページ", "選べる特典", "お知らせ", "キャンペーン"]
     try:
         page.goto(url, wait_until="domcontentloaded", timeout=35000)
         page.wait_for_timeout(6000)
@@ -172,7 +172,8 @@ def fetch_danime_ranking(page, normalizer):
         items = []
         seen = set()
 
-        for el in soup.select(".itemModule a .title, a[href*='workId'] .title, a[href*='workId'], .textContainer h3, .itemName"):
+        # タイトル要素を優先的に探索
+        for el in soup.select(".itemModule a .title, .itemModule .textContainer h3, a[href*='workId'] .title, .textContainer h3, .itemName, a[href*='workId']"):
             raw = el.get_text(" ", strip=True)
             if not raw or len(raw) < 2 or len(raw) > 100 or raw in seen:
                 continue
@@ -192,7 +193,31 @@ def fetch_danime_ranking(page, normalizer):
             if len(items) >= 10:
                 break
 
+        # フォールバック：img の alt 属性から抽出
+        if not items:
+            for img in soup.select("img[alt]"):
+                raw = img.get("alt", "").strip()
+                if not raw or len(raw) < 2 or len(raw) > 100 or raw in seen:
+                    continue
+                if any(w in raw for w in exclude_words):
+                    continue
+                seen.add(raw)
+                cid, ctitle, matched = resolve_with_fallback(raw, normalizer)
+                items.append({
+                    "rank": len(items) + 1,
+                    "canonical_id": cid,
+                    "canonical_title": ctitle,
+                    "title": ctitle,
+                    "raw_title": raw,
+                    "is_anime": True,
+                    "url": "",
+                })
+                if len(items) >= 10:
+                    break
+
         print(f"[OK] dアニメストア: {len(items)} items (page_title={page_title})")
+        if len(items) == 0:
+            print(f"  [DEBUG] dアニメ body snippet: {soup.get_text(' ', strip=True)[:220]}")
         return items
     except Exception as e:
         print(f"[ERROR] dアニメストア: {e}")
