@@ -23,8 +23,13 @@ TV_ASAHI_URLS = [
 ]
 
 # 辞書（works_master.json）に未登録の長期・定番アニメ・表記揺れ用の補完リスト
+# ※部分一致で判定するため、サブタイトル付き（長い名前）を必ず上に置くこと
 KNOWN_ANIME_FALLBACK = [
     ("名探偵コナン", "mal_235", "名探偵コナン"),
+    ("ダイヤのA actⅡ -Second Season-", "daiya_act2_s2", "ダイヤのA actⅡ -Second Season-"),
+    ("ダイヤのA actII -Second Season-", "daiya_act2_s2", "ダイヤのA actⅡ -Second Season-"),
+    ("ダイヤのA actⅡ", "daiya_act2", "ダイヤのA actⅡ"),
+    ("ダイヤのA actII", "daiya_act2", "ダイヤのA actⅡ"),
     ("ダイヤのA", "mal_18689", "ダイヤのA"),
     ("東京リベンジャーズ 三天戦争編", "tokyo_revengers", "東京リベンジャーズ 三天戦争編"),
     ("東京リベンジャーズ", "tokyo_revengers", "東京リベンジャーズ 三天戦争編"),
@@ -148,7 +153,6 @@ def update_tv_asahi_works(normalizer: WorkNormalizer):
     )
 
     keywords = set()
-    # 既存ファイルの内容を引き継ぐ（過去作品を消さない）
     if os.path.exists(TV_ASAHI_PATH):
         try:
             with open(TV_ASAHI_PATH, "r", encoding="utf-8") as f:
@@ -196,15 +200,13 @@ def update_tv_asahi_works(normalizer: WorkNormalizer):
                 if _is_valid_kw(t):
                     candidates.append(t)
 
-            # 辞書（works_master.json）に一致するもの、またはタイトルらしいものを追加
             for cand in candidates:
                 cid, ctitle, matched = resolve_with_fallback(cand, normalizer)
                 if matched and ctitle:
                     keywords.add(ctitle)
                     keywords.add(cand)
                 elif len(cand) <= 40 and not any(nw in cand.lower() for nw in ("バックナンバー", "番組", "こちら", "一覧", "詳しく")):
-                    # バックナンバーや枠ページで明確なタイトル候補を保持
-                    if el_matches_title := re.search(r"[ぁ-んァ-ヶ一-龥A-Za-z]", cand):
+                    if re.search(r"[ぁ-んァ-ヶ一-龥A-Za-z]", cand):
                         keywords.add(cand)
 
             print(f"[OK] TV Asahi scan ({url}): scanned {len(candidates)} candidates")
@@ -762,7 +764,6 @@ def main():
     normalizer = WorkNormalizer()
     unmatched = []
 
-    # テレビ朝日公式4ページから自動で tv_asahi_works.json を更新
     update_tv_asahi_works(normalizer)
 
     platforms = {
@@ -791,7 +792,6 @@ def main():
         )
         page = context.new_page()
 
-        # FlixPatrol（日本・TV Shows）
         platforms["netflix"]["items"] = fetch_with_playwright(
             page, "Netflix", "https://flixpatrol.com/top10/netflix/japan/", "table",
             lambda s: parse_flixpatrol_tv(s, normalizer, unmatched),
@@ -808,7 +808,6 @@ def main():
             wait_ms=4000, scroll=False,
         )
 
-        # 国内サイト
         platforms["unext"]["items"] = fetch_with_playwright(
             page, "U-NEXT", "https://video.unext.jp/ranking", "a[href*='/title/']",
             lambda s: parse_generic_top10(s, "a[href*='/title/']", normalizer, unmatched),
@@ -826,7 +825,6 @@ def main():
             wait_ms=8000, scroll=True,
         )
 
-        # 海外サイト
         platforms["anime_trending"]["items"] = fetch_with_playwright(
             page, "Anime Trending", "https://www.anitrendz.com/charts/top-anime", "img[alt]",
             lambda s: parse_anime_trending(s, normalizer, unmatched),
@@ -834,7 +832,6 @@ def main():
         )
         browser.close()
 
-    # 既存の latest.json にデータがあり、今回0件だったPFは消さずに引き継ぐ
     latest_path = os.path.join(DATA_DIR, "latest.json")
     if os.path.exists(latest_path):
         try:
