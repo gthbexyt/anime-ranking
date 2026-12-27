@@ -191,14 +191,12 @@ def parse_generic_top10(soup, selector, normalizer, unmatched, is_all_anime=Fals
 
 
 def parse_hulu_ranking(soup, normalizer, unmatched):
-    """Hulu の総合ランキング見出し配下の作品リンクだけからTOP10を抽出"""
-    # 総合ランキングのリンクを抽出
+    """Hulu の /display/Ranking から総合ランキングTOP10を抽出"""
     items = []
     seen = set()
     for a in soup.select("a[href]"):
         href = a.get("href", "")
         raw = a.get_text(" ", strip=True)
-        # Huluの作品詳細URLパターンを広く拾いつつ、見出しやメニューを除外
         if not raw or len(raw) < 2 or len(raw) > 100 or raw in seen:
             continue
         if any(w in raw for w in ["すべて見る", "総合ランキング", "ログイン", "登録", "Hulu", "ヘルプ", "ご利用", "お知らせ", "お探しのページ"]):
@@ -221,7 +219,6 @@ def parse_hulu_ranking(soup, normalizer, unmatched):
         if len(items) >= 10:
             break
 
-    # もし0件だった場合、原因調査用にページ内のリンク構造をログ出力
     if len(items) == 0:
         sample_links = []
         for a in soup.select("a[href]")[:25]:
@@ -369,7 +366,7 @@ def main():
             wait_ms=6000,
         )
         platforms["hulu"]["items"] = fetch_with_playwright(
-            page, "Hulu", "https://www.hulu.jp/display/ranking", "a[href]",
+            page, "Hulu", "https://www.hulu.jp/display/Ranking", "a[href]",
             lambda s: parse_hulu_ranking(s, normalizer, unmatched),
             wait_ms=6000,
         )
