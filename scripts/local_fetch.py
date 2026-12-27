@@ -103,7 +103,7 @@ def resolve_with_fallback(raw: str, normalizer: WorkNormalizer):
     return None, cleaned, False
 
 
-def fetch_with_playwright(page, name, url, wait_selector, parser_fn, wait_ms=6000, scroll=True):
+def fetch_with_playwright(page, name, url, wait_selector, parser_fn, wait_ms=8000, scroll=True):
     try:
         page.goto(url, wait_until="domcontentloaded", timeout=35000)
         page.wait_for_timeout(wait_ms)
@@ -117,7 +117,7 @@ def fetch_with_playwright(page, name, url, wait_selector, parser_fn, wait_ms=600
                 pass
         if wait_selector:
             try:
-                page.wait_for_selector(wait_selector, timeout=8000)
+                page.wait_for_selector(wait_selector, timeout=10000)
             except Exception:
                 pass
         soup = BeautifulSoup(page.content(), "html.parser")
@@ -195,7 +195,6 @@ def main():
     season = get_current_season(NOW)
     normalizer = WorkNormalizer()
 
-    # 既存の latest.json を読み込む（Actionsで取得済みの4PFを保持）
     if os.path.exists(LATEST_PATH):
         with open(LATEST_PATH, "r", encoding="utf-8") as f:
             data = json.load(f)
@@ -210,10 +209,24 @@ def main():
 
     platforms = data.get("platforms", {})
 
-    # 自宅PCで補完する6PF（headless=False にして bot検知・Cloudflare を通りやすくする）
     with sync_playwright() as p:
-        browser = p.chromium.launch(headless=False)
-        context = browser.new_context(locale="ja-JP", viewport={"width": 1280, "height": 900})
+        # 普段のGoogle Chromeを優先して使用し、自動操作の検知を回避する設定を追加
+        launch_args = [
+            "--disable-blink-features=AutomationControlled",
+            "--no-sandbox",
+        ]
+        try:
+            browser = p.chromium.launch(headless=False, channel="chrome", args=launch_args)
+        except Exception:
+            browser = p.chromium.launch(headless=False, args=launch_args)
+
+        context = browser.new_context(
+            locale="ja-JP",
+            viewport={"width": 1280, "height": 900},
+            user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+        )
+        # webdriverフラグを隠す
+        context.add_init_script("Object.defineProperty(navigator, 'webdriver', {get: () => undefined})")
         page = context.new_page()
 
         targets = [
@@ -228,7 +241,7 @@ def main():
             ("danime", "dアニメストア", "anime_only", "https://animestore.docomo.ne.jp/animestore/CF/ranking_daily", "a[href*='workId']",
              lambda s: parse_generic_top10(s, ".itemModule a .title, a[href*='workId'] .title, a[href*='workId']", normalizer, is_all_anime=True)),
             ("crunchyroll", "Crunchyroll", "anime_only", "https://www.crunchyroll.com/videos/popular", "a[href*='/series/']",
-             lambda s: parse_generic_top10(s, ".browse-card__title-link, a[href*='/series/']", normalizer, is_all_anime=True, exclude_words=["Watch", "Popular", "Sign In", "Log In"])),
+             lambda s: parse_generic_top10(s, ".browse-card__title-link, a[href*='/series/']", normalizer, is_all_anime=True, exclude_words=["Watch", "Popular", "Sign In", "Log In", "Cookie", "Cookies"])),
         ]
 
         for key, name, ptype, url, wait_sel, parser_fn in targets:
@@ -257,7 +270,6 @@ def main():
     append_daily_history(TODAY, season, platforms)
     print("[DONE] Local fetch merged into latest.json")
 
-    # そのまま GitHub へ反映（git push）
     try:
         subprocess.run(["git", "add", "data/"], check=True)
         subprocess.run(["git", "commit", "-m", f"Local補完更新: {TODAY}"], check=False)
