@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T17:52:27.655234+09:00",
+  "updated_at": "2026-12-27T17:58:13.698321+09:00",
   "date": "2026-12-27",
   "season": "2026-fall",
   "available_dates": [
@@ -743,9 +743,9 @@
         },
         {
           "rank": 10,
-          "canonical_id": "mal_58877",
-          "canonical_title": "ダイヤのA actII -Second Season-",
-          "title": "ダイヤのA actII -Second Season-",
+          "canonical_id": "mal_18689",
+          "canonical_title": "ダイヤのA",
+          "title": "ダイヤのA",
           "raw_title": "ダイヤのA actⅡ -Second Season- 11",
           "is_anime": true,
           "url": ""
@@ -854,9 +854,9 @@
       "items": [
         {
           "rank": 1,
-          "canonical_id": null,
-          "canonical_title": "Ranma1/2 S3",
-          "title": "Ranma1/2 S3",
+          "canonical_id": "ranma_half",
+          "canonical_title": "らんま1/2",
+          "title": "らんま1/2",
           "raw_title": "Ranma1/2 S3",
           "is_anime": true,
           "url": "",
