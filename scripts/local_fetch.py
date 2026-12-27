@@ -192,8 +192,11 @@ def _extract_top10_from_js(page, keywords):
 
 
 def _clean_disney_candidates(raw_list):
-    """Disney+の長いaria-label説明文から作品名だけを抽出し、年齢制限バッジ等を除外"""
+    """Disney+の長いaria-label説明文やバッジ付き重複を除去し、純粋な作品名だけを抽出"""
     rating_pat = re.compile(r"^(G|PG|PG-12|R15\+|R18\+|\d+\+|年齢制限.*)$", re.IGNORECASE)
+    badge_prefix_pat = re.compile(
+        r"^(シーズン最終話のバッジ|新シーズンのバッジ|新シリーズのバッジ|新シーズン|新シリーズ|最新話配信中|配信中|独占配信)\s+"
+    )
     exclude = {"お気に入り", "映画", "シリーズ", "オリジナル", "おすすめ", "スター", "ディズニー", "ピクサー", "マーベル", "スター・ウォーズ", "ナショナル ジオグラフィック", "ホーム", "検索", "ウォッチリスト", "プロフィール", "Disney+"}
     cleaned = []
     seen = set()
@@ -201,19 +204,19 @@ def _clean_disney_candidates(raw_list):
         t = re.sub(r"\s+", " ", t).strip()
         if not t or t in exclude or t.isdigit() or rating_pat.match(t):
             continue
-        # 「1位 ... 年齢制限：...」形式の説明文から作品名だけを抽出
         if "年齢制限" in t:
             m = re.search(r"^\d+位\s+(?:.+?(?:バッジ|Original)\s+)?(.+?)\s+年齢制限", t)
             if m:
-                title = m.group(1).strip()
+                title = badge_prefix_pat.sub("", m.group(1).strip()).strip()
                 if title and title not in seen:
                     seen.add(title)
                     cleaned.append(title)
             continue
-        # すでに説明文ではない短い作品名が入っている場合
-        if len(t) <= 80 and "この作品の作品詳細" not in t and t not in seen:
-            seen.add(t)
-            cleaned.append(t)
+        if len(t) <= 80 and "この作品の作品詳細" not in t:
+            title = badge_prefix_pat.sub("", t).strip()
+            if title and title not in exclude and title not in seen:
+                seen.add(title)
+                cleaned.append(title)
     return cleaned[:10]
 
 
@@ -236,21 +239,25 @@ def fetch_netflix_home(page, normalizer):
                 page.wait_for_timeout(1000)
             except Exception:
                 pass
-            # プロフィール画像・名前・リンクを強制クリック
+            # プロフィール画像を直接クリック（複数の方法で試行）
             clicked = page.evaluate("""() => {
-                const els = Array.from(document.querySelectorAll('a, button, li, div[role="button"]'));
-                const target = els.find(el => {
-                    const cls = (el.className || '').toString().toLowerCase();
-                    const uia = (el.getAttribute('data-uia') || '').toLowerCase();
-                    return cls.includes('profile-link') || cls.includes('profile-icon') || uia.includes('profile-link') || uia.includes('profile-card');
+                // 1. 「プロフィールの管理」と同じ画面にある最初のプロフィールリンク/ボタンを探す
+                const candidates = Array.from(document.querySelectorAll('a, button, li, div[role="button"]')).filter(el => {
+                    const txt = (el.innerText || '').trim();
+                    const rect = el.getBoundingClientRect();
+                    return rect.width >= 60 && rect.height >= 60
+                        && !txt.includes('管理')
+                        && !txt.includes('Cookie')
+                        && !txt.includes('プライバシー')
+                        && !txt.includes('同意')
+                        && !txt.includes('追加');
                 });
-                if (target) { target.click(); return true; }
-                // フォールバック：ul.choose-profile 配下の最初のクリック可能要素
-                const firstLi = document.querySelector('ul.choose-profile li a, ul.choose-profile li button, ul.choose-profile li, .list-profiles li');
-                if (firstLi) { firstLi.click(); return true; }
-                return false;
+                const imgTarget = candidates.find(el => el.querySelector('img') || el.style.backgroundImage);
+                if (imgTarget) { imgTarget.click(); return 'img_target:' + (imgTarget.innerText || '').trim().slice(0, 20); }
+                if (candidates.length > 0) { candidates[0].click(); return 'first_candidate:' + (candidates[0].innerText || '').trim().slice(0, 20); }
+                return 'none';
             }""")
-            print(f"  [DEBUG] Netflix profile clicked={clicked}")
+            print(f"  [DEBUG] Netflix profile click result={clicked}")
             page.wait_for_timeout(7000)
 
         _scroll_slowly(page, steps=10, px=600, wait_ms=800)
