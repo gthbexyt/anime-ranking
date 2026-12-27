@@ -242,6 +242,7 @@ def parse_hulu_ranking(soup, normalizer, unmatched):
         "インフォメーション", "会社概要", "特定商取引法", "プライバシー", "利用規約",
         "よくある質問", "お問い合わせ", "採用", "プレスリリース", "権利",
         "資金決済法", "heroImage", "ABJ Mark", "ABJ", "検索",
+        "次へ", "前へ", "もっと見る",
     ]
     items = []
     seen = set()
