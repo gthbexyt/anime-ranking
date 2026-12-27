@@ -3,159 +3,89 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>週間レポート（会議用） | アニメ総合ランキング・トラッカー</title>
+  <title>週間レポート（会議用）｜アニメ総合ランキング・トラッカー</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = {
-      darkMode: 'class',
-    };
+    tailwind.config = { darkMode: 'class' };
   </script>
-  <style>
-    .thin-scroll::-webkit-scrollbar { height: 8px; width: 8px; }
-    .thin-scroll::-webkit-scrollbar-track { background: transparent; }
-    .thin-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.4); border-radius: 9999px; }
-    @media print {
-      header { position: static !important; box-shadow: none !important; }
-      .no-print { display: none !important; }
-      body { background: #ffffff !important; color: #0f172a !important; }
-    }
-  </style>
 </head>
 <body class="bg-slate-100 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
-  <!-- ヘッダー -->
   <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 dark:border-slate-800 dark:bg-slate-900/95 backdrop-blur shadow-sm">
-    <div class="max-w-[1600px] mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3 flex-wrap">
-        <div>
-          <h1 class="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
-            <span>📅 週間ランキング・レポート</span>
-            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-900/60 dark:text-indigo-200">会議用</span>
-          </h1>
-          <p id="meta-info" class="text-xs text-slate-500 dark:text-slate-400">アーカイブを読み込み中...</p>
-        </div>
-        <div class="flex items-center gap-2 no-print">
-          <a href="./index.html" class="bg-white hover:bg-slate-50 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 rounded-lg px-3 py-1.5 text-xs font-semibold shadow-sm transition-colors">
-            ← 日別ランキング
-          </a>
-          <a href="./works.html" class="bg-white hover:bg-slate-50 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 rounded-lg px-3 py-1.5 text-xs font-semibold shadow-sm transition-colors">
-            作品別データ →
-          </a>
-        </div>
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
+          <span>📅 週間レポート（会議用）</span>
+        </h1>
+        <p id="period-info" class="text-xs text-slate-500 dark:text-slate-400">読み込み中...</p>
       </div>
-
-      <div class="flex flex-wrap items-center gap-2 no-print">
-        <label class="text-xs text-slate-500 dark:text-slate-400 font-medium">終了日（基準日）:</label>
-        <select id="end-date-select" class="bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 rounded-lg px-2.5 py-1.5 text-xs font-medium shadow-sm"></select>
-        <button onclick="window.print()" class="bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg px-3 py-1.5 text-xs font-bold shadow-sm transition-colors">
-          印刷 / PDF保存
-        </button>
-        <button id="toggle-theme" class="bg-slate-900 text-white hover:bg-slate-700 dark:bg-amber-400 dark:text-slate-900 dark:hover:bg-amber-300 rounded-lg px-2.5 py-1.5 text-xs font-bold shadow-sm transition-colors">
-          🌙 ダーク
-        </button>
+      <div class="flex items-center gap-2 flex-wrap">
+        <a href="./index.html" class="bg-slate-200 hover:bg-slate-300 text-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-100 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors">
+          ← 日別ランキングへ
+        </a>
+        <a href="./works.html" class="bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors">
+          作品別データ →
+        </a>
+        <button id="toggle-theme" class="bg-slate-900 text-white hover:bg-slate-700 dark:bg-amber-400 dark:text-slate-900 dark:hover:bg-amber-300 rounded-lg px-2.5 py-1.5 text-xs font-bold transition-colors">🌙 ダーク</button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-[1600px] mx-auto px-4 py-5 space-y-6">
-    <!-- 集計期間サマリーバナー -->
-    <section class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3.5 shadow-sm">
-        <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">今週の対象期間</div>
-        <div id="stat-range" class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white mt-0.5">-</div>
+  <main class="max-w-7xl mx-auto px-4 py-5 space-y-5">
+    <!-- 集計ルールの説明 -->
+    <div class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3.5 text-xs text-slate-600 dark:text-slate-300 shadow-sm flex flex-wrap items-center gap-x-4 gap-y-1">
+      <span class="font-extrabold text-slate-900 dark:text-white">⚖ 公平性ルール（案C）：</span>
+      <span><span class="font-bold text-slate-800 dark:text-slate-100">日次PF</span>（国内7PF＋AniList・Crunchyroll）＝直近7日間を合算（最大70pt/PF）</span>
+      <span><span class="px-1.5 py-0.5 rounded-full bg-purple-100 text-purple-700 dark:bg-purple-900/60 dark:text-purple-300 font-bold text-[10px]">週次</span>（Anime Trending・Anime Corner）＆ <span class="px-1.5 py-0.5 rounded-full bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200 font-bold text-[10px]">累計</span>（MyAnimeList）＝<b>最新1回分のみ加算</b>（最大10pt/PF）</span>
+    </div>
+
+    <!-- サマリーカード -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
+        <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">集計対象日数（今週）</div>
+        <div id="kpi-days" class="text-2xl font-extrabold text-slate-900 dark:text-white mt-1">-</div>
       </div>
-      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3.5 shadow-sm">
-        <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">集計できた日数</div>
-        <div id="stat-days" class="text-sm sm:text-base font-extrabold text-indigo-600 dark:text-indigo-300 mt-0.5">-</div>
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
+        <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">週間TOP作品</div>
+        <div id="kpi-top" class="text-base font-extrabold text-indigo-600 dark:text-indigo-300 mt-1 truncate">-</div>
       </div>
-      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3.5 shadow-sm">
-        <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">ランクイン作品数</div>
-        <div id="stat-works" class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white mt-0.5">-</div>
-      </div>
-      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3.5 shadow-sm">
-        <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">前週比較データ</div>
-        <div id="stat-prev" class="text-sm sm:text-base font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5">-</div>
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
+        <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">ユニークランクイン作品数</div>
+        <div id="kpi-unique" class="text-2xl font-extrabold text-slate-900 dark:text-white mt-1">-</div>
       </div>
     </section>
 
-    <!-- 上段：週間総合スコアTOP10 ＆ 急上昇・ギャップ -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-      <!-- ① 週間総合スコア TOP10 -->
-      <div class="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <div>
-            <h2 class="text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
-              <span>🏆</span><span>週間 総合スコア TOP10（全9PF合算）</span>
-            </h2>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">1位=10pt … 10位=1pt を7日間合算。曜日バイアスを排除した公平な総合指標です。</p>
-          </div>
-          <div class="flex items-center gap-3 text-[11px] font-semibold">
-            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-700 dark:bg-slate-300 inline-block"></span>国内pt</span>
-            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-indigo-500 inline-block"></span>海外pt</span>
-          </div>
-        </div>
-        <div id="weekly-top10" class="space-y-2.5"></div>
-      </div>
-
-      <!-- 右カラム：急上昇TOP5 & 国内/海外ギャップ -->
-      <div class="lg:col-span-5 space-y-4">
-        <!-- 前週比 急上昇 TOP5 -->
-        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
-          <h2 class="text-sm font-extrabold text-slate-900 dark:text-white mb-2.5 flex items-center gap-1.5">
-            <span>🚀</span><span>前週比 スコア急上昇 TOP5</span>
-          </h2>
-          <div id="weekly-surge" class="space-y-2 text-xs"></div>
-        </div>
-
-        <!-- 国内 vs 海外ギャップ -->
-        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
-          <h2 class="text-sm font-extrabold text-slate-900 dark:text-white mb-2.5 flex items-center gap-1.5">
-            <span>🗾⇄🌏</span><span>国内 vs 海外 週間ギャップ</span>
-          </h2>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-            <div class="rounded-lg bg-slate-50 dark:bg-slate-800/60 p-3 border border-slate-200/80 dark:border-slate-700/80">
-              <div class="font-bold text-slate-700 dark:text-slate-200 mb-1.5">🗾 国内のみ強い</div>
-              <div id="gap-jp" class="space-y-1"></div>
-            </div>
-            <div class="rounded-lg bg-indigo-50/70 dark:bg-indigo-950/40 p-3 border border-indigo-200/80 dark:border-indigo-800/60">
-              <div class="font-bold text-indigo-800 dark:text-indigo-200 mb-1.5">🌏 海外のみ強い</div>
-              <div id="gap-global" class="space-y-1"></div>
-            </div>
-          </div>
+    <!-- 週間総合ランキング表 -->
+    <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm overflow-hidden">
+      <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between flex-wrap gap-2">
+        <h2 class="text-sm font-extrabold text-slate-900 dark:text-white">🏆 週間総合スコアランキング（国内／海外内訳・前週比）</h2>
+        <div class="flex items-center gap-3 text-[11px] text-slate-500 dark:text-slate-400">
+          <span class="inline-flex items-center gap-1"><span class="w-3 h-2.5 rounded bg-slate-700 dark:bg-slate-300 inline-block"></span>国内pt</span>
+          <span class="inline-flex items-center gap-1"><span class="w-3 h-2.5 rounded bg-indigo-500 inline-block"></span>海外（日次）pt</span>
+          <span class="inline-flex items-center gap-1"><span class="w-3 h-2.5 rounded bg-purple-400 inline-block"></span>海外（週次・累計 1回分）</span>
         </div>
       </div>
-    </section>
-
-    <!-- 下段：PF別 週間TOP5 -->
-    <section class="space-y-3">
-      <div class="flex items-center justify-between flex-wrap gap-2">
-        <h2 class="text-base font-extrabold text-slate-900 dark:text-white">
-          📊 プラットフォーム別 週間TOP5（スコア順・延べランクイン日数つき）
-        </h2>
-        <span class="text-xs text-slate-500 dark:text-slate-400">国内7PF → 海外2PF</span>
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs border-collapse min-w-[780px]">
+          <thead>
+            <tr class="bg-slate-50 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300">
+              <th class="px-3 py-2.5 text-center w-14 font-bold">順位</th>
+              <th class="px-3 py-2.5 text-left font-bold">作品名</th>
+              <th class="px-3 py-2.5 text-center w-24 font-bold">前週比</th>
+              <th class="px-3 py-2.5 text-right w-24 font-bold">週間pt</th>
+              <th class="px-3 py-2.5 text-left w-56 font-bold">国内 / 海外 内訳</th>
+              <th class="px-3 py-2.5 text-center w-24 font-bold">最高PF数</th>
+            </tr>
+          </thead>
+          <tbody id="weekly-tbody"></tbody>
+        </table>
       </div>
-      <div id="pf-weekly-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
     </section>
   </main>
 
   <script>
-    const DOMESTIC_ORDER = ['netflix', 'prime_video', 'disney_plus', 'hulu', 'unext', 'abema', 'danime'];
-    const OVERSEAS_ORDER = ['anime_trending', 'myanimelist'];
-    const ALL_ORDER = [...DOMESTIC_ORDER, ...OVERSEAS_ORDER];
-
-    const PF_META = {
-      netflix:        { label: 'Netflix',        color: 'bg-red-600' },
-      prime_video:    { label: 'Prime Video',    color: 'bg-sky-500' },
-      disney_plus:    { label: 'Disney+',        color: 'bg-blue-700' },
-      hulu:           { label: 'Hulu',           color: 'bg-emerald-500' },
-      unext:          { label: 'U-NEXT',         color: 'bg-teal-600' },
-      abema:          { label: 'ABEMA',          color: 'bg-lime-500' },
-      danime:         { label: 'dアニメストア',  color: 'bg-orange-500' },
-      anime_trending: { label: 'Anime Trending', color: 'bg-indigo-500' },
-      myanimelist:    { label: 'MyAnimeList',    color: 'bg-blue-600' },
-    };
-
-    let allDates = []; // 降順
-    let snapshotCache = new Map(); // date -> json
+    const DOMESTIC_KEYS = ['netflix', 'prime_video', 'disney_plus', 'hulu', 'unext', 'abema', 'danime'];
+    const OVERSEAS_DAILY_KEYS = ['anilist', 'crunchyroll'];
+    const NON_DAILY_KEYS = ['anime_trending', 'anime_corner', 'myanimelist']; // 最新1回分のみ加算
 
     const savedTheme = localStorage.getItem('anime_tracker_theme') || 'light';
     function applyTheme(theme) {
@@ -170,6 +100,9 @@
       localStorage.setItem('anime_tracker_theme', theme);
     }
     applyTheme(savedTheme);
+    document.getElementById('toggle-theme').addEventListener('click', () => {
+      applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
+    });
 
     function escapeHtml(str) {
       return String(str || '').replace(/[&<>"']/g, s => ({
@@ -177,229 +110,146 @@
       }[s]));
     }
 
-    function rankBadge(rank) {
-      if (rank === 1) return `<span class="w-6 h-6 rounded-full bg-amber-400 text-amber-950 font-extrabold text-xs flex items-center justify-center shrink-0 shadow-sm">1</span>`;
-      if (rank === 2) return `<span class="w-6 h-6 rounded-full bg-slate-300 text-slate-900 font-extrabold text-xs flex items-center justify-center shrink-0 shadow-sm">2</span>`;
-      if (rank === 3) return `<span class="w-6 h-6 rounded-full bg-orange-300 text-orange-950 font-extrabold text-xs flex items-center justify-center shrink-0 shadow-sm">3</span>`;
-      return `<span class="w-6 text-center font-bold font-mono text-slate-500 dark:text-slate-400 shrink-0">${rank}</span>`;
-    }
+    function aggregatePeriod(daysData) {
+      const map = new Map();
+      const ensure = (key, title) => {
+        if (!map.has(key)) {
+          map.set(key, { key, title, total: 0, jp: 0, glDaily: 0, glFixed: 0, maxPf: 0 });
+        }
+        return map.get(key);
+      };
 
-    async function fetchSnapshot(dateStr) {
-      if (snapshotCache.has(dateStr)) return snapshotCache.get(dateStr);
-      try {
-        const res = await fetch(`./data/archive/${dateStr}.json`);
-        if (!res.ok) return null;
-        const json = await res.json();
-        snapshotCache.set(dateStr, json);
-        return json;
-      } catch {
-        return null;
-      }
-    }
+      // 1. 日次PF（全期間を合算）
+      daysData.forEach(day => {
+        if (!day || !day.platforms) return;
+        const pfCountMap = new Map();
 
-    function aggregateWeek(snapshots) {
-      const workMap = new Map();
-      const pfWorkMap = {};
-      ALL_ORDER.forEach(pk => { pfWorkMap[pk] = new Map(); });
-
-      snapshots.forEach(snap => {
-        if (!snap || !snap.platforms) return;
-        const d = snap.date;
-        ALL_ORDER.forEach(pk => {
-          const pf = snap.platforms[pk];
-          if (!pf || !pf.items) return;
-          const isGlobal = OVERSEAS_ORDER.includes(pk);
-          pf.items.forEach(item => {
-            if (!item.is_anime) return;
-            const key = item.canonical_id || item.title;
-            const pt = Math.max(0, 11 - item.rank);
-
-            if (!workMap.has(key)) {
-              workMap.set(key, {
-                key,
-                title: item.title,
-                totalPt: 0,
-                jpPt: 0,
-                globalPt: 0,
-                appearances: 0,
-                daySet: new Set(),
-                pfSet: new Set(),
-              });
-            }
-            const w = workMap.get(key);
-            w.totalPt += pt;
-            if (isGlobal) w.globalPt += pt;
-            else w.jpPt += pt;
-            w.appearances += 1;
-            w.daySet.add(d);
-            w.pfSet.add(pk);
-
-            const pm = pfWorkMap[pk];
-            if (!pm.has(key)) {
-              pm.set(key, { key, title: item.title, pt: 0, days: 0 });
-            }
-            const pw = pm.get(key);
-            pw.pt += pt;
-            pw.days += 1;
+        Object.entries(day.platforms).forEach(([pk, pf]) => {
+          if (NON_DAILY_KEYS.includes(pk)) return;
+          (pf.items || []).forEach(it => {
+            if (!it.is_anime) return;
+            const wk = it.canonical_id || it.title;
+            const pt = Math.max(0, 11 - it.rank);
+            const rec = ensure(wk, it.title);
+            rec.total += pt;
+            if (DOMESTIC_KEYS.includes(pk)) rec.jp += pt;
+            else if (OVERSEAS_DAILY_KEYS.includes(pk)) rec.glDaily += pt;
+            else rec.glDaily += pt;
+            pfCountMap.set(wk, (pfCountMap.get(wk) || 0) + 1);
           });
+        });
+
+        pfCountMap.forEach((cnt, wk) => {
+          const rec = map.get(wk);
+          if (rec && cnt > rec.maxPf) rec.maxPf = cnt;
         });
       });
 
-      const works = Array.from(workMap.values())
-        .sort((a, b) => b.totalPt - a.totalPt || b.appearances - a.appearances);
-      return { works, workMap, pfWorkMap };
+      // 2. 非日次PF（最新1回分だけ加算：案C）
+      const latestDay = daysData[0];
+      if (latestDay && latestDay.platforms) {
+        NON_DAILY_KEYS.forEach(pk => {
+          const pf = latestDay.platforms[pk];
+          if (!pf || !pf.items) return;
+          pf.items.forEach(it => {
+            if (!it.is_anime) return;
+            const wk = it.canonical_id || it.title;
+            const pt = Math.max(0, 11 - it.rank);
+            const rec = ensure(wk, it.title);
+            rec.total += pt;
+            rec.glFixed += pt;
+          });
+        });
+      }
+
+      const list = Array.from(map.values());
+      list.sort((a, b) => b.total - a.total || b.maxPf - a.maxPf);
+      return list;
     }
 
-    function deltaBadge(currPt, prevPt, hasPrev) {
-      if (!hasPrev) return `<span class="text-[10px] text-slate-400">比較なし</span>`;
-      if (prevPt === 0) return `<span class="px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-300 font-extrabold text-[10px]">NEW</span>`;
-      const diff = currPt - prevPt;
-      if (diff > 0) return `<span class="px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300 font-bold text-[10px]">+${diff}pt</span>`;
-      if (diff < 0) return `<span class="px-1.5 py-0.5 rounded-full bg-rose-100 text-rose-700 dark:bg-rose-900/60 dark:text-rose-300 font-bold text-[10px]">${diff}pt</span>`;
-      return `<span class="text-[10px] font-bold text-slate-400">±0</span>`;
-    }
-
-    async function renderForEndDate(endDate) {
-      const idx = allDates.indexOf(endDate);
-      if (idx < 0) return;
-
-      const currDates = allDates.slice(idx, idx + 7);
-      const prevDates = allDates.slice(idx + 7, idx + 14);
-
-      const [currSnaps, prevSnaps] = await Promise.all([
-        Promise.all(currDates.map(fetchSnapshot)),
-        Promise.all(prevDates.map(fetchSnapshot)),
-      ]);
-      const validCurr = currSnaps.filter(Boolean);
-      const validPrev = prevSnaps.filter(Boolean);
-      const hasPrev = validPrev.length > 0;
-
-      const currAgg = aggregateWeek(validCurr);
-      const prevAgg = aggregateWeek(validPrev);
-
-      const startStr = currDates[currDates.length - 1] || '-';
-      const endStr = currDates[0] || '-';
-      document.getElementById('meta-info').textContent =
-        `集計期間: ${startStr} 〜 ${endStr}（直近${validCurr.length}日間）／ 比較前週: ${hasPrev ? `${validPrev.length}日分` : 'なし'}`;
-      document.getElementById('stat-range').textContent = `${startStr.slice(5)} 〜 ${endStr.slice(5)}`;
-      document.getElementById('stat-days').textContent = `${validCurr.length} / 7 日`;
-      document.getElementById('stat-works').textContent = `${currAgg.works.length} 作品`;
-      document.getElementById('stat-prev').textContent = hasPrev ? `あり（${validPrev.length}日分）` : 'データなし';
-
-      // ① 週間総合スコア TOP10
-      const top10 = currAgg.works.slice(0, 10);
-      const maxPt = top10[0]?.totalPt || 1;
-      document.getElementById('weekly-top10').innerHTML = top10.map((w, i) => {
-        const jpPct = Math.round((w.jpPt / maxPt) * 100);
-        const glPct = Math.round((w.globalPt / maxPt) * 100);
-        const prevPt = prevAgg.workMap.get(w.key)?.totalPt || 0;
-        const url = `./works.html?work=${encodeURIComponent(w.key)}`;
-        return `<a href="${url}" class="block rounded-lg p-2 hover:bg-slate-50 dark:hover:bg-slate-800/70 transition-colors border border-transparent hover:border-slate-200 dark:hover:border-slate-700">
-          <div class="flex items-center gap-2.5 text-xs mb-1.5">
-            ${rankBadge(i + 1)}
-            <span class="font-bold text-slate-900 dark:text-slate-100 truncate flex-1" title="${escapeHtml(w.title)}">${escapeHtml(w.title)}</span>
-            <span class="text-[11px] font-extrabold text-indigo-700 dark:text-indigo-300 shrink-0">${w.totalPt}pt</span>
-            <span class="text-[10px] text-slate-500 dark:text-slate-400 shrink-0">${w.appearances}回・${w.daySet.size}日</span>
-            <span class="shrink-0">${deltaBadge(w.totalPt, prevPt, hasPrev)}</span>
-          </div>
-          <div class="h-2.5 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden flex ml-8">
-            <div class="h-full bg-slate-700 dark:bg-slate-300" style="width:${jpPct}%"></div>
-            <div class="h-full bg-indigo-500" style="width:${glPct}%"></div>
-          </div>
-        </a>`;
-      }).join('');
-
-      // 急上昇 TOP5
-      const surgeList = currAgg.works
-        .map(w => {
-          const prevPt = prevAgg.workMap.get(w.key)?.totalPt || 0;
-          return { ...w, prevPt, diff: w.totalPt - prevPt };
-        })
-        .filter(w => hasPrev && w.diff > 0)
-        .sort((a, b) => b.diff - a.diff)
-        .slice(0, 5);
-      document.getElementById('weekly-surge').innerHTML = surgeList.length
-        ? surgeList.map(w => `<div class="flex items-center justify-between gap-2 p-2 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
-            <span class="truncate font-semibold text-slate-800 dark:text-slate-100" title="${escapeHtml(w.title)}">${escapeHtml(w.title)}</span>
-            <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300 font-bold text-[10px] shrink-0">+${w.diff}pt</span>
-          </div>`).join('')
-        : '<div class="text-slate-400 text-xs py-2">前週比データが集まると自動で表示されます</div>';
-
-      // 国内 vs 海外 ギャップ
-      const jpOnly = currAgg.works.filter(w => w.jpPt > 0 && w.globalPt === 0).slice(0, 5);
-      const glOnly = currAgg.works.filter(w => w.globalPt > 0 && w.jpPt === 0).slice(0, 5);
-      document.getElementById('gap-jp').innerHTML = jpOnly.length
-        ? jpOnly.map(w => `<div class="flex items-center justify-between gap-2">
-            <span class="truncate text-slate-800 dark:text-slate-100" title="${escapeHtml(w.title)}">${escapeHtml(w.title)}</span>
-            <span class="text-[10px] font-bold text-slate-500 dark:text-slate-400 shrink-0">${w.jpPt}pt</span>
-          </div>`).join('')
-        : '<div class="text-slate-400">該当なし</div>';
-
-      document.getElementById('gap-global').innerHTML = glOnly.length
-        ? glOnly.map(w => `<div class="flex items-center justify-between gap-2">
-            <span class="truncate text-indigo-950 dark:text-indigo-100" title="${escapeHtml(w.title)}">${escapeHtml(w.title)}</span>
-            <span class="text-[10px] font-bold text-indigo-600 dark:text-indigo-300 shrink-0">${w.globalPt}pt</span>
-          </div>`).join('')
-        : '<div class="text-indigo-400">該当なし</div>';
-
-      // PF別 週間TOP5
-      document.getElementById('pf-weekly-grid').innerHTML = ALL_ORDER.map(pk => {
-        const meta = PF_META[pk] || { label: pk, color: 'bg-slate-500' };
-        const isGlobal = OVERSEAS_ORDER.includes(pk);
-        const list = Array.from(currAgg.pfWorkMap[pk].values())
-          .sort((a, b) => b.pt - a.pt || b.days - a.days)
-          .slice(0, 5);
-        const cardCls = isGlobal
-          ? 'border-indigo-300/80 dark:border-indigo-800/80 bg-indigo-50/40 dark:bg-indigo-950/20'
-          : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900';
-
-        const rowsHtml = list.length
-          ? list.map((pw, idx) => `<div class="flex items-center gap-2 text-xs py-1">
-              <span class="w-4 text-center font-bold font-mono text-slate-500 dark:text-slate-400 shrink-0">${idx + 1}</span>
-              <span class="flex-1 truncate font-medium text-slate-900 dark:text-slate-100" title="${escapeHtml(pw.title)}">${escapeHtml(pw.title)}</span>
-              <span class="text-[11px] font-bold text-indigo-600 dark:text-indigo-300 shrink-0">${pw.pt}pt</span>
-              <span class="text-[10px] text-slate-400 shrink-0">(${pw.days}日)</span>
-            </div>`).join('')
-          : '<div class="text-xs text-slate-400 py-3 text-center">データなし</div>';
-
-        return `<div class="border ${cardCls} rounded-xl overflow-hidden shadow-sm">
-          <div class="h-1.5 w-full ${meta.color}"></div>
-          <div class="p-3">
-            <div class="flex items-center justify-between mb-2 pb-1.5 border-b border-slate-100 dark:border-slate-800">
-              <h3 class="font-extrabold text-sm text-slate-900 dark:text-white">${escapeHtml(meta.label)}</h3>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${isGlobal ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/60 dark:text-indigo-200' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'}">${isGlobal ? '海外' : '国内'}</span>
-            </div>
-            <div class="divide-y divide-slate-100 dark:divide-slate-800/70">${rowsHtml}</div>
-          </div>
-        </div>`;
-      }).join('');
-    }
-
-    async function init() {
+    async function loadWeekly() {
       try {
         const res = await fetch('./data/latest.json');
-        if (!res.ok) throw new Error('latest.json not found');
+        if (!res.ok) throw new Error('HTTP ' + res.status);
         const latest = await res.json();
-        allDates = (latest.available_dates || [latest.date]).slice().sort().reverse();
+        const dates = latest.available_dates || [];
+        const seasonParam = encodeURIComponent(latest.season || '');
 
-        const sel = document.getElementById('end-date-select');
-        sel.innerHTML = allDates.map(d => `<option value="${d}">${d}</option>`).join('');
-        sel.addEventListener('change', e => renderForEndDate(e.target.value));
+        const curDates = dates.slice(0, 7);
+        const prevDates = dates.slice(7, 14);
 
-        if (allDates.length > 0) {
-          await renderForEndDate(allDates[0]);
-        }
+        const fetchAll = arr => Promise.all(arr.map(async d => {
+          try {
+            const r = await fetch(`./data/archive/${d}.json`);
+            return r.ok ? await r.json() : null;
+          } catch { return null; }
+        }));
+
+        const [curDataRaw, prevDataRaw] = await Promise.all([fetchAll(curDates), fetchAll(prevDates)]);
+        const curData = curDataRaw.filter(Boolean);
+        const prevData = prevDataRaw.filter(Boolean);
+
+        const curList = aggregatePeriod(curData);
+        const prevList = aggregatePeriod(prevData);
+        const prevRankMap = new Map();
+        prevList.forEach((w, i) => prevRankMap.set(w.key, i + 1));
+
+        document.getElementById('period-info').textContent =
+          curDates.length
+            ? `集計期間: ${curDates[curDates.length - 1]} 〜 ${curDates[0]}（前週比較: ${prevDates.length ? prevDates[prevDates.length - 1] + ' 〜 ' + prevDates[0] : 'データなし'}）`
+            : '集計データなし';
+
+        document.getElementById('kpi-days').textContent = `${curData.length} 日分`;
+        document.getElementById('kpi-top').textContent = curList[0] ? curList[0].title : '-';
+        document.getElementById('kpi-unique').textContent = `${curList.length} 作品`;
+
+        const maxPt = curList[0]?.total || 1;
+        document.getElementById('weekly-tbody').innerHTML = curList.slice(0, 30).map((w, idx) => {
+          const rank = idx + 1;
+          const prevRank = prevRankMap.get(w.key);
+          let diffHtml = '<span class="px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-300 font-bold text-[10px]">NEW</span>';
+          if (prevDates.length === 0) {
+            diffHtml = '<span class="text-slate-400 text-[10px]">-</span>';
+          } else if (prevRank) {
+            const diff = prevRank - rank;
+            if (diff > 0) diffHtml = `<span class="px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300 font-bold text-[10px]">▲${diff}</span>`;
+            else if (diff < 0) diffHtml = `<span class="px-1.5 py-0.5 rounded-full bg-rose-100 text-rose-700 dark:bg-rose-900/60 dark:text-rose-300 font-bold text-[10px]">▼${Math.abs(diff)}</span>`;
+            else diffHtml = '<span class="text-slate-400 text-[10px] font-bold">→</span>';
+          }
+
+          const jpW = Math.round((w.jp / maxPt) * 100);
+          const glDW = Math.round((w.glDaily / maxPt) * 100);
+          const glFW = Math.round((w.glFixed / maxPt) * 100);
+          const url = `./works.html?season=${seasonParam}&work=${encodeURIComponent(w.key)}`;
+
+          return `<tr class="border-b border-slate-100 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+            <td class="px-3 py-2.5 text-center font-extrabold text-slate-700 dark:text-slate-200">${rank}</td>
+            <td class="px-3 py-2.5 font-semibold text-slate-900 dark:text-slate-100">
+              <a href="${url}" class="hover:underline">${escapeHtml(w.title)}</a>
+            </td>
+            <td class="px-3 py-2.5 text-center">${diffHtml}</td>
+            <td class="px-3 py-2.5 text-right font-extrabold text-indigo-600 dark:text-indigo-300">${w.total} pt</td>
+            <td class="px-3 py-2.5">
+              <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden flex">
+                <div class="h-full bg-slate-700 dark:bg-slate-300" style="width:${jpW}%" title="国内: ${w.jp}pt"></div>
+                <div class="h-full bg-indigo-500" style="width:${glDW}%" title="海外(日次): ${w.glDaily}pt"></div>
+                <div class="h-full bg-purple-400" style="width:${glFW}%" title="海外(週次・累計 1回分): ${w.glFixed}pt"></div>
+              </div>
+              <div class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 flex gap-2">
+                <span>国内 ${w.jp}</span>
+                <span>海外日次 ${w.glDaily}</span>
+                <span>週次/累計 ${w.glFixed}</span>
+              </div>
+            </td>
+            <td class="px-3 py-2.5 text-center text-slate-600 dark:text-slate-300 font-semibold">${w.maxPf} PF</td>
+          </tr>`;
+        }).join('');
       } catch (e) {
-        document.getElementById('meta-info').textContent = 'データ読み込みエラー（data/latest.json が見つかりません）';
+        document.getElementById('period-info').textContent = 'データ読み込みエラー';
       }
     }
 
-    document.getElementById('toggle-theme').addEventListener('click', () => {
-      const isDark = document.documentElement.classList.contains('dark');
-      applyTheme(isDark ? 'light' : 'dark');
-    });
-
-    init();
+    loadWeekly();
   </script>
 </body>
 </html>
