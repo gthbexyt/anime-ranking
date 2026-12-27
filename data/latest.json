@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T17:30:32.090152+09:00",
+  "updated_at": "2026-12-27T17:38:37.388506+09:00",
   "date": "2026-12-27",
   "season": "2026-fall",
   "available_dates": [
@@ -142,29 +142,92 @@
       "items": [
         {
           "rank": 1,
-          "canonical_id": "mal_61040",
-          "canonical_title": "TRUST",
-          "title": "TRUST",
-          "raw_title": "Powered by OneTrust 新しいタブで開く",
-          "is_anime": true,
+          "canonical_id": null,
+          "canonical_title": "国民クイズ",
+          "title": "国民クイズ",
+          "raw_title": "国民クイズ",
+          "is_anime": false,
           "url": ""
         },
         {
           "rank": 2,
           "canonical_id": null,
-          "canonical_title": "企業ロゴ",
-          "title": "企業ロゴ",
-          "raw_title": "企業ロゴ",
+          "canonical_title": "ハニートラップ",
+          "title": "ハニートラップ",
+          "raw_title": "ハニートラップ",
           "is_anime": false,
           "url": ""
         },
         {
           "rank": 3,
-          "canonical_id": "mal_61040",
-          "canonical_title": "TRUST",
-          "title": "TRUST",
-          "raw_title": "Powered by Onetrust",
+          "canonical_id": null,
+          "canonical_title": "エミリー、パリへ行く",
+          "title": "エミリー、パリへ行く",
+          "raw_title": "エミリー、パリへ行く",
+          "is_anime": false,
+          "url": ""
+        },
+        {
+          "rank": 4,
+          "canonical_id": null,
+          "canonical_title": "鍵のかかった部屋",
+          "title": "鍵のかかった部屋",
+          "raw_title": "鍵のかかった部屋",
+          "is_anime": false,
+          "url": ""
+        },
+        {
+          "rank": 5,
+          "canonical_id": null,
+          "canonical_title": "南田南弁護士は天才肌",
+          "title": "南田南弁護士は天才肌",
+          "raw_title": "南田南弁護士は天才肌",
+          "is_anime": false,
+          "url": ""
+        },
+        {
+          "rank": 6,
+          "canonical_id": "mal_63293",
+          "canonical_title": "ホタルの嫁入り",
+          "title": "ホタルの嫁入り",
+          "raw_title": "ホタルの嫁入り",
           "is_anime": true,
+          "url": ""
+        },
+        {
+          "rank": 7,
+          "canonical_id": "mal_61987",
+          "canonical_title": "薬屋のひとりごと 第3期",
+          "title": "薬屋のひとりごと 第3期",
+          "raw_title": "薬屋のひとりごと",
+          "is_anime": true,
+          "url": ""
+        },
+        {
+          "rank": 8,
+          "canonical_id": null,
+          "canonical_title": "LOST10",
+          "title": "LOST10",
+          "raw_title": "LOST10",
+          "is_anime": false,
+          "url": ""
+        },
+        {
+          "rank": 9,
+          "canonical_id": "mal_64534",
+          "canonical_title": "氷の城壁 第2期",
+          "title": "氷の城壁 第2期",
+          "raw_title": "氷の城壁",
+          "is_anime": true,
+          "url": ""
+        },
+        {
+          "rank": 10,
+          "canonical_id": null,
+          "canonical_title": "警視庁麻薬取締課 MOGURA",
+          "title": "警視庁麻薬取締課 MOGURA",
+          "raw_title": "警視庁麻薬取締課 MOGURA",
+          "is_anime": false,
           "url": ""
         }
       ]
@@ -705,15 +768,6 @@
         {
           "rank": 2,
           "canonical_id": null,
-          "canonical_title": "シーズン最終話のバッジ 赤灯えれじい",
-          "title": "シーズン最終話のバッジ 赤灯えれじい",
-          "raw_title": "シーズン最終話のバッジ 赤灯えれじい",
-          "is_anime": false,
-          "url": ""
-        },
-        {
-          "rank": 3,
-          "canonical_id": null,
           "canonical_title": "赤灯えれじい",
           "title": "赤灯えれじい",
           "raw_title": "赤灯えれじい",
@@ -721,7 +775,7 @@
           "url": ""
         },
         {
-          "rank": 4,
+          "rank": 3,
           "canonical_id": null,
           "canonical_title": "ディズニー ツイステッドワンダーランド ザ アニメーション ～エピソード オブ サバナクロー～",
           "title": "ディズニー ツイステッドワンダーランド ザ アニメーション ～エピソード オブ サバナクロー～",
@@ -730,7 +784,7 @@
           "url": ""
         },
         {
-          "rank": 5,
+          "rank": 4,
           "canonical_id": null,
           "canonical_title": "君のグラウンド",
           "title": "君のグラウンド",
@@ -739,7 +793,7 @@
           "url": ""
         },
         {
-          "rank": 6,
+          "rank": 5,
           "canonical_id": null,
           "canonical_title": "ロキ",
           "title": "ロキ",
@@ -748,16 +802,7 @@
           "url": ""
         },
         {
-          "rank": 7,
-          "canonical_id": null,
-          "canonical_title": "新シーズン ブルーイ コンピレーション",
-          "title": "新シーズン ブルーイ コンピレーション",
-          "raw_title": "新シーズン ブルーイ コンピレーション",
-          "is_anime": false,
-          "url": ""
-        },
-        {
-          "rank": 8,
+          "rank": 6,
           "canonical_id": null,
           "canonical_title": "ブルーイ コンピレーション",
           "title": "ブルーイ コンピレーション",
@@ -766,7 +811,7 @@
           "url": ""
         },
         {
-          "rank": 9,
+          "rank": 7,
           "canonical_id": "mal_61987",
           "canonical_title": "薬屋のひとりごと 第3期",
           "title": "薬屋のひとりごと 第3期",
@@ -775,11 +820,29 @@
           "url": ""
         },
         {
-          "rank": 10,
+          "rank": 8,
           "canonical_id": null,
           "canonical_title": "再婚承認を要求します",
           "title": "再婚承認を要求します",
           "raw_title": "再婚承認を要求します",
+          "is_anime": false,
+          "url": ""
+        },
+        {
+          "rank": 9,
+          "canonical_id": "mal_63293",
+          "canonical_title": "ホタルの嫁入り",
+          "title": "ホタルの嫁入り",
+          "raw_title": "ホタルの嫁入り",
+          "is_anime": true,
+          "url": ""
+        },
+        {
+          "rank": 10,
+          "canonical_id": null,
+          "canonical_title": "ヴィジョンクエスト",
+          "title": "ヴィジョンクエスト",
+          "raw_title": "ヴィジョンクエスト",
           "is_anime": false,
           "url": ""
         }
