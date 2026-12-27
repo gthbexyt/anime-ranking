@@ -14,6 +14,13 @@ DATA_DIR = "data"
 ARCHIVE_DIR = os.path.join(DATA_DIR, "archive")
 os.makedirs(ARCHIVE_DIR, exist_ok=True)
 
+# 辞書（works_master.json）に未登録の長期・定番アニメ用の補完リスト
+# (キーワード, canonical_id, 統一日本語タイトル)
+KNOWN_ANIME_FALLBACK = [
+    ("名探偵コナン", "mal_235", "名探偵コナン"),
+    ("ダイヤのA", "mal_18689", "ダイヤのA"),
+]
+
 
 def get_current_season(dt: datetime.datetime) -> str:
     m = dt.month
@@ -52,7 +59,7 @@ def normalize_for_fuzzy(text: str) -> str:
 
 
 def resolve_with_fallback(raw: str, normalizer: WorkNormalizer):
-    """通常の辞書一致に加え、クリーニング後・総集編・英語シーズン除去・あいまい一致で名寄せ"""
+    """通常の辞書一致に加え、クリーニング後・総集編・英語シーズン除去・定番アニメ補完・あいまい一致で名寄せ"""
     cid, ctitle, matched = normalizer.resolve(raw)
     if matched:
         return cid, ctitle, True
@@ -78,6 +85,11 @@ def resolve_with_fallback(raw: str, normalizer: WorkNormalizer):
         if base_matched:
             return f"{base_cid}_recap", f"{prefix} {base_title}", True
 
+    # 長期・定番アニメの補完リストを優先チェック
+    for keyword, fb_cid, fb_title in KNOWN_ANIME_FALLBACK:
+        if keyword in cleaned:
+            return fb_cid, fb_title, True
+
     targets = [cleaned]
     if en_base and en_base != cleaned:
         targets.append(en_base)
@@ -95,8 +107,6 @@ def resolve_with_fallback(raw: str, normalizer: WorkNormalizer):
                 if cand_lower in t.lower() and len(candidate) > best_len:
                     best_match = w
                     best_len = len(candidate)
-            # 誤爆防止（例:「名探偵コナン」が別のサブタイトル付き作品に吸われるのを防ぐ）
-            # 辞書側の文字列が対象文字列に含まれている（cand_norm in nt）か、完全一致のみ許可
             for nt in norm_targets:
                 if len(cand_norm) >= 4 and (cand_norm == nt or cand_norm in nt) and len(cand_norm) > best_len:
                     best_match = w
@@ -235,19 +245,21 @@ def parse_generic_top10(soup, selector, normalizer, unmatched, is_all_anime=Fals
 
 def parse_hulu_ranking(soup, normalizer, unmatched):
     """Hulu の /Ranking/15548?period=daily から総合ランキングTOP10を抽出"""
-    exclude_words = [
+    # 完全一致で除外するメニュー・UI文字（作品タイトル内の部分一致による誤除外を防ぐ）
+    exclude_exact = {
         "すべて見る", "総合ランキング", "ランキング", "ログイン", "新規登録",
-        "Hulu", "ヘルプ", "ご利用", "お知らせ", "お探しのページ", "トップ",
-        "レンタル", "HBO", "海外ドラマ", "国内ドラマ", "アニメ", "アイドル",
-        "洋画", "邦画", "韓国", "バラエティ", "ライブTV", "見逃し", "特集",
+        "Hulu", "ヘルプ", "ご利用", "お知らせ", "お探しのページが見つかりません", "トップ",
+        "レンタル", "レンタル／購入", "HBO", "HBO Max", "海外ドラマ", "国内ドラマ",
+        "アニメ", "アイドル", "アイドル／アーティスト", "洋画", "邦画", "韓国",
+        "韓国／アジア", "バラエティ", "ライブTV", "見逃し・定期配信作品", "特集",
         "キッズ", "コミック", "無料／割引", "少年／青年", "少女／女性", "総合",
-        "ドキュメンタリー", "対応機種", "視聴方法", "アプリ設定", "ニュース",
-        "インフォメーション", "会社概要", "特定商取引法", "プライバシー", "利用規約",
-        "よくある質問", "お問い合わせ", "採用", "プレスリリース", "権利",
-        "資金決済法", "heroImage", "ABJ Mark", "ABJ", "検索",
-        "次へ", "前へ", "もっと見る", "デイリー", "ウィークリー", "マンスリー",
+        "ドキュメンタリー", "対応機種や視聴方法はこちらから", "アプリ設定",
+        "ニュース＆インフォメーション", "会社概要", "特定商取引法に基づく表示",
+        "資金決済法に基づく表示", "プライバシーポリシー", "利用規約", "よくある質問",
+        "お問い合わせ", "採用", "プレスリリース", "heroImage", "ABJ Mark", "ABJ",
+        "検索", "次へ", "前へ", "もっと見る", "デイリー", "ウィークリー", "マンスリー",
         "今日の人気順", "今週の人気順", "今月の人気順", "人気順",
-    ]
+    }
     items = []
     seen = set()
 
@@ -258,7 +270,7 @@ def parse_hulu_ranking(soup, normalizer, unmatched):
             continue
         if not raw or len(raw) < 2 or len(raw) > 100 or raw in seen:
             continue
-        if any(w in raw for w in exclude_words):
+        if raw in exclude_exact:
             continue
         seen.add(raw)
         cid, ctitle, matched = resolve_with_fallback(raw, normalizer)
