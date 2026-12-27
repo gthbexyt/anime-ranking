@@ -2,8 +2,8 @@ name: Daily Anime Ranking Update
 
 on:
   schedule:
-    # UTC 22:00 = JST 07:00 に毎日実行
-    - cron: '0 22 * * *'
+    # UTC 00:05 = JST 09:05 に毎日実行
+    - cron: '5 0 * * *'
   workflow_dispatch:
 
 permissions:
