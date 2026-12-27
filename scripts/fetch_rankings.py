@@ -18,7 +18,9 @@ os.makedirs(ARCHIVE_DIR, exist_ok=True)
 KNOWN_ANIME_FALLBACK = [
     ("名探偵コナン", "mal_235", "名探偵コナン"),
     ("ダイヤのA", "mal_18689", "ダイヤのA"),
-    ("東京リベンジャーズ", "tokyo_revengers", "東京リベンジャーズ"),
+    ("東京リベンジャーズ 三天戦争編", "tokyo_revengers", "東京リベンジャーズ 三天戦争編"),
+    ("東京リベンジャーズ", "tokyo_revengers", "東京リベンジャーズ 三天戦争編"),
+    ("Tokyo Revengers", "tokyo_revengers", "東京リベンジャーズ 三天戦争編"),
     ("ツイステッドワンダーランド", "twisted_wonderland", "ディズニー ツイステッドワンダーランド ザ アニメーション"),
     ("Twisted Wonderland", "twisted_wonderland", "ディズニー ツイステッドワンダーランド ザ アニメーション"),
     ("らんま1/2", "ranma_half", "らんま1/2"),
@@ -185,6 +187,159 @@ def fetch_myanimelist_top10(season_str: str, normalizer: WorkNormalizer):
         return items
     except Exception as e:
         print(f"[ERROR] MyAnimeList ({url}): {e}")
+        return []
+
+
+def fetch_anilist_trending_top10(season_str: str, normalizer: WorkNormalizer):
+    """AniList 公式 GraphQL API から今期放送中のトレンド順 TOP10 を取得"""
+    year_str, season_name = season_str.split("-")
+    year = int(year_str)
+    season_enum = season_name.upper()  # WINTER / SPRING / SUMMER / FALL
+    id_to_ja = {w["canonical_id"]: w["canonical_title"] for w in normalizer.works if w.get("canonical_id")}
+
+    query = """
+    query ($season: MediaSeason, $seasonYear: Int) {
+      Page(page: 1, perPage: 10) {
+        media(season: $season, seasonYear: $seasonYear, type: ANIME, sort: TRENDING_DESC) {
+          id
+          idMal
+          title {
+            native
+            romaji
+            english
+          }
+          siteUrl
+          averageScore
+        }
+      }
+    }
+    """
+    try:
+        res = requests.post(
+            "https://graphql.anilist.co",
+            json={"query": query, "variables": {"season": season_enum, "seasonYear": year}},
+            headers={"Content-Type": "application/json", "Accept": "application/json"},
+            timeout=20,
+        )
+        res.raise_for_status()
+        media_list = res.json().get("data", {}).get("Page", {}).get("media", [])
+
+        items = []
+        for idx, m in enumerate(media_list, start=1):
+            titles = m.get("title") or {}
+            raw_title = titles.get("native") or titles.get("english") or titles.get("romaji") or ""
+            if not raw_title:
+                continue
+
+            mal_id = m.get("idMal")
+            cid = f"mal_{mal_id}" if mal_id else None
+            if cid and cid in id_to_ja:
+                display_title = id_to_ja[cid]
+            else:
+                resolved_cid, resolved_title, matched = resolve_with_fallback(raw_title, normalizer)
+                if not matched and titles.get("english"):
+                    resolved_cid, resolved_title, matched = resolve_with_fallback(titles["english"], normalizer)
+                if not matched and titles.get("romaji"):
+                    resolved_cid, resolved_title, matched = resolve_with_fallback(titles["romaji"], normalizer)
+                cid = resolved_cid if matched else cid
+                display_title = resolved_title if matched else raw_title
+
+            items.append({
+                "rank": idx,
+                "canonical_id": cid,
+                "canonical_title": display_title,
+                "title": display_title,
+                "raw_title": raw_title,
+                "is_anime": True,
+                "url": m.get("siteUrl", ""),
+                "score": str(m["averageScore"]) if m.get("averageScore") else None,
+            })
+
+        print(f"[OK] AniList (API {year}-{season_enum}): {len(items)} items")
+        return items
+    except Exception as e:
+        print(f"[ERROR] AniList API: {e}")
+        return []
+
+
+def fetch_anime_corner_top10(normalizer: WorkNormalizer):
+    """Anime Corner の最新週次 Anime Rankings 記事から TOP10 を抽出"""
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+    }
+    try:
+        index_res = requests.get("https://animecorner.me/category/anime-corner/rankings/anime-of-the-week/", headers=headers, timeout=20)
+        index_res.raise_for_status()
+        index_soup = BeautifulSoup(index_res.text, "html.parser")
+
+        article_url = None
+        for a in index_soup.select("a[href]"):
+            href = a.get("href", "")
+            text = a.get_text(" ", strip=True)
+            if "anime-rankings" in href.lower() and ("week" in href.lower() or "week" in text.lower() or "top 10" in text.lower()):
+                article_url = href
+                break
+
+        if not article_url:
+            print("[WARN] Anime Corner: 最新チャート記事が見つかりませんでした")
+            return []
+
+        art_res = requests.get(article_url, headers=headers, timeout=20)
+        art_res.raise_for_status()
+        art_soup = BeautifulSoup(art_res.text, "html.parser")
+
+        items = []
+        seen = set()
+
+        # パターン1: table 内のランキング行
+        for row in art_soup.select("article table tbody tr, .entry-content table tbody tr"):
+            cells = row.select("td")
+            if len(cells) >= 2:
+                rank_txt = cells[0].get_text(strip=True)
+                title_txt = cells[1].get_text(" ", strip=True)
+                if rank_txt.isdigit() and title_txt and title_txt not in seen:
+                    seen.add(title_txt)
+                    cid, ctitle, _ = resolve_with_fallback(title_txt, normalizer)
+                    items.append({
+                        "rank": len(items) + 1,
+                        "canonical_id": cid,
+                        "canonical_title": ctitle,
+                        "title": ctitle,
+                        "raw_title": title_txt,
+                        "is_anime": True,
+                        "url": article_url,
+                    })
+                    if len(items) >= 10:
+                        break
+
+        # パターン2: 記事内の h2/h3/ol li
+        if not items:
+            for el in art_soup.select(".entry-content ol li, .entry-content h3, .entry-content h2"):
+                raw = el.get_text(" ", strip=True)
+                m = re.match(r"^(?:#?\d{1,2}[\.\)\:\s]+)(.+)$", raw)
+                title_txt = m.group(1).strip() if m else raw
+                if not title_txt or len(title_txt) < 2 or len(title_txt) > 120 or title_txt in seen:
+                    continue
+                if any(skip in title_txt.lower() for skip in ("anime corner", "poll", "vote", "rankings", "chart", "week")):
+                    continue
+                seen.add(title_txt)
+                cid, ctitle, _ = resolve_with_fallback(title_txt, normalizer)
+                items.append({
+                    "rank": len(items) + 1,
+                    "canonical_id": cid,
+                    "canonical_title": ctitle,
+                    "title": ctitle,
+                    "raw_title": title_txt,
+                    "is_anime": True,
+                    "url": article_url,
+                })
+                if len(items) >= 10:
+                    break
+
+        print(f"[OK] Anime Corner ({article_url}): {len(items)} items")
+        return items
+    except Exception as e:
+        print(f"[ERROR] Anime Corner: {e}")
         return []
 
 
@@ -503,6 +658,8 @@ def main():
 
     platforms = {
         "myanimelist": {"name": "MyAnimeList", "type": "anime_only", "items": fetch_myanimelist_top10(season, normalizer)},
+        "anilist": {"name": "AniList", "type": "anime_only", "items": fetch_anilist_trending_top10(season, normalizer)},
+        "anime_corner": {"name": "Anime Corner", "type": "anime_only", "items": fetch_anime_corner_top10(normalizer)},
         "netflix": {"name": "Netflix", "type": "overall", "items": []},
         "prime_video": {"name": "Prime Video", "type": "overall", "items": []},
         "abema": {"name": "ABEMA", "type": "overall", "items": []},
