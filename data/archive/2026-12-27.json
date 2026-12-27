@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T14:15:02.654942+09:00",
+  "updated_at": "2026-12-27T14:22:21.377034+09:00",
   "date": "2026-12-27",
   "season": "2026-fall",
   "available_dates": [
@@ -270,118 +270,7 @@
     "hulu": {
       "name": "Hulu",
       "type": "overall",
-      "items": [
-        {
-          "rank": 1,
-          "canonical_id": null,
-          "canonical_title": "総合ランキング すべて見る",
-          "title": "総合ランキング すべて見る",
-          "raw_title": "総合ランキング すべて見る",
-          "is_anime": false,
-          "url": "",
-          "status": "excluded",
-          "diff": 0
-        },
-        {
-          "rank": 2,
-          "canonical_id": null,
-          "canonical_title": "総合ランキング",
-          "title": "総合ランキング",
-          "raw_title": "総合ランキング",
-          "is_anime": false,
-          "url": "",
-          "status": "excluded",
-          "diff": 0
-        },
-        {
-          "rank": 3,
-          "canonical_id": null,
-          "canonical_title": "謎とき冒険バラエティー 世界の果てまでイッテＱ!",
-          "title": "謎とき冒険バラエティー 世界の果てまでイッテＱ!",
-          "raw_title": "謎とき冒険バラエティー 世界の果てまでイッテＱ!",
-          "is_anime": false,
-          "url": "",
-          "status": "excluded",
-          "diff": 0
-        },
-        {
-          "rank": 4,
-          "canonical_id": null,
-          "canonical_title": "名探偵コナン",
-          "title": "名探偵コナン",
-          "raw_title": "名探偵コナン",
-          "is_anime": false,
-          "url": "",
-          "status": "excluded",
-          "diff": 0
-        },
-        {
-          "rank": 5,
-          "canonical_id": null,
-          "canonical_title": "しゃべくり007",
-          "title": "しゃべくり007",
-          "raw_title": "しゃべくり007",
-          "is_anime": false,
-          "url": "",
-          "status": "excluded",
-          "diff": 0
-        },
-        {
-          "rank": 6,
-          "canonical_id": null,
-          "canonical_title": "ダウンタウンのガキの使いやあらへんで! 絶対に笑ってはいけない／罰ゲーム シリーズ",
-          "title": "ダウンタウンのガキの使いやあらへんで! 絶対に笑ってはいけない／罰ゲーム シリーズ",
-          "raw_title": "ダウンタウンのガキの使いやあらへんで! 絶対に笑ってはいけない／罰ゲーム シリーズ",
-          "is_anime": false,
-          "url": "",
-          "status": "excluded",
-          "diff": 0
-        },
-        {
-          "rank": 7,
-          "canonical_id": null,
-          "canonical_title": "パンチドランク･ウーマン −脱獄まであと××日−",
-          "title": "パンチドランク･ウーマン −脱獄まであと××日−",
-          "raw_title": "パンチドランク･ウーマン −脱獄まであと××日−",
-          "is_anime": false,
-          "url": "",
-          "status": "excluded",
-          "diff": 0
-        },
-        {
-          "rank": 8,
-          "canonical_id": null,
-          "canonical_title": "告白―25年目の秘密―",
-          "title": "告白―25年目の秘密―",
-          "raw_title": "告白―25年目の秘密―",
-          "is_anime": false,
-          "url": "",
-          "status": "excluded",
-          "diff": 0
-        },
-        {
-          "rank": 9,
-          "canonical_id": "mal_57658",
-          "canonical_title": "呪術廻戦 死滅回游 前編",
-          "title": "呪術廻戦 死滅回游 前編",
-          "raw_title": "呪術廻戦 死滅回游 前編",
-          "is_anime": true,
-          "url": "",
-          "status": "new",
-          "diff": 0
-        },
-        {
-          "rank": 10,
-          "canonical_id": null,
-          "canonical_title": "時計館の殺人",
-          "title": "時計館の殺人",
-          "raw_title": "時計館の殺人",
-          "is_anime": false,
-          "url": "",
-          "status": "excluded",
-          "diff": 0
-        }
-      ]
+      "items": []
     },
     "danime": {
       "name": "dアニメストア",
