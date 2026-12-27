@@ -263,7 +263,7 @@ def fetch_anilist_trending_top10(season_str: str, normalizer: WorkNormalizer):
 
 
 def fetch_anime_corner_top10(normalizer: WorkNormalizer):
-    """Anime Corner の最新週次 Anime Rankings 記事から TOP10 を抽出（ノイズ除去強化版）"""
+    """Anime Corner の最新週次 Anime Rankings 記事から TOP10 を抽出（table.has-fixed-layout 対応）"""
     headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
     }
@@ -294,71 +294,41 @@ def fetch_anime_corner_top10(normalizer: WorkNormalizer):
         art_res.raise_for_status()
         art_soup = BeautifulSoup(art_res.text, "html.parser")
 
-        for noisy in art_soup.select("header, footer, nav, aside, .author, .byline, .post-author, .sharedaddy"):
-            noisy.decompose()
-
-        skip_words = (
-            "anime corner", "poll", "vote", "rankings", "chart", "week ",
-            "share", "tweet", "graphic", "banner", "logo", "zeerak",
-            "author", "avatar", "trending", "read more", "percentage",
-            "new anime", "sequel", "watch in", "topped the", "points",
-            "winter", "spring", "summer", "fall 20", "episode",
-        )
-
         items = []
         seen = set()
 
-        def add_item(raw_title):
-            if not raw_title:
-                return
-            t = re.sub(r"\s+", " ", raw_title).strip()
-            t = re.sub(r"^(?:#?\d{1,2}[\.\)\:\s\-]+)", "", t).strip()
-            t = re.sub(r"\s*\d+(?:\.\d+)?%.*$", "", t).strip()
-            if not t or len(t) < 2 or len(t) > 90 or t in seen:
-                return
-            low = t.lower()
-            if any(w in low for w in skip_words):
-                return
-            if len(t.split()) > 12:
-                return
-            seen.add(t)
-            cid, ctitle, _ = resolve_with_fallback(t, normalizer)
+        # 実際のHTML構造: figure.wp-block-table > table.has-fixed-layout > tbody > tr
+        rows = art_soup.select("figure.wp-block-table table.has-fixed-layout tbody tr")
+        if not rows:
+            rows = art_soup.select("figure.wp-block-table table tbody tr, table.has-fixed-layout tbody tr")
+
+        for row in rows:
+            cells = row.select("td")
+            if len(cells) < 2:
+                continue
+            rank_txt = cells[0].get_text(strip=True).replace("#", "").strip()
+            title_txt = re.sub(r"\s+", " ", cells[1].get_text(" ", strip=True)).strip()
+            if not rank_txt.isdigit() or not title_txt or title_txt in seen:
+                continue
+            seen.add(title_txt)
+            cid, ctitle, _ = resolve_with_fallback(title_txt, normalizer)
+            score_txt = cells[2].get_text(strip=True) if len(cells) >= 3 else None
             items.append({
-                "rank": len(items) + 1,
+                "rank": int(rank_txt),
                 "canonical_id": cid,
                 "canonical_title": ctitle,
                 "title": ctitle,
-                "raw_title": t,
+                "raw_title": title_txt,
                 "is_anime": True,
                 "url": article_url,
+                "score": score_txt,
             })
-
-        # パターン1: table 行（最優先・一番正確）
-        for row in art_soup.select("table tbody tr, table tr"):
-            cells = row.select("td")
-            if len(cells) >= 2:
-                rank_txt = cells[0].get_text(strip=True).replace("#", "")
-                if rank_txt.isdigit():
-                    add_item(cells[1].get_text(" ", strip=True))
-                    if len(items) >= 10:
-                        break
-
-        # パターン2: 記事本文の「#1 作品名」「1. 作品名」のみ
-        if len(items) < 5:
-            content = art_soup.select_one(".entry-content, article, main") or art_soup
-            for ln in content.get_text("\n", strip=True).splitlines():
-                ln = ln.strip()
-                if re.match(r"^(?:#?\d{1,2}[\.\)\:])\s+[A-Za-z0-9]", ln):
-                    add_item(ln)
-                    if len(items) >= 10:
-                        break
-
-        # 5件未満しか取れなかった場合はゴミデータ防止のため空にする
-        if len(items) < 5:
-            print(f"[WARN] Anime Corner ({article_url}): 順位表を正確に抽出できませんでした（候補 {len(items)} 件 -> スキップ）")
-            return []
+            if len(items) >= 10:
+                break
 
         print(f"[OK] Anime Corner ({article_url}): {len(items)} items")
+        if len(items) == 0:
+            print(f"  [DEBUG] Anime Corner table count={len(art_soup.select('table'))}")
         return items
     except Exception as e:
         print(f"[ERROR] Anime Corner: {e}")
