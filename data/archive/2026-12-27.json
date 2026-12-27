@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T14:34:04.388334+09:00",
+  "updated_at": "2026-12-27T14:40:16.494289+09:00",
   "date": "2026-12-27",
   "season": "2026-fall",
   "available_dates": [
@@ -270,12 +270,135 @@
     "hulu": {
       "name": "Hulu",
       "type": "overall",
-      "items": []
+      "items": [
+        {
+          "rank": 1,
+          "canonical_id": null,
+          "canonical_title": "無料／割引",
+          "title": "無料／割引",
+          "raw_title": "無料／割引",
+          "is_anime": false,
+          "url": "/comic/display/campaign",
+          "status": "excluded",
+          "diff": 0
+        },
+        {
+          "rank": 2,
+          "canonical_id": null,
+          "canonical_title": "少年／青年",
+          "title": "少年／青年",
+          "raw_title": "少年／青年",
+          "is_anime": false,
+          "url": "/comic/display/boy_male",
+          "status": "excluded",
+          "diff": 0
+        },
+        {
+          "rank": 3,
+          "canonical_id": null,
+          "canonical_title": "少女／女性",
+          "title": "少女／女性",
+          "raw_title": "少女／女性",
+          "is_anime": false,
+          "url": "/comic/display/girl_female",
+          "status": "excluded",
+          "diff": 0
+        },
+        {
+          "rank": 4,
+          "canonical_id": null,
+          "canonical_title": "総合",
+          "title": "総合",
+          "raw_title": "総合",
+          "is_anime": false,
+          "url": "/Ranking/15548?period=daily",
+          "status": "excluded",
+          "diff": 0
+        },
+        {
+          "rank": 5,
+          "canonical_id": null,
+          "canonical_title": "ドキュメンタリー",
+          "title": "ドキュメンタリー",
+          "raw_title": "ドキュメンタリー",
+          "is_anime": false,
+          "url": "/Ranking/15544?period=daily",
+          "status": "excluded",
+          "diff": 0
+        },
+        {
+          "rank": 6,
+          "canonical_id": null,
+          "canonical_title": "対応機種や視聴方法はこちらから",
+          "title": "対応機種や視聴方法はこちらから",
+          "raw_title": "対応機種や視聴方法はこちらから",
+          "is_anime": false,
+          "url": "https://www.hulu.jp/devices/",
+          "status": "excluded",
+          "diff": 0
+        },
+        {
+          "rank": 7,
+          "canonical_id": null,
+          "canonical_title": "アプリ設定",
+          "title": "アプリ設定",
+          "raw_title": "アプリ設定",
+          "is_anime": false,
+          "url": "/settings",
+          "status": "excluded",
+          "diff": 0
+        },
+        {
+          "rank": 8,
+          "canonical_id": null,
+          "canonical_title": "ニュース＆インフォメーション",
+          "title": "ニュース＆インフォメーション",
+          "raw_title": "ニュース＆インフォメーション",
+          "is_anime": false,
+          "url": "https://news.hulu.jp/",
+          "status": "excluded",
+          "diff": 0
+        },
+        {
+          "rank": 9,
+          "canonical_id": null,
+          "canonical_title": "会社概要",
+          "title": "会社概要",
+          "raw_title": "会社概要",
+          "is_anime": false,
+          "url": "https://www.hjholdings.jp/profile",
+          "status": "excluded",
+          "diff": 0
+        },
+        {
+          "rank": 10,
+          "canonical_id": null,
+          "canonical_title": "特定商取引法に基づく表示",
+          "title": "特定商取引法に基づく表示",
+          "raw_title": "特定商取引法に基づく表示",
+          "is_anime": false,
+          "url": "https://www.hulu.jp/static/legal/act/",
+          "status": "excluded",
+          "diff": 0
+        }
+      ]
     },
     "danime": {
       "name": "dアニメストア",
       "type": "anime_only",
-      "items": []
+      "items": [
+        {
+          "rank": 1,
+          "canonical_id": null,
+          "canonical_title": "「選べる特典」が提供開始！",
+          "title": "「選べる特典」が提供開始！",
+          "raw_title": "「選べる特典」が提供開始！",
+          "is_anime": true,
+          "url": "",
+          "status": "new",
+          "diff": 0
+        }
+      ]
     },
     "disney_plus": {
       "name": "Disney+",
@@ -285,7 +408,118 @@
     "anime_trending": {
       "name": "Anime Trending",
       "type": "anime_only",
-      "items": []
+      "items": [
+        {
+          "rank": 1,
+          "canonical_id": null,
+          "canonical_title": "No Change Icon",
+          "title": "No Change Icon",
+          "raw_title": "No Change Icon",
+          "is_anime": true,
+          "url": "",
+          "status": "new",
+          "diff": 0
+        },
+        {
+          "rank": 2,
+          "canonical_id": null,
+          "canonical_title": "Peak Icon",
+          "title": "Peak Icon",
+          "raw_title": "Peak Icon",
+          "is_anime": true,
+          "url": "",
+          "status": "new",
+          "diff": 0
+        },
+        {
+          "rank": 3,
+          "canonical_id": null,
+          "canonical_title": "Last Position Icon",
+          "title": "Last Position Icon",
+          "raw_title": "Last Position Icon",
+          "is_anime": true,
+          "url": "",
+          "status": "new",
+          "diff": 0
+        },
+        {
+          "rank": 4,
+          "canonical_id": null,
+          "canonical_title": "Clock Icon",
+          "title": "Clock Icon",
+          "raw_title": "Clock Icon",
+          "is_anime": true,
+          "url": "",
+          "status": "new",
+          "diff": 0
+        },
+        {
+          "rank": 5,
+          "canonical_id": null,
+          "canonical_title": "Vote Icon",
+          "title": "Vote Icon",
+          "raw_title": "Vote Icon",
+          "is_anime": true,
+          "url": "",
+          "status": "new",
+          "diff": 0
+        },
+        {
+          "rank": 6,
+          "canonical_id": null,
+          "canonical_title": "Ranma1/2 S3 Thumbnail",
+          "title": "Ranma1/2 S3 Thumbnail",
+          "raw_title": "Ranma1/2 S3 Thumbnail",
+          "is_anime": true,
+          "url": "",
+          "status": "new",
+          "diff": 0
+        },
+        {
+          "rank": 7,
+          "canonical_id": null,
+          "canonical_title": "Magical Girl Raising Project Restart Thumbnail",
+          "title": "Magical Girl Raising Project Restart Thumbnail",
+          "raw_title": "Magical Girl Raising Project Restart Thumbnail",
+          "is_anime": true,
+          "url": "",
+          "status": "new",
+          "diff": 0
+        },
+        {
+          "rank": 8,
+          "canonical_id": null,
+          "canonical_title": "The Apothecary Diaries S3 P1 Thumbnail",
+          "title": "The Apothecary Diaries S3 P1 Thumbnail",
+          "raw_title": "The Apothecary Diaries S3 P1 Thumbnail",
+          "is_anime": true,
+          "url": "",
+          "status": "new",
+          "diff": 0
+        },
+        {
+          "rank": 9,
+          "canonical_id": null,
+          "canonical_title": "Upward Trend Icon",
+          "title": "Upward Trend Icon",
+          "raw_title": "Upward Trend Icon",
+          "is_anime": true,
+          "url": "",
+          "status": "new",
+          "diff": 0
+        },
+        {
+          "rank": 10,
+          "canonical_id": "mal_63293",
+          "canonical_title": "ホタルの嫁入り",
+          "title": "ホタルの嫁入り",
+          "raw_title": "Firefly Wedding Thumbnail",
+          "is_anime": true,
+          "url": "",
+          "status": "new",
+          "diff": 0
+        }
+      ]
     },
     "crunchyroll": {
       "name": "Crunchyroll",
