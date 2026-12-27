@@ -263,7 +263,7 @@ def fetch_anilist_trending_top10(season_str: str, normalizer: WorkNormalizer):
 
 
 def fetch_anime_corner_top10(normalizer: WorkNormalizer):
-    """Anime Corner の最新週次 Anime Rankings 記事から TOP10 を抽出（複数HTMLパターン対応）"""
+    """Anime Corner の最新週次 Anime Rankings 記事から TOP10 を抽出"""
     headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
     }
@@ -294,6 +294,10 @@ def fetch_anime_corner_top10(normalizer: WorkNormalizer):
         art_res.raise_for_status()
         art_soup = BeautifulSoup(art_res.text, "html.parser")
 
+        # 著者欄・ヘッダー・フッター・関連記事を除去
+        for noisy in art_soup.select("header, footer, nav, aside, .author, .byline, .post-author, .sharedaddy"):
+            noisy.decompose()
+
         items = []
         seen = set()
 
@@ -309,17 +313,9 @@ def fetch_anime_corner_top10(normalizer: WorkNormalizer):
             if any(
                 skip in low
                 for skip in (
-                    "anime corner",
-                    "poll",
-                    "vote",
-                    "rankings",
-                    "chart",
-                    "week ",
-                    "share",
-                    "tweet",
-                    "graphic",
-                    "banner",
-                    "logo",
+                    "anime corner", "poll", "vote", "rankings", "chart",
+                    "week ", "share", "tweet", "graphic", "banner", "logo",
+                    "zeerak", "author", "avatar",
                 )
             ):
                 return
@@ -336,7 +332,7 @@ def fetch_anime_corner_top10(normalizer: WorkNormalizer):
             })
 
         # パターン1: table 行
-        for row in art_soup.select("table tbody tr"):
+        for row in art_soup.select("table tbody tr, table tr"):
             cells = row.select("td")
             if len(cells) >= 2:
                 rank_txt = cells[0].get_text(strip=True).replace("#", "")
@@ -345,30 +341,20 @@ def fetch_anime_corner_top10(normalizer: WorkNormalizer):
                     if len(items) >= 10:
                         break
 
-        # パターン2: figcaption / 見出し / リスト
+        # パターン2: 本文内の "1. 作品名" / "#1 作品名" 行
         if len(items) < 5:
-            for el in art_soup.select(
-                ".entry-content table td, .entry-content ol li, .entry-content h3, .entry-content h2, .entry-content figcaption"
-            ):
-                raw = el.get_text(" ", strip=True)
-                if re.match(r"^#?\d{1,2}[\.\)\:\s]", raw):
-                    add_item(raw)
-                    if len(items) >= 10:
-                        break
-
-        # パターン3: 記事内画像 alt
-        if len(items) < 5:
-            for img in art_soup.select(".entry-content img[alt], article img[alt]"):
-                alt = img.get("alt", "").strip()
-                if alt and not re.search(r"(logo|banner|icon|avatar)", alt, re.I):
-                    add_item(alt)
+            content = art_soup.select_one(".entry-content, article, main") or art_soup
+            for line in content.get_text("\n", strip=True).splitlines():
+                line = line.strip()
+                if re.match(r"^(?:#?\d{1,2}[\.\)\:\s]+)[A-Za-z0-9]", line):
+                    add_item(line)
                     if len(items) >= 10:
                         break
 
         print(f"[OK] Anime Corner ({article_url}): {len(items)} items")
         if len(items) == 0:
-            snippet = art_soup.get_text(" ", strip=True)[:300]
-            print(f"  [DEBUG] Anime Corner snippet: {snippet}")
+            content = art_soup.select_one(".entry-content, article, main") or art_soup
+            print(f"  [DEBUG] Anime Corner content snippet: {content.get_text(' ', strip=True)[:350]}")
         return items
     except Exception as e:
         print(f"[ERROR] Anime Corner: {e}")
