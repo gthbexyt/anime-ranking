@@ -192,23 +192,18 @@ def parse_generic_top10(soup, selector, normalizer, unmatched, is_all_anime=Fals
 
 def parse_hulu_ranking(soup, normalizer, unmatched):
     """Hulu の総合ランキング見出し配下の作品リンクだけからTOP10を抽出"""
-    container = None
-    for heading in soup.select("h1, h2, h3, h4, div, span"):
-        text = heading.get_text(" ", strip=True)
-        if text == "総合ランキング" or text.startswith("総合ランキング"):
-            parent = heading.find_parent("section") or heading.find_parent("div")
-            if parent and parent.select("a[href*='/title/'], a[href*='/watch/']"):
-                container = parent
-                break
-
-    target = container if container else soup
+    # 総合ランキングのリンクを抽出
     items = []
     seen = set()
-    for a in target.select("a[href*='/title/'], a[href*='/watch/']"):
+    for a in soup.select("a[href]"):
+        href = a.get("href", "")
         raw = a.get_text(" ", strip=True)
+        # Huluの作品詳細URLパターンを広く拾いつつ、見出しやメニューを除外
         if not raw or len(raw) < 2 or len(raw) > 100 or raw in seen:
             continue
-        if any(w in raw for w in ["すべて見る", "総合ランキング", "ログイン", "登録", "Hulu", "お探しのページが見つかりません"]):
+        if any(w in raw for w in ["すべて見る", "総合ランキング", "ログイン", "登録", "Hulu", "ヘルプ", "ご利用", "お知らせ", "お探しのページ"]):
+            continue
+        if not any(k in href for k in ["/title/", "/watch/", "/series/", "/season/", "/episode/"]):
             continue
         seen.add(raw)
         cid, ctitle, matched = resolve_with_fallback(raw, normalizer)
@@ -221,10 +216,20 @@ def parse_hulu_ranking(soup, normalizer, unmatched):
             "title": ctitle,
             "raw_title": raw,
             "is_anime": matched,
-            "url": "",
+            "url": href,
         })
         if len(items) >= 10:
             break
+
+    # もし0件だった場合、原因調査用にページ内のリンク構造をログ出力
+    if len(items) == 0:
+        sample_links = []
+        for a in soup.select("a[href]")[:25]:
+            t = a.get_text(" ", strip=True)
+            h = a.get("href", "")
+            if t or h:
+                sample_links.append(f"{t[:20]} -> {h[:40]}")
+        print(f"  [DEBUG] Hulu sample links: {sample_links[:15]}")
     return items
 
 
@@ -364,7 +369,7 @@ def main():
             wait_ms=6000,
         )
         platforms["hulu"]["items"] = fetch_with_playwright(
-            page, "Hulu", "https://www.hulu.jp/display/ranking", "a[href*='/title/'], a[href*='/watch/']",
+            page, "Hulu", "https://www.hulu.jp/display/ranking", "a[href]",
             lambda s: parse_hulu_ranking(s, normalizer, unmatched),
             wait_ms=6000,
         )
