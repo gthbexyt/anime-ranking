@@ -14,10 +14,16 @@ DATA_DIR = "data"
 ARCHIVE_DIR = os.path.join(DATA_DIR, "archive")
 os.makedirs(ARCHIVE_DIR, exist_ok=True)
 
-# 辞書（works_master.json）に未登録の長期・定番アニメ用の補完リスト
+# 辞書（works_master.json）に未登録の長期・定番アニメ・表記揺れ用の補完リスト
 KNOWN_ANIME_FALLBACK = [
     ("名探偵コナン", "mal_235", "名探偵コナン"),
     ("ダイヤのA", "mal_18689", "ダイヤのA"),
+    ("東京リベンジャーズ", "tokyo_revengers", "東京リベンジャーズ"),
+    ("ツイステッドワンダーランド", "twisted_wonderland", "ディズニー ツイステッドワンダーランド ザ アニメーション"),
+    ("Twisted Wonderland", "twisted_wonderland", "ディズニー ツイステッドワンダーランド ザ アニメーション"),
+    ("らんま1/2", "ranma_half", "らんま1/2"),
+    ("Ranma 1/2", "ranma_half", "らんま1/2"),
+    ("Ranma ½", "ranma_half", "らんま1/2"),
 ]
 
 
@@ -84,7 +90,7 @@ def resolve_with_fallback(raw: str, normalizer: WorkNormalizer):
             return f"{base_cid}_recap", f"{prefix} {base_title}", True
 
     for keyword, fb_cid, fb_title in KNOWN_ANIME_FALLBACK:
-        if keyword in cleaned:
+        if keyword.lower() in cleaned.lower():
             return fb_cid, fb_title, True
 
     targets = [cleaned]
@@ -213,7 +219,6 @@ def fetch_with_playwright(page, name, url, wait_selector, parser_fn, wait_ms=700
 
 def fetch_danime_via_api_or_page(page, normalizer, unmatched):
     """dアニメストアのランキングを公式API(WS000105)→ページ遷移の順で取得"""
-    # 1. 公式REST API（rankingType=1: デイリーランキング）を試行
     api_urls = [
         "https://animestore.docomo.ne.jp/animestore/rest/WS000105?rankingType=1&length=10",
         "https://animestore.docomo.ne.jp/animestore/rest/WS000105?rankingType=2&length=10",
@@ -259,7 +264,6 @@ def fetch_danime_via_api_or_page(page, normalizer, unmatched):
         except Exception as e:
             print(f"  [DEBUG] dアニメストア API failed ({api_url}): {e}")
 
-    # 2. フォールバック：Playwright でページ取得
     return fetch_with_playwright(
         page, "dアニメストア", "https://animestore.docomo.ne.jp/animestore/CF/ranking_daily", "a[href*='workId']",
         lambda s: parse_danime_ranking(s, normalizer, unmatched),
@@ -273,7 +277,7 @@ def parse_generic_top10(soup, selector, normalizer, unmatched, is_all_anime=Fals
     seen = set()
     for el in soup.select(selector):
         raw = el.get_text(" ", strip=True)
-        if not raw or len(raw) < 2 or len(raw) > 120 or raw in seen:
+        if not raw or len(raw) < 2 or len(raw) > 200 or raw in seen:
             continue
         if any(w in raw for w in exclude_words):
             continue
@@ -320,7 +324,7 @@ def parse_hulu_ranking(soup, normalizer, unmatched):
         href = el.get("href", "") if el.name == "a" else ""
         if href.startswith("/display/") or href.startswith("#") or href in ("/", "/signup", "/login", "/about/", "/store"):
             continue
-        if not raw or len(raw) < 2 or len(raw) > 100 or raw in seen:
+        if not raw or len(raw) < 2 or len(raw) > 200 or raw in seen:
             continue
         if raw in exclude_exact:
             continue
@@ -361,7 +365,7 @@ def parse_danime_ranking(soup, normalizer, unmatched):
     seen = set()
     for img in soup.select("img[alt]"):
         raw = img.get("alt", "").strip()
-        if not raw or len(raw) < 2 or len(raw) > 100 or raw in seen:
+        if not raw or len(raw) < 2 or len(raw) > 200 or raw in seen:
             continue
         if any(w in raw for w in exclude_words):
             continue
@@ -392,7 +396,7 @@ def parse_anime_trending(soup, normalizer, unmatched):
     seen = set()
     for img in soup.select("img[alt]"):
         raw = img.get("alt", "").strip()
-        if not raw or len(raw) < 2 or len(raw) > 120:
+        if not raw or len(raw) < 2 or len(raw) > 200:
             continue
         if any(w in raw.upper() for w in exclude_words):
             continue
