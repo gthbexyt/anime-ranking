@@ -1,6 +1,7 @@
 import datetime
 import json
 import os
+import re
 import requests
 from bs4 import BeautifulSoup
 from playwright.sync_api import sync_playwright
@@ -27,6 +28,45 @@ def get_current_season(dt: datetime.datetime) -> str:
     return f"{dt.year}-{s}"
 
 
+def clean_title_noise(text: str) -> str:
+    """末尾の話数や余計な空白・記号を取り除く（例: '薬屋のひとりごと 第3期 4' -> '薬屋のひとりごと 第3期'）"""
+    t = re.sub(r"\s+", " ", text).strip()
+    # 末尾の「 4」や「 #4」「 第4話」などを削除
+    t = re.sub(r"[\s ]+(第?\d+話|#\d+|\d+)$", "", t)
+    # 末尾の「 1」などの前にある全角/半角スペースを整理
+    return t.strip()
+
+
+def resolve_with_fallback(raw: str, normalizer: WorkNormalizer):
+    """通常の辞書一致に加え、クリーニング後・部分一致でも名寄せを行う"""
+    # 1. そのまま照合
+    cid, ctitle, matched = normalizer.resolve(raw)
+    if matched:
+        return cid, ctitle, True
+
+    # 2. 末尾の話数などを削って照合
+    cleaned = clean_title_noise(raw)
+    if cleaned != raw:
+        cid, ctitle, matched = normalizer.resolve(cleaned)
+        if matched:
+            return cid, ctitle, True
+
+    # 3. 辞書の日本語タイトル/エイリアスが raw の中に含まれていれば一致（長いタイトル優先）
+    best_match = None
+    best_len = 0
+    for w in normalizer.works:
+        for candidate in [w.get("canonical_title", "")] + list(w.get("aliases", [])):
+            if not candidate or len(candidate) < 3:
+                continue
+            if candidate in cleaned and len(candidate) > best_len:
+                best_match = w
+                best_len = len(candidate)
+    if best_match:
+        return best_match.get("canonical_id"), best_match.get("canonical_title"), True
+
+    return None, raw, False
+
+
 def fetch_myanimelist_top10(season_str: str, normalizer: WorkNormalizer):
     """MyAnimeList のシーズン別ページからTOP10を取得し、辞書で日本語表記に統一する"""
     year, season_name = season_str.split("-")
@@ -35,8 +75,6 @@ def fetch_myanimelist_top10(season_str: str, normalizer: WorkNormalizer):
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
         "Accept-Language": "ja-JP,ja;q=0.9,en-US;q=0.8,en;q=0.7",
     }
-
-    # mal_id -> 日本語タイトル の逆引き辞書を作成
     id_to_ja = {w["canonical_id"]: w["canonical_title"] for w in normalizer.works if w.get("canonical_id")}
 
     try:
@@ -46,8 +84,7 @@ def fetch_myanimelist_top10(season_str: str, normalizer: WorkNormalizer):
 
         items = []
         seen = set()
-        cards = soup.select(".seasonal-anime")
-        for card in cards:
+        for card in soup.select(".seasonal-anime"):
             link = card.select_one(".h2_anime_title a, h2.h2_anime_title a, .link-title")
             if not link:
                 continue
@@ -66,18 +103,12 @@ def fetch_myanimelist_top10(season_str: str, normalizer: WorkNormalizer):
                         mal_id = first
 
             cid = f"mal_{mal_id}" if mal_id else None
-
-            # 1. mal_id で辞書（日本語）を引く
             if cid and cid in id_to_ja:
                 display_title = id_to_ja[cid]
             else:
-                # 2. なければ英語タイトルから名寄せ辞書を引く
-                resolved_cid, resolved_title, matched = normalizer.resolve(raw_title)
-                if matched:
-                    cid = resolved_cid
-                    display_title = resolved_title
-                else:
-                    display_title = raw_title
+                resolved_cid, resolved_title, matched = resolve_with_fallback(raw_title, normalizer)
+                cid = resolved_cid if matched else cid
+                display_title = resolved_title if matched else raw_title
 
             score_el = card.select_one(".score-label, .score")
             score_text = score_el.get_text(strip=True) if score_el else None
@@ -127,15 +158,14 @@ def parse_generic_top10(soup, selector, normalizer, unmatched, is_all_anime=Fals
     exclude_words = exclude_words or []
     items = []
     seen = set()
-    elements = soup.select(selector)
-    for el in elements:
+    for el in soup.select(selector):
         raw = el.get_text(" ", strip=True)
         if not raw or len(raw) < 2 or len(raw) > 120 or raw in seen:
             continue
         if any(w in raw for w in exclude_words):
             continue
         seen.add(raw)
-        cid, ctitle, matched = normalizer.resolve(raw)
+        cid, ctitle, matched = resolve_with_fallback(raw, normalizer)
         is_anime = True if is_all_anime else matched
         if not matched and raw:
             unmatched.append(raw)
@@ -163,7 +193,6 @@ def parse_flixpatrol_tv(soup, normalizer, unmatched):
     if target_table is None:
         tables = soup.select("table")
         target_table = tables[1] if len(tables) > 1 else (tables[0] if tables else None)
-
     if not target_table:
         return []
 
@@ -175,7 +204,7 @@ def parse_flixpatrol_tv(soup, normalizer, unmatched):
         raw = link.get_text(strip=True)
         if not raw:
             continue
-        cid, ctitle, matched = normalizer.resolve(raw)
+        cid, ctitle, matched = resolve_with_fallback(raw, normalizer)
         if not matched:
             unmatched.append(raw)
         items.append({
@@ -290,13 +319,13 @@ def main():
             wait_ms=6000,
         )
         platforms["hulu"]["items"] = fetch_with_playwright(
-            page, "Hulu", "https://www.hulu.jp/rankings", "a[href*='/title/'], h3",
+            page, "Hulu", "https://www.hulu.jp/display/ranking", "a[href*='/title/'], h3",
             lambda s: parse_generic_top10(
                 s,
                 "a[href*='/title/'], a[href*='/watch/'], .title, h3, [class*='title']",
                 normalizer,
                 unmatched,
-                exclude_words=["Hulu", "ログイン", "登録", "ヘルプ"],
+                exclude_words=["Hulu", "ログイン", "登録", "ヘルプ", "お探しのページが見つかりません"],
             ),
             wait_ms=6000,
         )
@@ -318,11 +347,11 @@ def main():
             page, "Crunchyroll", "https://www.crunchyroll.com/videos/popular", "a[href*='/series/']",
             lambda s: parse_generic_top10(
                 s,
-                "h4, .browse-card__title-link, a[href*='/series/']",
+                ".browse-card__title-link, a[href*='/series/']",
                 normalizer,
                 unmatched,
                 is_all_anime=True,
-                exclude_words=["Watch", "Popular", "Sign In", "Log In"],
+                exclude_words=["Watch", "Popular", "Sign In", "Log In", "Cookie", "Cookies", "Privacy"],
             ),
             wait_ms=6000,
         )
