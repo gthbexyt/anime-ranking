@@ -44,8 +44,15 @@ def strip_english_season_suffix(text: str) -> str:
     return t.strip()
 
 
+def normalize_for_fuzzy(text: str) -> str:
+    """比較用にスペース・記号を落とし、½ を 1/2 に統一して小文字化"""
+    t = text.replace("½", "1/2").replace("／", "/").lower()
+    t = re.sub(r"[\s :：!！?？\-\‐・,.、。'’\"”()（）\[\]【】]", "", t)
+    return t
+
+
 def resolve_with_fallback(raw: str, normalizer: WorkNormalizer):
-    """通常の辞書一致に加え、クリーニング後・総集編・英語シーズン除去・部分一致で名寄せ"""
+    """通常の辞書一致に加え、クリーニング後・総集編・英語シーズン除去・あいまい一致で名寄せ"""
     cid, ctitle, matched = normalizer.resolve(raw)
     if matched:
         return cid, ctitle, True
@@ -56,7 +63,6 @@ def resolve_with_fallback(raw: str, normalizer: WorkNormalizer):
         if matched:
             return cid, ctitle, True
 
-    # 英語のシーズン表記 (S3 P1 等) を削って辞書検索
     en_base = strip_english_season_suffix(cleaned)
     if en_base and en_base != cleaned:
         cid, ctitle, matched = normalizer.resolve(en_base)
@@ -72,10 +78,10 @@ def resolve_with_fallback(raw: str, normalizer: WorkNormalizer):
         if base_matched:
             return f"{base_cid}_recap", f"{prefix} {base_title}", True
 
-    # 部分一致（辞書のタイトル/エイリアスが cleaned または en_base に含まれるか）
     targets = [cleaned]
     if en_base and en_base != cleaned:
         targets.append(en_base)
+    norm_targets = [normalize_for_fuzzy(t) for t in targets if t]
 
     best_match = None
     best_len = 0
@@ -84,10 +90,15 @@ def resolve_with_fallback(raw: str, normalizer: WorkNormalizer):
             if not candidate or len(candidate) < 3:
                 continue
             cand_lower = candidate.lower()
+            cand_norm = normalize_for_fuzzy(candidate)
             for t in targets:
                 if cand_lower in t.lower() and len(candidate) > best_len:
                     best_match = w
                     best_len = len(candidate)
+            for nt in norm_targets:
+                if len(cand_norm) >= 4 and (cand_norm in nt or nt in cand_norm) and len(cand_norm) > best_len:
+                    best_match = w
+                    best_len = len(cand_norm)
     if best_match:
         return best_match.get("canonical_id"), best_match.get("canonical_title"), True
 
@@ -235,11 +246,12 @@ def parse_hulu_ranking(soup, normalizer, unmatched):
     items = []
     seen = set()
 
-    for a in soup.select("a[href]"):
-        href = a.get("href", "")
+    # aria-label / title 属性からも探す
+    for el in soup.select("[aria-label], a[href]"):
+        raw = (el.get("aria-label") or el.get_text(" ", strip=True) or "").strip()
+        href = el.get("href", "") if el.name == "a" else ""
         if href.startswith("/display/") or href.startswith("#") or href in ("/", "/signup", "/login", "/about/", "/store"):
             continue
-        raw = a.get_text(" ", strip=True)
         if not raw or len(raw) < 2 or len(raw) > 100 or raw in seen:
             continue
         if any(w in raw for w in exclude_words):
@@ -259,28 +271,6 @@ def parse_hulu_ranking(soup, normalizer, unmatched):
         })
         if len(items) >= 10:
             return items
-
-    for img in soup.select("img[alt]"):
-        raw = img.get("alt", "").strip()
-        if not raw or len(raw) < 2 or len(raw) > 100 or raw in seen:
-            continue
-        if any(w in raw for w in exclude_words):
-            continue
-        seen.add(raw)
-        cid, ctitle, matched = resolve_with_fallback(raw, normalizer)
-        if not matched:
-            unmatched.append(raw)
-        items.append({
-            "rank": len(items) + 1,
-            "canonical_id": cid,
-            "canonical_title": ctitle,
-            "title": ctitle,
-            "raw_title": raw,
-            "is_anime": matched,
-            "url": "",
-        })
-        if len(items) >= 10:
-            break
     return items
 
 
