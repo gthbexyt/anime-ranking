@@ -2,8 +2,8 @@ name: Update Works Master (Next Season)
 
 on:
   schedule:
-    # 毎年 3月15日・6月15日・9月15日・12月15日 の朝 09:00 JST (00:00 UTC) に自動実行
-    - cron: '0 0 15 3,6,9,12 *'
+    # 毎月15日（1〜12月すべて）の朝 09:00 JST (00:00 UTC) に自動実行
+    - cron: '0 0 15 * *'
   workflow_dispatch: # GitHub上からいつでも手動実行も可能
 
 permissions:
