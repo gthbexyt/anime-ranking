@@ -174,7 +174,7 @@ def _extract_top10_from_js(page, keywords):
           el.innerText ||
           ''
         ).replace(/\\s+/g, ' ').trim();
-        if (val && val.length >= 2 && val.length <= 120 && !seen.has(val)) {
+        if (val && val.length >= 2 && val.length <= 150 && !seen.has(val)) {
           seen.add(val);
           candidates.push(val);
         }
@@ -183,12 +183,38 @@ def _extract_top10_from_js(page, keywords):
       return {
         found: true,
         heading: (matchedHeading.innerText || '').trim(),
-        titles: candidates.slice(0, 25),
+        titles: candidates.slice(0, 40),
         sample_headings: []
       };
     }
     """
     return page.evaluate(js_code, keywords)
+
+
+def _clean_disney_candidates(raw_list):
+    """Disney+の長いaria-label説明文から作品名だけを抽出し、年齢制限バッジ等を除外"""
+    rating_pat = re.compile(r"^(G|PG|PG-12|R15\+|R18\+|\d+\+|年齢制限.*)$", re.IGNORECASE)
+    exclude = {"お気に入り", "映画", "シリーズ", "オリジナル", "おすすめ", "スター", "ディズニー", "ピクサー", "マーベル", "スター・ウォーズ", "ナショナル ジオグラフィック", "ホーム", "検索", "ウォッチリスト", "プロフィール", "Disney+"}
+    cleaned = []
+    seen = set()
+    for t in raw_list:
+        t = re.sub(r"\s+", " ", t).strip()
+        if not t or t in exclude or t.isdigit() or rating_pat.match(t):
+            continue
+        # 「1位 ... 年齢制限：...」形式の説明文から作品名だけを抽出
+        if "年齢制限" in t:
+            m = re.search(r"^\d+位\s+(?:.+?(?:バッジ|Original)\s+)?(.+?)\s+年齢制限", t)
+            if m:
+                title = m.group(1).strip()
+                if title and title not in seen:
+                    seen.add(title)
+                    cleaned.append(title)
+            continue
+        # すでに説明文ではない短い作品名が入っている場合
+        if len(t) <= 80 and "この作品の作品詳細" not in t and t not in seen:
+            seen.add(t)
+            cleaned.append(t)
+    return cleaned[:10]
 
 
 def fetch_netflix_home(page, normalizer):
@@ -201,35 +227,31 @@ def fetch_netflix_home(page, normalizer):
             print("[WARN] Netflix: 未ログイン状態です。login_setup.bat でログインしてください。")
             return []
 
-        # 「どなたが観ますか？」が出ていたら最初のプロフィールをクリック（複数セレクタ対応）
         body_text = page.locator("body").inner_text()
         if "どなたが観ますか" in body_text or "Who's watching" in body_text:
             print("  [INFO] Netflix: プロフィール選択画面を検知 -> 最初のプロフィールを自動選択します")
-            selectors = [
-                "a.profile-link",
-                ".list-profiles a",
-                ".list-profiles li div.profile-icon",
-                "[data-uia='profile-link']",
-                ".choose-profile a",
-                ".profile-name",
-            ]
-            clicked = False
-            for sel in selectors:
-                loc = page.locator(sel).first
-                if loc.count() > 0:
-                    try:
-                        loc.click(timeout=5000)
-                        clicked = True
-                        break
-                    except Exception:
-                        pass
-            if not clicked:
-                # フォールバック：画面内の最初のプロフィール画像っぽい要素をクリック
-                page.evaluate("""() => {
-                    const el = document.querySelector('.profile, .list-profiles li, [data-uia*="profile"]');
-                    if (el) el.click();
-                }""")
-            page.wait_for_timeout(6000)
+            # Cookie同意バナーが出ていれば先に閉じる
+            try:
+                page.locator("button:has-text('同意'), button:has-text('Accept')").first.click(timeout=2000)
+                page.wait_for_timeout(1000)
+            except Exception:
+                pass
+            # プロフィール画像・名前・リンクを強制クリック
+            clicked = page.evaluate("""() => {
+                const els = Array.from(document.querySelectorAll('a, button, li, div[role="button"]'));
+                const target = els.find(el => {
+                    const cls = (el.className || '').toString().toLowerCase();
+                    const uia = (el.getAttribute('data-uia') || '').toLowerCase();
+                    return cls.includes('profile-link') || cls.includes('profile-icon') || uia.includes('profile-link') || uia.includes('profile-card');
+                });
+                if (target) { target.click(); return true; }
+                // フォールバック：ul.choose-profile 配下の最初のクリック可能要素
+                const firstLi = document.querySelector('ul.choose-profile li a, ul.choose-profile li button, ul.choose-profile li, .list-profiles li');
+                if (firstLi) { firstLi.click(); return true; }
+                return false;
+            }""")
+            print(f"  [DEBUG] Netflix profile clicked={clicked}")
+            page.wait_for_timeout(7000)
 
         _scroll_slowly(page, steps=10, px=600, wait_ms=800)
 
@@ -250,7 +272,6 @@ def fetch_netflix_home(page, normalizer):
 
 def fetch_disney_home(page, normalizer):
     url = "https://www.disneyplus.com/ja-jp/home"
-    exclude = {"お気に入り", "映画", "シリーズ", "オリジナル", "おすすめ", "スター", "ディズニー", "ピクサー", "マーベル", "スター・ウォーズ", "ナショナル ジオグラフィック", "ホーム", "検索", "ウォッチリスト", "プロフィール", "Disney+"}
     try:
         page.goto(url, wait_until="domcontentloaded", timeout=40000)
         page.wait_for_timeout(6000)
@@ -270,10 +291,10 @@ def fetch_disney_home(page, normalizer):
         res = _extract_top10_from_js(page, ["今日のシリーズ TOP 10（日本）", "今日のシリーズ TOP 10", "今日のシリーズTOP10", "シリーズTOP10", "TOP 10（日本）", "トップ10"])
         if not res["found"]:
             print(f"  [DEBUG] Disney+ url={page.url} headings={res['sample_headings']}")
-        else:
-            print(f"  [DEBUG] Disney+ heading='{res['heading']}' raw_candidates={res['titles'][:12]}")
+            return []
 
-        titles = [t for t in res["titles"] if t not in exclude and not t.isdigit()][:10]
+        titles = _clean_disney_candidates(res["titles"])
+        print(f"  [DEBUG] Disney+ cleaned={titles}")
         items = [_make_item(i + 1, t, normalizer) for i, t in enumerate(titles)]
         print(f"[OK] Disney+: {len(items)} items")
         return items
