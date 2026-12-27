@@ -28,9 +28,14 @@
           </h1>
           <p id="meta-info" class="text-xs text-slate-500 dark:text-slate-400">読み込み中...</p>
         </div>
-        <a href="./works.html" class="bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg px-3 py-1.5 text-xs font-semibold shadow-sm transition-colors">
-          作品別データ（ランクイン数・推移） →
-        </a>
+        <div class="flex items-center gap-2">
+          <a href="./weekly.html" class="bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg px-3 py-1.5 text-xs font-bold shadow-sm transition-colors">
+            📅 週間レポート（会議用）
+          </a>
+          <a href="./works.html" class="bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg px-3 py-1.5 text-xs font-semibold shadow-sm transition-colors">
+            作品別データ（ランクイン数・推移） →
+          </a>
+        </div>
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
@@ -500,7 +505,6 @@
       }
     }
 
-    // 過去アーカイブ（最大30日分）から「連続ランクイン日数」と「〇日ぶり」を計算
     async function computeHistoryMetrics(dates, currentDate) {
       streakMap = {};
       returnDaysMap = {};
@@ -539,7 +543,6 @@
       const first = dayData[0];
       if (!first) return;
 
-      // 連続ランクイン日数（全PF合計）
       first.allSet.forEach(workKey => {
         let count = 0;
         for (const day of dayData) {
@@ -549,14 +552,11 @@
         streakMap[workKey] = count;
       });
 
-      // PFごとの「〇日ぶり」
       Object.entries(first.byPf).forEach(([pk, workSet]) => {
         workSet.forEach(workKey => {
-          // 1つ前（i=1）に既にあれば「再浮上」ではない
           if (dayData[1] && dayData[1].byPf[pk] && dayData[1].byPf[pk].has(workKey)) {
             return;
           }
-          // i>=2 で最初に登場する過去日を探す
           for (let i = 2; i < dayData.length; i++) {
             const day = dayData[i];
             if (day && day.byPf[pk] && day.byPf[pk].has(workKey)) {
