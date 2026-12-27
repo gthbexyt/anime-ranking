@@ -104,7 +104,7 @@ def resolve_with_fallback(raw: str, normalizer: WorkNormalizer):
 
 
 def fetch_abema_ranking(page, normalizer):
-    """ABEMA の総合ランキングを取得（新着・無料などのバッジ文字を徹底除外）"""
+    """ABEMA の総合ランキングを取得"""
     url = "https://abema.tv/video/genre/ranking"
     badge_exact = {
         "ABEMA", "ランキング", "総合", "すべて見る", "ログイン", "登録", "プレミアム",
@@ -122,8 +122,6 @@ def fetch_abema_ranking(page, normalizer):
 
         items = []
         seen = set()
-
-        # 1. リンク内の画像altやaria-labelを優先して作品名を探す
         for el in soup.select("a[href*='/video/title/']"):
             raw = ""
             img = el.select_one("img[alt]")
@@ -153,9 +151,6 @@ def fetch_abema_ranking(page, normalizer):
 
         page_title = soup.title.string.strip() if soup.title and soup.title.string else "N/A"
         print(f"[OK] ABEMA: {len(items)} items (page_title={page_title})")
-        if len(items) == 0:
-            sample_alts = [i.get("alt", "").strip() for i in soup.select("img[alt]") if i.get("alt", "").strip()][:10]
-            print(f"  [DEBUG] ABEMA img alts: {sample_alts}")
         return items
     except Exception as e:
         print(f"[ERROR] ABEMA: {e}")
@@ -163,50 +158,63 @@ def fetch_abema_ranking(page, normalizer):
 
 
 def fetch_danime_ranking(page, normalizer):
-    """dアニメストア：ランキングページの複数候補を試行して取得"""
-    urls = [
-        "https://animestore.docomo.ne.jp/animestore/CF/ranking_daily",
-        "https://animestore.docomo.ne.jp/animestore/CF/ranking",
-        "https://animestore.docomo.ne.jp/animestore/mp_ranking",
-    ]
+    """dアニメストア：トップページから実際のランキングURLを探して取得"""
     exclude_words = ["ログイン", "新規会員登録", "ポイント", "アプリダウンロード", "メニュー", "dアニメストア", "マイページ", "選べる特典"]
     try:
-        for u in urls:
-            page.goto(u, wait_until="domcontentloaded", timeout=35000)
-            page.wait_for_timeout(5000)
+        # まずトップページを開いてランキングのリンクURLを自動探索
+        page.goto("https://animestore.docomo.ne.jp/animestore/tp_pc", wait_until="domcontentloaded", timeout=35000)
+        page.wait_for_timeout(5000)
+        soup = BeautifulSoup(page.content(), "html.parser")
+
+        ranking_links = []
+        for a in soup.select("a[href]"):
+            text = a.get_text(" ", strip=True)
+            href = a.get("href", "")
+            if "ランキング" in text or "ranking" in href.lower():
+                ranking_links.append((text[:30], href))
+        print(f"  [DEBUG] dアニメ ランキング候補リンク: {ranking_links[:10]}")
+
+        # もしトップページ自体に作品リンク（workId）が並んでいる場合もチェック
+        work_links = soup.select("a[href*='workId']")
+        print(f"  [DEBUG] dアニメ トップ内 workId リンク数: {len(work_links)}")
+
+        # ランキングリンクが見つかったら最初のURLへ移動
+        if ranking_links:
+            target_href = ranking_links[0][1]
+            if target_href.startswith("/"):
+                target_href = "https://animestore.docomo.ne.jp" + target_href
+            print(f"  [DEBUG] dアニメ 移動先: {target_href}")
+            page.goto(target_href, wait_until="domcontentloaded", timeout=35000)
+            page.wait_for_timeout(6000)
             page.evaluate("window.scrollTo(0, 800)")
             page.wait_for_timeout(1500)
             soup = BeautifulSoup(page.content(), "html.parser")
-            page_title = soup.title.string.strip() if soup.title and soup.title.string else "N/A"
-            print(f"  [DEBUG] dアニメ試行 ({u}) -> title={page_title}")
+            print(f"  [DEBUG] dアニメ 移動後タイトル: {soup.title.string.strip() if soup.title and soup.title.string else 'N/A'}")
 
-            items = []
-            seen = set()
-            for el in soup.select(".itemModule a .title, a[href*='workId'] .title, a[href*='workId'], .textContainer h3, .itemName"):
-                raw = el.get_text(" ", strip=True)
-                if not raw or len(raw) < 2 or len(raw) > 100 or raw in seen:
-                    continue
-                if any(w in raw for w in exclude_words):
-                    continue
-                seen.add(raw)
-                cid, ctitle, matched = resolve_with_fallback(raw, normalizer)
-                items.append({
-                    "rank": len(items) + 1,
-                    "canonical_id": cid,
-                    "canonical_title": ctitle,
-                    "title": ctitle,
-                    "raw_title": raw,
-                    "is_anime": True,
-                    "url": "",
-                })
-                if len(items) >= 10:
-                    break
-            if items:
-                print(f"[OK] dアニメストア: {len(items)} items (page_title={page_title})")
-                return items
+        items = []
+        seen = set()
+        for el in soup.select(".itemModule a .title, a[href*='workId'] .title, a[href*='workId'], .textContainer h3, .itemName"):
+            raw = el.get_text(" ", strip=True)
+            if not raw or len(raw) < 2 or len(raw) > 100 or raw in seen:
+                continue
+            if any(w in raw for w in exclude_words):
+                continue
+            seen.add(raw)
+            cid, ctitle, matched = resolve_with_fallback(raw, normalizer)
+            items.append({
+                "rank": len(items) + 1,
+                "canonical_id": cid,
+                "canonical_title": ctitle,
+                "title": ctitle,
+                "raw_title": raw,
+                "is_anime": True,
+                "url": "",
+            })
+            if len(items) >= 10:
+                break
 
-        print("[OK] dアニメストア: 0 items")
-        return []
+        print(f"[OK] dアニメストア: {len(items)} items")
+        return items
     except Exception as e:
         print(f"[ERROR] dアニメストア: {e}")
         return []
