@@ -5,38 +5,184 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>アニメ総合ランキング・トラッカー</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+    };
+  </script>
+  <style>
+    /* 横スクロールバーを控えめに */
+    .thin-scroll::-webkit-scrollbar { height: 8px; width: 8px; }
+    .thin-scroll::-webkit-scrollbar-track { background: transparent; }
+    .thin-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.4); border-radius: 9999px; }
+    .thin-scroll::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.6); }
+  </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen">
-  <header class="border-b border-slate-800 bg-slate-900/90 sticky top-0 z-20 backdrop-blur">
-    <div class="max-w-[1600px] mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-4">
+<body class="bg-slate-100 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
+  <!-- ヘッダー -->
+  <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 dark:border-slate-800 dark:bg-slate-900/95 backdrop-blur shadow-sm">
+    <div class="max-w-[1680px] mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 flex-wrap">
         <div>
-          <h1 class="text-lg font-bold tracking-tight">アニメ総合ランキング・トラッカー</h1>
-          <p id="meta-info" class="text-xs text-slate-400">読み込み中...</p>
+          <h1 class="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
+            <span>アニメ総合ランキング・トラッカー</span>
+          </h1>
+          <p id="meta-info" class="text-xs text-slate-500 dark:text-slate-400">読み込み中...</p>
         </div>
-        <a href="./works.html" class="bg-indigo-600 hover:bg-indigo-500 text-white rounded px-3 py-1.5 text-xs font-semibold transition-colors">
+        <a href="./works.html" class="bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg px-3 py-1.5 text-xs font-semibold shadow-sm transition-colors">
           作品別データ（ランクイン数・推移） →
         </a>
       </div>
+
       <div class="flex flex-wrap items-center gap-2">
-        <select id="date-select" class="bg-slate-800 border border-slate-700 rounded px-2.5 py-1.5 text-sm"></select>
-        <input id="search-input" type="text" placeholder="作品名で検索・ハイライト" class="bg-slate-800 border border-slate-700 rounded px-3 py-1.5 text-sm w-56" />
-        <span id="hit-count" class="text-xs text-indigo-300 font-semibold hidden"></span>
-        <button id="toggle-hole" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded px-3 py-1.5 text-xs">穴あき枠: 表示</button>
-        <button id="toggle-empty" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded px-3 py-1.5 text-xs">データなし: 非表示</button>
+        <select id="date-select" class="bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 rounded-lg px-2.5 py-1.5 text-xs font-medium shadow-sm"></select>
+        <input id="search-input" type="text" placeholder="作品名で検索・ハイライト" class="bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 rounded-lg px-3 py-1.5 text-xs w-48 sm:w-56 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        <span id="hit-count" class="text-xs bg-indigo-100 text-indigo-700 dark:bg-indigo-900/60 dark:text-indigo-200 px-2 py-1 rounded-full font-bold hidden"></span>
+        <button id="toggle-hole" class="bg-white hover:bg-slate-50 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-medium shadow-sm transition-colors">非アニメ: 表示</button>
+        <button id="toggle-empty" class="bg-white hover:bg-slate-50 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-medium shadow-sm transition-colors">データなし: 非表示</button>
+        <button id="toggle-theme" class="bg-slate-900 text-white hover:bg-slate-700 dark:bg-amber-400 dark:text-slate-900 dark:hover:bg-amber-300 rounded-lg px-2.5 py-1.5 text-xs font-bold shadow-sm transition-colors" title="ライト／ダークモード切替">🌙 ダーク</button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-[1600px] mx-auto px-4 py-5">
-    <div id="grid" class="flex gap-3 overflow-x-auto pb-4 items-start"></div>
+  <main class="max-w-[1680px] mx-auto px-4 py-5 space-y-6">
+    <!-- サマリー & 分析ダッシュボード -->
+    <section id="analytics-section" class="hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- ① 全9PF 総合スコア TOP10 -->
+        <div class="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
+              <span>🏆</span><span>全9PF 総合スコア TOP10</span>
+            </h2>
+            <span class="text-[11px] text-slate-500 dark:text-slate-400">1位=10pt … 10位=1pt 合算</span>
+          </div>
+          <div id="overall-score-list" class="space-y-1.5"></div>
+        </div>
+
+        <!-- ② 国内 vs 海外ギャップ ＆ ③ 総合PF食い込み数 ＆ ⑤ 急上昇 -->
+        <div class="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- 急上昇TOP3 -->
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
+            <h2 class="text-sm font-extrabold text-slate-900 dark:text-white mb-2.5 flex items-center gap-1.5">
+              <span>🚀</span><span>本日の急上昇 TOP3</span>
+            </h2>
+            <div id="surge-list" class="space-y-2 text-xs"></div>
+          </div>
+
+          <!-- 総合ランキング食い込み数 -->
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
+            <h2 class="text-sm font-extrabold text-slate-900 dark:text-white mb-2.5 flex items-center gap-1.5">
+              <span>📊</span><span>総合PF アニメ食い込み数</span>
+            </h2>
+            <div id="penetration-bars" class="space-y-2 text-xs"></div>
+          </div>
+
+          <!-- 国内 vs 海外ギャップ -->
+          <div class="md:col-span-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
+            <h2 class="text-sm font-extrabold text-slate-900 dark:text-white mb-2.5 flex items-center gap-1.5">
+              <span>🗾⇄🌏</span><span>国内 vs 海外ギャップ分析</span>
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div class="rounded-lg bg-slate-50 dark:bg-slate-800/60 p-3 border border-slate-200/80 dark:border-slate-700/80">
+                <div class="font-bold text-slate-700 dark:text-slate-200 mb-1.5">🗾 国内で人気（海外圏外）</div>
+                <div id="gap-jp-only" class="space-y-1"></div>
+              </div>
+              <div class="rounded-lg bg-indigo-50/70 dark:bg-indigo-950/40 p-3 border border-indigo-200/80 dark:border-indigo-800/60">
+                <div class="font-bold text-indigo-800 dark:text-indigo-200 mb-1.5">🌏 海外で人気（国内圏外）</div>
+                <div id="gap-global-only" class="space-y-1"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- プラットフォーム別ランキング（国内／海外分離） -->
+    <section class="space-y-4">
+      <!-- 国内 7PF -->
+      <div>
+        <div class="flex items-center gap-2 mb-2.5">
+          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900">
+            🇯🇵 国内ランキング（7PF）
+          </span>
+          <span class="text-xs text-slate-500 dark:text-slate-400">Netflix / Prime Video / Disney+ / Hulu / U-NEXT / ABEMA / dアニメストア</span>
+        </div>
+        <div id="grid-domestic" class="flex gap-3 overflow-x-auto pb-3 items-start thin-scroll"></div>
+      </div>
+
+      <!-- 海外 2PF -->
+      <div class="rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/80 dark:border-indigo-900/60 p-4">
+        <div class="flex items-center gap-2 mb-2.5">
+          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-600 text-white">
+            🌏 海外ランキング（2PF）
+          </span>
+          <span class="text-xs text-indigo-700/80 dark:text-indigo-300/80">Anime Trending / MyAnimeList</span>
+        </div>
+        <div id="grid-overseas" class="flex gap-3 overflow-x-auto pb-2 items-start thin-scroll"></div>
+      </div>
+    </section>
+
+    <!-- ④ 全PF横串チェック表（ヒートマップ） -->
+    <section id="heatmap-section" class="hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <h2 class="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
+          <span>🔥</span><span>全PF 横串チェック表（ヒートマップ）</span>
+        </h2>
+        <div class="flex items-center gap-1.5 text-[10px] text-slate-500 dark:text-slate-400">
+          <span>圏外</span>
+          <span class="w-4 h-3 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 inline-block"></span>
+          <span class="w-4 h-3 rounded bg-indigo-100 dark:bg-indigo-900/50 inline-block"></span>
+          <span class="w-4 h-3 rounded bg-indigo-300 dark:bg-indigo-700 inline-block"></span>
+          <span class="w-4 h-3 rounded bg-indigo-500 dark:bg-indigo-500 inline-block"></span>
+          <span class="w-4 h-3 rounded bg-indigo-700 dark:bg-indigo-400 inline-block"></span>
+          <span>1位</span>
+        </div>
+      </div>
+      <div class="overflow-x-auto thin-scroll">
+        <table id="heatmap-table" class="w-full text-xs border-collapse min-w-[820px]"></table>
+      </div>
+    </section>
   </main>
 
   <script>
+    // ご指定の並び順（国内7PF → 海外2PF）
+    const DOMESTIC_ORDER = ['netflix', 'prime_video', 'disney_plus', 'hulu', 'unext', 'abema', 'danime'];
+    const OVERSEAS_ORDER = ['anime_trending', 'myanimelist'];
+    const ALL_ORDER = [...DOMESTIC_ORDER, ...OVERSEAS_ORDER];
+
+    const PF_META = {
+      netflix:        { label: 'Netflix',        short: 'Netflix', color: 'bg-red-600',      text: 'text-red-600 dark:text-red-400' },
+      prime_video:    { label: 'Prime Video',    short: 'Prime',   color: 'bg-sky-500',      text: 'text-sky-600 dark:text-sky-400' },
+      disney_plus:    { label: 'Disney+',        short: 'Disney+', color: 'bg-blue-700',     text: 'text-blue-700 dark:text-blue-400' },
+      hulu:           { label: 'Hulu',           short: 'Hulu',    color: 'bg-emerald-500',  text: 'text-emerald-600 dark:text-emerald-400' },
+      unext:          { label: 'U-NEXT',         short: 'U-NEXT',  color: 'bg-teal-600',     text: 'text-teal-600 dark:text-teal-400' },
+      abema:          { label: 'ABEMA',          short: 'ABEMA',   color: 'bg-lime-500',     text: 'text-lime-600 dark:text-lime-400' },
+      danime:         { label: 'dアニメストア',  short: 'dアニメ', color: 'bg-orange-500',   text: 'text-orange-600 dark:text-orange-400' },
+      anime_trending: { label: 'Anime Trending', short: 'ATrend',  color: 'bg-indigo-500',   text: 'text-indigo-600 dark:text-indigo-300' },
+      myanimelist:    { label: 'MyAnimeList',    short: 'MAL',     color: 'bg-blue-600',     text: 'text-blue-600 dark:text-blue-300' },
+    };
+
     let currentData = null;
+    let streakMap = {}; // workKey -> 連続ランクイン日数
     let hideExcluded = false;
     let hideEmpty = true;
     let highlightQuery = '';
+
+    // テーマ初期化
+    const savedTheme = localStorage.getItem('anime_tracker_theme') || 'light';
+    function applyTheme(theme) {
+      const btn = document.getElementById('toggle-theme');
+      if (theme === 'dark') {
+        document.documentElement.classList.add('dark');
+        btn.textContent = '☀️ ライト';
+      } else {
+        document.documentElement.classList.remove('dark');
+        btn.textContent = '🌙 ダーク';
+      }
+      localStorage.setItem('anime_tracker_theme', theme);
+    }
+    applyTheme(savedTheme);
 
     function formatSeasonLabel(seasonStr) {
       if (!seasonStr) return '-';
@@ -46,64 +192,309 @@
       return `${m[1]}年${map[m[2].toLowerCase()]}`;
     }
 
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
+
+    function rankBadge(rank) {
+      if (rank === 1) return `<span class="w-5 h-5 rounded-full bg-amber-400 text-amber-950 font-extrabold text-[11px] flex items-center justify-center shrink-0 shadow-sm">1</span>`;
+      if (rank === 2) return `<span class="w-5 h-5 rounded-full bg-slate-300 text-slate-900 font-extrabold text-[11px] flex items-center justify-center shrink-0 shadow-sm">2</span>`;
+      if (rank === 3) return `<span class="w-5 h-5 rounded-full bg-orange-300 text-orange-950 font-extrabold text-[11px] flex items-center justify-center shrink-0 shadow-sm">3</span>`;
+      return `<span class="w-5 text-center font-bold font-mono text-slate-500 dark:text-slate-400 shrink-0">${rank}</span>`;
+    }
+
     function diffBadge(status, diff) {
-      if (status === 'up') return `<span class="text-emerald-400 font-semibold text-xs">▲${diff}</span>`;
-      if (status === 'down') return `<span class="text-rose-400 font-semibold text-xs">▼${Math.abs(diff)}</span>`;
-      if (status === 'new') return `<span class="bg-amber-500/20 text-amber-300 border border-amber-500/40 rounded px-1 text-[10px] font-bold">NEW</span>`;
-      if (status === 'stay') return `<span class="text-slate-500 text-xs">→</span>`;
+      if (status === 'up') return `<span class="inline-flex items-center px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300 font-bold text-[10px]">▲${diff}</span>`;
+      if (status === 'down') return `<span class="inline-flex items-center px-1.5 py-0.5 rounded-full bg-rose-100 text-rose-700 dark:bg-rose-900/60 dark:text-rose-300 font-bold text-[10px]">▼${Math.abs(diff)}</span>`;
+      if (status === 'new') return `<span class="inline-flex items-center px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-300 font-extrabold text-[10px]">NEW</span>`;
+      if (status === 'stay') return `<span class="text-slate-400 dark:text-slate-500 text-[10px] font-bold">→</span>`;
       return '';
     }
 
-    function render() {
-      const grid = document.getElementById('grid');
-      const hitCountEl = document.getElementById('hit-count');
-      if (!currentData || !currentData.platforms) {
-        grid.innerHTML = '<div class="text-slate-400 text-sm">data/latest.json が見つかりません。GitHub Actions を実行してください。</div>';
+    function heatCellClass(rank) {
+      if (!rank) return 'bg-slate-50 dark:bg-slate-800/40 text-slate-300 dark:text-slate-600';
+      if (rank === 1) return 'bg-indigo-700 text-white font-extrabold dark:bg-indigo-400 dark:text-slate-950';
+      if (rank <= 3) return 'bg-indigo-500 text-white font-bold dark:bg-indigo-500';
+      if (rank <= 6) return 'bg-indigo-300 text-indigo-950 font-semibold dark:bg-indigo-700 dark:text-white';
+      return 'bg-indigo-100 text-indigo-900 font-medium dark:bg-indigo-900/60 dark:text-indigo-200';
+    }
+
+    function buildAnalytics(platforms) {
+      const workMap = new Map(); // workKey -> { key, title, totalScore, jpCount, globalCount, ranks: {}, maxUp, newCount }
+
+      ALL_ORDER.forEach(pk => {
+        const pf = platforms[pk];
+        if (!pf || !pf.items) return;
+        const isGlobal = OVERSEAS_ORDER.includes(pk);
+        pf.items.forEach(item => {
+          if (!item.is_anime) return;
+          const key = item.canonical_id || item.title;
+          if (!workMap.has(key)) {
+            workMap.set(key, {
+              key,
+              title: item.title,
+              totalScore: 0,
+              jpCount: 0,
+              globalCount: 0,
+              ranks: {},
+              maxUp: 0,
+              newCount: 0,
+            });
+          }
+          const w = workMap.get(key);
+          const pt = Math.max(0, 11 - item.rank);
+          w.totalScore += pt;
+          if (isGlobal) w.globalCount++;
+          else w.jpCount++;
+          if (!w.ranks[pk] || item.rank < w.ranks[pk]) {
+            w.ranks[pk] = item.rank;
+          }
+          if (item.status === 'up' && item.diff > w.maxUp) w.maxUp = item.diff;
+          if (item.status === 'new') w.newCount++;
+        });
+      });
+
+      const works = Array.from(workMap.values());
+      works.sort((a, b) => b.totalScore - a.totalScore || (b.jpCount + b.globalCount) - (a.jpCount + a.globalCount));
+      return works;
+    }
+
+    function renderAnalytics(works, platforms) {
+      const section = document.getElementById('analytics-section');
+      const heatmapSection = document.getElementById('heatmap-section');
+      if (works.length === 0) {
+        section.classList.add('hidden');
+        heatmapSection.classList.add('hidden');
         return;
       }
+      section.classList.remove('hidden');
+      heatmapSection.classList.remove('hidden');
+
+      const seasonParam = encodeURIComponent(currentData.season || '');
+
+      // ① 総合スコア TOP10
+      const top10 = works.slice(0, 10);
+      const maxScore = top10[0]?.totalScore || 1;
+      document.getElementById('overall-score-list').innerHTML = top10.map((w, idx) => {
+        const pct = Math.round((w.totalScore / maxScore) * 100);
+        const pfCount = w.jpCount + w.globalCount;
+        const streak = streakMap[w.key] || 0;
+        const streakHtml = streak >= 2
+          ? `<span class="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300 font-semibold">🔥${streak}日連続</span>`
+          : '';
+        const url = `./works.html?season=${seasonParam}&work=${encodeURIComponent(w.key)}`;
+        return `<a href="${url}" class="block rounded-lg p-1.5 hover:bg-slate-50 dark:hover:bg-slate-800/70 transition-colors">
+          <div class="flex items-center gap-2 text-xs mb-1">
+            ${rankBadge(idx + 1)}
+            <span class="font-semibold text-slate-900 dark:text-slate-100 truncate flex-1" title="${escapeHtml(w.title)}">${escapeHtml(w.title)}${streakHtml}</span>
+            <span class="text-[11px] font-bold text-indigo-600 dark:text-indigo-300 shrink-0">${w.totalScore}pt</span>
+            <span class="text-[10px] text-slate-500 dark:text-slate-400 shrink-0">(${pfCount}/9PF)</span>
+          </div>
+          <div class="h-1.5 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden ml-7">
+            <div class="h-full bg-indigo-500 dark:bg-indigo-400 rounded-full" style="width:${pct}%"></div>
+          </div>
+        </a>`;
+      }).join('');
+
+      // ⑤ 急上昇 TOP3
+      const surgeWorks = [...works]
+        .filter(w => w.maxUp > 0 || w.newCount > 0)
+        .sort((a, b) => (b.maxUp * 10 + b.newCount) - (a.maxUp * 10 + a.newCount))
+        .slice(0, 3);
+      document.getElementById('surge-list').innerHTML = surgeWorks.length
+        ? surgeWorks.map(w => {
+            const url = `./works.html?season=${seasonParam}&work=${encodeURIComponent(w.key)}`;
+            const badge = w.maxUp > 0
+              ? `<span class="px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300 font-bold text-[10px]">最大▲${w.maxUp}</span>`
+              : `<span class="px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-300 font-bold text-[10px]">NEW×${w.newCount}</span>`;
+            return `<a href="${url}" class="flex items-center justify-between gap-2 p-2 rounded-lg bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200/70 dark:border-slate-700/70">
+              <span class="truncate font-medium text-slate-800 dark:text-slate-100" title="${escapeHtml(w.title)}">${escapeHtml(w.title)}</span>
+              ${badge}
+            </a>`;
+          }).join('')
+        : '<div class="text-slate-400 text-xs py-2">前日比の上昇データはまだありません</div>';
+
+      // ③ 総合ランキング食い込み数（総合6PF）
+      const overallKeys = ['netflix', 'prime_video', 'disney_plus', 'hulu', 'unext', 'abema'];
+      document.getElementById('penetration-bars').innerHTML = overallKeys.map(pk => {
+        const pf = platforms[pk];
+        if (!pf || !pf.items || pf.items.length === 0) return '';
+        const animeCount = pf.items.filter(i => i.is_anime).length;
+        const total = pf.items.length;
+        const pct = Math.round((animeCount / total) * 100);
+        const meta = PF_META[pk] || { short: pf.name, color: 'bg-slate-500' };
+        return `<div>
+          <div class="flex items-center justify-between text-[11px] mb-0.5">
+            <span class="font-semibold text-slate-700 dark:text-slate-200">${meta.short}</span>
+            <span class="font-bold text-slate-600 dark:text-slate-300">${animeCount}/${total} 作品</span>
+          </div>
+          <div class="h-2 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+            <div class="h-full ${meta.color} rounded-full" style="width:${pct}%"></div>
+          </div>
+        </div>`;
+      }).join('');
+
+      // ② 国内 vs 海外ギャップ
+      const jpOnly = works.filter(w => w.jpCount > 0 && w.globalCount === 0).slice(0, 5);
+      const globalOnly = works.filter(w => w.globalCount > 0 && w.jpCount === 0).slice(0, 5);
+      document.getElementById('gap-jp-only').innerHTML = jpOnly.length
+        ? jpOnly.map(w => `<div class="flex items-center justify-between gap-2">
+            <span class="truncate text-slate-800 dark:text-slate-100" title="${escapeHtml(w.title)}">${escapeHtml(w.title)}</span>
+            <span class="text-[10px] font-bold text-slate-500 dark:text-slate-400 shrink-0">${w.jpCount}PF</span>
+          </div>`).join('')
+        : '<div class="text-slate-400">該当なし</div>';
+
+      document.getElementById('gap-global-only').innerHTML = globalOnly.length
+        ? globalOnly.map(w => `<div class="flex items-center justify-between gap-2">
+            <span class="truncate text-indigo-950 dark:text-indigo-100" title="${escapeHtml(w.title)}">${escapeHtml(w.title)}</span>
+            <span class="text-[10px] font-bold text-indigo-600 dark:text-indigo-300 shrink-0">${w.globalCount}PF</span>
+          </div>`).join('')
+        : '<div class="text-indigo-400">該当なし</div>';
+
+      // ④ 全PF横串チェック表（ヒートマップ）
+      const activePfs = ALL_ORDER.filter(pk => platforms[pk] && platforms[pk].items && platforms[pk].items.length > 0);
+      const headCols = activePfs.map(pk => {
+        const isGlobal = OVERSEAS_ORDER.includes(pk);
+        const cls = isGlobal
+          ? 'bg-indigo-100 text-indigo-900 dark:bg-indigo-950 dark:text-indigo-200'
+          : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200';
+        return `<th class="px-2 py-2 text-center font-bold border-b border-slate-200 dark:border-slate-700 ${cls}">${PF_META[pk]?.short || pk}</th>`;
+      }).join('');
+
+      const rows = works.slice(0, 25).map(w => {
+        const url = `./works.html?season=${seasonParam}&work=${encodeURIComponent(w.key)}`;
+        const cells = activePfs.map(pk => {
+          const r = w.ranks[pk];
+          return `<td class="px-1.5 py-1.5 text-center border-b border-slate-100 dark:border-slate-800 ${heatCellClass(r)}">${r ? r : '—'}</td>`;
+        }).join('');
+        return `<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+          <td class="px-2 py-1.5 border-b border-slate-100 dark:border-slate-800 font-medium text-slate-900 dark:text-slate-100 max-w-[260px] truncate" title="${escapeHtml(w.title)}">
+            <a href="${url}" class="hover:underline">${escapeHtml(w.title)}</a>
+          </td>
+          <td class="px-2 py-1.5 text-center border-b border-slate-100 dark:border-slate-800 font-bold text-indigo-600 dark:text-indigo-300">${w.totalScore}</td>
+          ${cells}
+        </tr>`;
+      }).join('');
+
+      document.getElementById('heatmap-table').innerHTML = `
+        <thead>
+          <tr>
+            <th class="px-2 py-2 text-left font-bold border-b border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">作品名</th>
+            <th class="px-2 py-2 text-center font-bold border-b border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-indigo-700 dark:text-indigo-300">合計pt</th>
+            ${headCols}
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      `;
+    }
+
+    function renderCardHtml(key, pf, isOverseas) {
+      const items = pf.items || [];
+      if (hideEmpty && items.length === 0) return { html: '', hits: 0 };
+
+      let hits = 0;
+      const meta = PF_META[key] || { label: pf.name, color: 'bg-slate-500', text: 'text-slate-600' };
+      const seasonParam = encodeURIComponent(currentData.season || '');
+
+      const itemsHtml = items.map(item => {
+        if (!item.is_anime && hideExcluded) return '';
+        if (!item.is_anime) {
+          const raw = item.raw_title || item.title || '';
+          return `<div class="rounded-lg px-2 py-1.5 text-xs text-slate-400 dark:text-slate-500 flex items-center gap-2 opacity-60">
+            <span class="w-5 text-center font-mono shrink-0">${item.rank}</span>
+            <span class="truncate" title="${escapeHtml(raw)}">${escapeHtml(raw)}</span>
+          </div>`;
+        }
+        const matched = highlightQuery && (item.title || '').toLowerCase().includes(highlightQuery);
+        if (matched) hits++;
+
+        const workKey = item.canonical_id || item.title;
+        const workUrl = `./works.html?season=${seasonParam}&work=${encodeURIComponent(workKey)}`;
+        const streak = streakMap[workKey] || 0;
+
+        let itemCls = '';
+        if (matched) {
+          itemCls = 'bg-amber-100 border-amber-400 ring-2 ring-amber-400/70 text-slate-900 dark:bg-indigo-600/40 dark:border-indigo-400 dark:text-white';
+        } else if (highlightQuery) {
+          itemCls = 'bg-slate-50 border-slate-200 text-slate-400 opacity-50 dark:bg-slate-800/40 dark:border-slate-800 dark:text-slate-500';
+        } else if (isOverseas) {
+          itemCls = 'bg-white border-indigo-200/80 text-slate-900 hover:border-indigo-400 hover:bg-indigo-50/50 dark:bg-slate-900/90 dark:border-indigo-800/60 dark:text-slate-100 dark:hover:border-indigo-500';
+        } else {
+          itemCls = 'bg-slate-50/90 border-slate-200/90 text-slate-900 hover:border-indigo-400 hover:bg-indigo-50/40 dark:bg-slate-800/80 dark:border-slate-700 dark:text-slate-100 dark:hover:border-indigo-400';
+        }
+
+        const streakTag = streak >= 3
+          ? `<span class="text-[9px] font-semibold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-900/40 border border-amber-200 dark:border-amber-800/60 rounded px-1 mt-0.5 inline-block">連続${streak}日</span>`
+          : '';
+
+        return `<a href="${workUrl}" class="border rounded-lg px-2 py-2 text-xs flex items-center gap-2 transition-all shadow-sm/0 ${itemCls}">
+          ${rankBadge(item.rank)}
+          <div class="flex-1 min-w-0">
+            <div class="font-semibold leading-snug line-clamp-2" title="${escapeHtml(item.title)}">${escapeHtml(item.title)}</div>
+            ${streakTag}
+          </div>
+          <div class="shrink-0">${diffBadge(item.status, item.diff)}</div>
+        </a>`;
+      }).join('');
+
+      const cardBg = isOverseas
+        ? 'bg-white/95 border-indigo-300/80 dark:bg-slate-900 dark:border-indigo-800/80'
+        : 'bg-white border-slate-200 dark:bg-slate-900 dark:border-slate-800';
+
+      const typeBadge = pf.type === 'overall'
+        ? 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
+        : 'bg-orange-100 text-orange-700 dark:bg-orange-900/50 dark:text-orange-300';
+
+      const html = `<section class="w-[272px] shrink-0 border ${cardBg} rounded-xl overflow-hidden shadow-sm">
+        <div class="h-1.5 w-full ${meta.color}"></div>
+        <div class="p-3">
+          <div class="flex items-center justify-between mb-2.5 pb-2 border-b border-slate-100 dark:border-slate-800">
+            <h2 class="font-extrabold text-sm tracking-tight text-slate-900 dark:text-white">${escapeHtml(meta.label)}</h2>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${typeBadge}">${pf.type === 'overall' ? '総合' : 'アニメ特化'}</span>
+          </div>
+          <div class="space-y-1.5">${itemsHtml || '<div class="text-xs text-slate-400 py-4 text-center">データなし</div>'}</div>
+        </div>
+      </section>`;
+
+      return { html, hits };
+    }
+
+    function render() {
+      const domesticEl = document.getElementById('grid-domestic');
+      const overseasEl = document.getElementById('grid-overseas');
+      const hitCountEl = document.getElementById('hit-count');
+
+      if (!currentData || !currentData.platforms) {
+        domesticEl.innerHTML = '<div class="text-slate-500 text-sm">data/latest.json が見つかりません。</div>';
+        overseasEl.innerHTML = '';
+        return;
+      }
+
       const seasonLabel = formatSeasonLabel(currentData.season);
       document.getElementById('meta-info').textContent =
-        `対象日: ${currentData.date} / クール: ${seasonLabel} / 最終更新: ${currentData.updated_at}`;
+        `対象日: ${currentData.date} ／ クール: ${seasonLabel} ／ 最終更新: ${currentData.updated_at}`;
 
+      const platforms = currentData.platforms;
       let totalHits = 0;
 
-      grid.innerHTML = Object.entries(currentData.platforms).map(([key, pf]) => {
-        const items = pf.items || [];
-        if (hideEmpty && items.length === 0) return '';
-
-        const itemsHtml = items.map(item => {
-          if (!item.is_anime && hideExcluded) return '';
-          if (!item.is_anime) {
-            const raw = item.raw_title || item.title || '';
-            return `<div class="border border-dashed border-slate-700/80 rounded p-2 text-xs text-slate-500 flex items-center gap-2">
-              <span class="w-5 text-center font-mono">${item.rank}</span>
-              <span class="truncate">— 非アニメ（${raw}）</span>
-            </div>`;
-          }
-          const matched = highlightQuery && item.title.toLowerCase().includes(highlightQuery);
-          if (matched) totalHits++;
-          const cls = matched
-            ? 'bg-indigo-600/40 border-indigo-400 ring-1 ring-indigo-400 text-white'
-            : (highlightQuery ? 'bg-slate-800/40 border-slate-800 text-slate-400' : 'bg-slate-800/80 border-slate-700 text-slate-100');
-
-          const workKey = item.canonical_id || item.title;
-          const workUrl = `./works.html?season=${encodeURIComponent(currentData.season || '')}&work=${encodeURIComponent(workKey)}`;
-
-          return `<a href="${workUrl}" class="border rounded p-2 text-xs flex items-center gap-2 transition-colors hover:border-indigo-400 hover:bg-slate-700/70 ${cls}">
-            <span class="w-5 text-center font-bold font-mono ${matched ? 'text-indigo-200' : 'text-slate-200'}">${item.rank}</span>
-            <div class="flex-1 min-w-0 truncate underline-offset-2 hover:underline" title="${item.title} の推移を見る">${item.title}</div>
-            <div class="shrink-0">${diffBadge(item.status, item.diff)}</div>
-          </a>`;
-        }).join('');
-
-        return `<section class="w-72 shrink-0 bg-slate-900 border border-slate-800 rounded-lg p-3 shadow-sm">
-          <div class="flex items-center justify-between mb-2.5 pb-1.5 border-b border-slate-800/80">
-            <h2 class="font-bold text-sm tracking-tight">${pf.name}</h2>
-            <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">${pf.type === 'overall' ? '総合' : 'アニメ特化'}</span>
-          </div>
-          <div class="space-y-1.5">${itemsHtml || '<div class="text-xs text-slate-500 py-2 text-center">データなし</div>'}</div>
-        </section>`;
+      domesticEl.innerHTML = DOMESTIC_ORDER.map(key => {
+        if (!platforms[key]) return '';
+        const res = renderCardHtml(key, platforms[key], false);
+        totalHits += res.hits;
+        return res.html;
       }).join('');
+
+      overseasEl.innerHTML = OVERSEAS_ORDER.map(key => {
+        if (!platforms[key]) return '';
+        const res = renderCardHtml(key, platforms[key], true);
+        totalHits += res.hits;
+        return res.html;
+      }).join('');
+
+      const works = buildAnalytics(platforms);
+      renderAnalytics(works, platforms);
 
       if (highlightQuery) {
         hitCountEl.textContent = `${totalHits}件ヒット`;
@@ -111,6 +502,45 @@
       } else {
         hitCountEl.classList.add('hidden');
       }
+    }
+
+    // 過去アーカイブ（最大14日分）から連続ランクイン日数を計算
+    async function computeStreaks(dates, currentDate) {
+      streakMap = {};
+      if (!dates || dates.length === 0) return;
+      const idx = dates.indexOf(currentDate);
+      const targetDates = (idx >= 0 ? dates.slice(idx, idx + 14) : dates.slice(0, 14));
+      if (targetDates.length === 0) return;
+
+      const daySets = await Promise.all(
+        targetDates.map(async d => {
+          try {
+            const res = await fetch(`./data/archive/${d}.json`);
+            if (!res.ok) return null;
+            const json = await res.json();
+            const set = new Set();
+            Object.values(json.platforms || {}).forEach(pf => {
+              (pf.items || []).forEach(it => {
+                if (it.is_anime) set.add(it.canonical_id || it.title);
+              });
+            });
+            return set;
+          } catch {
+            return null;
+          }
+        })
+      );
+
+      const firstSet = daySets[0];
+      if (!firstSet) return;
+      firstSet.forEach(workKey => {
+        let count = 0;
+        for (const s of daySets) {
+          if (s && s.has(workKey)) count++;
+          else break;
+        }
+        streakMap[workKey] = count;
+      });
     }
 
     async function loadData(dateStr = null) {
@@ -123,6 +553,8 @@
         if (sel.options.length === 0 && currentData.available_dates) {
           sel.innerHTML = currentData.available_dates.map(d => `<option value="${d}">${d}</option>`).join('');
         }
+        render();
+        await computeStreaks(currentData.available_dates || [], currentData.date);
         render();
       } catch (e) {
         document.getElementById('meta-info').textContent = 'データ読み込み待機中（data/latest.json 未生成）';
@@ -137,13 +569,17 @@
     });
     document.getElementById('toggle-hole').addEventListener('click', e => {
       hideExcluded = !hideExcluded;
-      e.target.textContent = hideExcluded ? '穴あき枠: 非表示' : '穴あき枠: 表示';
+      e.target.textContent = hideExcluded ? '非アニメ: 非表示' : '非アニメ: 表示';
       render();
     });
     document.getElementById('toggle-empty').addEventListener('click', e => {
       hideEmpty = !hideEmpty;
       e.target.textContent = hideEmpty ? 'データなし: 非表示' : 'データなし: 表示';
       render();
+    });
+    document.getElementById('toggle-theme').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.contains('dark');
+      applyTheme(isDark ? 'light' : 'dark');
     });
 
     loadData();
