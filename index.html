@@ -16,18 +16,21 @@
       <div class="flex flex-wrap items-center gap-2">
         <select id="date-select" class="bg-slate-800 border border-slate-700 rounded px-2.5 py-1.5 text-sm"></select>
         <input id="search-input" type="text" placeholder="作品名で検索・ハイライト" class="bg-slate-800 border border-slate-700 rounded px-3 py-1.5 text-sm w-56" />
+        <span id="hit-count" class="text-xs text-indigo-300 font-semibold hidden"></span>
         <button id="toggle-hole" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded px-3 py-1.5 text-xs">穴あき枠: 表示</button>
+        <button id="toggle-empty" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded px-3 py-1.5 text-xs">データなし: 非表示</button>
       </div>
     </div>
   </header>
 
   <main class="max-w-[1600px] mx-auto px-4 py-5">
-    <div id="grid" class="flex gap-3 overflow-x-auto pb-4"></div>
+    <div id="grid" class="flex gap-3 overflow-x-auto pb-4 items-start"></div>
   </main>
 
   <script>
     let currentData = null;
     let hideExcluded = false;
+    let hideEmpty = true;
     let highlightQuery = '';
 
     function diffBadge(status, diff) {
@@ -40,6 +43,7 @@
 
     function render() {
       const grid = document.getElementById('grid');
+      const hitCountEl = document.getElementById('hit-count');
       if (!currentData || !currentData.platforms) {
         grid.innerHTML = '<div class="text-slate-400 text-sm">data/latest.json が見つかりません。GitHub Actions を実行してください。</div>';
         return;
@@ -47,8 +51,13 @@
       document.getElementById('meta-info').textContent =
         `対象日: ${currentData.date} / クール: ${currentData.season || '-'} / 最終更新: ${currentData.updated_at}`;
 
+      let totalHits = 0;
+
       grid.innerHTML = Object.entries(currentData.platforms).map(([key, pf]) => {
-        const itemsHtml = (pf.items || []).map(item => {
+        const items = pf.items || [];
+        if (hideEmpty && items.length === 0) return '';
+
+        const itemsHtml = items.map(item => {
           if (!item.is_anime && hideExcluded) return '';
           if (!item.is_anime) {
             const raw = item.raw_title || item.title || '';
@@ -58,22 +67,32 @@
             </div>`;
           }
           const matched = highlightQuery && item.title.toLowerCase().includes(highlightQuery);
-          const cls = matched ? 'bg-indigo-600/30 border-indigo-400' : 'bg-slate-800/80 border-slate-700';
-          return `<div class="border rounded p-2 text-xs flex items-center gap-2 ${cls}">
-            <span class="w-5 text-center font-bold font-mono text-slate-200">${item.rank}</span>
-            <div class="flex-1 min-w-0 truncate">${item.title}</div>
+          if (matched) totalHits++;
+          const cls = matched
+            ? 'bg-indigo-600/40 border-indigo-400 ring-1 ring-indigo-400 text-white'
+            : (highlightQuery ? 'bg-slate-800/40 border-slate-800 text-slate-400' : 'bg-slate-800/80 border-slate-700 text-slate-100');
+          return `<div class="border rounded p-2 text-xs flex items-center gap-2 transition-colors ${cls}">
+            <span class="w-5 text-center font-bold font-mono ${matched ? 'text-indigo-200' : 'text-slate-200'}">${item.rank}</span>
+            <div class="flex-1 min-w-0 truncate" title="${item.title}">${item.title}</div>
             <div class="shrink-0">${diffBadge(item.status, item.diff)}</div>
           </div>`;
         }).join('');
 
-        return `<section class="w-72 shrink-0 bg-slate-900 border border-slate-800 rounded-lg p-3">
-          <div class="flex items-center justify-between mb-2">
-            <h2 class="font-bold text-sm">${pf.name}</h2>
+        return `<section class="w-72 shrink-0 bg-slate-900 border border-slate-800 rounded-lg p-3 shadow-sm">
+          <div class="flex items-center justify-between mb-2.5 pb-1.5 border-b border-slate-800/80">
+            <h2 class="font-bold text-sm tracking-tight">${pf.name}</h2>
             <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">${pf.type === 'overall' ? '総合' : 'アニメ特化'}</span>
           </div>
-          <div class="space-y-1.5">${itemsHtml || '<div class="text-xs text-slate-500">データなし</div>'}</div>
+          <div class="space-y-1.5">${itemsHtml || '<div class="text-xs text-slate-500 py-2 text-center">データなし</div>'}</div>
         </section>`;
       }).join('');
+
+      if (highlightQuery) {
+        hitCountEl.textContent = `${totalHits}件ヒット`;
+        hitCountEl.classList.remove('hidden');
+      } else {
+        hitCountEl.classList.add('hidden');
+      }
     }
 
     async function loadData(dateStr = null) {
@@ -101,6 +120,11 @@
     document.getElementById('toggle-hole').addEventListener('click', e => {
       hideExcluded = !hideExcluded;
       e.target.textContent = hideExcluded ? '穴あき枠: 非表示' : '穴あき枠: 表示';
+      render();
+    });
+    document.getElementById('toggle-empty').addEventListener('click', e => {
+      hideEmpty = !hideEmpty;
+      e.target.textContent = hideEmpty ? 'データなし: 非表示' : 'データなし: 表示';
       render();
     });
 
