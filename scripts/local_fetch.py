@@ -132,13 +132,15 @@ def _extract_top10_from_js(page, keywords):
     """ブラウザ上で見出し要素を探し、その直後のカルーセル/セクション内のタイトルを抽出"""
     js_code = """
     (keywords) => {
+      const normalize = s => (s || '').replace(/[\\s\\u3000]+/g, '').toLowerCase();
+      const normKws = keywords.map(normalize);
       const all = Array.from(document.querySelectorAll('h1, h2, h3, h4, span, div, p, a'));
       let matchedHeading = null;
-      for (const kw of keywords) {
+      for (const nkw of normKws) {
         for (const el of all) {
           const text = (el.innerText || '').trim();
-          if (text && text.length <= 45 && text.includes(kw)) {
-            const childHas = Array.from(el.children).some(c => (c.innerText || '').includes(kw));
+          if (text && text.length <= 50 && normalize(text).includes(nkw)) {
+            const childHas = Array.from(el.children).some(c => normalize(c.innerText || '').includes(nkw));
             if (!childHas) {
               matchedHeading = el;
               break;
@@ -154,7 +156,6 @@ def _extract_top10_from_js(page, keywords):
         return { found: false, heading: '', titles: [], sample_headings: headings.slice(0, 15) };
       }
 
-      // 見出しから上へ遡り、画像またはリンクが5個以上ある一番小さいセクションを探す
       let section = matchedHeading;
       for (let i = 0; i < 10; i++) {
         if (!section.parentElement) break;
@@ -173,7 +174,7 @@ def _extract_top10_from_js(page, keywords):
           el.innerText ||
           ''
         ).replace(/\\s+/g, ' ').trim();
-        if (val && val.length >= 2 && val.length <= 100 && !seen.has(val)) {
+        if (val && val.length >= 2 && val.length <= 120 && !seen.has(val)) {
           seen.add(val);
           candidates.push(val);
         }
@@ -200,15 +201,39 @@ def fetch_netflix_home(page, normalizer):
             print("[WARN] Netflix: 未ログイン状態です。login_setup.bat でログインしてください。")
             return []
 
-        profile_link = page.locator("a.profile-link, .list-profiles a").first
-        if profile_link.count() > 0:
+        # 「どなたが観ますか？」が出ていたら最初のプロフィールをクリック（複数セレクタ対応）
+        body_text = page.locator("body").inner_text()
+        if "どなたが観ますか" in body_text or "Who's watching" in body_text:
             print("  [INFO] Netflix: プロフィール選択画面を検知 -> 最初のプロフィールを自動選択します")
-            profile_link.click()
+            selectors = [
+                "a.profile-link",
+                ".list-profiles a",
+                ".list-profiles li div.profile-icon",
+                "[data-uia='profile-link']",
+                ".choose-profile a",
+                ".profile-name",
+            ]
+            clicked = False
+            for sel in selectors:
+                loc = page.locator(sel).first
+                if loc.count() > 0:
+                    try:
+                        loc.click(timeout=5000)
+                        clicked = True
+                        break
+                    except Exception:
+                        pass
+            if not clicked:
+                # フォールバック：画面内の最初のプロフィール画像っぽい要素をクリック
+                page.evaluate("""() => {
+                    const el = document.querySelector('.profile, .list-profiles li, [data-uia*="profile"]');
+                    if (el) el.click();
+                }""")
             page.wait_for_timeout(6000)
 
         _scroll_slowly(page, steps=10, px=600, wait_ms=800)
 
-        res = _extract_top10_from_js(page, ["今日のシリーズTOP10", "シリーズTOP10", "今日のTOP10", "TOP10（日本）", "TOP10(日本)", "TOP10"])
+        res = _extract_top10_from_js(page, ["今日のシリーズTOP10（日本）", "今日のシリーズTOP10", "シリーズTOP10", "今日のTOP10", "TOP10（日本）", "TOP10"])
         if not res["found"]:
             print(f"  [DEBUG] Netflix url={page.url} headings={res['sample_headings']}")
         else:
@@ -242,7 +267,7 @@ def fetch_disney_home(page, normalizer):
 
         _scroll_slowly(page, steps=10, px=600, wait_ms=900)
 
-        res = _extract_top10_from_js(page, ["今日のシリーズTOP10", "シリーズTOP10", "TOP10（日本）", "TOP10(日本)", "トップ10", "TOP10"])
+        res = _extract_top10_from_js(page, ["今日のシリーズ TOP 10（日本）", "今日のシリーズ TOP 10", "今日のシリーズTOP10", "シリーズTOP10", "TOP 10（日本）", "トップ10"])
         if not res["found"]:
             print(f"  [DEBUG] Disney+ url={page.url} headings={res['sample_headings']}")
         else:
@@ -259,7 +284,8 @@ def fetch_disney_home(page, normalizer):
 
 def fetch_prime_home(page, normalizer):
     url = "https://www.amazon.co.jp/gp/video/storefront?tr=jp"
-    exclude_contains = ["続けて観る", "今すぐ観る", "の詳細", "エピソード", "すべて見る", "プライム", "Prime Video", "Amazon", "トップ10"]
+    exclude_exact = {"Prime Video", "Amazon", "すべて見る", "トップ10", "トップ10（日本）"}
+    exclude_contains = ["続けて観る", "今すぐ観る", "の詳細", "エピソード", "すべて見る"]
     try:
         page.goto(url, wait_until="domcontentloaded", timeout=40000)
         page.wait_for_timeout(5000)
@@ -269,11 +295,11 @@ def fetch_prime_home(page, normalizer):
         _scroll_slowly(page, steps=10, px=600, wait_ms=800)
 
         res = _extract_top10_from_js(page, ["トップ10（日本）", "TOP10（日本）", "TOP10(日本)", "日本のトップ10", "トップ10"])
-        print(f"  [DEBUG] Prime heading found={res['found']} heading='{res['heading']}' raw_candidates={res['titles'][:15]}")
+        print(f"  [DEBUG] Prime heading found={res['found']} heading='{res['heading']}' raw_candidates={res['titles'][:12]}")
 
         titles = [
             t for t in res["titles"]
-            if not any(w in t for w in exclude_contains) and not t.isdigit()
+            if t not in exclude_exact and not any(w in t for w in exclude_contains) and not t.isdigit()
         ][:10]
         items = [_make_item(i + 1, t, normalizer) for i, t in enumerate(titles)]
         print(f"[OK] Prime Video: {len(items)} items")
