@@ -1,0 +1,64 @@
+name: Update Works Master (Next Season)
+
+on:
+  schedule:
+    # 毎年 3月15日・6月15日・9月15日・12月15日 の朝 09:00 JST (00:00 UTC) に自動実行
+    - cron: '0 0 15 3,6,9,12 *'
+  workflow_dispatch: # GitHub上からいつでも手動実行も可能
+
+permissions:
+  contents: write
+
+jobs:
+  update-master:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Determine next season and update master
+        run: |
+          python - << 'EOF'
+          import datetime, subprocess
+
+          jst = datetime.timezone(datetime.timedelta(hours=9))
+          now = datetime.datetime.now(jst)
+          y, m = now.year, now.month
+
+          # 現在の月から見て「翌クール」を計算
+          if m in (12, 1, 2):
+              next_year = y + 1 if m == 12 else y
+              next_season = "winter"
+          elif m in (3, 4, 5):
+              next_year, next_season = y, "spring"
+          elif m in (6, 7, 8):
+              next_year, next_season = y, "summer"
+          else:
+              next_year, next_season = y, "fall"
+
+          print(f"[INFO] Updating master for {next_year}-{next_season}")
+          subprocess.run(
+              ["python", "scripts/build_master.py", "--year", str(next_year), "--season", next_season],
+              check=True,
+          )
+          EOF
+
+      - name: Commit and push updated works_master.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/works_master.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Auto update works_master.json for next season"
+            git push
+          fi
