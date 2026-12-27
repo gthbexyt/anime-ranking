@@ -51,9 +51,10 @@
         const itemsHtml = (pf.items || []).map(item => {
           if (!item.is_anime && hideExcluded) return '';
           if (!item.is_anime) {
+            const raw = item.raw_title || item.title || '';
             return `<div class="border border-dashed border-slate-700/80 rounded p-2 text-xs text-slate-500 flex items-center gap-2">
               <span class="w-5 text-center font-mono">${item.rank}</span>
-              <span class="truncate">— 非アニメ作品（対象外）</span>
+              <span class="truncate">— 非アニメ（${raw}）</span>
             </div>`;
           }
           const matched = highlightQuery && item.title.toLowerCase().includes(highlightQuery);
