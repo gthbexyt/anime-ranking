@@ -11,7 +11,6 @@
     };
   </script>
   <style>
-    /* 横スクロールバーを控えめに */
     .thin-scroll::-webkit-scrollbar { height: 8px; width: 8px; }
     .thin-scroll::-webkit-scrollbar-track { background: transparent; }
     .thin-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.4); border-radius: 9999px; }
@@ -146,7 +145,6 @@
   </main>
 
   <script>
-    // ご指定の並び順（国内7PF → 海外2PF）
     const DOMESTIC_ORDER = ['netflix', 'prime_video', 'disney_plus', 'hulu', 'unext', 'abema', 'danime'];
     const OVERSEAS_ORDER = ['anime_trending', 'myanimelist'];
     const ALL_ORDER = [...DOMESTIC_ORDER, ...OVERSEAS_ORDER];
@@ -164,12 +162,12 @@
     };
 
     let currentData = null;
-    let streakMap = {}; // workKey -> 連続ランクイン日数
+    let streakMap = {};     // workKey -> 連続ランクイン日数
+    let returnDaysMap = {}; // `${pfKey}__${workKey}` -> 前回ランクインからの経過日数（2以上なら「〇日ぶり」）
     let hideExcluded = false;
     let hideEmpty = true;
     let highlightQuery = '';
 
-    // テーマ初期化
     const savedTheme = localStorage.getItem('anime_tracker_theme') || 'light';
     function applyTheme(theme) {
       const btn = document.getElementById('toggle-theme');
@@ -205,7 +203,10 @@
       return `<span class="w-5 text-center font-bold font-mono text-slate-500 dark:text-slate-400 shrink-0">${rank}</span>`;
     }
 
-    function diffBadge(status, diff) {
+    function diffBadge(status, diff, returnDays) {
+      if (returnDays && returnDays >= 2) {
+        return `<span class="inline-flex items-center px-1.5 py-0.5 rounded-full bg-sky-100 text-sky-800 dark:bg-sky-900/60 dark:text-sky-200 font-bold text-[10px] whitespace-nowrap">↻${returnDays}日ぶり</span>`;
+      }
       if (status === 'up') return `<span class="inline-flex items-center px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300 font-bold text-[10px]">▲${diff}</span>`;
       if (status === 'down') return `<span class="inline-flex items-center px-1.5 py-0.5 rounded-full bg-rose-100 text-rose-700 dark:bg-rose-900/60 dark:text-rose-300 font-bold text-[10px]">▼${Math.abs(diff)}</span>`;
       if (status === 'new') return `<span class="inline-flex items-center px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-300 font-extrabold text-[10px]">NEW</span>`;
@@ -222,8 +223,7 @@
     }
 
     function buildAnalytics(platforms) {
-      const workMap = new Map(); // workKey -> { key, title, totalScore, jpCount, globalCount, ranks: {}, maxUp, newCount }
-
+      const workMap = new Map();
       ALL_ORDER.forEach(pk => {
         const pf = platforms[pk];
         if (!pf || !pf.items) return;
@@ -274,7 +274,6 @@
 
       const seasonParam = encodeURIComponent(currentData.season || '');
 
-      // ① 総合スコア TOP10
       const top10 = works.slice(0, 10);
       const maxScore = top10[0]?.totalScore || 1;
       document.getElementById('overall-score-list').innerHTML = top10.map((w, idx) => {
@@ -298,7 +297,6 @@
         </a>`;
       }).join('');
 
-      // ⑤ 急上昇 TOP3
       const surgeWorks = [...works]
         .filter(w => w.maxUp > 0 || w.newCount > 0)
         .sort((a, b) => (b.maxUp * 10 + b.newCount) - (a.maxUp * 10 + a.newCount))
@@ -316,7 +314,6 @@
           }).join('')
         : '<div class="text-slate-400 text-xs py-2">前日比の上昇データはまだありません</div>';
 
-      // ③ 総合ランキング食い込み数（総合6PF）
       const overallKeys = ['netflix', 'prime_video', 'disney_plus', 'hulu', 'unext', 'abema'];
       document.getElementById('penetration-bars').innerHTML = overallKeys.map(pk => {
         const pf = platforms[pk];
@@ -336,7 +333,6 @@
         </div>`;
       }).join('');
 
-      // ② 国内 vs 海外ギャップ
       const jpOnly = works.filter(w => w.jpCount > 0 && w.globalCount === 0).slice(0, 5);
       const globalOnly = works.filter(w => w.globalCount > 0 && w.jpCount === 0).slice(0, 5);
       document.getElementById('gap-jp-only').innerHTML = jpOnly.length
@@ -353,7 +349,6 @@
           </div>`).join('')
         : '<div class="text-indigo-400">該当なし</div>';
 
-      // ④ 全PF横串チェック表（ヒートマップ）
       const activePfs = ALL_ORDER.filter(pk => platforms[pk] && platforms[pk].items && platforms[pk].items.length > 0);
       const headCols = activePfs.map(pk => {
         const isGlobal = OVERSEAS_ORDER.includes(pk);
@@ -413,6 +408,7 @@
         const workKey = item.canonical_id || item.title;
         const workUrl = `./works.html?season=${seasonParam}&work=${encodeURIComponent(workKey)}`;
         const streak = streakMap[workKey] || 0;
+        const returnDays = returnDaysMap[`${key}__${workKey}`] || 0;
 
         let itemCls = '';
         if (matched) {
@@ -435,7 +431,7 @@
             <div class="font-semibold leading-snug line-clamp-2" title="${escapeHtml(item.title)}">${escapeHtml(item.title)}</div>
             ${streakTag}
           </div>
-          <div class="shrink-0">${diffBadge(item.status, item.diff)}</div>
+          <div class="shrink-0">${diffBadge(item.status, item.diff, returnDays)}</div>
         </a>`;
       }).join('');
 
@@ -504,42 +500,76 @@
       }
     }
 
-    // 過去アーカイブ（最大14日分）から連続ランクイン日数を計算
-    async function computeStreaks(dates, currentDate) {
+    // 過去アーカイブ（最大30日分）から「連続ランクイン日数」と「〇日ぶり」を計算
+    async function computeHistoryMetrics(dates, currentDate) {
       streakMap = {};
+      returnDaysMap = {};
       if (!dates || dates.length === 0) return;
+
       const idx = dates.indexOf(currentDate);
-      const targetDates = (idx >= 0 ? dates.slice(idx, idx + 14) : dates.slice(0, 14));
+      const targetDates = (idx >= 0 ? dates.slice(idx, idx + 30) : dates.slice(0, 30));
       if (targetDates.length === 0) return;
 
-      const daySets = await Promise.all(
+      const dayData = await Promise.all(
         targetDates.map(async d => {
           try {
             const res = await fetch(`./data/archive/${d}.json`);
             if (!res.ok) return null;
             const json = await res.json();
-            const set = new Set();
-            Object.values(json.platforms || {}).forEach(pf => {
+            const allSet = new Set();
+            const byPf = {};
+            Object.entries(json.platforms || {}).forEach(([pk, pf]) => {
+              const s = new Set();
               (pf.items || []).forEach(it => {
-                if (it.is_anime) set.add(it.canonical_id || it.title);
+                if (it.is_anime) {
+                  const wk = it.canonical_id || it.title;
+                  allSet.add(wk);
+                  s.add(wk);
+                }
               });
+              byPf[pk] = s;
             });
-            return set;
+            return { date: d, allSet, byPf };
           } catch {
             return null;
           }
         })
       );
 
-      const firstSet = daySets[0];
-      if (!firstSet) return;
-      firstSet.forEach(workKey => {
+      const first = dayData[0];
+      if (!first) return;
+
+      // 連続ランクイン日数（全PF合計）
+      first.allSet.forEach(workKey => {
         let count = 0;
-        for (const s of daySets) {
-          if (s && s.has(workKey)) count++;
+        for (const day of dayData) {
+          if (day && day.allSet.has(workKey)) count++;
           else break;
         }
         streakMap[workKey] = count;
+      });
+
+      // PFごとの「〇日ぶり」
+      Object.entries(first.byPf).forEach(([pk, workSet]) => {
+        workSet.forEach(workKey => {
+          // 1つ前（i=1）に既にあれば「再浮上」ではない
+          if (dayData[1] && dayData[1].byPf[pk] && dayData[1].byPf[pk].has(workKey)) {
+            return;
+          }
+          // i>=2 で最初に登場する過去日を探す
+          for (let i = 2; i < dayData.length; i++) {
+            const day = dayData[i];
+            if (day && day.byPf[pk] && day.byPf[pk].has(workKey)) {
+              const curMs = Date.parse(first.date);
+              const prevMs = Date.parse(day.date);
+              const diffDays = (!isNaN(curMs) && !isNaN(prevMs))
+                ? Math.max(2, Math.round((curMs - prevMs) / 86400000))
+                : i;
+              returnDaysMap[`${pk}__${workKey}`] = diffDays;
+              break;
+            }
+          }
+        });
       });
     }
 
@@ -554,7 +584,7 @@
           sel.innerHTML = currentData.available_dates.map(d => `<option value="${d}">${d}</option>`).join('');
         }
         render();
-        await computeStreaks(currentData.available_dates || [], currentData.date);
+        await computeHistoryMetrics(currentData.available_dates || [], currentData.date);
         render();
       } catch (e) {
         document.getElementById('meta-info').textContent = 'データ読み込み待機中（data/latest.json 未生成）';
