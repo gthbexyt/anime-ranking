@@ -37,19 +37,16 @@ def clean_title_noise(text: str) -> str:
 
 def resolve_with_fallback(raw: str, normalizer: WorkNormalizer):
     """通常の辞書一致に加え、クリーニング後・総集編・部分一致でも名寄せを行う"""
-    # 1. そのまま照合
     cid, ctitle, matched = normalizer.resolve(raw)
     if matched:
         return cid, ctitle, True
 
-    # 2. 末尾の話数などを削って照合
     cleaned = clean_title_noise(raw)
     if cleaned != raw:
         cid, ctitle, matched = normalizer.resolve(cleaned)
         if matched:
             return cid, ctitle, True
 
-    # 3. 「総集編」などの接頭辞がある場合は、別シリーズ（_recap）としてアニメ判定
     recap_match = re.match(r"^(総集編|特別総集編|ダイジェスト)[\s ]*(.+)$", cleaned)
     if recap_match:
         prefix = recap_match.group(1)
@@ -58,7 +55,6 @@ def resolve_with_fallback(raw: str, normalizer: WorkNormalizer):
         if base_matched:
             return f"{base_cid}_recap", f"{prefix} {base_title}", True
 
-    # 4. 辞書の日本語タイトル/エイリアスが cleaned の中に含まれていれば一致（長いタイトル優先）
     best_match = None
     best_len = 0
     for w in normalizer.works:
@@ -140,13 +136,21 @@ def fetch_myanimelist_top10(season_str: str, normalizer: WorkNormalizer):
         return []
 
 
-def fetch_with_playwright(page, name, url, wait_selector, parser_fn, wait_ms=5000):
+def fetch_with_playwright(page, name, url, wait_selector, parser_fn, wait_ms=7000, scroll=True):
     try:
-        page.goto(url, wait_until="domcontentloaded", timeout=30000)
+        page.goto(url, wait_until="domcontentloaded", timeout=35000)
         page.wait_for_timeout(wait_ms)
+        if scroll:
+            try:
+                page.evaluate("window.scrollTo(0, 800)")
+                page.wait_for_timeout(2000)
+                page.evaluate("window.scrollTo(0, 1600)")
+                page.wait_for_timeout(2000)
+            except Exception:
+                pass
         if wait_selector:
             try:
-                page.wait_for_selector(wait_selector, timeout=8000)
+                page.wait_for_selector(wait_selector, timeout=6000)
             except Exception:
                 pass
         soup = BeautifulSoup(page.content(), "html.parser")
@@ -154,7 +158,10 @@ def fetch_with_playwright(page, name, url, wait_selector, parser_fn, wait_ms=500
         page_title = soup.title.string.strip() if soup.title and soup.title.string else "N/A"
         print(f"[OK] {name}: {len(items)} items (page_title={page_title})")
         if len(items) == 0:
-            print(f"  [DEBUG] {name} body snippet: {soup.get_text(' ', strip=True)[:200]}")
+            print(f"  [DEBUG] {name} body snippet: {soup.get_text(' ', strip=True)[:220]}")
+            alts = [img.get("alt", "").strip() for img in soup.select("img[alt]") if len(img.get("alt", "").strip()) >= 2][:10]
+            if alts:
+                print(f"  [DEBUG] {name} img alts: {alts}")
         return items
     except Exception as e:
         print(f"[ERROR] Fetch failed for {name} ({url}): {e}")
@@ -191,17 +198,25 @@ def parse_generic_top10(soup, selector, normalizer, unmatched, is_all_anime=Fals
 
 
 def parse_hulu_ranking(soup, normalizer, unmatched):
-    """Hulu の /display/Ranking から総合ランキングTOP10を抽出"""
+    """Hulu の /display/Ranking から総合ランキングTOP10を抽出（リンク・画像alt対応）"""
+    exclude_words = [
+        "すべて見る", "総合ランキング", "ランキング", "ログイン", "新規登録",
+        "Hulu", "ヘルプ", "ご利用", "お知らせ", "お探しのページ", "トップ",
+        "レンタル", "HBO", "海外ドラマ", "国内ドラマ", "アニメ", "アイドル",
+        "洋画", "邦画", "韓国", "バラエティ", "ライブTV", "見逃し", "特集", "キッズ", "コミック",
+    ]
     items = []
     seen = set()
+
+    # 1. リンクテキストから抽出
     for a in soup.select("a[href]"):
         href = a.get("href", "")
+        if href.startswith("/display/") or href.startswith("#") or href in ("/", "/signup", "/login", "/about/", "/store"):
+            continue
         raw = a.get_text(" ", strip=True)
         if not raw or len(raw) < 2 or len(raw) > 100 or raw in seen:
             continue
-        if any(w in raw for w in ["すべて見る", "総合ランキング", "ログイン", "登録", "Hulu", "ヘルプ", "ご利用", "お知らせ", "お探しのページ"]):
-            continue
-        if not any(k in href for k in ["/title/", "/watch/", "/series/", "/season/", "/episode/"]):
+        if any(w in raw for w in exclude_words):
             continue
         seen.add(raw)
         cid, ctitle, matched = resolve_with_fallback(raw, normalizer)
@@ -217,16 +232,106 @@ def parse_hulu_ranking(soup, normalizer, unmatched):
             "url": href,
         })
         if len(items) >= 10:
-            break
+            return items
 
-    if len(items) == 0:
-        sample_links = []
-        for a in soup.select("a[href]")[:25]:
-            t = a.get_text(" ", strip=True)
-            h = a.get("href", "")
-            if t or h:
-                sample_links.append(f"{t[:20]} -> {h[:40]}")
-        print(f"  [DEBUG] Hulu sample links: {sample_links[:15]}")
+    # 2. リンクに文字がない場合、画像(alt属性)から抽出
+    for img in soup.select("img[alt]"):
+        raw = img.get("alt", "").strip()
+        if not raw or len(raw) < 2 or len(raw) > 100 or raw in seen:
+            continue
+        if any(w in raw for w in exclude_words):
+            continue
+        seen.add(raw)
+        cid, ctitle, matched = resolve_with_fallback(raw, normalizer)
+        if not matched:
+            unmatched.append(raw)
+        items.append({
+            "rank": len(items) + 1,
+            "canonical_id": cid,
+            "canonical_title": ctitle,
+            "title": ctitle,
+            "raw_title": raw,
+            "is_anime": matched,
+            "url": "",
+        })
+        if len(items) >= 10:
+            break
+    return items
+
+
+def parse_danime_ranking(soup, normalizer, unmatched):
+    """dアニメストアのランキングから抽出（テキストまたは画像alt）"""
+    exclude_words = ["ログイン", "新規会員登録", "ポイント", "アプリダウンロード", "メニュー", "dアニメストア", "マイページ", "エンタメ", "いちおし", "スゴ得", "さがす", "アカウント"]
+    items = parse_generic_top10(
+        soup,
+        ".itemModule a .title, a[href*='workId'] .title, a[href*='workId'], .textContainer h3, .itemName",
+        normalizer,
+        unmatched,
+        is_all_anime=True,
+        exclude_words=exclude_words,
+    )
+    if items:
+        return items
+    seen = set()
+    for img in soup.select("img[alt]"):
+        raw = img.get("alt", "").strip()
+        if not raw or len(raw) < 2 or len(raw) > 100 or raw in seen:
+            continue
+        if any(w in raw for w in exclude_words):
+            continue
+        seen.add(raw)
+        cid, ctitle, matched = resolve_with_fallback(raw, normalizer)
+        items.append({
+            "rank": len(items) + 1,
+            "canonical_id": cid,
+            "canonical_title": ctitle,
+            "title": ctitle,
+            "raw_title": raw,
+            "is_anime": True,
+            "url": "",
+        })
+        if len(items) >= 10:
+            break
+    return items
+
+
+def parse_anime_trending(soup, normalizer, unmatched):
+    """Anime Trending の TOP ANIME チャートから抽出"""
+    exclude_words = [
+        "ANIME TRENDING", "CHARTS", "POLLS", "AWARDS", "NEWS", "HOME",
+        "TOP ANIME", "BEST BOY", "BEST GIRL", "COUPLE", "SHIP", "CHARACTER",
+        "THEME SONG", "GENRE", "MOST ANTICIPATED", "SEASONAL", "SUPPORTING",
+    ]
+    items = parse_generic_top10(
+        soup,
+        ".entry-title, .at-mcc-entry .entry-title, [class*='entry-title'], [class*='title'] p, [class*='title'] h3, .at-ct-entry-title",
+        normalizer,
+        unmatched,
+        is_all_anime=True,
+        exclude_words=exclude_words,
+    )
+    if items:
+        return items
+    seen = set()
+    for img in soup.select("img[alt]"):
+        raw = img.get("alt", "").strip()
+        if not raw or len(raw) < 2 or len(raw) > 100 or raw in seen:
+            continue
+        if any(w in raw.upper() for w in exclude_words):
+            continue
+        seen.add(raw)
+        cid, ctitle, matched = resolve_with_fallback(raw, normalizer)
+        items.append({
+            "rank": len(items) + 1,
+            "canonical_id": cid,
+            "canonical_title": ctitle,
+            "title": ctitle,
+            "raw_title": raw,
+            "is_anime": True,
+            "url": "",
+        })
+        if len(items) >= 10:
+            break
     return items
 
 
@@ -334,67 +439,58 @@ def main():
         platforms["netflix"]["items"] = fetch_with_playwright(
             page, "Netflix", "https://flixpatrol.com/top10/netflix/japan/", "table",
             lambda s: parse_flixpatrol_tv(s, normalizer, unmatched),
+            wait_ms=4000, scroll=False,
         )
         platforms["prime_video"]["items"] = fetch_with_playwright(
             page, "Prime Video", "https://flixpatrol.com/top10/amazon-prime/japan/", "table",
             lambda s: parse_flixpatrol_tv(s, normalizer, unmatched),
+            wait_ms=4000, scroll=False,
         )
         platforms["disney_plus"]["items"] = fetch_with_playwright(
             page, "Disney+", "https://flixpatrol.com/top10/disney/japan/", "table",
             lambda s: parse_flixpatrol_tv(s, normalizer, unmatched),
+            wait_ms=4000, scroll=False,
         )
 
         # 国内サイト
         platforms["unext"]["items"] = fetch_with_playwright(
             page, "U-NEXT", "https://video.unext.jp/ranking", "a[href*='/title/']",
             lambda s: parse_generic_top10(s, "a[href*='/title/']", normalizer, unmatched),
+            wait_ms=5000, scroll=False,
         )
         platforms["abema"]["items"] = fetch_with_playwright(
             page, "ABEMA", "https://abema.tv/video/genre/ranking", "a[href*='/video/title/']",
             lambda s: parse_generic_top10(s, "a[href*='/video/title/'], h3", normalizer, unmatched),
+            wait_ms=4000, scroll=False,
         )
         platforms["danime"]["items"] = fetch_with_playwright(
             page, "dアニメストア", "https://animestore.docomo.ne.jp/animestore/CF/ranking_daily", "a[href*='workId']",
-            lambda s: parse_generic_top10(
-                s,
-                ".itemModule a .title, a[href*='workId'] .title, a[href*='workId'], .textContainer h3",
-                normalizer,
-                unmatched,
-                is_all_anime=True,
-                exclude_words=["ログイン", "新規会員登録", "ポイント", "アプリダウンロード", "メニュー"],
-            ),
-            wait_ms=6000,
+            lambda s: parse_danime_ranking(s, normalizer, unmatched),
+            wait_ms=8000, scroll=True,
         )
         platforms["hulu"]["items"] = fetch_with_playwright(
             page, "Hulu", "https://www.hulu.jp/display/Ranking", "a[href]",
             lambda s: parse_hulu_ranking(s, normalizer, unmatched),
-            wait_ms=6000,
+            wait_ms=8000, scroll=True,
         )
 
         # 海外サイト
         platforms["anime_trending"]["items"] = fetch_with_playwright(
             page, "Anime Trending", "https://www.anitrendz.com/charts/top-anime", ".entry-title, .at-mcc-entry",
-            lambda s: parse_generic_top10(
-                s,
-                ".entry-title, .at-mcc-entry .entry-title, [class*='entry-title'], h3, h4",
-                normalizer,
-                unmatched,
-                is_all_anime=True,
-                exclude_words=["ANIME TRENDING", "CHARTS", "POLLS", "AWARDS", "NEWS"],
-            ),
-            wait_ms=6000,
+            lambda s: parse_anime_trending(s, normalizer, unmatched),
+            wait_ms=8000, scroll=True,
         )
         platforms["crunchyroll"]["items"] = fetch_with_playwright(
             page, "Crunchyroll", "https://www.crunchyroll.com/videos/popular", "a[href*='/series/']",
             lambda s: parse_generic_top10(
                 s,
-                ".browse-card__title-link, a[href*='/series/']",
+                ".browse-card__title-link, a[href*='/series/'], h4[class*='browse-card']",
                 normalizer,
                 unmatched,
                 is_all_anime=True,
                 exclude_words=["Watch", "Popular", "Sign In", "Log In", "Cookie", "Cookies", "Privacy"],
             ),
-            wait_ms=6000,
+            wait_ms=8000, scroll=True,
         )
         browser.close()
 
