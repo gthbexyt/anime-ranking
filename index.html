@@ -28,13 +28,19 @@
           </h1>
           <p id="meta-info" class="text-xs text-slate-500 dark:text-slate-400">読み込み中...</p>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
           <a href="./weekly.html" class="bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg px-3 py-1.5 text-xs font-bold shadow-sm transition-colors">
             📅 週間レポート（会議用）
           </a>
           <a href="./works.html" class="bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg px-3 py-1.5 text-xs font-semibold shadow-sm transition-colors">
             作品別データ（ランクイン数・推移） →
           </a>
+          <button id="btn-csv-today" class="bg-sky-600 hover:bg-sky-500 text-white rounded-lg px-2.5 py-1.5 text-xs font-bold shadow-sm transition-colors" title="現在表示中の日付のデータをCSV出力">
+            ⬇ 当日CSV
+          </button>
+          <button id="btn-csv-all" class="bg-slate-700 hover:bg-slate-600 text-white rounded-lg px-2.5 py-1.5 text-xs font-bold shadow-sm transition-colors" title="アーカイブにある全期間のデータを1本のCSVで出力">
+            📦 全期間CSV
+          </button>
         </div>
       </div>
 
@@ -213,6 +219,80 @@
       return String(str || '').replace(/[&<>"']/g, s => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       }[s]));
+    }
+
+    function saveCsvFile(rows, filename) {
+      const csvContent = '\uFEFF' + rows
+        .map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','))
+        .join('\r\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function buildRowsFromDay(dayJson) {
+      const rows = [];
+      if (!dayJson || !dayJson.platforms) return rows;
+      ALL_ORDER.forEach(pk => {
+        const pf = dayJson.platforms[pk];
+        if (!pf || !pf.items) return;
+        const cycle = (PF_META[pk] && PF_META[pk].cycle) || 'daily';
+        pf.items.forEach(it => {
+          rows.push([
+            dayJson.date || '',
+            dayJson.season || '',
+            pk,
+            pf.name || pk,
+            cycle,
+            it.rank ?? '',
+            it.title || '',
+            it.raw_title || '',
+            it.canonical_id || '',
+            it.is_anime ? 'true' : 'false',
+            it.status || '',
+            it.diff ?? 0,
+          ]);
+        });
+      });
+      return rows;
+    }
+
+    const CSV_HEADER = ['日付', 'クール', 'PFキー', 'プラットフォーム', '更新種別', '順位', '作品名', '元タイトル', 'canonical_id', 'アニメ判定', '前日比ステータス', '前日比順位差'];
+
+    function downloadTodayCsv() {
+      if (!currentData) return;
+      const rows = [CSV_HEADER, ...buildRowsFromDay(currentData)];
+      saveCsvFile(rows, `anime_ranking_${currentData.date || 'latest'}.csv`);
+    }
+
+    async function downloadAllHistoryCsv() {
+      const btn = document.getElementById('btn-csv-all');
+      if (!currentData || !currentData.available_dates || currentData.available_dates.length === 0) return;
+      const originalText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = '出力中...';
+      try {
+        const dates = [...currentData.available_dates].sort(); // 古い順
+        const allRows = [CSV_HEADER];
+        for (const d of dates) {
+          try {
+            const res = await fetch(`./data/archive/${d}.json`);
+            if (!res.ok) continue;
+            const json = await res.json();
+            allRows.push(...buildRowsFromDay(json));
+          } catch {}
+        }
+        saveCsvFile(allRows, `anime_ranking_all_history_${currentData.date || 'latest'}.csv`);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = originalText;
+      }
     }
 
     function cycleBadge(cycle, compact = false) {
@@ -653,6 +733,8 @@
       const isDark = document.documentElement.classList.contains('dark');
       applyTheme(isDark ? 'light' : 'dark');
     });
+    document.getElementById('btn-csv-today').addEventListener('click', downloadTodayCsv);
+    document.getElementById('btn-csv-all').addEventListener('click', downloadAllHistoryCsv);
 
     loadData();
   </script>
