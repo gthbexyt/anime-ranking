@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T15:28:56.110286+09:00",
+  "updated_at": "2026-12-27T15:35:39.559722+09:00",
   "date": "2026-12-27",
   "season": "2026-fall",
   "available_dates": [
@@ -94,7 +94,7 @@
           "raw_title": "Seitokai ni mo Ana wa Aru!",
           "is_anime": true,
           "url": "https://myanimelist.net/anime/61578/Seitokai_ni_mo_Ana_wa_Aru",
-          "score": "8.06",
+          "score": "8.07",
           "diff": 0,
           "status": "stay"
         },
@@ -295,13 +295,13 @@
         },
         {
           "rank": 3,
-          "canonical_id": null,
+          "canonical_id": "mal_235",
           "canonical_title": "名探偵コナン",
           "title": "名探偵コナン",
           "raw_title": "名探偵コナン",
-          "is_anime": false,
+          "is_anime": true,
           "url": "/conan",
-          "status": "excluded",
+          "status": "new",
           "diff": 0
         },
         {
@@ -361,6 +361,17 @@
         },
         {
           "rank": 9,
+          "canonical_id": null,
+          "canonical_title": "謎とき冒険バラエティー 世界の果てまでイッテＱ!",
+          "title": "謎とき冒険バラエティー 世界の果てまでイッテＱ!",
+          "raw_title": "謎とき冒険バラエティー 世界の果てまでイッテＱ!",
+          "is_anime": false,
+          "url": "/the-quest-2007",
+          "status": "excluded",
+          "diff": 0
+        },
+        {
+          "rank": 10,
           "canonical_id": "mal_60948",
           "canonical_title": "目覚めたら最強装備と宇宙船持ちだったので、一戸建て目指して傭兵として自由に生きたい",
           "title": "目覚めたら最強装備と宇宙船持ちだったので、一戸建て目指して傭兵として自由に生きたい",
@@ -368,17 +379,6 @@
           "is_anime": true,
           "url": "/reborn-as-a-space-mercenary-i-woke-up-piloting-the-strongest-starship",
           "status": "new",
-          "diff": 0
-        },
-        {
-          "rank": 10,
-          "canonical_id": null,
-          "canonical_title": "ダイヤのA",
-          "title": "ダイヤのA",
-          "raw_title": "ダイヤのA",
-          "is_anime": false,
-          "url": "/ace-of-diamond",
-          "status": "excluded",
           "diff": 0
         }
       ]
