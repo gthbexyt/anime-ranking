@@ -5,60 +5,72 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>作品別データ | アニメ総合ランキング・トラッカー</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+    };
+  </script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    .thin-scroll::-webkit-scrollbar { height: 8px; width: 8px; }
+    .thin-scroll::-webkit-scrollbar-track { background: transparent; }
+    .thin-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.4); border-radius: 9999px; }
+    .thin-scroll::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.6); }
+  </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen">
-  <header class="border-b border-slate-800 bg-slate-900/90 sticky top-0 z-20 backdrop-blur">
-    <div class="max-w-[1400px] mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-4">
+<body class="bg-slate-100 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
+  <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 dark:border-slate-800 dark:bg-slate-900/95 backdrop-blur shadow-sm">
+    <div class="max-w-[1480px] mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 flex-wrap">
         <div>
-          <h1 class="text-lg font-bold tracking-tight">作品別データ（ランクイン数・順位推移）</h1>
-          <p id="meta-info" class="text-xs text-slate-400">全アーカイブを読み込み中...</p>
+          <h1 class="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">作品別データ（ランクイン数・順位推移）</h1>
+          <p id="meta-info" class="text-xs text-slate-500 dark:text-slate-400">全アーカイブを読み込み中...</p>
         </div>
-        <a href="./index.html" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100 rounded px-3 py-1.5 text-xs font-semibold transition-colors">
+        <a href="./index.html" class="bg-white hover:bg-slate-50 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 rounded-lg px-3 py-1.5 text-xs font-semibold shadow-sm transition-colors">
           ← 日別ランキングへ戻る
         </a>
       </div>
       <div class="flex flex-wrap items-center gap-2">
-        <button id="prev-season" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded px-2.5 py-1.5 text-xs disabled:opacity-40 disabled:cursor-not-allowed">← 前クール</button>
-        <span id="current-season-label" class="text-xs font-bold px-2.5 py-1.5 rounded bg-indigo-500/20 text-indigo-200 border border-indigo-500/40 min-w-[110px] text-center">-</span>
-        <button id="next-season" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded px-2.5 py-1.5 text-xs disabled:opacity-40 disabled:cursor-not-allowed">翌クール →</button>
-        <input id="search-input" type="text" placeholder="作品名で絞り込み" class="bg-slate-800 border border-slate-700 rounded px-3 py-1.5 text-sm w-56 ml-1" />
+        <button id="prev-season" class="bg-white hover:bg-slate-50 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-medium shadow-sm disabled:opacity-40 disabled:cursor-not-allowed">← 前クール</button>
+        <span id="current-season-label" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-indigo-100 text-indigo-800 border border-indigo-200 dark:bg-indigo-900/50 dark:text-indigo-200 dark:border-indigo-700/60 min-w-[116px] text-center">-</span>
+        <button id="next-season" class="bg-white hover:bg-slate-50 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-medium shadow-sm disabled:opacity-40 disabled:cursor-not-allowed">翌クール →</button>
+        <input id="search-input" type="text" placeholder="作品名で絞り込み" class="bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 rounded-lg px-3 py-1.5 text-xs w-48 sm:w-56 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        <button id="toggle-theme" class="bg-slate-900 text-white hover:bg-slate-700 dark:bg-amber-400 dark:text-slate-900 dark:hover:bg-amber-300 rounded-lg px-2.5 py-1.5 text-xs font-bold shadow-sm transition-colors" title="ライト／ダークモード切替">🌙 ダーク</button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-[1400px] mx-auto px-4 py-5 space-y-6">
+  <main class="max-w-[1480px] mx-auto px-4 py-5 space-y-6">
     <!-- 選択した作品の順位推移（グラフ＆表） -->
-    <section id="detail-section" class="bg-slate-900 border border-indigo-500/40 rounded-lg p-4 hidden">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-2 border-b border-slate-800">
+    <section id="detail-section" class="bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-700/50 rounded-xl p-4 shadow-sm hidden">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-2.5 border-b border-slate-200 dark:border-slate-800">
         <div>
-          <h3 id="detail-title" class="font-bold text-base text-indigo-300"></h3>
-          <p id="detail-sub" class="text-xs text-slate-400 mt-0.5"></p>
+          <h3 id="detail-title" class="font-extrabold text-base text-indigo-700 dark:text-indigo-300"></h3>
+          <p id="detail-sub" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5"></p>
         </div>
-        <button id="close-detail" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded px-2.5 py-1 text-xs">閉じる</button>
+        <button id="close-detail" class="bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-1 text-xs font-medium">閉じる</button>
       </div>
       <div class="w-full h-72 mb-4">
         <canvas id="trend-chart"></canvas>
       </div>
-      <div class="overflow-x-auto">
+      <div class="overflow-x-auto thin-scroll">
         <table class="w-full text-xs text-left border-collapse">
-          <thead id="detail-thead" class="bg-slate-800/70 text-slate-300"></thead>
-          <tbody id="detail-tbody" class="divide-y divide-slate-800/70"></tbody>
+          <thead id="detail-thead"></thead>
+          <tbody id="detail-tbody" class="divide-y divide-slate-100 dark:divide-slate-800/80"></tbody>
         </table>
       </div>
     </section>
 
     <!-- 作品別のPFランクイン数一覧 -->
-    <section class="bg-slate-900 border border-slate-800 rounded-lg overflow-hidden">
-      <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between">
-        <h2 id="table-heading" class="font-bold text-sm">各プラットフォーム別 ランクイン日数</h2>
-        <span class="text-xs text-slate-400">作品をクリックすると上に順位推移が表示されます</span>
+    <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-sm">
+      <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+        <h2 id="table-heading" class="font-extrabold text-sm text-slate-900 dark:text-white">各プラットフォーム別 ランクイン日数</h2>
+        <span class="text-xs text-slate-500 dark:text-slate-400">作品をクリックすると上に順位推移が表示されます</span>
       </div>
-      <div class="overflow-x-auto">
+      <div class="overflow-x-auto thin-scroll">
         <table class="w-full text-xs text-left border-collapse">
-          <thead id="works-thead" class="bg-slate-800/70 text-slate-300"></thead>
-          <tbody id="works-tbody" class="divide-y divide-slate-800/70"></tbody>
+          <thead id="works-thead"></thead>
+          <tbody id="works-tbody" class="divide-y divide-slate-100 dark:divide-slate-800/80"></tbody>
         </table>
       </div>
     </section>
@@ -72,20 +84,58 @@
       'Targeting Cookies'
     ]);
 
+    const DOMESTIC_ORDER = ['netflix', 'prime_video', 'disney_plus', 'hulu', 'unext', 'abema', 'danime'];
+    const OVERSEAS_ORDER = ['anime_trending', 'myanimelist'];
+    const ALL_ORDER = [...DOMESTIC_ORDER, ...OVERSEAS_ORDER];
+
     const SEASON_ORDER = { winter: 1, spring: 2, summer: 3, fall: 4 };
-    const COLORS = [
+    const PF_COLOR_MAP = {
+      netflix: '#dc2626',
+      prime_video: '#0ea5e9',
+      disney_plus: '#1d4ed8',
+      hulu: '#10b981',
+      unext: '#0d9488',
+      abema: '#65a30d',
+      danime: '#f97316',
+      anime_trending: '#6366f1',
+      myanimelist: '#2563eb',
+    };
+    const FALLBACK_COLORS = [
       '#60a5fa', '#34d399', '#fbbf24', '#f87171', '#a78bfa',
       '#f472b6', '#2dd4bf', '#fb923c', '#94a3b8', '#4ade80'
     ];
 
-    let allSnapshots = [];      // 全日のJSONデータ
-    let availableSeasons = [];  // 昇順 ['2026-summer', '2026-fall', ...]
+    let allSnapshots = [];
+    let availableSeasons = [];
     let activeSeason = '';
-    let allDates = [];          // activeSeason 内の昇順日付
-    let pfMeta = [];            // [{key, name}]
+    let allDates = [];
+    let pfMeta = [];
     let worksMap = new Map();
     let searchQuery = '';
     let chartInstance = null;
+    let currentDetailWorkId = null;
+
+    // テーマ初期化（index.htmlと共有）
+    const savedTheme = localStorage.getItem('anime_tracker_theme') || 'light';
+    function applyTheme(theme) {
+      const btn = document.getElementById('toggle-theme');
+      if (theme === 'dark') {
+        document.documentElement.classList.add('dark');
+        btn.textContent = '☀️ ライト';
+      } else {
+        document.documentElement.classList.remove('dark');
+        btn.textContent = '🌙 ダーク';
+      }
+      localStorage.setItem('anime_tracker_theme', theme);
+      if (currentDetailWorkId) showDetail(currentDetailWorkId, false);
+    }
+    applyTheme(savedTheme);
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
 
     function formatSeasonLabel(seasonStr) {
       if (!seasonStr) return '-';
@@ -139,7 +189,7 @@
         rebuildForSeason(activeSeason);
 
         if (paramWork) {
-          showDetail(paramWork);
+          showDetail(paramWork, true);
         }
       } catch (e) {
         metaEl.textContent = 'データ読み込みエラー（data/latest.json が見つかりません）';
@@ -185,18 +235,26 @@
         });
       });
 
-      pfMeta = Array.from(pfSet.entries()).map(([key, name]) => ({ key, name }));
+      // ご指定の並び順（国内7PF → 海外2PF）にソート
+      pfMeta = Array.from(pfSet.entries())
+        .map(([key, name]) => ({ key, name }))
+        .sort((a, b) => {
+          const ia = ALL_ORDER.indexOf(a.key);
+          const ib = ALL_ORDER.indexOf(b.key);
+          return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+        });
 
       const label = formatSeasonLabel(activeSeason);
       document.getElementById('current-season-label').textContent = label;
       document.getElementById('table-heading').textContent = `${label} 各プラットフォーム別 ランクイン日数`;
       document.getElementById('meta-info').textContent =
-        `集計日数: ${allDates.length}日 / 対象作品数: ${worksMap.size}作品`;
+        `集計日数: ${allDates.length}日 ／ 対象作品数: ${worksMap.size}作品`;
 
       const idx = availableSeasons.indexOf(activeSeason);
       document.getElementById('prev-season').disabled = idx <= 0;
       document.getElementById('next-season').disabled = idx < 0 || idx >= availableSeasons.length - 1;
 
+      currentDetailWorkId = null;
       document.getElementById('detail-section').classList.add('hidden');
       renderTable();
     }
@@ -205,10 +263,16 @@
       const thead = document.getElementById('works-thead');
       const tbody = document.getElementById('works-tbody');
 
-      thead.innerHTML = `<tr>
-        <th class="px-3 py-2.5 font-semibold sticky left-0 bg-slate-800/95">作品名</th>
-        <th class="px-3 py-2.5 font-semibold text-center text-amber-300">合計延べ回数</th>
-        ${pfMeta.map(pf => `<th class="px-3 py-2.5 font-semibold text-center whitespace-nowrap">${pf.name}</th>`).join('')}
+      thead.innerHTML = `<tr class="border-b border-slate-200 dark:border-slate-700">
+        <th class="px-3 py-2.5 font-bold sticky left-0 z-10 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100">作品名</th>
+        <th class="px-3 py-2.5 font-bold text-center bg-slate-100 dark:bg-slate-800 text-amber-700 dark:text-amber-300 whitespace-nowrap">合計延べ</th>
+        ${pfMeta.map(pf => {
+          const isGlobal = OVERSEAS_ORDER.includes(pf.key);
+          const cls = isGlobal
+            ? 'bg-indigo-100 text-indigo-900 dark:bg-indigo-950 dark:text-indigo-200'
+            : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200';
+          return `<th class="px-3 py-2.5 font-bold text-center whitespace-nowrap ${cls}">${escapeHtml(pf.name)}</th>`;
+        }).join('')}
       </tr>`;
 
       const list = Array.from(worksMap.values())
@@ -216,22 +280,22 @@
         .sort((a, b) => b.total - a.total || a.title.localeCompare(b.title, 'ja'));
 
       tbody.innerHTML = list.map(w => `
-        <tr class="hover:bg-slate-800/60 cursor-pointer transition-colors" data-work-id="${w.id}">
-          <td class="px-3 py-2 font-medium text-slate-100 sticky left-0 bg-slate-900 hover:bg-slate-800/60 max-w-xs truncate" title="${w.title}">${w.title}</td>
-          <td class="px-3 py-2 text-center font-bold font-mono text-amber-300">${w.total}</td>
+        <tr class="hover:bg-indigo-50/50 dark:hover:bg-slate-800/60 cursor-pointer transition-colors" data-work-id="${escapeHtml(w.id)}">
+          <td class="px-3 py-2 font-semibold text-slate-900 dark:text-slate-100 sticky left-0 bg-white dark:bg-slate-900 max-w-xs truncate" title="${escapeHtml(w.title)}">${escapeHtml(w.title)}</td>
+          <td class="px-3 py-2 text-center font-extrabold font-mono text-amber-600 dark:text-amber-300">${w.total}</td>
           ${pfMeta.map(pf => {
             const c = w.counts[pf.key] || 0;
-            return `<td class="px-3 py-2 text-center font-mono ${c > 0 ? 'text-emerald-300 font-semibold' : 'text-slate-600'}">${c > 0 ? c : '-'}</td>`;
+            return `<td class="px-3 py-2 text-center font-mono ${c > 0 ? 'text-emerald-700 dark:text-emerald-300 font-bold' : 'text-slate-300 dark:text-slate-600'}">${c > 0 ? c : '—'}</td>`;
           }).join('')}
         </tr>
       `).join('');
 
       tbody.querySelectorAll('tr[data-work-id]').forEach(tr => {
-        tr.addEventListener('click', () => showDetail(tr.getAttribute('data-work-id')));
+        tr.addEventListener('click', () => showDetail(tr.getAttribute('data-work-id'), true));
       });
     }
 
-    function showDetail(workId) {
+    function showDetail(workId, shouldScroll = true) {
       let w = worksMap.get(workId);
       if (!w) {
         for (const item of worksMap.values()) {
@@ -243,24 +307,33 @@
       }
       if (!w) return;
 
+      currentDetailWorkId = w.id;
       const sec = document.getElementById('detail-section');
       sec.classList.remove('hidden');
       document.getElementById('detail-title').textContent = `${w.title}（${formatSeasonLabel(activeSeason)}）`;
       document.getElementById('detail-sub').textContent =
         `合計ランクイン延べ回数: ${w.total}回（集計期間: ${allDates[0] || '-'} 〜 ${allDates[allDates.length - 1] || '-'}）`;
 
+      const isDark = document.documentElement.classList.contains('dark');
+      const tickColor = isDark ? '#94a3b8' : '#475569';
+      const gridColor = isDark ? '#1e293b' : '#e2e8f0';
+      const legendColor = isDark ? '#e2e8f0' : '#1e293b';
+
       const datasets = pfMeta
         .filter(pf => (w.counts[pf.key] || 0) > 0)
-        .map((pf, idx) => ({
-          label: pf.name,
-          data: allDates.map(d => (w.history[d] && w.history[d][pf.key]) ? w.history[d][pf.key] : null),
-          borderColor: COLORS[idx % COLORS.length],
-          backgroundColor: COLORS[idx % COLORS.length],
-          spanGaps: false,
-          tension: 0.15,
-          pointRadius: 4,
-          borderWidth: 2,
-        }));
+        .map((pf, idx) => {
+          const color = PF_COLOR_MAP[pf.key] || FALLBACK_COLORS[idx % FALLBACK_COLORS.length];
+          return {
+            label: pf.name,
+            data: allDates.map(d => (w.history[d] && w.history[d][pf.key]) ? w.history[d][pf.key] : null),
+            borderColor: color,
+            backgroundColor: color,
+            spanGaps: false,
+            tension: 0.15,
+            pointRadius: 4,
+            borderWidth: 2.5,
+          };
+        });
 
       const ctx = document.getElementById('trend-chart').getContext('2d');
       if (chartInstance) chartInstance.destroy();
@@ -275,37 +348,46 @@
               reverse: true,
               min: 1,
               max: 10,
-              ticks: { stepSize: 1, color: '#94a3b8' },
-              grid: { color: '#1e293b' },
-              title: { display: true, text: '順位', color: '#94a3b8' }
+              ticks: { stepSize: 1, color: tickColor },
+              grid: { color: gridColor },
+              title: { display: true, text: '順位', color: tickColor }
             },
             x: {
-              ticks: { color: '#94a3b8' },
-              grid: { color: '#1e293b' }
+              ticks: { color: tickColor },
+              grid: { color: gridColor }
             }
           },
           plugins: {
-            legend: { labels: { color: '#e2e8f0', boxWidth: 12 } }
+            legend: { labels: { color: legendColor, boxWidth: 12, font: { weight: 'bold' } } }
           }
         }
       });
 
-      document.getElementById('detail-thead').innerHTML = `<tr>
-        <th class="px-3 py-2 font-semibold">日付</th>
-        ${pfMeta.map(pf => `<th class="px-3 py-2 font-semibold text-center whitespace-nowrap">${pf.name}</th>`).join('')}
+      document.getElementById('detail-thead').innerHTML = `<tr class="border-b border-slate-200 dark:border-slate-700">
+        <th class="px-3 py-2 font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">日付</th>
+        ${pfMeta.map(pf => {
+          const isGlobal = OVERSEAS_ORDER.includes(pf.key);
+          const cls = isGlobal
+            ? 'bg-indigo-100 text-indigo-900 dark:bg-indigo-950 dark:text-indigo-200'
+            : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200';
+          return `<th class="px-3 py-2 font-bold text-center whitespace-nowrap ${cls}">${escapeHtml(pf.name)}</th>`;
+        }).join('')}
       </tr>`;
 
       document.getElementById('detail-tbody').innerHTML = allDates.slice().reverse().map(d => `
-        <tr>
-          <td class="px-3 py-1.5 font-mono text-slate-300 whitespace-nowrap">${d}</td>
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+          <td class="px-3 py-1.5 font-mono text-slate-600 dark:text-slate-300 whitespace-nowrap">${d}</td>
           ${pfMeta.map(pf => {
             const r = w.history[d] && w.history[d][pf.key];
-            return `<td class="px-3 py-1.5 text-center font-mono ${r ? 'text-indigo-300 font-bold' : 'text-slate-600'}">${r ? r + '位' : '-'}</td>`;
+            const cls = r === 1
+              ? 'text-amber-700 bg-amber-100/70 dark:text-amber-300 dark:bg-amber-900/40 font-extrabold'
+              : (r ? 'text-indigo-700 dark:text-indigo-300 font-bold' : 'text-slate-300 dark:text-slate-600');
+            return `<td class="px-3 py-1.5 text-center font-mono ${cls}">${r ? r + '位' : '—'}</td>`;
           }).join('')}
         </tr>
       `).join('');
 
-      sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (shouldScroll) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     document.getElementById('prev-season').addEventListener('click', () => {
@@ -321,7 +403,12 @@
       renderTable();
     });
     document.getElementById('close-detail').addEventListener('click', () => {
+      currentDetailWorkId = null;
       document.getElementById('detail-section').classList.add('hidden');
+    });
+    document.getElementById('toggle-theme').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.contains('dark');
+      applyTheme(isDark ? 'light' : 'dark');
     });
 
     loadAllArchives();
