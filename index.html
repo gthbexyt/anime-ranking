@@ -45,6 +45,7 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
+        <span class="text-[11px] font-bold text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-900 rounded-full px-2 py-1">赤文字: テレビ朝日</span>
         <select id="date-select" class="bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 rounded-lg px-2.5 py-1.5 text-xs font-medium shadow-sm"></select>
         <input id="search-input" type="text" placeholder="作品名で検索・ハイライト" class="bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 rounded-lg px-3 py-1.5 text-xs w-48 sm:w-56 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         <span id="hit-count" class="text-xs bg-indigo-100 text-indigo-700 dark:bg-indigo-900/60 dark:text-indigo-200 px-2 py-1 rounded-full font-bold hidden"></span>
@@ -182,11 +183,22 @@
     };
 
     let currentData = null;
+    let tvAsahiKeywords = [];
     let streakMap = {};
     let returnDaysMap = {};
     let hideExcluded = false;
     let hideEmpty = true;
     let highlightQuery = '';
+
+    function isTvAsahi(title, rawTitle = '') {
+      if (!tvAsahiKeywords.length) return false;
+      const target = `${title || ''} ${rawTitle || ''}`.toLowerCase();
+      return tvAsahiKeywords.some(kw => kw && target.includes(kw));
+    }
+
+    function titleColorClass(title, rawTitle = '', fallback = 'text-slate-900 dark:text-slate-100') {
+      return isTvAsahi(title, rawTitle) ? 'text-red-600 dark:text-red-400 font-bold' : fallback;
+    }
 
     const savedTheme = localStorage.getItem('anime_tracker_theme') || 'light';
     function applyTheme(theme) {
@@ -345,6 +357,7 @@
             workMap.set(key, {
               key,
               title: item.title,
+              rawTitle: item.raw_title || '',
               totalScore: 0,
               jpScore: 0,
               globalScore: 0,
@@ -395,11 +408,12 @@
         const streakHtml = streak >= 2
           ? `<span class="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300 font-semibold">🔥${streak}日連続</span>`
           : '';
+        const tCls = titleColorClass(w.title, w.rawTitle, 'font-semibold text-slate-900 dark:text-slate-100');
         const url = `./works.html?season=${seasonParam}&work=${encodeURIComponent(w.key)}`;
         return `<a href="${url}" class="block rounded-lg p-1.5 hover:bg-slate-50 dark:hover:bg-slate-800/70 transition-colors">
           <div class="flex items-center gap-2 text-xs mb-1">
             ${rankBadge(idx + 1)}
-            <span class="font-semibold text-slate-900 dark:text-slate-100 truncate flex-1" title="${escapeHtml(w.title)}">${escapeHtml(w.title)}${streakHtml}</span>
+            <span class="truncate flex-1 ${tCls}" title="${escapeHtml(w.title)}">${escapeHtml(w.title)}${streakHtml}</span>
             <span class="text-[11px] font-bold text-indigo-600 dark:text-indigo-300 shrink-0">${formatPt(score)}pt</span>
             <span class="text-[10px] text-slate-500 dark:text-slate-400 shrink-0">(${pfCount}/${totalPfCount}PF)</span>
           </div>
@@ -423,25 +437,21 @@
 
       const seasonParam = encodeURIComponent(currentData.season || '');
 
-      // 全11PF TOP10
       const allTop10 = [...works].slice(0, 10);
       renderTop10List('overall-score-list', allTop10, 'totalScore', 'all', ALL_ORDER.length, 'bg-indigo-500 dark:bg-indigo-400', seasonParam);
 
-      // 国内7PF TOP10
       const jpTop10 = works
         .filter(w => w.jpScore > 0)
         .sort((a, b) => b.jpScore - a.jpScore || b.jpCount - a.jpCount)
         .slice(0, 10);
       renderTop10List('domestic-score-list', jpTop10, 'jpScore', 'jpCount', DOMESTIC_ORDER.length, 'bg-slate-700 dark:bg-slate-300', seasonParam);
 
-      // 海外4PF TOP10
       const glTop10 = works
         .filter(w => w.globalScore > 0)
         .sort((a, b) => b.globalScore - a.globalScore || b.globalCount - a.globalCount)
         .slice(0, 10);
       renderTop10List('overseas-score-list', glTop10, 'globalScore', 'globalCount', OVERSEAS_ORDER.length, 'bg-purple-500 dark:bg-purple-400', seasonParam);
 
-      // 本日の急上昇 TOP3
       const surgeWorks = [...works]
         .filter(w => w.maxUp > 0 || w.newCount > 0)
         .sort((a, b) => (b.maxUp * 10 + b.newCount) - (a.maxUp * 10 + a.newCount))
@@ -449,17 +459,17 @@
       document.getElementById('surge-list').innerHTML = surgeWorks.length
         ? surgeWorks.map(w => {
             const url = `./works.html?season=${seasonParam}&work=${encodeURIComponent(w.key)}`;
+            const tCls = titleColorClass(w.title, w.rawTitle, 'font-medium text-slate-800 dark:text-slate-100');
             const badge = w.maxUp > 0
               ? `<span class="px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300 font-bold text-[10px]">最大▲${w.maxUp}</span>`
               : `<span class="px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-300 font-bold text-[10px]">NEW×${w.newCount}</span>`;
             return `<a href="${url}" class="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200/70 dark:border-slate-700/70">
-              <span class="truncate font-medium text-slate-800 dark:text-slate-100" title="${escapeHtml(w.title)}">${escapeHtml(w.title)}</span>
+              <span class="truncate ${tCls}" title="${escapeHtml(w.title)}">${escapeHtml(w.title)}</span>
               ${badge}
             </a>`;
           }).join('')
         : '<div class="text-slate-400 text-xs py-2">前日比の上昇データはまだありません</div>';
 
-      // ヒートマップ
       const activePfs = ALL_ORDER.filter(pk => platforms[pk] && platforms[pk].items && platforms[pk].items.length > 0);
       const headCols = activePfs.map(pk => {
         const meta = PF_META[pk] || { short: pk, cycle: 'daily', weight: 1.0 };
@@ -478,12 +488,13 @@
 
       const rows = works.slice(0, 25).map(w => {
         const url = `./works.html?season=${seasonParam}&work=${encodeURIComponent(w.key)}`;
+        const tCls = titleColorClass(w.title, w.rawTitle, 'font-medium text-slate-900 dark:text-slate-100');
         const cells = activePfs.map(pk => {
           const r = w.ranks[pk];
           return `<td class="px-1.5 py-1.5 text-center border-b border-slate-100 dark:border-slate-800 ${heatCellClass(r)}">${r ? r : '—'}</td>`;
         }).join('');
         return `<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
-          <td class="px-2 py-1.5 border-b border-slate-100 dark:border-slate-800 font-medium text-slate-900 dark:text-slate-100 max-w-[260px] truncate" title="${escapeHtml(w.title)}">
+          <td class="px-2 py-1.5 border-b border-slate-100 dark:border-slate-800 max-w-[260px] truncate ${tCls}" title="${escapeHtml(w.title)}">
             <a href="${url}" class="hover:underline">${escapeHtml(w.title)}</a>
           </td>
           <td class="px-2 py-1.5 text-center border-b border-slate-100 dark:border-slate-800 font-bold text-indigo-600 dark:text-indigo-300">${formatPt(w.totalScore)}</td>
@@ -527,6 +538,7 @@
         const workUrl = `./works.html?season=${seasonParam}&work=${encodeURIComponent(workKey)}`;
         const streak = streakMap[workKey] || 0;
         const returnDays = returnDaysMap[`${key}__${workKey}`] || 0;
+        const tvAsahiCls = isTvAsahi(item.title, item.raw_title) ? 'text-red-600 dark:text-red-400 font-bold' : 'font-semibold';
 
         let itemCls = '';
         if (matched) {
@@ -546,7 +558,7 @@
         return `<a href="${workUrl}" class="border rounded-lg px-2 py-2 text-xs flex items-center gap-2 transition-all shadow-sm/0 ${itemCls}">
           ${rankBadge(item.rank)}
           <div class="flex-1 min-w-0">
-            <div class="font-semibold leading-snug line-clamp-2" title="${escapeHtml(item.title)}">${escapeHtml(item.title)}</div>
+            <div class="leading-snug line-clamp-2 ${tvAsahiCls}" title="${escapeHtml(item.title)}">${escapeHtml(item.title)}</div>
             ${streakTag}
           </div>
           <div class="shrink-0">${diffBadge(item.status, item.diff, returnDays)}</div>
@@ -627,6 +639,15 @@
       }
     }
 
+    async function loadTvAsahiList() {
+      try {
+        const res = await fetch('./data/tv_asahi_works.json');
+        if (!res.ok) return;
+        const json = await res.json();
+        tvAsahiKeywords = (json.keywords || []).map(k => String(k).toLowerCase().trim()).filter(Boolean);
+      } catch {}
+    }
+
     async function computeHistoryMetrics(dates, currentDate) {
       streakMap = {};
       returnDaysMap = {};
@@ -698,6 +719,7 @@
     async function loadData(dateStr = null) {
       const path = dateStr ? `./data/archive/${dateStr}.json` : './data/latest.json';
       try {
+        await loadTvAsahiList();
         const res = await fetch(path);
         if (!res.ok) throw new Error('HTTP ' + res.status);
         currentData = await res.json();
