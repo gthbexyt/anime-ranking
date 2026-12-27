@@ -263,7 +263,7 @@ def fetch_anilist_trending_top10(season_str: str, normalizer: WorkNormalizer):
 
 
 def fetch_anime_corner_top10(normalizer: WorkNormalizer):
-    """Anime Corner の最新週次 Anime Rankings 記事から TOP10 を抽出"""
+    """Anime Corner の最新週次 Anime Rankings 記事から TOP10 を抽出（10件取得強化版）"""
     headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
     }
@@ -294,7 +294,6 @@ def fetch_anime_corner_top10(normalizer: WorkNormalizer):
         art_res.raise_for_status()
         art_soup = BeautifulSoup(art_res.text, "html.parser")
 
-        # 著者欄・ヘッダー・フッター・関連記事を除去
         for noisy in art_soup.select("header, footer, nav, aside, .author, .byline, .post-author, .sharedaddy"):
             noisy.decompose()
 
@@ -315,7 +314,7 @@ def fetch_anime_corner_top10(normalizer: WorkNormalizer):
                 for skip in (
                     "anime corner", "poll", "vote", "rankings", "chart",
                     "week ", "share", "tweet", "graphic", "banner", "logo",
-                    "zeerak", "author", "avatar",
+                    "zeerak", "author", "avatar", "trending", "read more",
                 )
             ):
                 return
@@ -331,7 +330,7 @@ def fetch_anime_corner_top10(normalizer: WorkNormalizer):
                 "url": article_url,
             })
 
-        # パターン1: table 行
+        # パターン1: table 行（順位 / 作品名）
         for row in art_soup.select("table tbody tr, table tr"):
             cells = row.select("td")
             if len(cells) >= 2:
@@ -341,20 +340,22 @@ def fetch_anime_corner_top10(normalizer: WorkNormalizer):
                     if len(items) >= 10:
                         break
 
-        # パターン2: 本文内の "1. 作品名" / "#1 作品名" 行
-        if len(items) < 5:
+        # パターン2: 記事本文内の "1. 作品名" / "#1 作品名" または "作品名 8.45%" 行
+        if len(items) < 10:
             content = art_soup.select_one(".entry-content, article, main") or art_soup
-            for line in content.get_text("\n", strip=True).splitlines():
-                line = line.strip()
-                if re.match(r"^(?:#?\d{1,2}[\.\)\:\s]+)[A-Za-z0-9]", line):
-                    add_item(line)
-                    if len(items) >= 10:
-                        break
+            lines = [ln.strip() for ln in content.get_text("\n", strip=True).splitlines() if ln.strip()]
+            for ln in lines:
+                if re.match(r"^(?:#?\d{1,2}[\.\)\:\s]+)[A-Za-z0-9]", ln):
+                    add_item(ln)
+                elif re.search(r"\b\d{1,2}\.\d{2}%", ln) and len(ln) <= 100:
+                    add_item(ln)
+                if len(items) >= 10:
+                    break
 
         print(f"[OK] Anime Corner ({article_url}): {len(items)} items")
-        if len(items) == 0:
+        if len(items) < 5:
             content = art_soup.select_one(".entry-content, article, main") or art_soup
-            print(f"  [DEBUG] Anime Corner content snippet: {content.get_text(' ', strip=True)[:350]}")
+            print(f"  [DEBUG] Anime Corner snippet: {content.get_text(' ', strip=True)[:350]}")
         return items
     except Exception as e:
         print(f"[ERROR] Anime Corner: {e}")
@@ -686,7 +687,6 @@ def main():
         "danime": {"name": "dアニメストア", "type": "anime_only", "items": []},
         "disney_plus": {"name": "Disney+", "type": "overall", "items": []},
         "anime_trending": {"name": "Anime Trending", "type": "anime_only", "items": []},
-        "crunchyroll": {"name": "Crunchyroll", "type": "anime_only", "items": []},
     }
 
     with sync_playwright() as p:
@@ -741,25 +741,6 @@ def main():
             page, "Anime Trending", "https://www.anitrendz.com/charts/top-anime", "img[alt]",
             lambda s: parse_anime_trending(s, normalizer, unmatched),
             wait_ms=8000, scroll=True,
-        )
-        platforms["crunchyroll"]["items"] = fetch_with_playwright(
-            page,
-            "Crunchyroll",
-            "https://www.crunchyroll.com/videos/popular",
-            "a[href*='/series/'], h4, [data-t='browse-card']",
-            lambda s: parse_generic_top10(
-                s,
-                "[data-t='browse-card'] h4, .browse-card__title-link, a[href*='/series/'], h4[class*='browse-card']",
-                normalizer,
-                unmatched,
-                is_all_anime=True,
-                exclude_words=[
-                    "Watch", "Popular", "Sign In", "Log In", "Cookie", "Cookies",
-                    "Privacy", "Simulcast", "Browse All", "Categories", "Music Videos",
-                ],
-            ),
-            wait_ms=12000,
-            scroll=True,
         )
         browser.close()
 
