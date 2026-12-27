@@ -119,7 +119,7 @@ def _make_item(rank, raw, normalizer, is_all_anime=False):
     }
 
 
-def _scroll_slowly(page, steps=4, px=700, wait_ms=1000):
+def _scroll_slowly(page, steps=6, px=600, wait_ms=800):
     for i in range(1, steps + 1):
         try:
             page.evaluate(f"window.scrollTo(0, {px * i})")
@@ -128,81 +128,78 @@ def _scroll_slowly(page, steps=4, px=700, wait_ms=1000):
             break
 
 
-def _extract_titles_near_heading(page, heading_keywords, item_selectors, exclude_words=None):
-    """指定の見出し（例: TOP10 / 日本）の直後にあるコンテナからタイトルを最大10件抽出"""
-    exclude_words = exclude_words or []
-    soup = BeautifulSoup(page.content(), "html.parser")
-    container = None
-
-    for kw in heading_keywords:
-        for el in soup.find_all(["h1", "h2", "h3", "h4", "span", "div", "p"]):
-            txt = el.get_text(" ", strip=True)
-            if kw in txt and len(txt) <= 40:
-                parent = el.parent
-                if parent and parent.parent:
-                    container = parent.parent
-                elif parent:
-                    container = parent
-                break
-        if container:
-            break
-
-    target_root = container if container else soup
-    results = []
-    seen = set()
-
-    for sel in item_selectors:
-        for el in target_root.select(sel):
-            raw = ""
-            if el.name == "img":
-                raw = (el.get("alt") or "").strip()
-            else:
-                raw = (el.get("aria-label") or "").strip()
-                if not raw:
-                    img = el.select_one("img[alt]")
-                    if img and img.get("alt", "").strip():
-                        raw = img.get("alt", "").strip()
-                if not raw:
-                    raw = el.get_text(" ", strip=True)
-            raw = re.sub(r"\s+", " ", raw).strip()
-            if not raw or len(raw) < 2 or len(raw) > 100 or raw in seen:
-                continue
-            if any(w in raw for w in exclude_words):
-                continue
-            if raw.isdigit():
-                continue
-            seen.add(raw)
-            results.append(raw)
-            if len(results) >= 10:
-                return results
-    return results
+def _extract_top10_from_js(page, keywords):
+    """ブラウザ上で見出し要素を直接探し、その見出しが属するセクション内のタイトル候補だけを取り出す"""
+    js_code = """
+    (keywords) => {
+      const all = Array.from(document.querySelectorAll('h1, h2, h3, h4, span, div, p'));
+      let matchedHeading = null;
+      for (const kw of keywords) {
+        for (const el of all) {
+          const text = (el.innerText || '').trim();
+          if (text && text.length <= 45 && text.includes(kw)) {
+            const childHas = Array.from(el.children).some(c => (c.innerText || '').includes(kw));
+            if (!childHas) {
+              matchedHeading = el;
+              break;
+            }
+          }
+        }
+        if (matchedHeading) break;
+      }
+      if (!matchedHeading) {
+        return { found: false, heading: '', titles: [] };
+      }
+      let section = matchedHeading;
+      for (let i = 0; i < 6; i++) {
+        if (!section.parentElement) break;
+        section = section.parentElement;
+        const count = section.querySelectorAll('a[aria-label], img[alt], a[href]').length;
+        if (count >= 5) break;
+      }
+      const candidates = [];
+      const seen = new Set();
+      section.querySelectorAll('a[aria-label], img[alt]').forEach(el => {
+        const val = (el.getAttribute('aria-label') || el.getAttribute('alt') || '').trim();
+        if (val && val.length >= 2 && val.length <= 100 && !seen.has(val)) {
+          seen.add(val);
+          candidates.push(val);
+        }
+      });
+      return {
+        found: true,
+        heading: (matchedHeading.innerText || '').trim(),
+        titles: candidates.slice(0, 25)
+      };
+    }
+    """
+    return page.evaluate(js_code, keywords)
 
 
 def fetch_netflix_home(page, normalizer):
     url = "https://www.netflix.com/browse"
+    exclude = {"Netflix", "企業ロゴ", "プロフィール", "ホーム", "番組", "映画", "マイリスト", "再生", "詳細情報", "TOP10", "今日のシリーズTOP10", "すべて見る"}
     try:
         page.goto(url, wait_until="domcontentloaded", timeout=40000)
-        page.wait_for_timeout(6000)
+        page.wait_for_timeout(5000)
         if "login" in page.url.lower():
             print("[WARN] Netflix: 未ログイン状態です。login_setup.bat でログインしてください。")
             return []
-        _scroll_slowly(page, steps=5, px=600, wait_ms=1000)
 
-        titles = _extract_titles_near_heading(
-            page,
-            heading_keywords=["今日のシリーズTOP10", "シリーズTOP10", "TOP10(日本)", "Top 10"],
-            item_selectors=[
-                "a[aria-label]",
-                ".title-card-container a[aria-label]",
-                ".slider-item img[alt]",
-                "img[alt]",
-            ],
-            exclude_words=["Netflix", "プロフィール", "ホーム", "番組", "映画", "マイリスト", "再生", "詳細情報", "TOP10", "今日の"],
-        )
+        profile_link = page.locator("a.profile-link, .list-profiles a").first
+        if profile_link.count() > 0:
+            print("  [INFO] Netflix: プロフィール選択画面を検知 -> 最初のプロフィールを自動選択します")
+            profile_link.click()
+            page.wait_for_timeout(5000)
+
+        _scroll_slowly(page, steps=8, px=550, wait_ms=800)
+
+        res = _extract_top10_from_js(page, ["今日のシリーズTOP10", "シリーズTOP10", "今日のTOP10", "TOP10（日本）", "TOP10(日本)"])
+        print(f"  [DEBUG] Netflix heading found={res['found']} heading='{res['heading']}' raw_candidates={res['titles'][:12]}")
+
+        titles = [t for t in res["titles"] if t not in exclude and not t.isdigit()][:10]
         items = [_make_item(i + 1, t, normalizer) for i, t in enumerate(titles)]
-        print(f"[OK] Netflix: {len(items)} items (url={page.url})")
-        if not items:
-            print("  [DEBUG] Netflix title:", page.title())
+        print(f"[OK] Netflix: {len(items)} items")
         return items
     except Exception as e:
         print(f"[ERROR] Netflix: {e}")
@@ -211,28 +208,29 @@ def fetch_netflix_home(page, normalizer):
 
 def fetch_disney_home(page, normalizer):
     url = "https://www.disneyplus.com/ja-jp/home"
+    exclude = {"お気に入り", "映画", "シリーズ", "オリジナル", "おすすめ", "スター", "ディズニー", "ピクサー", "マーベル", "スター・ウォーズ", "ナショナル ジオグラフィック", "ホーム", "検索", "ウォッチリスト", "プロフィール", "Disney+"}
     try:
         page.goto(url, wait_until="domcontentloaded", timeout=40000)
-        page.wait_for_timeout(7000)
+        page.wait_for_timeout(6000)
         if "login" in page.url.lower() or "identity" in page.url.lower():
             print("[WARN] Disney+: 未ログイン状態です。login_setup.bat でログインしてください。")
             return []
-        _scroll_slowly(page, steps=5, px=600, wait_ms=1200)
 
-        titles = _extract_titles_near_heading(
-            page,
-            heading_keywords=["今日のシリーズTOP10", "シリーズTOP10", "TOP10(日本)", "TOP10"],
-            item_selectors=[
-                "a[aria-label]",
-                "a[data-testid*='set-item']",
-                "img[alt]",
-            ],
-            exclude_words=["Disney+", "ディズニープラス", "ホーム", "検索", "ウォッチリスト", "プロフィール", "TOP10", "今日の"],
-        )
+        if "select-profile" in page.url.lower():
+            profile_btn = page.locator("div[data-testid='profile-avatar'], li[data-testid*='profile']").first
+            if profile_btn.count() > 0:
+                print("  [INFO] Disney+: プロフィール選択画面を検知 -> 最初のプロフィールを自動選択します")
+                profile_btn.click()
+                page.wait_for_timeout(6000)
+
+        _scroll_slowly(page, steps=8, px=550, wait_ms=900)
+
+        res = _extract_top10_from_js(page, ["今日のシリーズTOP10", "シリーズTOP10", "TOP10（日本）", "TOP10(日本)", "トップ10"])
+        print(f"  [DEBUG] Disney+ heading found={res['found']} heading='{res['heading']}' raw_candidates={res['titles'][:12]}")
+
+        titles = [t for t in res["titles"] if t not in exclude and not t.isdigit()][:10]
         items = [_make_item(i + 1, t, normalizer) for i, t in enumerate(titles)]
-        print(f"[OK] Disney+: {len(items)} items (url={page.url})")
-        if not items:
-            print("  [DEBUG] Disney+ title:", page.title())
+        print(f"[OK] Disney+: {len(items)} items")
         return items
     except Exception as e:
         print(f"[ERROR] Disney+: {e}")
@@ -241,28 +239,24 @@ def fetch_disney_home(page, normalizer):
 
 def fetch_prime_home(page, normalizer):
     url = "https://www.amazon.co.jp/gp/video/storefront?tr=jp"
+    exclude_contains = ["続けて観る", "今すぐ観る", "の詳細", "エピソード", "すべて見る", "プライム", "Prime Video", "Amazon"]
     try:
         page.goto(url, wait_until="domcontentloaded", timeout=40000)
-        page.wait_for_timeout(6000)
+        page.wait_for_timeout(5000)
         if "signin" in page.url.lower() or "ap/signin" in page.url.lower():
             print("[WARN] Prime Video: 未ログイン状態です。login_setup.bat でログインしてください。")
             return []
-        _scroll_slowly(page, steps=5, px=600, wait_ms=1000)
+        _scroll_slowly(page, steps=8, px=550, wait_ms=800)
 
-        titles = _extract_titles_near_heading(
-            page,
-            heading_keywords=["TOP10(日本)", "日本のトップ10", "TOP10"],
-            item_selectors=[
-                "article a[aria-label]",
-                "a[aria-label]",
-                "img[alt]",
-            ],
-            exclude_words=["Prime Video", "Amazon", "ホーム", "映画", "TV番組", "マイアイテム", "ログイン", "TOP10", "すべて見る", "プライム"],
-        )
+        res = _extract_top10_from_js(page, ["トップ10（日本）", "TOP10（日本）", "TOP10(日本)", "日本のトップ10", "トップ10"])
+        print(f"  [DEBUG] Prime heading found={res['found']} heading='{res['heading']}' raw_candidates={res['titles'][:12]}")
+
+        titles = [
+            t for t in res["titles"]
+            if not any(w in t for w in exclude_contains) and not t.isdigit()
+        ][:10]
         items = [_make_item(i + 1, t, normalizer) for i, t in enumerate(titles)]
-        print(f"[OK] Prime Video: {len(items)} items (url={page.url})")
-        if not items:
-            print("  [DEBUG] Prime Video title:", page.title())
+        print(f"[OK] Prime Video: {len(items)} items")
         return items
     except Exception as e:
         print(f"[ERROR] Prime Video: {e}")
@@ -270,7 +264,6 @@ def fetch_prime_home(page, normalizer):
 
 
 def fetch_abema_ranking(page, normalizer):
-    """ABEMA の総合ランキングを取得"""
     url = "https://abema.tv/video/genre/ranking"
     badge_exact = {
         "ABEMA", "ランキング", "総合", "すべて見る", "ログイン", "登録", "プレミアム",
@@ -315,7 +308,6 @@ def fetch_abema_ranking(page, normalizer):
 
 
 def fetch_danime_ranking(page, normalizer):
-    """dアニメストア：デイリーランキングページ（CR00000013）から直接取得"""
     url = "https://animestore.docomo.ne.jp/animestore/CR/CR00000013"
     exclude_words = ["ログイン", "新規会員登録", "ポイント", "アプリダウンロード", "メニュー", "dアニメストア", "マイページ", "選べる特典", "お知らせ", "キャンペーン"]
     try:
@@ -360,7 +352,6 @@ def fetch_danime_ranking(page, normalizer):
 
 
 def run_login_setup():
-    """初回ログイン用モード：3つのタブを開いて待機"""
     print("=== 初回ログイン設定モード ===")
     print("開いたChromeで Netflix / Disney+ / Prime Video にそれぞれログインしてください。")
     print("3つともホーム画面が表示されたら、この黒い画面に戻って Enter キーを押してください。")
