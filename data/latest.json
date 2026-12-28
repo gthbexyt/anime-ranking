@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T21:34:33.221744+09:00",
+  "updated_at": "2026-12-28T22:36:18.407702+09:00",
   "date": "2026-12-28",
   "season": "2026-fall",
   "available_dates": [
@@ -392,6 +392,7 @@
     "netflix": {
       "name": "Netflix",
       "type": "overall",
+      "fetched_date": "2026-12-28",
       "items": [
         {
           "rank": 1,
@@ -400,7 +401,9 @@
           "title": "国民クイズ",
           "raw_title": "国民クイズ",
           "is_anime": false,
-          "url": ""
+          "url": "",
+          "status": "excluded",
+          "diff": 0
         },
         {
           "rank": 2,
@@ -409,7 +412,9 @@
           "title": "ハニートラップ",
           "raw_title": "ハニートラップ",
           "is_anime": false,
-          "url": ""
+          "url": "",
+          "status": "excluded",
+          "diff": 0
         },
         {
           "rank": 3,
@@ -418,7 +423,9 @@
           "title": "転生した大聖女は、聖女であることをひた隠す",
           "raw_title": "転生した大聖女は、聖女であることをひた隠す",
           "is_anime": true,
-          "url": ""
+          "url": "",
+          "status": "new",
+          "diff": 0
         },
         {
           "rank": 4,
@@ -427,7 +434,9 @@
           "title": "鍵のかかった部屋",
           "raw_title": "鍵のかかった部屋",
           "is_anime": false,
-          "url": ""
+          "url": "",
+          "status": "excluded",
+          "diff": 0
         },
         {
           "rank": 5,
@@ -436,7 +445,9 @@
           "title": "エミリー、パリへ行く",
           "raw_title": "エミリー、パリへ行く",
           "is_anime": false,
-          "url": ""
+          "url": "",
+          "status": "excluded",
+          "diff": 0
         },
         {
           "rank": 6,
@@ -445,7 +456,9 @@
           "title": "南田南弁護士は天才肌",
           "raw_title": "南田南弁護士は天才肌",
           "is_anime": false,
-          "url": ""
+          "url": "",
+          "status": "excluded",
+          "diff": 0
         },
         {
           "rank": 7,
@@ -454,7 +467,9 @@
           "title": "薬屋のひとりごと 第3期",
           "raw_title": "薬屋のひとりごと",
           "is_anime": true,
-          "url": ""
+          "url": "",
+          "diff": 0,
+          "status": "stay"
         },
         {
           "rank": 8,
@@ -463,7 +478,9 @@
           "title": "警視庁麻薬取締課 MOGURA",
           "raw_title": "警視庁麻薬取締課 MOGURA",
           "is_anime": false,
-          "url": ""
+          "url": "",
+          "status": "excluded",
+          "diff": 0
         },
         {
           "rank": 9,
@@ -472,7 +489,9 @@
           "title": "LOST10",
           "raw_title": "LOST10",
           "is_anime": false,
-          "url": ""
+          "url": "",
+          "status": "excluded",
+          "diff": 0
         },
         {
           "rank": 10,
@@ -481,13 +500,16 @@
           "title": "VIVANT",
           "raw_title": "VIVANT",
           "is_anime": false,
-          "url": ""
+          "url": "",
+          "status": "excluded",
+          "diff": 0
         }
       ]
     },
     "prime_video": {
       "name": "Prime Video",
       "type": "overall",
+      "fetched_date": "2026-12-28",
       "items": [
         {
           "rank": 1,
@@ -496,7 +518,9 @@
           "title": "Michael／マイケル（字幕／吹替）",
           "raw_title": "Michael／マイケル（字幕／吹替）",
           "is_anime": false,
-          "url": ""
+          "url": "",
+          "status": "excluded",
+          "diff": 0
         },
         {
           "rank": 2,
@@ -505,7 +529,9 @@
           "title": "ARASHI LIVE TOUR 2026 「We are ARASHI -Prime Video Edition-」",
           "raw_title": "ARASHI LIVE TOUR 2026 「We are ARASHI -Prime Video Edition-」",
           "is_anime": false,
-          "url": ""
+          "url": "",
+          "status": "excluded",
+          "diff": 0
         },
         {
           "rank": 3,
@@ -514,7 +540,9 @@
           "title": "９時から６時",
           "raw_title": "９時から６時",
           "is_anime": false,
-          "url": ""
+          "url": "",
+          "status": "excluded",
+          "diff": 0
         },
         {
           "rank": 4,
@@ -523,7 +551,9 @@
           "title": "どうも、好きな人に惚れ薬を依頼された魔女です。",
           "raw_title": "どうも、好きな人に惚れ薬を依頼された魔女です。",
           "is_anime": true,
-          "url": ""
+          "url": "",
+          "diff": 2,
+          "status": "up"
         },
         {
           "rank": 5,
@@ -532,7 +562,9 @@
           "title": "神のクイズ",
           "raw_title": "神のクイズ",
           "is_anime": false,
-          "url": ""
+          "url": "",
+          "status": "excluded",
+          "diff": 0
         },
         {
           "rank": 6,
@@ -541,7 +573,9 @@
           "title": "薬屋のひとりごと 第3期",
           "raw_title": "薬屋のひとりごと",
           "is_anime": true,
-          "url": ""
+          "url": "",
+          "diff": -1,
+          "status": "down"
         },
         {
           "rank": 7,
@@ -550,7 +584,9 @@
           "title": "ホタルの嫁入り",
           "raw_title": "ホタルの嫁入り",
           "is_anime": true,
-          "url": ""
+          "url": "",
+          "diff": -3,
+          "status": "down"
         },
         {
           "rank": 8,
@@ -559,7 +595,9 @@
           "title": "アオのハコ Season２",
           "raw_title": "アオのハコ",
           "is_anime": true,
-          "url": ""
+          "url": "",
+          "status": "new",
+          "diff": 0
         },
         {
           "rank": 9,
@@ -568,7 +606,9 @@
           "title": "VIVANT",
           "raw_title": "VIVANT",
           "is_anime": false,
-          "url": ""
+          "url": "",
+          "status": "excluded",
+          "diff": 0
         },
         {
           "rank": 10,
@@ -577,13 +617,16 @@
           "title": "HANA 1st TOUR 2026 \"Born to Bloom\" TOUR FINAL at NIPPON BUDOKAN",
           "raw_title": "HANA 1st TOUR 2026 \"Born to Bloom\" TOUR FINAL at NIPPON BUDOKAN",
           "is_anime": false,
-          "url": ""
+          "url": "",
+          "status": "excluded",
+          "diff": 0
         }
       ]
     },
     "abema": {
       "name": "ABEMA",
       "type": "overall",
+      "fetched_date": "2026-12-28",
       "items": [
         {
           "rank": 1,
@@ -592,7 +635,9 @@
           "title": "この最低な夫婦の終わり | この最低な夫婦の終わり",
           "raw_title": "この最低な夫婦の終わり | この最低な夫婦の終わり",
           "is_anime": false,
-          "url": ""
+          "url": "",
+          "status": "excluded",
+          "diff": 0
         },
         {
           "rank": 2,
@@ -601,7 +646,9 @@
           "title": "信者ゼロの女神サマと始める異世界攻略",
           "raw_title": "信者ゼロの女神サマと始める異世界攻略",
           "is_anime": true,
-          "url": ""
+          "url": "",
+          "status": "new",
+          "diff": 0
         },
         {
           "rank": 3,
@@ -610,7 +657,9 @@
           "title": "薬屋のひとりごと 第3期",
           "raw_title": "薬屋のひとりごと",
           "is_anime": true,
-          "url": ""
+          "url": "",
+          "diff": -1,
+          "status": "down"
         },
         {
           "rank": 4,
@@ -619,7 +668,9 @@
           "title": "チャンスの時間",
           "raw_title": "チャンスの時間",
           "is_anime": false,
-          "url": ""
+          "url": "",
+          "status": "excluded",
+          "diff": 0
         },
         {
           "rank": 5,
@@ -628,7 +679,9 @@
           "title": "すーぱーのびしろたいむ by 今日、好きになりました。",
           "raw_title": "すーぱーのびしろたいむ by 今日、好きになりました。",
           "is_anime": false,
-          "url": ""
+          "url": "",
+          "status": "excluded",
+          "diff": 0
         },
         {
           "rank": 6,
@@ -637,7 +690,9 @@
           "title": "有吉弘行のこの世に毒は必要なのか？",
           "raw_title": "有吉弘行のこの世に毒は必要なのか？",
           "is_anime": false,
-          "url": ""
+          "url": "",
+          "status": "excluded",
+          "diff": 0
         },
         {
           "rank": 7,
@@ -646,7 +701,9 @@
           "title": "しくじり先生 俺みたいになるな!!",
           "raw_title": "しくじり先生 俺みたいになるな!!",
           "is_anime": false,
-          "url": ""
+          "url": "",
+          "status": "excluded",
+          "diff": 0
         },
         {
           "rank": 8,
@@ -655,7 +712,9 @@
           "title": "どうも、好きな人に惚れ薬を依頼された魔女です。",
           "raw_title": "どうも、好きな人に惚れ薬を依頼された魔女です。",
           "is_anime": true,
-          "url": ""
+          "url": "",
+          "status": "new",
+          "diff": 0
         },
         {
           "rank": 9,
@@ -664,7 +723,9 @@
           "title": "転生した大聖女は、聖女であることをひた隠す",
           "raw_title": "転生した大聖女は、聖女であることをひた隠す",
           "is_anime": true,
-          "url": ""
+          "url": "",
+          "status": "new",
+          "diff": 0
         },
         {
           "rank": 10,
@@ -673,7 +734,9 @@
           "title": "怪奇調査！ゾゾゾゾーン",
           "raw_title": "怪奇調査！ゾゾゾゾーン",
           "is_anime": false,
-          "url": ""
+          "url": "",
+          "status": "excluded",
+          "diff": 0
         }
       ]
     },
@@ -912,6 +975,7 @@
     "danime": {
       "name": "dアニメストア",
       "type": "anime_only",
+      "fetched_date": "2026-12-28",
       "items": [
         {
           "rank": 1,
@@ -920,7 +984,9 @@
           "title": "転生した大聖女は、聖女であることをひた隠す",
           "raw_title": "転生した大聖女は、聖女であることをひた隠す",
           "is_anime": true,
-          "url": ""
+          "url": "",
+          "diff": 0,
+          "status": "stay"
         },
         {
           "rank": 2,
@@ -929,7 +995,9 @@
           "title": "生徒会にも穴はある！",
           "raw_title": "生徒会にも穴はある！【規制解除版】",
           "is_anime": true,
-          "url": ""
+          "url": "",
+          "diff": 1,
+          "status": "up"
         },
         {
           "rank": 3,
@@ -938,7 +1006,9 @@
           "title": "目覚めたら最強装備と宇宙船持ちだったので、一戸建て目指して傭兵として自由に生きたい",
           "raw_title": "目覚めたら最強装備と宇宙船持ちだったので、一戸建て目指して傭兵として自由に生きたい",
           "is_anime": true,
-          "url": ""
+          "url": "",
+          "status": "new",
+          "diff": 0
         },
         {
           "rank": 4,
@@ -947,7 +1017,9 @@
           "title": "信者ゼロの女神サマと始める異世界攻略",
           "raw_title": "信者ゼロの女神サマと始める異世界攻略 4",
           "is_anime": true,
-          "url": ""
+          "url": "",
+          "status": "new",
+          "diff": 0
         },
         {
           "rank": 5,
@@ -956,7 +1028,9 @@
           "title": "薬屋のひとりごと 第3期",
           "raw_title": "薬屋のひとりごと 5",
           "is_anime": true,
-          "url": ""
+          "url": "",
+          "diff": -1,
+          "status": "down"
         },
         {
           "rank": 6,
@@ -965,7 +1039,9 @@
           "title": "アオのハコ Season２",
           "raw_title": "アオのハコ Season2 6",
           "is_anime": true,
-          "url": ""
+          "url": "",
+          "status": "new",
+          "diff": 0
         },
         {
           "rank": 7,
@@ -974,7 +1050,9 @@
           "title": "追放された転生重騎士はゲーム知識で無双する",
           "raw_title": "追放された転生重騎士はゲーム知識で無双する 7",
           "is_anime": true,
-          "url": ""
+          "url": "",
+          "status": "new",
+          "diff": 0
         },
         {
           "rank": 8,
@@ -983,7 +1061,9 @@
           "title": "凶乱令嬢ニア・リストン",
           "raw_title": "凶乱令嬢ニア・リストン 病弱令嬢に転生した神殺しの武人の華麗なる無双録 9",
           "is_anime": true,
-          "url": ""
+          "url": "",
+          "diff": -1,
+          "status": "down"
         },
         {
           "rank": 9,
@@ -992,7 +1072,9 @@
           "title": "#ゾンビさがしてます",
           "raw_title": "#ゾンビさがしてます 10",
           "is_anime": true,
-          "url": ""
+          "url": "",
+          "status": "new",
+          "diff": 0
         },
         {
           "rank": 10,
@@ -1001,13 +1083,16 @@
           "title": "世界最強の魔女、始めました",
           "raw_title": "世界最強の魔女、始めました 11",
           "is_anime": true,
-          "url": ""
+          "url": "",
+          "diff": -4,
+          "status": "down"
         }
       ]
     },
     "disney_plus": {
       "name": "Disney+",
       "type": "overall",
+      "fetched_date": "2026-12-28",
       "items": [
         {
           "rank": 1,
@@ -1016,7 +1101,9 @@
           "title": "東京リベンジャーズ 三天戦争編",
           "raw_title": "東京リベンジャーズ",
           "is_anime": true,
-          "url": ""
+          "url": "",
+          "diff": 0,
+          "status": "stay"
         },
         {
           "rank": 2,
@@ -1025,7 +1112,9 @@
           "title": "ディズニー ツイステッドワンダーランド ザ アニメーション",
           "raw_title": "ディズニー ツイステッドワンダーランド ザ アニメーション ～エピソード オブ サバナクロー～",
           "is_anime": true,
-          "url": ""
+          "url": "",
+          "diff": 1,
+          "status": "up"
         },
         {
           "rank": 3,
@@ -1034,7 +1123,9 @@
           "title": "赤灯えれじい",
           "raw_title": "赤灯えれじい",
           "is_anime": false,
-          "url": ""
+          "url": "",
+          "status": "excluded",
+          "diff": 0
         },
         {
           "rank": 4,
@@ -1043,7 +1134,9 @@
           "title": "君のグラウンド",
           "raw_title": "君のグラウンド",
           "is_anime": false,
-          "url": ""
+          "url": "",
+          "status": "excluded",
+          "diff": 0
         },
         {
           "rank": 5,
@@ -1052,7 +1145,9 @@
           "title": "ロキ",
           "raw_title": "ロキ",
           "is_anime": false,
-          "url": ""
+          "url": "",
+          "status": "excluded",
+          "diff": 0
         },
         {
           "rank": 6,
@@ -1061,7 +1156,9 @@
           "title": "ブルーイ コンピレーション",
           "raw_title": "ブルーイ コンピレーション",
           "is_anime": false,
-          "url": ""
+          "url": "",
+          "status": "excluded",
+          "diff": 0
         },
         {
           "rank": 7,
@@ -1070,7 +1167,9 @@
           "title": "再婚承認を要求します",
           "raw_title": "再婚承認を要求します",
           "is_anime": false,
-          "url": ""
+          "url": "",
+          "status": "excluded",
+          "diff": 0
         },
         {
           "rank": 8,
@@ -1079,7 +1178,9 @@
           "title": "薬屋のひとりごと 第3期",
           "raw_title": "薬屋のひとりごと",
           "is_anime": true,
-          "url": ""
+          "url": "",
+          "diff": -1,
+          "status": "down"
         },
         {
           "rank": 9,
@@ -1088,7 +1189,9 @@
           "title": "ヴィジョンクエスト",
           "raw_title": "ヴィジョンクエスト",
           "is_anime": false,
-          "url": ""
+          "url": "",
+          "status": "excluded",
+          "diff": 0
         },
         {
           "rank": 10,
@@ -1097,7 +1200,9 @@
           "title": "アオのハコ Season２",
           "raw_title": "アオのハコ",
           "is_anime": true,
-          "url": ""
+          "url": "",
+          "status": "new",
+          "diff": 0
         }
       ]
     },
