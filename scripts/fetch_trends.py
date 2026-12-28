@@ -4,6 +4,7 @@ Googleトレンド 自動抽出 & バッチ分割取得スクリプト
 - 古い trend_metrics / trend_logs / trend_series の自動マイグレーション（series_id 対応）
 - data/trend_overrides.json による表記ゆれ/例外上書き
 - 検索する人が打たない語（アニメ / 第N期 / seasonN / 編名 / 副題 / restart 等）を自動除去
+- 既存の trend_metrics / trend_logs に残っている旧keywordも起動時に一括正規化
 - 12か月窓（today 12-m）＆ OA前4.5か月(135d)＋OA中＋OA後4.5か月(135d)での自動停止
 - 常時放送IPは継続更新
 - data/trend_status.json 出力
@@ -47,6 +48,9 @@ DEFAULT_KEYWORD_OVERRIDES: dict[str, str] = {
     "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する": "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。",
     "ツイステッドワンダーランド": "ツイステッドワンダーランド",
     "冰剣の魔術師が世界を統べる": "冰剣の魔術師が世界を統べる",
+    "アオのハコ": "アオのハコ",
+    "ブラッククローバー": "ブラッククローバー",
+    "薬屋のひとりごと": "薬屋のひとりごと",
     "しろたん": "しろたん",
     "ドラえもん": "ドラえもん",
     "コウペンちゃん": "コウペンちゃん",
@@ -490,6 +494,22 @@ def main() -> int:
     require_schema(conn)
 
     all_series = resolve_series_records(conn, now_utc)
+
+    # 既存の trend_metrics / trend_logs に残っている旧keyword（Season 2 / 第2期 等）も一括正規化
+    for row in conn.execute("SELECT DISTINCT series_id, work_id, keyword FROM trend_metrics").fetchall():
+        sid, wid, old_kw = row
+        new_kw = normalize_keyword(wid, old_kw)
+        if new_kw and new_kw != old_kw:
+            conn.execute(
+                "UPDATE trend_metrics SET keyword = ? WHERE series_id = ? AND keyword = ?",
+                (new_kw, sid, old_kw),
+            )
+            conn.execute(
+                "UPDATE trend_logs SET keyword = ? WHERE series_id = ? AND keyword = ?",
+                (new_kw, sid, old_kw),
+            )
+    conn.commit()
+
     active_series = [s for s in all_series if s["status"] == "active"]
 
     for s in all_series:
