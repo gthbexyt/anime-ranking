@@ -2,42 +2,45 @@ name: Fetch Google Trends
 
 on:
   schedule:
-    # 1日4回（6時間ごと）に分割実行: 03:30 / 09:30 / 15:30 / 21:30 JST
-    - cron: '30 0,6,12,18 * * *'
+    - cron: "0 18 * * *"
   workflow_dispatch:
+
+concurrency:
+  group: fetch-trends
+  cancel-in-progress: false
 
 permissions:
   contents: write
 
 jobs:
-  fetch-trends:
+  fetch:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          token: ${{ github.token }}
 
-      - name: Set up Python
+      - name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: "3.11"
 
       - name: Install dependencies
-        run: |
-          pip install --upgrade pip
-          pip install pytrends pandas
+        run: pip install pytrends pandas
 
-      - name: Fetch Google Trends batch and update SQLite DB
-        run: |
-          python scripts/fetch_trends.py --max-per-run 15
+      - name: Fetch Google Trends batch
+        run: python scripts/fetch_trends.py --max-per-run 15
 
-      - name: Commit updated DB and trend_status.json
+      - name: Commit and push updated DB and status JSON
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/anime_tracker.db data/trend_status.json
           if git diff --cached --quiet; then
-            echo "No changes to commit."
-          else
-            git commit -m "chore: update Google Trends batch metrics"
-            git push
+            echo "No trend changes to commit."
+            exit 0
           fi
+          git commit -m "chore: update Google Trends data"
+          git pull --rebase origin main
+          git push origin main
