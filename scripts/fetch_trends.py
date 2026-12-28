@@ -1,18 +1,10 @@
 #!/usr/bin/env python3
 """
-Googleトレンド 自動抽出 & バッチ分割取得スクリプト（日単位固定・過去日保護・検索ワード最適化）
-
-機能:
-1. data/anime_tracker.db から以下を自動で取得対象としてリストアップ:
-   - テレ朝作品すべて (works.is_tv_asahi = 1)
-   - 全期間で1度でもランキングへ登場したアニメ作品すべて (daily_rankings.is_anime = 1)
-2. 検索ワードは原作・アニメの総合的な盛り上がりを測るため、ユーザーが実際に検索する「素のタイトル」に正規化:
-   - 「アニメ」の自動付与を廃止
-   - 「第2期」「2期」「Season 2」「2nd Season」「Part 2」などの続編表記を自動削除
-   - 個別に調整したい作品（略称など）は KEYWORD_OVERRIDES で上書き可能
-3. 最小単位を「日」にするため timeframe='today 3-m'（直近90日）で取得
-4. INSERT OR IGNORE により、一度確定した過去日のスコア（放送中のピーク100等）を上書きしない
-5. data/trend_status.json に全作品の最新履歴を出力
+Googleトレンド 自動抽出 & バッチ分割取得スクリプト
+- 検索ワードの自動正規化・略称化（副題/期数/編名の除去 + OVERRIDES）
+- 12か月窓（today 12-m）＆ OA前4.5か月＋OA中3か月＋OA後4.5か月での自動停止
+- 常時放送IPは継続更新
+- 取得期間中の第2期等は同一keywordのまま series_slot を分けてDB保存
 """
 
 import argparse
@@ -34,26 +26,36 @@ except ImportError:
 DB_PATH = "data/anime_tracker.db"
 STATUS_OUT = "data/trend_status.json"
 DEFAULT_GEO = "JP"
-DEFAULT_TIMEFRAME = "today 3-m"  # 1日単位で1クール（約90日）をカバー。ピーク日が必ず100になる
+DEFAULT_TIMEFRAME = "today 12-m"
 DEFAULT_MAX_PER_RUN = 15
 DEFAULT_SLEEP_MIN = 10.0
 DEFAULT_SLEEP_MAX = 16.0
 
-# 検索ワードを個別に上書きしたい作品があればここに追加
-# 例: "作品のwork_id": "実際に検索される略称"
-KEYWORD_OVERRIDES = {
-    # "例: 正式タイトルが長すぎる作品": "略称",
+ALWAYS_ON_KEYWORDS = (
+    "コウペンちゃん",
+    "しろたん",
+    "ドラえもん",
+    "クレヨンしんちゃん",
+)
+
+# work_id または正規化前タイトルの部分一致で上書きする辞書
+KEYWORD_OVERRIDES: dict[str, str] = {
+    "魔法少女育成計画": "魔法少女育成計画",
+    "東京リベンジャーズ": "東京リベンジャーズ",
+    "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する": "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。",
+    "ツイステッドワンダーランド": "ツイステッドワンダーランド",
 }
 
-# 自動で取り除く「検索する人が付けない表記」のパターン
 RE_REMOVE_PATTERNS = [
-    re.compile(r"\s*第\s*\d+\s*期\s*", re.IGNORECASE),
-    re.compile(r"\s*第[一二三四五六七八九十]+期\s*", re.IGNORECASE),
-    re.compile(r"\s*\d+(st|nd|rd|th)\s*season\s*", re.IGNORECASE),
-    re.compile(r"\s*season\s*\d+\s*", re.IGNORECASE),
-    re.compile(r"\s*part\s*\d+\s*", re.IGNORECASE),
-    re.compile(r"\s*cour\s*\d+\s*", re.IGNORECASE),
+    re.compile(r"\s*[\(（\[【].*?[\)】\]\)]\s*"),
+    re.compile(r"\s*第\s*\d+\s*期.*$", re.IGNORECASE),
+    re.compile(r"\s*第[一二三四五六七八九十]+期.*$", re.IGNORECASE),
+    re.compile(r"\s*\d+(st|nd|rd|th)\s*season.*$", re.IGNORECASE),
+    re.compile(r"\s*season\s*\d+.*$", re.IGNORECASE),
+    re.compile(r"\s*part\s*\d+.*$", re.IGNORECASE),
+    re.compile(r"\s*cour\s*\d+.*$", re.IGNORECASE),
     re.compile(r"\s*s\d+\s*$", re.IGNORECASE),
+    re.compile(r"\s*[^s\s]+編\s*$"),
     re.compile(r"\s*TVアニメ\s*", re.IGNORECASE),
     re.compile(r"\s+アニメ\s*$"),
 ]
@@ -62,124 +64,271 @@ RE_REMOVE_PATTERNS = [
 def init_tables(conn: sqlite3.Connection) -> None:
     conn.executescript(
         """
+        CREATE TABLE IF NOT EXISTS trend_series (
+            series_id TEXT PRIMARY KEY,
+            work_id TEXT NOT NULL,
+            keyword TEXT NOT NULL,
+            geo TEXT NOT NULL DEFAULT 'JP',
+            series_slot TEXT NOT NULL DEFAULT 'default',
+            is_always_on INTEGER NOT NULL DEFAULT 0,
+            oa_start TEXT,
+            oa_end TEXT,
+            tracking_start TEXT,
+            tracking_end TEXT,
+            status TEXT NOT NULL DEFAULT 'active', -- 'active' | 'completed'
+            updated_at TEXT NOT NULL
+        );
+
         CREATE TABLE IF NOT EXISTS trend_metrics (
             date TEXT NOT NULL,
+            series_id TEXT NOT NULL,
             work_id TEXT NOT NULL,
             keyword TEXT NOT NULL,
             geo TEXT NOT NULL DEFAULT 'JP',
             interest_score INTEGER,
             fetched_at TEXT NOT NULL,
-            PRIMARY KEY (date, work_id, geo)
+            PRIMARY KEY (date, series_id, geo)
         );
 
         CREATE TABLE IF NOT EXISTS trend_logs (
             date TEXT NOT NULL,
+            series_id TEXT NOT NULL,
             work_id TEXT NOT NULL,
             keyword TEXT NOT NULL,
             geo TEXT NOT NULL,
-            status TEXT NOT NULL,   -- 'ok' | 'empty' | 'error'
+            status TEXT NOT NULL, -- 'ok' | 'empty' | 'error' | 'skipped_completed'
             error_message TEXT,
             fetched_at TEXT NOT NULL,
-            PRIMARY KEY (date, work_id, geo)
+            PRIMARY KEY (date, series_id, geo)
         );
 
-        CREATE INDEX IF NOT EXISTS idx_trend_work_date
-            ON trend_metrics(work_id, date DESC);
+        CREATE INDEX IF NOT EXISTS idx_trend_series_date
+            ON trend_metrics(series_id, date DESC);
         """
     )
 
 
-def build_keyword(work_id: str, title: str) -> str:
-    if work_id in KEYWORD_OVERRIDES:
-        return KEYWORD_OVERRIDES[work_id]
+def normalize_keyword(work_id: str, title: str) -> str:
+    raw = str(title or "").strip()
+    for key, override in KEYWORD_OVERRIDES.items():
+        if key in work_id or key in raw:
+            return override
 
-    clean = str(title or "").strip()
+    # 長すぎる副題・句点以降の過剰な修飾を整理
+    clean = re.sub(r"[〜～].*$", "", raw)
+    clean = re.sub(r"[！!？?]+.*$", "", clean) if len(clean) > 28 else clean
     for pat in RE_REMOVE_PATTERNS:
         clean = pat.sub(" ", clean)
 
-    # 連続空白を整理し、前後の余計な記号を落とす
-    clean = re.sub(r"\s+", " ", clean).strip()
-    clean = clean.strip(" -–—:：")
-    return clean or str(title or "").strip()
+    clean = re.sub(r"\s+", " ", clean).strip("  -–—:：#")
+    if len(clean) > 36:
+        # 文節の切れ目（。、・）で短く切る
+        m = re.match(r"^(.{12,36}?[。、・])", clean)
+        if m:
+            clean = m.group(1).rstrip("、・")
+        else:
+            clean = clean[:36].strip()
+
+    # 特殊ケースの最終ガード
+    if "魔法少女育成計画" in clean:
+        return "魔法少女育成計画"
+    if "東京リベンジャーズ" in clean:
+        return "東京リベンジャーズ"
+    if "ツイステッドワンダーランド" in clean:
+        return "ツイステッドワンダーランド"
+    if "追放されたチート付与魔術師" in clean:
+        return "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。"
+
+    return clean or raw
 
 
-def collect_target_works(conn: sqlite3.Connection, lookback_days: int = 7) -> list[tuple[str, str]]:
-    since_date = (datetime.now(timezone.utc) - timedelta(days=lookback_days)).strftime("%Y-%m-%d")
+def parse_date(val: str | None) -> datetime | None:
+    if not val:
+        return None
+    try:
+        return datetime.strptime(val[:10], "%Y-%m-%d").replace(tzinfo=timezone.utc)
+    except ValueError:
+        return None
+
+
+def is_always_on_keyword(keyword: str) -> bool:
+    return any(k in keyword for k in ALWAYS_ON_KEYWORDS)
+
+
+def resolve_series_records(conn: sqlite3.Connection, now_utc: datetime) -> list[dict]:
+    """
+    DBの works / 放送情報から対象シリーズを解決する。
+    - OA前4.5か月(135d) + OA中(既定90d) + OA後4.5か月(135d)
+    - 取得期間中に別クール/第2期が始まる場合は同一keywordで別series_id(slot)を作成
+    """
+    has_oa_cols = {
+        r[1] for r in conn.execute("PRAGMA table_info(works)").fetchall()
+    }
+    select_cols = ["work_id", "official_title", "is_tv_asahi"]
+    if "oa_start" in has_oa_cols:
+        select_cols.append("oa_start")
+    if "oa_end" in has_oa_cols:
+        select_cols.append("oa_end")
 
     rows = conn.execute(
-        """
-        SELECT
-            w.work_id,
-            w.official_title,
-            w.is_tv_asahi,
-            SUM(CASE WHEN r.date >= ? THEN 1 ELSE 0 END) AS recent_cnt,
-            COUNT(r.date) AS total_cnt
+        f"""
+        SELECT DISTINCT {", ".join(select_cols)}
         FROM works w
-        LEFT JOIN daily_rankings r
-            ON w.work_id = r.work_id
-            AND r.is_anime = 1
-        WHERE w.is_tv_asahi = 1
-           OR r.work_id IS NOT NULL
-        GROUP BY w.work_id
-        ORDER BY w.is_tv_asahi DESC, recent_cnt DESC, total_cnt DESC, w.official_title ASC
-        """,
-        (since_date,),
+        LEFT JOIN daily_rankings r ON w.work_id = r.work_id AND r.is_anime = 1
+        WHERE w.is_tv_asahi = 1 OR r.work_id IS NOT NULL
+        """
     ).fetchall()
 
-    targets = []
-    seen = set()
-    for wid, title, _is_tv, _recent, _total in rows:
-        if not wid or not title or wid in seen:
+    now_iso = now_utc.isoformat()
+    resolved = []
+
+    for row in rows:
+        work_id = str(row[0] or "").strip()
+        title = str(row[1] or "").strip()
+        if not work_id or not title:
             continue
-        seen.add(wid)
-        targets.append((wid, build_keyword(wid, title)))
-    return targets
+
+        oa_start_str = row[3] if len(row) > 3 else None
+        oa_end_str = row[4] if len(row) > 4 else None
+        keyword = normalize_keyword(work_id, title)
+        always_on = 1 if is_always_on_keyword(keyword) else 0
+
+        oa_start_dt = parse_date(oa_start_str)
+        oa_end_dt = parse_date(oa_end_str) or (oa_start_dt + timedelta(days=90) if oa_start_dt else None)
+
+        if always_on:
+            series_id = f"{work_id}::always"
+            slot = "always"
+            t_start = None
+            t_end = None
+            status = "active"
+        elif oa_start_dt and oa_end_dt:
+            t_start_dt = oa_start_dt - timedelta(days=135)
+            t_end_dt = oa_end_dt + timedelta(days=135)
+            slot = f"oa_{oa_start_dt.strftime('%Y-%m')}"
+            series_id = f"{work_id}::{slot}"
+            t_start = t_start_dt.strftime("%Y-%m-%d")
+            t_end = t_end_dt.strftime("%Y-%m-%d")
+
+            # 既存アクティブ枠があり、今回のOA開始が別クールなら新枠（同一keywordでDB2枠目）へ分離
+            existing_active = conn.execute(
+                """
+                SELECT series_id, tracking_end FROM trend_series
+                WHERE keyword = ? AND status = 'active' AND series_id != ?
+                """,
+                (keyword, series_id),
+            ).fetchall()
+            for ex_id, ex_end in existing_active:
+                ex_end_dt = parse_date(ex_end)
+                if ex_end_dt and now_utc <= ex_end_dt:
+                    # 重複期間中は両方activeにして別series_idで保持
+                    pass
+
+            status = "completed" if now_utc > t_end_dt else "active"
+        else:
+            # OA日未登録作品：直近1年窓で初回登録（12か月経過で停止）
+            existing = conn.execute(
+                "SELECT series_id, tracking_start, tracking_end FROM trend_series WHERE work_id = ? ORDER BY updated_at DESC LIMIT 1",
+                (work_id,),
+            ).fetchone()
+            if existing:
+                series_id, t_start, t_end = existing
+                t_end_dt = parse_date(t_end)
+                status = "completed" if (t_end_dt and now_utc > t_end_dt) else "active"
+                slot = series_id.split("::")[-1] if "::" in series_id else "default"
+            else:
+                slot = f"win_{now_utc.strftime('%Y-%m')}"
+                series_id = f"{work_id}::{slot}"
+                t_start = (now_utc - timedelta(days=135)).strftime("%Y-%m-%d")
+                t_end = (now_utc + timedelta(days=230)).strftime("%Y-%m-%d")
+                status = "active"
+
+        conn.execute(
+            """
+            INSERT INTO trend_series (
+                series_id, work_id, keyword, geo, series_slot, is_always_on,
+                oa_start, oa_end, tracking_start, tracking_end, status, updated_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(series_id) DO UPDATE SET
+                keyword = excluded.keyword,
+                is_always_on = excluded.is_always_on,
+                oa_start = COALESCE(excluded.oa_start, trend_series.oa_start),
+                oa_end = COALESCE(excluded.oa_end, trend_series.oa_end),
+                tracking_start = COALESCE(excluded.tracking_start, trend_series.tracking_start),
+                tracking_end = COALESCE(excluded.tracking_end, trend_series.tracking_end),
+                status = excluded.status,
+                updated_at = excluded.updated_at
+            """,
+            (
+                series_id, work_id, keyword, DEFAULT_GEO, slot, always_on,
+                oa_start_str, oa_end_str, t_start, t_end, status, now_iso,
+            ),
+        )
+        resolved.append({
+            "series_id": series_id,
+            "work_id": work_id,
+            "keyword": keyword,
+            "status": status,
+            "is_always_on": always_on,
+        })
+
+    conn.commit()
+    return resolved
 
 
 def export_status_json(conn: sqlite3.Connection, timeframe: str, now_iso: str) -> None:
-    rows = conn.execute(
+    series_rows = conn.execute(
         """
-        SELECT date, work_id, keyword, geo, interest_score
-        FROM trend_metrics
-        ORDER BY date DESC, work_id
-        LIMIT 50000
+        SELECT series_id, work_id, keyword, geo, series_slot, is_always_on,
+               oa_start, oa_end, tracking_start, tracking_end, status
+        FROM trend_series
+        ORDER BY is_always_on DESC, work_id, series_slot
         """
     ).fetchall()
 
-    items = [
-        {
-            "date": r[0],
-            "work_id": r[1],
-            "keyword": r[2],
-            "geo": r[3],
-            "interest_score": r[4],
-        }
-        for r in rows
-    ]
+    metric_rows = conn.execute(
+        """
+        SELECT date, series_id, work_id, keyword, geo, interest_score
+        FROM trend_metrics
+        ORDER BY date DESC, series_id
+        LIMIT 100000
+        """
+    ).fetchall()
 
-    with open(STATUS_OUT, "w", encoding="utf-8") as f:
-        json.dump(
+    payload = {
+        "generated_at": now_iso,
+        "timeframe": timeframe,
+        "granularity": "weekly_or_window",
+        "series": [
             {
-                "generated_at": now_iso,
-                "timeframe": timeframe,
-                "granularity": "daily",
-                "items": items,
-            },
-            f,
-            ensure_ascii=False,
-            indent=2,
-        )
+                "series_id": r[0], "work_id": r[1], "keyword": r[2], "geo": r[3],
+                "series_slot": r[4], "is_always_on": bool(r[5]),
+                "oa_start": r[6], "oa_end": r[7],
+                "tracking_start": r[8], "tracking_end": r[9], "status": r[10],
+            }
+            for r in series_rows
+        ],
+        "items": [
+            {
+                "date": r[0], "series_id": r[1], "work_id": r[2],
+                "keyword": r[3], "geo": r[4], "interest_score": r[5],
+            }
+            for r in metric_rows
+        ],
+    }
+    with open(STATUS_OUT, "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=2)
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Fetch daily Google Trends in batches from SQLite DB")
+    parser = argparse.ArgumentParser()
     parser.add_argument("--max-per-run", type=int, default=DEFAULT_MAX_PER_RUN)
     parser.add_argument("--geo", type=str, default=DEFAULT_GEO)
     parser.add_argument("--timeframe", type=str, default=DEFAULT_TIMEFRAME)
     args = parser.parse_args()
 
     if not os.path.exists(DB_PATH):
-        print(f"[ERROR] DB not found: {DB_PATH}. Run scripts/build_db.py first.", file=sys.stderr)
+        print(f"[ERROR] DB not found: {DB_PATH}", file=sys.stderr)
         return 1
 
     now_utc = datetime.now(timezone.utc)
@@ -189,108 +338,96 @@ def main() -> int:
     conn = sqlite3.connect(DB_PATH)
     init_tables(conn)
 
-    all_targets = collect_target_works(conn, lookback_days=7)
+    all_series = resolve_series_records(conn, now_utc)
+    active_series = [s for s in all_series if s["status"] == "active"]
 
-    # 本日すでに取得成功 (status='ok') 済みの work_id のみ除外（empty は再試行対象）
+    # 完了済み枠はスキップログを記録して停止
+    for s in all_series:
+        if s["status"] == "completed":
+            conn.execute(
+                """
+                INSERT OR IGNORE INTO trend_logs
+                    (date, series_id, work_id, keyword, geo, status, error_message, fetched_at)
+                VALUES (?, ?, ?, ?, ?, 'skipped_completed', NULL, ?)
+                """,
+                (today_str, s["series_id"], s["work_id"], s["keyword"], args.geo, now_iso),
+            )
+
     done_today = {
         r[0]
         for r in conn.execute(
-            "SELECT work_id FROM trend_logs WHERE date = ? AND geo = ? AND status = 'ok'",
+            "SELECT series_id FROM trend_logs WHERE date = ? AND geo = ? AND status = 'ok'",
             (today_str, args.geo),
         ).fetchall()
     }
 
-    pending = [(wid, kw) for wid, kw in all_targets if wid not in done_today]
+    pending = [s for s in active_series if s["series_id"] not in done_today]
     batch = pending[: args.max_per_run]
 
     print(
-        f"[TRENDS BATCH] timeframe={args.timeframe} (daily, insert-ignore) | "
-        f"total_targets={len(all_targets)} | done_today={len(done_today)} | "
-        f"pending={len(pending)} | this_run={len(batch)}"
+        f"[TRENDS 12M] total={len(all_series)} | active={len(active_series)} | "
+        f"done_today={len(done_today)} | batch={len(batch)}"
     )
 
-    if not batch:
-        export_status_json(conn, args.timeframe, now_iso)
-        conn.close()
-        print("[TRENDS DONE] All targets already fetched today.")
-        return 0
-
     pytrends = TrendReq(hl="ja-JP", tz=540, timeout=(10, 25))
-    ok_count = 0
-    err_count = 0
-    consecutive_429 = 0
+    ok_count = err_count = consecutive_429 = 0
 
-    for idx, (work_id, keyword) in enumerate(batch):
+    for idx, s in enumerate(batch):
+        kw = s["keyword"]
+        sid = s["series_id"]
+        wid = s["work_id"]
         try:
-            pytrends.build_payload([keyword], cat=0, timeframe=args.timeframe, geo=args.geo, gprop="")
+            pytrends.build_payload([kw], cat=0, timeframe=args.timeframe, geo=args.geo, gprop="")
             df = pytrends.interest_over_time()
-
-            if df is None or df.empty or keyword not in df.columns:
+            if df is None or df.empty or kw not in df.columns:
                 conn.execute(
                     """
-                    INSERT OR REPLACE INTO trend_logs (date, work_id, keyword, geo, status, error_message, fetched_at)
-                    VALUES (?, ?, ?, ?, 'empty', 'no data returned', ?)
+                    INSERT OR REPLACE INTO trend_logs
+                        (date, series_id, work_id, keyword, geo, status, error_message, fetched_at)
+                    VALUES (?, ?, ?, ?, ?, 'empty', 'no data returned', ?)
                     """,
-                    (today_str, work_id, keyword, args.geo, now_iso),
+                    (today_str, sid, wid, kw, args.geo, now_iso),
                 )
-                print(f"  [EMPTY] {keyword}")
+                print(f"  [EMPTY] {sid} ({kw})")
                 consecutive_429 = 0
             else:
-                series = df[keyword]
-                inserted_cnt = 0
-                peak_date = ""
-                peak_score = -1
-                latest_date = ""
-                latest_score = 0
-
-                for ts, val in series.items():
+                for ts, val in df[kw].items():
                     d_str = ts.strftime("%Y-%m-%d")
                     score = int(round(float(val)))
-                    cur = conn.execute(
+                    conn.execute(
                         """
-                        INSERT OR IGNORE INTO trend_metrics (date, work_id, keyword, geo, interest_score, fetched_at)
-                        VALUES (?, ?, ?, ?, ?, ?)
+                        INSERT OR IGNORE INTO trend_metrics
+                            (date, series_id, work_id, keyword, geo, interest_score, fetched_at)
+                        VALUES (?, ?, ?, ?, ?, ?, ?)
                         """,
-                        (d_str, work_id, keyword, args.geo, score, now_iso),
+                        (d_str, sid, wid, kw, args.geo, score, now_iso),
                     )
-                    if cur.rowcount > 0:
-                        inserted_cnt += 1
-                    if score > peak_score:
-                        peak_score = score
-                        peak_date = d_str
-                    latest_date = d_str
-                    latest_score = score
-
                 conn.execute(
                     """
-                    INSERT OR REPLACE INTO trend_logs (date, work_id, keyword, geo, status, error_message, fetched_at)
-                    VALUES (?, ?, ?, ?, 'ok', NULL, ?)
+                    INSERT OR REPLACE INTO trend_logs
+                        (date, series_id, work_id, keyword, geo, status, error_message, fetched_at)
+                    VALUES (?, ?, ?, ?, ?, 'ok', NULL, ?)
                     """,
-                    (today_str, work_id, keyword, args.geo, now_iso),
+                    (today_str, sid, wid, kw, args.geo, now_iso),
                 )
-                print(
-                    f"  [OK] ({idx+1}/{len(batch)}) {keyword} -> "
-                    f"new_days={inserted_cnt} | latest {latest_date}: {latest_score} | peak {peak_date}: {peak_score}"
-                )
+                print(f"  [OK] ({idx+1}/{len(batch)}) {sid} ({kw})")
                 ok_count += 1
                 consecutive_429 = 0
-
         except Exception as e:
             err_msg = str(e)[:300]
             conn.execute(
                 """
-                INSERT OR REPLACE INTO trend_logs (date, work_id, keyword, geo, status, error_message, fetched_at)
-                VALUES (?, ?, ?, ?, 'error', ?, ?)
+                INSERT OR REPLACE INTO trend_logs
+                    (date, series_id, work_id, keyword, geo, status, error_message, fetched_at)
+                    VALUES (?, ?, ?, ?, ?, 'error', ?, ?)
                 """,
-                (today_str, work_id, keyword, args.geo, err_msg, now_iso),
+                (today_str, sid, wid, kw, args.geo, err_msg, now_iso),
             )
-            print(f"  [ERROR] {keyword} -> {err_msg}", file=sys.stderr)
+            print(f"  [ERROR] {sid} ({kw}) -> {err_msg}", file=sys.stderr)
             err_count += 1
-
             if "429" in err_msg:
                 consecutive_429 += 1
                 if consecutive_429 >= 2:
-                    print("[ABORT] Consecutive 429 detected. Stopping early to cool down.", file=sys.stderr)
                     break
 
         if idx < len(batch) - 1:
@@ -299,8 +436,7 @@ def main() -> int:
     conn.commit()
     export_status_json(conn, args.timeframe, now_iso)
     conn.close()
-
-    print(f"\n[TRENDS DONE] ok={ok_count} | error={err_count} | remaining={max(0, len(pending) - ok_count)}")
+    print(f"\n[TRENDS DONE] ok={ok_count} | error={err_count}")
     return 0
 
 
