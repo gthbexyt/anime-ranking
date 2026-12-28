@@ -430,7 +430,8 @@
         });
       });
 
-      // 未ランクインのテレビ朝日作品を一覧に追加（個別ページを生成）
+      // 1) 未ランクインのテレビ朝日作品を一覧に追加
+      //    すでに worksMap 内のタイトルまたは rawTitle に含まれているキーワードは重複なので追加しない
       tvAsahiRawKeywords.forEach(kw => {
         const lowerKw = kw.toLowerCase();
         const exists = Array.from(worksMap.values()).some(w =>
@@ -450,6 +451,21 @@
           });
         }
       });
+
+      // 2) 重複エントリの自動除外（例外リスト不要）
+      //    すでに日本語タイトルを持つ作品の rawTitle と一致する重複エントリだけを削除する
+      const existingRawTitles = new Set();
+      for (const w of worksMap.values()) {
+        if (hasJapanese(w.title) && w.rawTitle) {
+          existingRawTitles.add(w.rawTitle.trim().toLowerCase());
+        }
+      }
+      for (const [id, w] of Array.from(worksMap.entries())) {
+        const lowerTitle = (w.title || '').trim().toLowerCase();
+        if (!hasJapanese(w.title) && existingRawTitles.has(lowerTitle)) {
+          worksMap.delete(id);
+        }
+      }
 
       pfMeta = Array.from(pfSet.entries())
         .map(([key, name]) => ({ key, name }))
