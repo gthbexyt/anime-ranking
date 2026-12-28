@@ -9,7 +9,7 @@
    - 全PF最低取得件数は「アニメ以外」も含めて 10件 (MIN_ITEMS_PER_PF = 10)
    - 0件 -> missing / 1〜9件 -> partial / 前日使い回し -> stale / ノイズ混入 -> error
 4. 英語のみ・未名寄せの新規タイトルを needs_review として抽出
-5. Web検索用JSON (data/search_index.json), 健康診断JSON (data/health_status.json),
+5. Web検索用JSON (data/search_index.json ※非アニメも含む全件), 健康診断JSON (data/health_status.json),
    要確認リストJSON (data/needs_review.json) を自動出力
 """
 
@@ -439,7 +439,7 @@ def export_web_json(conn: sqlite3.Connection, now_iso: str) -> None:
     with open(NEEDS_REVIEW_OUT, "w", encoding="utf-8") as f:
         json.dump({"generated_at": now_iso, "items": needs_review}, f, ensure_ascii=False, indent=2)
 
-    # 3. Web検索用JSON (data/search_index.json)
+    # 3. Web検索用JSON (data/search_index.json) ※非アニメも含めて全件出力
     alias_map = {}
     for wid, a_raw in conn.execute("SELECT work_id, alias_raw FROM work_aliases").fetchall():
         alias_map.setdefault(wid, set()).add(a_raw)
@@ -462,23 +462,23 @@ def export_web_json(conn: sqlite3.Connection, now_iso: str) -> None:
         """
         SELECT date, platform, rank, work_id, raw_title, is_anime, status, diff
         FROM daily_rankings
-        WHERE is_anime = 1
         ORDER BY date DESC, platform, rank
         """
     ).fetchall():
         w = works_dict.get(wid, {"title": raw or wid, "season": "", "is_tv": False, "slot": "", "aliases": []})
         records.append([
-            d,                          # 0: date
-            pf,                         # 1: platform
-            rk,                         # 2: rank
-            wid,                        # 3: work_id
-            w["title"],                 # 4: official_title
-            raw or "",                  # 5: raw_title
-            w["season"],                # 6: season
-            1 if w["is_tv"] else 0,     # 7: is_tv_asahi
-            w["slot"],                  # 8: tv_slot
-            st or "",                   # 9: status
-            df if df is not None else 0 # 10: diff
+            d,                           # 0: date
+            pf,                          # 1: platform
+            rk,                          # 2: rank
+            wid,                         # 3: work_id
+            w["title"],                  # 4: official_title
+            raw or "",                   # 5: raw_title
+            w["season"],                 # 6: season
+            1 if w["is_tv"] else 0,      # 7: is_tv_asahi
+            w["slot"],                   # 8: tv_slot
+            st or "",                    # 9: status
+            df if df is not None else 0, # 10: diff
+            1 if is_an else 0,           # 11: is_anime
         ])
 
     search_index = {
