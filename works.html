@@ -285,6 +285,14 @@
       return /[\u3040-\u30FF\u3400-\u9FFF]/.test(String(str || ''));
     }
 
+    // 比較用の文字列正規化（波ダッシュ〜/～統一、空白・記号除去）
+    function normalizeTitle(s) {
+      return String(s || '')
+        .toLowerCase()
+        .replace(/[〜～]/g, '~')
+        .replace(/[\s ・：:！!？?「」『』（）()\-_]/g, '');
+    }
+
     let allSnapshots = [];
     let availableSeasons = [];
     let activeSeason = '';
@@ -440,17 +448,25 @@
         });
       });
 
-      // 1) 未ランクインのテレビ朝日作品を一覧に追加
-      //    ・すでに worksMap 内のタイトルまたは rawTitle に含まれているキーワードは追加しない
-      //    ・重複している英語別名キーワード（UNRANKED_DUPE_EXCLUDE）も追加しない
+      // 1) 未ランクインのテレビ朝日作品を一覧に追加（正規化して重複を完全除外）
+      const addedNormalizedKws = new Set();
       tvAsahiRawKeywords.forEach(kw => {
         const lowerKw = kw.toLowerCase();
         if (UNRANKED_DUPE_EXCLUDE.has(lowerKw)) return;
 
-        const exists = Array.from(worksMap.values()).some(w =>
-          `${w.title || ''} ${w.rawTitle || ''}`.toLowerCase().includes(lowerKw)
-        );
+        const normKw = normalizeTitle(kw);
+        if (!normKw || addedNormalizedKws.has(normKw)) return;
+
+        // すでに worksMap にある作品（正式タイトル・rawTitle）と部分一致する場合は追加しない
+        const exists = Array.from(worksMap.values()).some(w => {
+          const normTitle = normalizeTitle(w.title);
+          const normRaw = normalizeTitle(w.rawTitle);
+          return (normTitle && (normTitle.includes(normKw) || normKw.includes(normTitle)))
+              || (normRaw && (normRaw.includes(normKw) || normKw.includes(normRaw)));
+        });
+
         if (!exists) {
+          addedNormalizedKws.add(normKw);
           const id = `tvasahi_unranked:${kw}`;
           worksMap.set(id, {
             id,
