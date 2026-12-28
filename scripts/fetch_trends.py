@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Googleトレンド 自動抽出 & バッチ分割取得スクリプト
-- 検索ワードの自動正規化・略称化（副題/期数/編名の除去 + OVERRIDES）
+- 検索ワードの自動正規化・略称化（副題/期数/編名/ローマ数字の除去 + OVERRIDES）
 - 12か月窓（today 12-m）＆ OA前4.5か月＋OA中3か月＋OA後4.5か月での自動停止
 - 常時放送IPは継続更新
 - 取得期間中の第2期等は同一keywordのまま series_slot を分けてDB保存
@@ -44,6 +44,7 @@ KEYWORD_OVERRIDES: dict[str, str] = {
     "東京リベンジャーズ": "東京リベンジャーズ",
     "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する": "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。",
     "ツイステッドワンダーランド": "ツイステッドワンダーランド",
+    "冰剣の魔術師": "冰剣の魔術師が世界を統べる",
 }
 
 RE_REMOVE_PATTERNS = [
@@ -56,6 +57,8 @@ RE_REMOVE_PATTERNS = [
     re.compile(r"\s*cour\s*\d+.*$", re.IGNORECASE),
     re.compile(r"\s*s\d+\s*$", re.IGNORECASE),
     re.compile(r"\s*[^s\s]+編\s*$"),
+    re.compile(r"\s*[ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ]+\s*$"),
+    re.compile(r"\s*(?:I{1,3}|IV|VI{0,3}|IX|X)\s*$", re.IGNORECASE),
     re.compile(r"\s*TVアニメ\s*", re.IGNORECASE),
     re.compile(r"\s+アニメ\s*$"),
 ]
@@ -135,6 +138,8 @@ def normalize_keyword(work_id: str, title: str) -> str:
         return "ツイステッドワンダーランド"
     if "追放されたチート付与魔術師" in clean:
         return "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。"
+    if "冰剣の魔術師" in clean:
+        return "冰剣の魔術師が世界を統べる"
 
     return clean or raw
 
