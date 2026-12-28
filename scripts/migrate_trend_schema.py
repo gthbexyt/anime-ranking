@@ -3,6 +3,7 @@
 trend_metrics を series_id 付き複合主キーへ移行するワンタイムスクリプト
 """
 import json
+import os
 import shutil
 import sqlite3
 from datetime import datetime, timezone
@@ -12,6 +13,10 @@ STATUS_OUT = "data/trend_status.json"
 
 
 def main() -> int:
+    if not os.path.exists(DB_PATH):
+        print(f"[ERROR] DB not found: {DB_PATH}")
+        return 1
+
     now_iso = datetime.now(timezone.utc).isoformat()
     backup_path = f"{DB_PATH}.bak"
     shutil.copy2(DB_PATH, backup_path)
@@ -77,7 +82,6 @@ def main() -> int:
             """
         )
 
-    # 冰剣の魔術師（Ⅱ付き等）の古い行を掃除して再取得対象に戻す
     cond = """
         (keyword LIKE '%冰剣の魔術師%' AND (keyword LIKE '%Ⅱ%' OR keyword LIKE '%II%' OR keyword LIKE '%I%' OR keyword LIKE '%2%'))
         OR (series_id LIKE '%冰剣の魔術師%' AND (series_id LIKE '%Ⅱ%' OR series_id LIKE '%II%'))
