@@ -3,9 +3,9 @@
 Googleトレンド 自動抽出 & バッチ分割取得スクリプト
 - 古い trend_metrics / trend_logs / trend_series の自動マイグレーション（series_id 対応）
 - data/trend_overrides.json による表記ゆれ/例外上書き
+- 検索する人が打たない語（アニメ / 第N期 / seasonN / 編名 / 副題 / restart 等）を自動除去
 - 12か月窓（today 12-m）＆ OA前4.5か月(135d)＋OA中＋OA後4.5か月(135d)での自動停止
 - 常時放送IPは継続更新
-- 取得期間中の第2期等は同一keywordのまま series_slot を分けてDB保存
 - data/trend_status.json 出力
 """
 
@@ -47,10 +47,16 @@ DEFAULT_KEYWORD_OVERRIDES: dict[str, str] = {
     "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する": "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。",
     "ツイステッドワンダーランド": "ツイステッドワンダーランド",
     "冰剣の魔術師が世界を統べる": "冰剣の魔術師が世界を統べる",
+    "しろたん": "しろたん",
+    "ドラえもん": "ドラえもん",
+    "コウペンちゃん": "コウペンちゃん",
+    "クレヨンしんちゃん": "クレヨンしんちゃん",
 }
 
 RE_REMOVE_PATTERNS = [
+    # カッコ書きの補足・サブタイトル
     re.compile(r"\s*[\(（\[【].*?[\)】\]\)]\s*"),
+    # 期数・シーズン・クール・パート表記
     re.compile(r"\s*第\s*\d+\s*期.*$", re.IGNORECASE),
     re.compile(r"\s*第[一二三四五六七八九十]+期.*$", re.IGNORECASE),
     re.compile(r"\s*\d+(st|nd|rd|th)\s*season.*$", re.IGNORECASE),
@@ -58,10 +64,14 @@ RE_REMOVE_PATTERNS = [
     re.compile(r"\s*part\s*\d+.*$", re.IGNORECASE),
     re.compile(r"\s*cour\s*\d+.*$", re.IGNORECASE),
     re.compile(r"\s*s\d+\s*$", re.IGNORECASE),
-    re.compile(r"\s*[^s\s]+編\s*$"),
+    re.compile(r"\s*(restart|re:start)\b.*$", re.IGNORECASE),
+    # 末尾の「〜編」
+    re.compile(r"\s*[^\s]+編\s*$"),
+    # 「アニメ」「TVアニメ」など検索時に付けない語
     re.compile(r"\s*TVアニメ\s*", re.IGNORECASE),
-    re.compile(r"\s+アニメ\s*$"),
-    re.compile(r"\s*[IⅠ]+$"),
+    re.compile(r"\s*アニメ\s*$"),
+    # 末尾のローマ数字（I / Ⅰ / II / Ⅱ / III / Ⅲ）
+    re.compile(r"\s*[IⅠVⅤXⅩ]+$"),
 ]
 
 
@@ -99,15 +109,10 @@ def _table_columns(conn: sqlite3.Connection, table_name: str) -> set[str]:
 
 
 def ensure_trend_schema(conn: sqlite3.Connection, now_utc: datetime) -> None:
-    """
-    旧スキーマ（series_id 無し）を検知したら安全に退避し、新スキーマへ移行する。
-    """
     stamp = now_utc.strftime("%Y%m%d%H%M%S")
     now_iso = now_utc.isoformat()
-
     conn.execute("PRAGMA foreign_keys = OFF")
 
-    # 1. trend_series
     if _table_exists(conn, "trend_series") and "series_id" not in _table_columns(conn, "trend_series"):
         legacy_name = f"trend_series_legacy_{stamp}"
         print(f"[MIGRATE] Renaming legacy trend_series -> {legacy_name}")
@@ -132,13 +137,11 @@ def ensure_trend_schema(conn: sqlite3.Connection, now_utc: datetime) -> None:
         """
     )
 
-    # 2. trend_metrics
     if _table_exists(conn, "trend_metrics") and "series_id" not in _table_columns(conn, "trend_metrics"):
         legacy_name = f"trend_metrics_legacy_{stamp}"
         old_cols = _table_columns(conn, "trend_metrics")
         print(f"[MIGRATE] Migrating legacy trend_metrics -> {legacy_name}")
         conn.execute(f"ALTER TABLE trend_metrics RENAME TO {legacy_name}")
-
         conn.execute(
             """
             CREATE TABLE trend_metrics (
@@ -153,12 +156,9 @@ def ensure_trend_schema(conn: sqlite3.Connection, now_utc: datetime) -> None:
             )
             """
         )
-
         geo_expr = "COALESCE(geo, 'JP')" if "geo" in old_cols else "'JP'"
         score_expr = "interest_score" if "interest_score" in old_cols else "NULL"
         fetched_expr = "COALESCE(fetched_at, ?)" if "fetched_at" in old_cols else "?"
-        params = [now_iso] if "fetched_at" in old_cols else [now_iso]
-
         conn.execute(
             f"""
             INSERT OR IGNORE INTO trend_metrics
@@ -173,16 +173,14 @@ def ensure_trend_schema(conn: sqlite3.Connection, now_utc: datetime) -> None:
                 {fetched_expr}
             FROM {legacy_name}
             """,
-            params,
+            (now_iso,),
         )
 
-    # 3. trend_logs
     if _table_exists(conn, "trend_logs") and "series_id" not in _table_columns(conn, "trend_logs"):
         legacy_name = f"trend_logs_legacy_{stamp}"
         old_cols = _table_columns(conn, "trend_logs")
         print(f"[MIGRATE] Migrating legacy trend_logs -> {legacy_name}")
         conn.execute(f"ALTER TABLE trend_logs RENAME TO {legacy_name}")
-
         conn.execute(
             """
             CREATE TABLE trend_logs (
@@ -198,11 +196,9 @@ def ensure_trend_schema(conn: sqlite3.Connection, now_utc: datetime) -> None:
             )
             """
         )
-
         geo_expr = "COALESCE(geo, 'JP')" if "geo" in old_cols else "'JP'"
         err_expr = "error_message" if "error_message" in old_cols else "NULL"
         fetched_expr = "COALESCE(fetched_at, ?)" if "fetched_at" in old_cols else "?"
-
         conn.execute(
             f"""
             INSERT OR IGNORE INTO trend_logs
@@ -285,16 +281,23 @@ def require_schema(conn: sqlite3.Connection) -> None:
 
 def normalize_keyword(work_id: str, title: str) -> str:
     raw = str(title or "").strip()
+    # 1. 最優先：個別オーバーライド辞書（work_id / タイトル部分一致）
     for key, override in KEYWORD_OVERRIDES.items():
         if key in work_id or key in raw:
             return override
 
+    # 2. 波ダッシュ以降の副題・長文の感嘆符以降を削除
     clean = re.sub(r"[〜～].*$", "", raw)
-    clean = re.sub(r"[！!？?]+.*$", "", clean) if len(clean) > 28 else clean
+    if len(clean) > 28:
+        clean = re.sub(r"[！!？?]+.*$", "", clean)
+
+    # 3. 検索時に打たない語をすべて除去
     for pat in RE_REMOVE_PATTERNS:
         clean = pat.sub(" ", clean)
 
     clean = re.sub(r"\s+", " ", clean).strip("  -–—:：#")
+
+    # 4. それでも長いタイトルは句読点等で自然に切る
     if len(clean) > 36:
         m = re.match(r"^(.{12,36}?[。、・])", clean)
         if m:
@@ -302,6 +305,7 @@ def normalize_keyword(work_id: str, title: str) -> str:
         else:
             clean = clean[:36].strip()
 
+    # 5. 仕上げに再チェック
     for key, override in KEYWORD_OVERRIDES.items():
         if key in clean:
             return override
