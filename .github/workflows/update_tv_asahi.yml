@@ -1,0 +1,40 @@
+name: Update TV Asahi Works
+
+on:
+  schedule:
+    # 毎日 日本時間 06:00 (UTC 21:00) に自動実行
+    - cron: '0 21 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-tv-asahi:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run update_tv_asahi.py
+        run: python scripts/update_tv_asahi.py
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/tv_asahi_works.json
+          if git diff --staged --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "テレビ朝日作品リストを自動更新（クール別）"
+            git pull --rebase origin main
+            git push origin main
+          fi
