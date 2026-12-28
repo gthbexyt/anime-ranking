@@ -54,7 +54,7 @@
   </header>
 
   <main class="max-w-[1680px] mx-auto px-4 py-5 space-y-6">
-    <div id="local-alert" class="hidden rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 px-4 py-2.5 text-xs font-bold text-amber-800 dark:text-amber-200"></div>
+    <div id="local-alert" class="hidden rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-300 dark:border-rose-800 px-4 py-3 text-xs font-bold text-rose-800 dark:text-rose-200 shadow-sm"></div>
 
     <section id="analytics-section" class="hidden space-y-4">
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
@@ -181,6 +181,18 @@
     let hideEmpty = false;   // 未取得アラートを見えるよう初期値を表示に変更
     let highlightQuery = '';
 
+    // そのプラットフォームのデータが「表示中の対象日（targetDate）に正しく取得されたものか」を判定
+    function isFreshForDate(pf, targetDate) {
+      if (!pf || !pf.items || pf.items.length === 0) return false;
+      // fetched_date がある場合は必ず対象日と完全一致することを確認
+      if (pf.fetched_date !== undefined && pf.fetched_date !== null) {
+        return pf.fetched_date === targetDate;
+      }
+      // fetched_date が存在しない古いアーカイブJSONの場合のみ、itemsがあれば表示を許可
+      if (pf.fetched_date === undefined) return true;
+      return false;
+    }
+
     function isTvAsahi(title, rawTitle = '') {
       if (!tvAsahiKeywords.length) return false;
       const target = `${title || ''} ${rawTitle || ''}`.toLowerCase();
@@ -243,7 +255,7 @@
       if (!dayJson || !dayJson.platforms) return rows;
       ALL_ORDER.forEach(pk => {
         const pf = dayJson.platforms[pk];
-        if (!pf || !pf.items) return;
+        if (!isFreshForDate(pf, dayJson.date)) return;
         const cycle = (PF_META[pk] && PF_META[pk].cycle) || 'daily';
         pf.items.forEach(it => {
           rows.push([
@@ -317,11 +329,12 @@
       return 'bg-indigo-100 text-indigo-900 font-medium dark:bg-indigo-900/60 dark:text-indigo-200';
     }
 
-    function buildAnalytics(platforms) {
+    function buildAnalytics(platforms, targetDate) {
       const workMap = new Map();
       ALL_ORDER.forEach(pk => {
         const pf = platforms[pk];
-        if (!pf || !pf.items) return;
+        // 当日取得できていない（古い）データはスコア計算から除外
+        if (!isFreshForDate(pf, targetDate)) return;
         const meta = PF_META[pk] || { weight: 1.0 };
         const isGlobal = OVERSEAS_ORDER.includes(pk);
         pf.items.forEach(item => {
@@ -381,7 +394,7 @@
       }).join('');
     }
 
-    function renderAnalytics(works, platforms) {
+    function renderAnalytics(works, platforms, targetDate) {
       const section = document.getElementById('analytics-section');
       const heatmapSection = document.getElementById('heatmap-section');
       if (works.length === 0) {
@@ -413,7 +426,7 @@
           }).join('')
         : '<div class="text-slate-400 text-xs py-2">前日比の上昇データはまだありません</div>';
 
-      const activePfs = ALL_ORDER.filter(pk => platforms[pk] && platforms[pk].items && platforms[pk].items.length > 0);
+      const activePfs = ALL_ORDER.filter(pk => isFreshForDate(platforms[pk], targetDate));
       const headCols = activePfs.map(pk => {
         const meta = PF_META[pk] || { short: pk, cycle: 'daily', weight: 1.0 };
         const isGlobal = OVERSEAS_ORDER.includes(pk);
@@ -449,14 +462,15 @@
         </tr></thead><tbody>${rows}</tbody>`;
     }
 
-    function renderCardHtml(key, pf, isOverseas) {
-      const items = pf.items || [];
-      if (hideEmpty && items.length === 0) return { html: '', hits: 0 };
+    function renderCardHtml(key, pf, isOverseas, targetDate) {
+      const isFresh = isFreshForDate(pf, targetDate);
+      const items = isFresh ? (pf.items || []) : [];
+      if (hideEmpty && !isFresh) return { html: '', hits: 0 };
 
       let hits = 0;
       const meta = PF_META[key] || { label: pf.name, color: 'bg-slate-500', text: 'text-slate-600', cycle: 'daily', weight: 1.0 };
       const seasonParam = encodeURIComponent(currentData.season || '');
-      const isLocalEmpty = items.length === 0 && LOCAL_ONLY_PFS.has(key);
+      const isLocal = LOCAL_ONLY_PFS.has(key);
 
       const itemsHtml = items.map(item => {
         if (!item.is_anime && hideExcluded) return '';
@@ -472,7 +486,6 @@
 
         const workKey = item.canonical_id || item.title;
         const workUrl = `./works.html?season=${seasonParam}&work=${encodeURIComponent(workKey)}`;
-        // ★ここを「PF単体の連続日数」に修正
         const pfStreak = pfStreakMap[`${key}__${workKey}`] || 0;
         const returnDays = returnDaysMap[`${key}__${workKey}`] || 0;
         const tvAsahiCls = isTvAsahi(item.title, item.raw_title) ? 'text-red-600 dark:text-red-400 font-bold' : 'font-semibold';
@@ -497,16 +510,33 @@
         </a>`;
       }).join('');
 
-      const cardBg = isOverseas ? 'bg-white/95 border-indigo-300/80 dark:bg-slate-900 dark:border-indigo-800/80' : 'bg-white border-slate-200 dark:bg-slate-900 dark:border-slate-800';
+      const cardBg = !isFresh
+        ? 'bg-rose-50/60 border-rose-300 dark:bg-rose-950/20 dark:border-rose-800'
+        : isOverseas
+          ? 'bg-white/95 border-indigo-300/80 dark:bg-slate-900 dark:border-indigo-800/80'
+          : 'bg-white border-slate-200 dark:bg-slate-900 dark:border-slate-800';
       const typeBadge = pf.type === 'overall' ? 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300' : 'bg-orange-100 text-orange-700 dark:bg-orange-900/50 dark:text-orange-300';
       const cBadge = cycleBadge(meta.cycle, false);
       const weightNote = meta.weight < 1 ? `<div class="text-[10px] text-slate-500 dark:text-slate-400 mb-2">スコア重み: ×${meta.weight}（${meta.cycle === 'weekly' ? '週1回更新' : '今期累計'}）</div>` : '';
-      const emptyMsg = isLocalEmpty
-        ? `<div class="rounded-lg bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-200 text-[11px] font-semibold p-3 text-center">⚠ 未取得<br><span class="text-[10px] font-normal">update_local.bat を実行してください</span></div>`
-        : `<div class="text-xs text-slate-400 py-4 text-center">データなし</div>`;
+
+      const lastDateNote = pf.fetched_date
+        ? `<div class="text-[10px] text-rose-600/80 dark:text-rose-300/80 mt-1.5">前回取得日: ${escapeHtml(pf.fetched_date)}</div>`
+        : '';
+
+      const emptyMsg = isLocal
+        ? `<div class="rounded-lg bg-rose-100/80 dark:bg-rose-950/60 border border-rose-300 dark:border-rose-800 text-rose-800 dark:text-rose-200 text-xs font-bold p-4 text-center leading-relaxed">
+            ⚠ 本日分 未取得<br>
+            <span class="text-[10px] font-medium block mt-1">update_local.bat が未実行のため、<br>昨日のデータは非表示にしています。</span>
+            ${lastDateNote}
+          </div>`
+        : `<div class="rounded-lg bg-rose-100/80 dark:bg-rose-950/60 border border-rose-300 dark:border-rose-800 text-rose-800 dark:text-rose-200 text-xs font-bold p-4 text-center leading-relaxed">
+            ⚠ 本日分 未取得（エラー）<br>
+            <span class="text-[10px] font-medium block mt-1">本日のデータを取得できなかったため、<br>昨日のデータは非表示にしています。</span>
+            ${lastDateNote}
+          </div>`;
 
       const html = `<section class="w-[272px] shrink-0 border ${cardBg} rounded-xl overflow-hidden shadow-sm">
-        <div class="h-1.5 w-full ${meta.color}"></div>
+        <div class="h-1.5 w-full ${isFresh ? meta.color : 'bg-rose-500'}"></div>
         <div class="p-3">
           <div class="flex items-center justify-between gap-1 mb-1 pb-2 border-b border-slate-100 dark:border-slate-800">
             <h2 class="font-extrabold text-sm tracking-tight text-slate-900 dark:text-white truncate">${escapeHtml(meta.label)}</h2>
@@ -516,7 +546,7 @@
             </div>
           </div>
           ${weightNote}
-          <div class="space-y-1.5">${itemsHtml || emptyMsg}</div>
+          <div class="space-y-1.5">${isFresh ? itemsHtml : emptyMsg}</div>
         </div>
       </section>`;
 
@@ -535,18 +565,20 @@
         return;
       }
 
+      const targetDate = currentData.date;
       const seasonLabel = formatSeasonLabel(currentData.season);
       document.getElementById('meta-info').textContent =
-        `対象日: ${currentData.date} ／ クール: ${seasonLabel} ／ 最終更新: ${currentData.updated_at}`;
+        `対象日: ${targetDate} ／ クール: ${seasonLabel} ／ 最終更新: ${currentData.updated_at}`;
 
       const platforms = currentData.platforms;
 
-      // ローカル補完PFが未取得の場合、画面上部にアラートを表示
-      const missingLocal = [...LOCAL_ONLY_PFS]
-        .filter(pk => !platforms[pk] || !platforms[pk].items || platforms[pk].items.length === 0)
+      // 本日分が未取得（古いまたは空）のPFをすべて検出して警告表示
+      const missingAll = ALL_ORDER
+        .filter(pk => !isFreshForDate(platforms[pk], targetDate))
         .map(pk => (PF_META[pk] && PF_META[pk].label) || pk);
-      if (missingLocal.length > 0) {
-        alertEl.textContent = `⚠ ローカル補完データ未取得（${missingLocal.join(' / ')}）：PCで update_local.bat を実行すると反映されます。`;
+
+      if (missingAll.length > 0) {
+        alertEl.textContent = `⚠ 本日分（${targetDate}）未取得エラー（${missingAll.join(' / ')}）：前日データの誤認を防ぐため非表示にしています。ローカル補完PFは PC で update_local.bat を実行してください。`;
         alertEl.classList.remove('hidden');
       } else {
         alertEl.classList.add('hidden');
@@ -555,19 +587,19 @@
       let totalHits = 0;
       domesticEl.innerHTML = DOMESTIC_ORDER.map(key => {
         if (!platforms[key]) return '';
-        const res = renderCardHtml(key, platforms[key], false);
+        const res = renderCardHtml(key, platforms[key], false, targetDate);
         totalHits += res.hits;
         return res.html;
       }).join('');
 
       overseasEl.innerHTML = OVERSEAS_ORDER.map(key => {
         if (!platforms[key]) return '';
-        const res = renderCardHtml(key, platforms[key], true);
+        const res = renderCardHtml(key, platforms[key], true, targetDate);
         totalHits += res.hits;
         return res.html;
       }).join('');
 
-      renderAnalytics(buildAnalytics(platforms), platforms);
+      renderAnalytics(buildAnalytics(platforms, targetDate), platforms, targetDate);
 
       if (highlightQuery) {
         hitCountEl.textContent = `${totalHits}件ヒット`;
@@ -605,6 +637,7 @@
             const allSet = new Set();
             const byPf = {};
             Object.entries(json.platforms || {}).forEach(([pk, pf]) => {
+              if (!isFreshForDate(pf, json.date)) return;
               const s = new Set();
               (pf.items || []).forEach(it => {
                 if (it.is_anime) {

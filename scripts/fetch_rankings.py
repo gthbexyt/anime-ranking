@@ -806,22 +806,28 @@ def main():
         )
         browser.close()
 
-    # ローカル補完PFは0件でも前日データを引き継がず、空のままにして画面でアラートを出す
+    # 各プラットフォームに fetched_date を設定。ローカル補完PFは0件でも前日データを引き継がない
     latest_path = os.path.join(DATA_DIR, "latest.json")
+    existing_platforms = {}
     if os.path.exists(latest_path):
         try:
             with open(latest_path, "r", encoding="utf-8") as f:
                 existing_platforms = json.load(f).get("platforms", {})
-            for pk, pdata in platforms.items():
-                if pk in LOCAL_ONLY_PFS:
-                    if len(pdata.get("items", [])) == 0:
-                        print(f"[INFO] Local PF '{pk}' is empty today (awaiting update_local.bat)")
-                    continue
-                if len(pdata.get("items", [])) == 0 and existing_platforms.get(pk, {}).get("items"):
-                    pdata["items"] = existing_platforms[pk]["items"]
-                    print(f"[INFO] Preserved existing items for {pk}")
         except Exception as e:
-            print(f"[WARN] Could not merge existing latest.json: {e}")
+            print(f"[WARN] Could not load existing latest.json: {e}")
+
+    for pk, pdata in platforms.items():
+        if len(pdata.get("items", [])) > 0:
+            pdata["fetched_date"] = TODAY
+        elif pk in LOCAL_ONLY_PFS:
+            pdata["fetched_date"] = None
+            print(f"[INFO] Local PF '{pk}' is empty today (awaiting update_local.bat)")
+        elif existing_platforms.get(pk, {}).get("items"):
+            pdata["items"] = existing_platforms[pk]["items"]
+            pdata["fetched_date"] = existing_platforms[pk].get("fetched_date")
+            print(f"[INFO] Preserved existing items for {pk}")
+        else:
+            pdata["fetched_date"] = None
 
     prev_platforms = load_previous_data()
     for key, pdata in platforms.items():

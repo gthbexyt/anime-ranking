@@ -2,7 +2,6 @@ import datetime
 import json
 import os
 import re
-import subprocess
 import sys
 from bs4 import BeautifulSoup
 from playwright.sync_api import sync_playwright
@@ -500,23 +499,23 @@ def main():
 
         netflix_items = fetch_netflix_home(page, normalizer)
         if netflix_items:
-            platforms["netflix"] = {"name": "Netflix", "type": "overall", "items": netflix_items}
+            platforms["netflix"] = {"name": "Netflix", "type": "overall", "fetched_date": TODAY, "items": netflix_items}
 
         disney_items = fetch_disney_home(page, normalizer)
         if disney_items:
-            platforms["disney_plus"] = {"name": "Disney+", "type": "overall", "items": disney_items}
+            platforms["disney_plus"] = {"name": "Disney+", "type": "overall", "fetched_date": TODAY, "items": disney_items}
 
         prime_items = fetch_prime_home(page, normalizer)
         if prime_items:
-            platforms["prime_video"] = {"name": "Prime Video", "type": "overall", "items": prime_items}
+            platforms["prime_video"] = {"name": "Prime Video", "type": "overall", "fetched_date": TODAY, "items": prime_items}
 
         abema_items = fetch_abema_ranking(page, normalizer)
         if abema_items:
-            platforms["abema"] = {"name": "ABEMA", "type": "overall", "items": abema_items}
+            platforms["abema"] = {"name": "ABEMA", "type": "overall", "fetched_date": TODAY, "items": abema_items}
 
         danime_items = fetch_danime_ranking(page, normalizer)
         if danime_items:
-            platforms["danime"] = {"name": "dアニメストア", "type": "anime_only", "items": danime_items}
+            platforms["danime"] = {"name": "dアニメストア", "type": "anime_only", "fetched_date": TODAY, "items": danime_items}
 
         context.close()
 
@@ -551,14 +550,6 @@ def main():
 
     append_daily_history(TODAY, season, platforms)
     print("[DONE] Local fetch merged into latest.json")
-
-    try:
-        subprocess.run(["git", "add", "data/"], check=True)
-        subprocess.run(["git", "commit", "-m", f"Local補完更新: {TODAY}"], check=False)
-        subprocess.run(["git", "push"], check=True)
-        print("[OK] Pushed to GitHub!")
-    except Exception as e:
-        print(f"[INFO] git push skipped or failed: {e}")
 
 
 if __name__ == "__main__":
