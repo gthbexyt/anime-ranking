@@ -22,8 +22,10 @@ TV_ASAHI_URLS = [
     "https://www.tv-asahi.co.jp/imanimation_w/",
 ]
 
+# ローカル補完（update_local.bat）が必要なPF（0件でも前日データを引き継がない）
+LOCAL_ONLY_PFS = {"netflix", "prime_video", "disney_plus", "abema", "danime"}
+
 # 辞書（works_master.json）に未登録の長期・定番アニメ・表記揺れ用の補完リスト
-# ※部分一致で判定するため、サブタイトル付き（長い名前）を必ず上に置くこと
 KNOWN_ANIME_FALLBACK = [
     ("名探偵コナン", "mal_235", "名探偵コナン"),
     ("ダイヤのA actⅡ -Second Season-", "daiya_act2_s2", "ダイヤのA actⅡ -Second Season-"),
@@ -56,7 +58,6 @@ def get_current_season(dt: datetime.datetime) -> str:
 
 
 def clean_title_noise(text: str) -> str:
-    """末尾の話数や余計な空白・記号・'Thumbnail'などを取り除く"""
     t = re.sub(r"\s+", " ", text).strip()
     t = re.sub(r"\s+Thumbnail$", "", t, flags=re.IGNORECASE)
     t = re.sub(r"[\s ]+(第?\d+話|#\d+|\d+)$", "", t)
@@ -64,7 +65,6 @@ def clean_title_noise(text: str) -> str:
 
 
 def strip_english_season_suffix(text: str) -> str:
-    """英語タイトル末尾の 'S3', 'S3 P1', 'Season 3', 'Part 1' などを取り除く"""
     t = text.strip()
     t = re.sub(r"\s+(S\d+|Season\s*\d+)(\s+(P\d+|Part\s*\d+|Cour\s*\d+))?$", "", t, flags=re.IGNORECASE)
     t = re.sub(r"\s+(Part|Cour)\s*\d+$", "", t, flags=re.IGNORECASE)
@@ -72,7 +72,6 @@ def strip_english_season_suffix(text: str) -> str:
 
 
 def normalize_for_fuzzy(text: str) -> str:
-    """比較用にスペース・記号を落とし、½ を 1/2 に統一して小文字化"""
     t = text.replace("½", "1/2").replace("／", "/").lower()
     t = re.sub(r"[\s :：!！?？\-\‐・,.、。'’\"”()（）\[\]【】]", "", t)
     return t
@@ -137,7 +136,6 @@ def resolve_with_fallback(raw: str, normalizer: WorkNormalizer):
 
 
 def update_tv_asahi_works(normalizer: WorkNormalizer):
-    """テレビ朝日公式4ページから放送中・バックナンバー作品名を自動収集して data/tv_asahi_works.json を更新"""
     headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
         "Accept-Language": "ja-JP,ja;q=0.9",
@@ -192,10 +190,7 @@ def update_tv_asahi_works(normalizer: WorkNormalizer):
 
             candidates = []
             for el in soup.select("h1, h2, h3, h4, .title, .name, a[href], img[alt]"):
-                if el.name == "img":
-                    raw = el.get("alt", "")
-                else:
-                    raw = el.get_text(" ", strip=True)
+                raw = el.get("alt", "") if el.name == "img" else el.get_text(" ", strip=True)
                 t = _clean_kw(raw)
                 if _is_valid_kw(t):
                     candidates.append(t)
@@ -293,7 +288,6 @@ def fetch_myanimelist_top10(season_str: str, normalizer: WorkNormalizer):
 
 
 def fetch_anilist_trending_top10(season_str: str, normalizer: WorkNormalizer):
-    """AniList 公式 GraphQL API から今期放送中のトレンド順 TOP10 を取得"""
     year_str, season_name = season_str.split("-")
     year = int(year_str)
     season_enum = season_name.upper()
@@ -365,7 +359,6 @@ def fetch_anilist_trending_top10(season_str: str, normalizer: WorkNormalizer):
 
 
 def fetch_anime_corner_top10(normalizer: WorkNormalizer):
-    """Anime Corner の最新週次 Anime Rankings 記事から TOP10 を抽出（table.has-fixed-layout 完全対応）"""
     headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
     }
@@ -442,9 +435,6 @@ def fetch_anime_corner_top10(normalizer: WorkNormalizer):
                 break
 
         print(f"[OK] Anime Corner ({article_url}): {len(items)} items")
-        if len(items) == 0:
-            sample = [r.get_text(" | ", strip=True)[:80] for r in all_rows[:3]]
-            print(f"  [DEBUG] Anime Corner rows_count={len(all_rows)} sample={sample}")
         return items
     except Exception as e:
         print(f"[ERROR] Anime Corner: {e}")
@@ -472,11 +462,6 @@ def fetch_with_playwright(page, name, url, wait_selector, parser_fn, wait_ms=700
         items = parser_fn(soup)
         page_title = soup.title.string.strip() if soup.title and soup.title.string else "N/A"
         print(f"[OK] {name}: {len(items)} items (page_title={page_title})")
-        if len(items) == 0:
-            print(f"  [DEBUG] {name} body snippet: {soup.get_text(' ', strip=True)[:220]}")
-            alts = [img.get("alt", "").strip() for img in soup.select("img[alt]") if len(img.get("alt", "").strip()) >= 2][:10]
-            if alts:
-                print(f"  [DEBUG] {name} img alts: {alts}")
         return items
     except Exception as e:
         print(f"[ERROR] Fetch failed for {name} ({url}): {e}")
@@ -484,7 +469,6 @@ def fetch_with_playwright(page, name, url, wait_selector, parser_fn, wait_ms=700
 
 
 def fetch_danime_via_api_or_page(page, normalizer, unmatched):
-    """dアニメストアのランキングを公式API(WS000105)→ページ遷移の順で取得"""
     api_urls = [
         "https://animestore.docomo.ne.jp/animestore/rest/WS000105?rankingType=1&length=10",
         "https://animestore.docomo.ne.jp/animestore/rest/WS000105?rankingType=2&length=10",
@@ -498,23 +482,14 @@ def fetch_danime_via_api_or_page(page, normalizer, unmatched):
             res = requests.get(api_url, headers=headers, timeout=15)
             if res.status_code == 200:
                 data = res.json()
-                work_list = (
-                    data.get("data", {}).get("workList")
-                    or data.get("workList")
-                    or []
-                )
+                work_list = data.get("data", {}).get("workList") or data.get("workList") or []
                 if work_list:
                     items = []
                     for w in work_list[:10]:
-                        raw = (
-                            w.get("workInfo", {}).get("workTitle")
-                            or w.get("workTitle")
-                            or w.get("title")
-                            or ""
-                        ).strip()
+                        raw = (w.get("workInfo", {}).get("workTitle") or w.get("workTitle") or w.get("title") or "").strip()
                         if not raw:
                             continue
-                        cid, ctitle, matched = resolve_with_fallback(raw, normalizer)
+                        cid, ctitle, _ = resolve_with_fallback(raw, normalizer)
                         items.append({
                             "rank": len(items) + 1,
                             "canonical_id": cid,
@@ -527,8 +502,8 @@ def fetch_danime_via_api_or_page(page, normalizer, unmatched):
                     if items:
                         print(f"[OK] dアニメストア (API): {len(items)} items")
                         return items
-        except Exception as e:
-            print(f"  [DEBUG] dアニメストア API failed ({api_url}): {e}")
+        except Exception:
+            pass
 
     return fetch_with_playwright(
         page, "dアニメストア", "https://animestore.docomo.ne.jp/animestore/CF/ranking_daily", "a[href*='workId']",
@@ -567,7 +542,6 @@ def parse_generic_top10(soup, selector, normalizer, unmatched, is_all_anime=Fals
 
 
 def parse_hulu_ranking(soup, normalizer, unmatched):
-    """Hulu の /Ranking/15548?period=daily から総合ランキングTOP10を抽出"""
     exclude_exact = {
         "すべて見る", "総合ランキング", "ランキング", "ログイン", "新規登録",
         "Hulu", "ヘルプ", "ご利用", "お知らせ", "お探しのページが見つかりません", "トップ",
@@ -636,7 +610,7 @@ def parse_danime_ranking(soup, normalizer, unmatched):
         if any(w in raw for w in exclude_words):
             continue
         seen.add(raw)
-        cid, ctitle, matched = resolve_with_fallback(raw, normalizer)
+        cid, ctitle, _ = resolve_with_fallback(raw, normalizer)
         items.append({
             "rank": len(items) + 1,
             "canonical_id": cid,
@@ -670,7 +644,7 @@ def parse_anime_trending(soup, normalizer, unmatched):
         if not cleaned or cleaned in seen:
             continue
         seen.add(cleaned)
-        cid, ctitle, matched = resolve_with_fallback(cleaned, normalizer)
+        cid, ctitle, _ = resolve_with_fallback(cleaned, normalizer)
         items.append({
             "rank": len(items) + 1,
             "canonical_id": cid,
@@ -832,12 +806,17 @@ def main():
         )
         browser.close()
 
+    # ローカル補完PFは0件でも前日データを引き継がず、空のままにして画面でアラートを出す
     latest_path = os.path.join(DATA_DIR, "latest.json")
     if os.path.exists(latest_path):
         try:
             with open(latest_path, "r", encoding="utf-8") as f:
                 existing_platforms = json.load(f).get("platforms", {})
             for pk, pdata in platforms.items():
+                if pk in LOCAL_ONLY_PFS:
+                    if len(pdata.get("items", [])) == 0:
+                        print(f"[INFO] Local PF '{pk}' is empty today (awaiting update_local.bat)")
+                    continue
                 if len(pdata.get("items", [])) == 0 and existing_platforms.get(pk, {}).get("items"):
                     pdata["items"] = existing_platforms[pk]["items"]
                     print(f"[INFO] Preserved existing items for {pk}")
