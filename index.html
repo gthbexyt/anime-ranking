@@ -58,7 +58,7 @@
       </div>
     </div>
 
-    <!-- テレビ朝日作品の常設クイックリンクバー（当該日付クールの放送作品のみ・日本語優先） -->
+    <!-- テレビ朝日作品の常設クイックリンクバー（display_order順で表示） -->
     <div id="tvasahi-bar" class="hidden border-t border-red-100 dark:border-red-900/50 bg-red-50/70 dark:bg-red-950/25">
       <div class="max-w-[1680px] mx-auto px-4 py-1.5 flex items-center gap-2 overflow-x-auto thin-scroll">
         <span id="tvasahi-bar-label" class="text-[11px] font-extrabold text-red-700 dark:text-red-300 shrink-0 flex items-center gap-1">
@@ -189,10 +189,10 @@
     };
 
     let currentData = null;
-    let tvAsahiConfig = { keywords: [], by_season: {} };
-    let tvAsahiKeywords = [];       // 判定用（小文字）
-    let tvAsahiRawKeywords = [];    // 当該クール表示用（元の表記・日本語優先）
-    let allWorksIndex = [];         // { key, title, rawTitle, lastDate, daysCount, isToday, isTvAsahi, neverRanked }
+    let tvAsahiConfig = { keywords: [], by_season: {}, display_order: [], exclude_keywords: [] };
+    let tvAsahiKeywords = [];
+    let tvAsahiRawKeywords = [];
+    let allWorksIndex = [];
     let streakMap = {};
     let pfStreakMap = {};
     let returnDaysMap = {};
@@ -200,12 +200,10 @@
     let hideEmpty = false;
     let highlightQuery = '';
 
-    // 日本語文字（ひらがな・カタカナ・漢字）を含むか判定
     function hasJapanese(str) {
       return /[\u3040-\u30FF\u3400-\u9FFF]/.test(String(str || ''));
     }
 
-    // 英語タイトルが先に来ていても日本語タイトルを優先して選ぶ
     function pickBestTitle(existingTitle, candidateTitle) {
       const a = String(existingTitle || '').trim();
       const b = String(candidateTitle || '').trim();
@@ -218,23 +216,28 @@
       return a;
     }
 
-    // 当該クールのテレ朝作品リストを適用
+    function isExcludedTvTitle(title) {
+      const low = String(title || '').toLowerCase();
+      return (tvAsahiConfig.exclude_keywords || []).some(ex => ex && low.includes(ex.toLowerCase()));
+    }
+
     function applyTvAsahiSeasonFilter(seasonStr) {
       const bySeason = tvAsahiConfig.by_season || {};
       const seasonList = (seasonStr && Array.isArray(bySeason[seasonStr])) ? bySeason[seasonStr] : null;
       const baseList = seasonList || tvAsahiConfig.keywords || [];
-      tvAsahiRawKeywords = baseList.map(k => String(k).trim()).filter(Boolean);
+      tvAsahiRawKeywords = baseList
+        .map(k => String(k).trim())
+        .filter(k => k && !isExcludedTvTitle(k));
 
-      // 赤文字判定は全キーワード（英語名・略称含む）で広く行う
       const judgeSet = new Set();
       (tvAsahiConfig.keywords || []).forEach(k => {
         const s = String(k).trim().toLowerCase();
-        if (s) judgeSet.add(s);
+        if (s && !isExcludedTvTitle(s)) judgeSet.add(s);
       });
       if (seasonList) {
         seasonList.forEach(k => {
           const s = String(k).trim().toLowerCase();
-          if (s) judgeSet.add(s);
+          if (s && !isExcludedTvTitle(s)) judgeSet.add(s);
         });
       }
       tvAsahiKeywords = Array.from(judgeSet);
@@ -252,6 +255,7 @@
     function isTvAsahi(title, rawTitle = '') {
       if (!tvAsahiKeywords.length) return false;
       const target = `${title || ''} ${rawTitle || ''}`.toLowerCase();
+      if (isExcludedTvTitle(target)) return false;
       return tvAsahiKeywords.some(kw => kw && target.includes(kw));
     }
 
@@ -385,7 +389,6 @@
       return 'bg-indigo-100 text-indigo-900 font-medium dark:bg-indigo-900/60 dark:text-indigo-200';
     }
 
-    // 1. 検索ドロップダウン描画（未ランクイン・当日圏外も候補に出して直接 works.html へジャンプ）
     function renderSearchDropdown(query) {
       const dd = document.getElementById('search-dropdown');
       const q = (query || '').trim().toLowerCase();
@@ -425,7 +428,16 @@
       dd.classList.remove('hidden');
     }
 
-    // 2A. テレビ朝日作品の常設クイックリンクバー描画（当該クール放送中の作品のみ・英語表記のみは日本語化／非表示）
+    function getTvDisplayOrderIndex(title) {
+      const order = tvAsahiConfig.display_order || [];
+      const tLow = String(title || '').toLowerCase();
+      for (let i = 0; i < order.length; i++) {
+        const oLow = String(order[i] || '').toLowerCase();
+        if (oLow && (tLow.includes(oLow) || oLow.includes(tLow))) return i;
+      }
+      return 9999;
+    }
+
     function renderTvAsahiQuickBar() {
       const bar = document.getElementById('tvasahi-bar');
       const chips = document.getElementById('tvasahi-chips');
@@ -437,8 +449,15 @@
         label.innerHTML = `<span>📺</span><span>テレ朝作品 (${escapeHtml(formatSeasonLabel(seasonStr))}):</span>`;
       }
 
-      // 英語表記のみのアイテムが別名で混ざらないよう、日本語タイトルが確定したものを優先しつつ表示
-      const tvWorks = allWorksIndex.filter(w => w.isTvAsahi && hasJapanese(w.title));
+      const tvWorks = allWorksIndex
+        .filter(w => w.isTvAsahi && hasJapanese(w.title) && !isExcludedTvTitle(w.title))
+        .sort((a, b) => {
+          const oa = getTvDisplayOrderIndex(a.title);
+          const ob = getTvDisplayOrderIndex(b.title);
+          if (oa !== ob) return oa - ob;
+          return a.title.localeCompare(b.title, 'ja');
+        });
+
       if (tvWorks.length === 0) {
         bar.classList.add('hidden');
         return;
@@ -717,7 +736,6 @@
       document.getElementById('meta-info').textContent =
         `対象日: ${targetDate} ／ クール: ${seasonLabel} ／ 最終更新: ${currentData.updated_at}`;
 
-      // 3. ヘッダーの全作品ハブリンクに現在のシーズンを付与
       const hubLink = document.getElementById('works-hub-link');
       if (hubLink && currentData.season) {
         hubLink.href = `./works.html?season=${encodeURIComponent(currentData.season)}`;
@@ -770,6 +788,8 @@
         tvAsahiConfig = {
           keywords: Array.isArray(json.keywords) ? json.keywords : [],
           by_season: (json.by_season && typeof json.by_season === 'object') ? json.by_season : {},
+          display_order: Array.isArray(json.display_order) ? json.display_order : [],
+          exclude_keywords: Array.isArray(json.exclude_keywords) ? json.exclude_keywords : [],
         };
       } catch {}
     }
@@ -794,7 +814,6 @@
             if (!res.ok) return null;
             const json = await res.json();
 
-            // クール違いの過去アーカイブは上部インデックスに含めない
             const isSameSeason = !targetSeason || !json.season || json.season === targetSeason;
 
             const allSet = new Set();
@@ -838,10 +857,9 @@
         })
       );
 
-      // 当該クールの tv_asahi_works.json にある未ランクイン作品を追加（日本語のもの優先）
       const existingList = Array.from(worksMetaMap.values());
       tvAsahiRawKeywords.forEach(rawKw => {
-        if (!hasJapanese(rawKw)) return; // 英語キーワードのみの行は上部バーの重複・英語表示を防ぐため除外
+        if (!hasJapanese(rawKw) || isExcludedTvTitle(rawKw)) return;
         const kwLower = rawKw.toLowerCase();
         const alreadyExists = existingList.some(m =>
           `${m.title || ''} ${m.rawTitle || ''}`.toLowerCase().includes(kwLower)
@@ -860,7 +878,6 @@
         }
       });
 
-      // 全作品インデックスを生成（本日ランクイン優先 → 最終登場日降順 → 登場日数降順 → 未ランクインは末尾）
       allWorksIndex = Array.from(worksMetaMap.values()).map(m => ({
         key: m.key,
         title: m.title,
