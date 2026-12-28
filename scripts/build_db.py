@@ -6,8 +6,9 @@
 1. data/archive/*.json と data/tv_asahi_works.json を読み込み SQLite DB (data/anime_tracker.db) を構築
 2. バックエンド主導の名寄せ（正式タイトルを日本語優先・公式リスト優先で一意化しつつ raw_title を完全保持）
 3. 厳格なバリデーション:
-   - 全PF最低取得件数は「アニメ以外」も含めて 10件 (MIN_ITEMS_PER_PF = 10)
-   - 0件 -> missing / 1〜9件 -> partial / 前日使い回し -> stale / ノイズ混入 -> error
+  - 全PF最低取得件数は「アニメ以外」も含めて 10件 (MIN_ITEMS_PER_PF = 10)
+  - 0件 -> missing / 1〜9件 -> partial / 前日使い回し -> stale / ノイズ混入 -> error
+  - 日付基準は UTC 0:00（＝日本時間 JST 午前9:00）切り替えで統一
 4. 英語のみ・未名寄せの新規タイトルを needs_review として抽出
 5. Web検索用JSON (data/search_index.json ※非アニメも含む全件), 健康診断JSON (data/health_status.json),
    要確認リストJSON (data/needs_review.json) を自動出力
@@ -59,6 +60,11 @@ NOISE_TITLES = {
 }
 
 RE_HAS_JP = re.compile(r"[\u3040-\u30FF\u3400-\u9FFF]")
+
+
+def current_utc_date_str() -> str:
+    """UTC 0:00（＝JST 午前9:00）切り替えの当日日付文字列を返す。"""
+    return datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
 
 def has_japanese(text: str) -> bool:
@@ -384,7 +390,7 @@ def process_snapshot(conn: sqlite3.Connection, snap: dict, tv_cfg: dict, now_iso
     return issues
 
 
-def export_web_json(conn: sqlite3.Connection, now_iso: str) -> None:
+def export_web_json(conn: sqlite3.Connection, now_iso: str, today_utc: str) -> None:
     # 1. 健康診断JSON (data/health_status.json)
     dates = [r[0] for r in conn.execute("SELECT DISTINCT date FROM fetch_logs ORDER BY date DESC LIMIT 14").fetchall()]
     dates_asc = sorted(dates)
@@ -402,6 +408,8 @@ def export_web_json(conn: sqlite3.Connection, now_iso: str) -> None:
 
     health = {
         "generated_at": now_iso,
+        "day_boundary": "UTC 00:00 (JST 09:00)",
+        "current_date_utc": today_utc,
         "min_items_rule": MIN_ITEMS_PER_PF,
         "platforms": ALL_PLATFORMS,
         "dates": dates_asc,
@@ -411,7 +419,6 @@ def export_web_json(conn: sqlite3.Connection, now_iso: str) -> None:
         json.dump(health, f, ensure_ascii=False, indent=2)
 
     # 2. 要確認リストJSON (data/needs_review.json)
-    #    日本語名がまだ紐づいていないアニメ作品を自動抽出
     review_rows = conn.execute(
         """
         SELECT w.work_id, w.official_title, w.season, COUNT(r.date) AS seen_count,
@@ -497,6 +504,7 @@ def main() -> int:
 
     os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
     now_iso = datetime.now(timezone.utc).isoformat()
+    today_utc = current_utc_date_str()
     tv_cfg = load_tv_asahi_config(TV_ASAHI_PATH)
 
     conn = sqlite3.connect(DB_PATH)
@@ -518,14 +526,14 @@ def main() -> int:
         all_issues.extend(process_snapshot(conn, snap, tv_cfg, now_iso))
 
     conn.commit()
-    export_web_json(conn, now_iso)
+    export_web_json(conn, now_iso, today_utc)
 
     work_count = conn.execute("SELECT COUNT(*) FROM works").fetchone()[0]
     rank_count = conn.execute("SELECT COUNT(*) FROM daily_rankings").fetchone()[0]
     log_count = conn.execute("SELECT COUNT(*) FROM fetch_logs").fetchone()[0]
     conn.close()
 
-    print(f"[DB UPDATED] {DB_PATH}")
+    print(f"[DB UPDATED] {DB_PATH} (day boundary: UTC 00:00 / JST 09:00, today_utc={today_utc})")
     print(f"  works: {work_count} | daily_rankings: {rank_count} | fetch_logs: {log_count}")
     print(f"  exported: {SEARCH_INDEX_OUT}, {HEALTH_STATUS_OUT}, {NEEDS_REVIEW_OUT}")
     print(f"  min items rule: {MIN_ITEMS_PER_PF} items/PF (including non-anime)")
