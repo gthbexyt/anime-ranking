@@ -58,7 +58,7 @@
       </div>
     </div>
 
-    <!-- テレビ朝日作品の常設クイックリンクバー（2A） -->
+    <!-- テレビ朝日作品の常設クイックリンクバー（未ランクイン作品も含めて表示） -->
     <div id="tvasahi-bar" class="hidden border-t border-red-100 dark:border-red-900/50 bg-red-50/70 dark:bg-red-950/25">
       <div class="max-w-[1680px] mx-auto px-4 py-1.5 flex items-center gap-2 overflow-x-auto thin-scroll">
         <span class="text-[11px] font-extrabold text-red-700 dark:text-red-300 shrink-0 flex items-center gap-1">
@@ -189,8 +189,9 @@
     };
 
     let currentData = null;
-    let tvAsahiKeywords = [];
-    let allWorksIndex = []; // { key, title, rawTitle, lastDate, daysCount, isToday, isTvAsahi }
+    let tvAsahiKeywords = [];       // 判定用（小文字）
+    let tvAsahiRawKeywords = [];    // 表示用（元の表記）
+    let allWorksIndex = [];         // { key, title, rawTitle, lastDate, daysCount, isToday, isTvAsahi, neverRanked }
     let streakMap = {};
     let pfStreakMap = {};
     let returnDaysMap = {};
@@ -343,7 +344,7 @@
       return 'bg-indigo-100 text-indigo-900 font-medium dark:bg-indigo-900/60 dark:text-indigo-200';
     }
 
-    // 1. 検索ドロップダウン描画（当日圏外の作品も候補に出して直接 works.html へジャンプ）
+    // 1. 検索ドロップダウン描画（未ランクイン・当日圏外も候補に出して直接 works.html へジャンプ）
     function renderSearchDropdown(query) {
       const dd = document.getElementById('search-dropdown');
       const q = (query || '').trim().toLowerCase();
@@ -366,9 +367,14 @@
 
       dd.innerHTML = matches.map(w => {
         const url = `./works.html?season=${seasonParam}&work=${encodeURIComponent(w.key)}`;
-        const statusBadge = w.isToday
-          ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300 font-bold shrink-0">本日ランクイン</span>`
-          : `<span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400 font-semibold shrink-0">本日圏外 (${w.lastDate})</span>`;
+        let statusBadge = '';
+        if (w.isToday) {
+          statusBadge = `<span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300 font-bold shrink-0">本日ランクイン</span>`;
+        } else if (w.neverRanked) {
+          statusBadge = `<span class="text-[10px] px-1.5 py-0.5 rounded bg-rose-50 text-rose-500 dark:bg-rose-950/60 dark:text-rose-300 border border-rose-200/70 dark:border-rose-800/60 font-semibold shrink-0">未ランクイン</span>`;
+        } else {
+          statusBadge = `<span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400 font-semibold shrink-0">本日圏外 (${w.lastDate})</span>`;
+        }
         const tvCls = w.isTvAsahi ? 'text-red-600 dark:text-red-400 font-bold' : 'font-semibold text-slate-800 dark:text-slate-100';
         return `<a href="${url}" class="flex items-center justify-between gap-2 px-3 py-2 hover:bg-indigo-50 dark:hover:bg-slate-800 transition-colors">
           <span class="text-xs truncate ${tvCls}" title="${escapeHtml(w.title)}">${escapeHtml(w.title)}</span>
@@ -378,7 +384,7 @@
       dd.classList.remove('hidden');
     }
 
-    // 2A. テレビ朝日作品の常設クイックリンクバー描画
+    // 2A. テレビ朝日作品の常設クイックリンクバー描画（未ランクイン作品も含めて表示）
     function renderTvAsahiQuickBar() {
       const bar = document.getElementById('tvasahi-bar');
       const chips = document.getElementById('tvasahi-chips');
@@ -392,13 +398,23 @@
       bar.classList.remove('hidden');
       chips.innerHTML = tvWorks.map(w => {
         const url = `./works.html?season=${seasonParam}&work=${encodeURIComponent(w.key)}`;
-        const dot = w.isToday
-          ? `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" title="本日ランクイン"></span>`
-          : `<span class="w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600 shrink-0" title="本日圏外"></span>`;
-        const cls = w.isToday
-          ? 'bg-white dark:bg-slate-900 border-red-300 dark:border-red-700 text-red-700 dark:text-red-300 font-bold'
-          : 'bg-white/60 dark:bg-slate-900/50 border-red-200/70 dark:border-red-900/60 text-red-600/80 dark:text-red-300/80';
-        return `<a href="${url}" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border text-[11px] hover:bg-red-100 dark:hover:bg-red-900/50 transition-colors whitespace-nowrap ${cls}" title="${w.isToday ? '本日ランクイン中' : '本日圏外（最終: ' + w.lastDate + '）'}">
+        let dot = '';
+        let cls = '';
+        let tip = '';
+        if (w.isToday) {
+          dot = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" title="本日ランクイン"></span>`;
+          cls = 'bg-white dark:bg-slate-900 border-red-300 dark:border-red-700 text-red-700 dark:text-red-300 font-bold';
+          tip = '本日ランクイン中';
+        } else if (w.neverRanked) {
+          dot = `<span class="w-1.5 h-1.5 rounded-full bg-rose-300 dark:bg-rose-700 shrink-0" title="未ランクイン"></span>`;
+          cls = 'bg-white/40 dark:bg-slate-900/30 border-dashed border-red-200 dark:border-red-900/60 text-red-500/80 dark:text-red-400/70';
+          tip = '未ランクイン（クリックで作品ページへ）';
+        } else {
+          dot = `<span class="w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600 shrink-0" title="本日圏外"></span>`;
+          cls = 'bg-white/60 dark:bg-slate-900/50 border-red-200/70 dark:border-red-900/60 text-red-600/80 dark:text-red-300/80';
+          tip = `本日圏外（最終: ${w.lastDate}）`;
+        }
+        return `<a href="${url}" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border text-[11px] hover:bg-red-100 dark:hover:bg-red-900/50 transition-colors whitespace-nowrap ${cls}" title="${escapeHtml(tip)}">
           ${dot}<span>${escapeHtml(w.title)}</span>
         </a>`;
       }).join('');
@@ -702,7 +718,9 @@
         const res = await fetch(`./data/tv_asahi_works.json?t=${Date.now()}`, { cache: 'no-store' });
         if (!res.ok) return;
         const json = await res.json();
-        tvAsahiKeywords = (json.keywords || []).map(k => String(k).toLowerCase().trim()).filter(Boolean);
+        const rawList = (json.keywords || []).map(k => String(k).trim()).filter(Boolean);
+        tvAsahiRawKeywords = rawList;
+        tvAsahiKeywords = rawList.map(k => k.toLowerCase());
       } catch {}
     }
 
@@ -745,6 +763,7 @@
                       daysSet: new Set([d]),
                       isToday: dayIdx === 0,
                       isTvAsahi: isTvAsahi(it.title, it.raw_title),
+                      neverRanked: false,
                     });
                   } else {
                     const m = worksMetaMap.get(wk);
@@ -762,7 +781,28 @@
         })
       );
 
-      // 全作品インデックスを生成（本日ランクイン優先 → 最終登場日降順 → 登場日数降順）
+      // 一度もランクインしていない tv_asahi_works.json の作品もインデックスに追加
+      const existingList = Array.from(worksMetaMap.values());
+      tvAsahiRawKeywords.forEach(rawKw => {
+        const kwLower = rawKw.toLowerCase();
+        const alreadyExists = existingList.some(m =>
+          `${m.title || ''} ${m.rawTitle || ''}`.toLowerCase().includes(kwLower)
+        );
+        if (!alreadyExists) {
+          worksMetaMap.set(`__tv__${rawKw}`, {
+            key: rawKw,
+            title: rawKw,
+            rawTitle: rawKw,
+            lastDate: '',
+            daysSet: new Set(),
+            isToday: false,
+            isTvAsahi: true,
+            neverRanked: true,
+          });
+        }
+      });
+
+      // 全作品インデックスを生成（本日ランクイン優先 → 最終登場日降順 → 登場日数降順 → 未ランクインは末尾）
       allWorksIndex = Array.from(worksMetaMap.values()).map(m => ({
         key: m.key,
         title: m.title,
@@ -771,8 +811,10 @@
         daysCount: m.daysSet.size,
         isToday: m.isToday,
         isTvAsahi: m.isTvAsahi,
+        neverRanked: m.neverRanked,
       })).sort((a, b) =>
         (b.isToday ? 1 : 0) - (a.isToday ? 1 : 0) ||
+        (a.neverRanked ? 1 : 0) - (b.neverRanked ? 1 : 0) ||
         b.lastDate.localeCompare(a.lastDate) ||
         b.daysCount - a.daysCount ||
         a.title.localeCompare(b.title, 'ja')
