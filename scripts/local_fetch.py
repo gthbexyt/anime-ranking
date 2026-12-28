@@ -130,6 +130,42 @@ def _make_item(rank, raw, normalizer, is_all_anime=False):
     }
 
 
+def load_previous_data():
+    files = sorted(
+        [f for f in os.listdir(ARCHIVE_DIR) if f.endswith(".json") and f < f"{TODAY}.json"],
+        reverse=True,
+    )
+    if not files:
+        return {}
+    try:
+        with open(os.path.join(ARCHIVE_DIR, files[0]), "r", encoding="utf-8") as f:
+            return json.load(f).get("platforms", {})
+    except Exception:
+        return {}
+
+
+def apply_diff_marks(current_items, prev_items):
+    prev_map = {
+        (item.get("canonical_id") or item["title"]): item["rank"]
+        for item in prev_items
+        if item.get("is_anime")
+    }
+    for item in current_items:
+        if not item.get("is_anime"):
+            item["status"] = "excluded"
+            item["diff"] = 0
+            continue
+        key = item.get("canonical_id") or item["title"]
+        if key not in prev_map:
+            item["status"] = "new"
+            item["diff"] = 0
+        else:
+            diff = prev_map[key] - item["rank"]
+            item["diff"] = diff
+            item["status"] = "up" if diff > 0 else ("down" if diff < 0 else "stay")
+    return current_items
+
+
 def _scroll_slowly(page, steps=10, px=600, wait_ms=800):
     for i in range(1, steps + 1):
         try:
@@ -531,6 +567,15 @@ def main():
                 item["canonical_title"] = ctitle
                 item["title"] = ctitle
                 item["is_anime"] = True
+
+    # 前日アーカイブと比較して ▲ / ▼ / NEW / → を付与
+    prev_platforms = load_previous_data()
+    for pk in ("netflix", "disney_plus", "prime_video", "abema", "danime"):
+        if pk in platforms and platforms[pk].get("items"):
+            platforms[pk]["items"] = apply_diff_marks(
+                platforms[pk]["items"],
+                prev_platforms.get(pk, {}).get("items", []),
+            )
 
     data["updated_at"] = NOW.isoformat()
     data["date"] = TODAY
