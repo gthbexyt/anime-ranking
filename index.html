@@ -358,7 +358,7 @@
       return works;
     }
 
-    function renderTop10List(containerId, list, scoreKey, countKey, totalPfCount, barColorClass, seasonParam) {
+    function renderTop10List(containerId, list, scoreKey, countKey, totalPfCount, barGradientClass, seasonParam) {
       const el = document.getElementById(containerId);
       if (!el) return;
       if (list.length === 0) {
@@ -367,20 +367,32 @@
       }
       const maxScore = list[0]?.[scoreKey] || 1;
       el.innerHTML = list.map((w, idx) => {
+        const rank = idx + 1;
         const score = w[scoreKey];
         const pfCount = countKey === 'all' ? (w.jpCount + w.globalCount) : w[countKey];
-        const pct = Math.round((score / maxScore) * 100);
+        const pct = Math.max(4, Math.min(100, Math.round((score / maxScore) * 100)));
         const tCls = titleColorClass(w.title, w.rawTitle, 'font-semibold text-slate-900 dark:text-slate-100');
         const url = `./works.html?season=${seasonParam}&work=${encodeURIComponent(w.key)}`;
-        return `<a href="${url}" class="block rounded-lg p-1.5 hover:bg-slate-50 dark:hover:bg-slate-800/70 transition-colors">
-          <div class="flex items-center gap-2 text-xs mb-1">
-            ${rankBadge(idx + 1)}
-            <span class="truncate flex-1 ${tCls}" title="${escapeHtml(w.title)}">${escapeHtml(w.title)}</span>
-            <span class="text-[11px] font-bold text-indigo-600 dark:text-indigo-300 shrink-0">${formatPt(score)}pt</span>
-            <span class="text-[10px] text-slate-500 dark:text-slate-400 shrink-0">(${pfCount}/${totalPfCount}PF)</span>
+
+        const isTop3 = rank <= 3;
+        const barHeight = rank === 1 ? 'h-2.5' : (isTop3 ? 'h-2' : 'h-1.5');
+        const rowBg = rank === 1
+          ? 'bg-gradient-to-r from-amber-50/80 to-transparent dark:from-amber-950/30 border border-amber-200/70 dark:border-amber-800/40'
+          : 'hover:bg-slate-50 dark:hover:bg-slate-800/70 border border-transparent';
+
+        return `<a href="${url}" class="group block rounded-xl px-2 py-1.5 ${rowBg} transition-all duration-150">
+          <div class="flex items-center gap-2 text-xs mb-1.5 min-w-0">
+            ${rankBadge(rank)}
+            <span class="truncate flex-1 ${tCls} group-hover:text-indigo-600 dark:group-hover:text-indigo-300 transition-colors" title="${escapeHtml(w.title)}">${escapeHtml(w.title)}</span>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span class="text-[11px] font-extrabold text-indigo-700 dark:text-indigo-200 bg-indigo-50 dark:bg-indigo-950/70 px-1.5 py-0.5 rounded-md border border-indigo-100 dark:border-indigo-800/60 tabular-nums">${formatPt(score)}pt</span>
+              <span class="text-[10px] text-slate-500 dark:text-slate-400 font-medium tabular-nums">${pfCount}/${totalPfCount}PF</span>
+            </div>
           </div>
-          <div class="h-1.5 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden ml-7">
-            <div class="h-full ${barColorClass} rounded-full" style="width:${pct}%"></div>
+          <div class="pl-7 w-full box-border">
+            <div class="${barHeight} w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden shadow-inner">
+              <div class="h-full ${barGradientClass} rounded-full transition-all duration-500 ease-out" style="width:${pct}%"></div>
+            </div>
           </div>
         </a>`;
       }).join('');
@@ -399,9 +411,9 @@
 
       const seasonParam = encodeURIComponent(currentData.season || '');
 
-      renderTop10List('overall-score-list', works.slice(0, 10), 'totalScore', 'all', ALL_ORDER.length, 'bg-indigo-500 dark:bg-indigo-400', seasonParam);
-      renderTop10List('domestic-score-list', works.filter(w => w.jpScore > 0).sort((a, b) => b.jpScore - a.jpScore || b.jpCount - a.jpCount).slice(0, 10), 'jpScore', 'jpCount', DOMESTIC_ORDER.length, 'bg-slate-700 dark:bg-slate-300', seasonParam);
-      renderTop10List('overseas-score-list', works.filter(w => w.globalScore > 0).sort((a, b) => b.globalScore - a.globalScore || b.globalCount - a.globalCount).slice(0, 10), 'globalScore', 'globalCount', OVERSEAS_ORDER.length, 'bg-purple-500 dark:bg-purple-400', seasonParam);
+      renderTop10List('overall-score-list', works.slice(0, 10), 'totalScore', 'all', ALL_ORDER.length, 'bg-gradient-to-r from-indigo-500 via-blue-500 to-sky-400 dark:from-indigo-400 dark:to-sky-300', seasonParam);
+      renderTop10List('domestic-score-list', works.filter(w => w.jpScore > 0).sort((a, b) => b.jpScore - a.jpScore || b.jpCount - a.jpCount).slice(0, 10), 'jpScore', 'jpCount', DOMESTIC_ORDER.length, 'bg-gradient-to-r from-slate-700 via-slate-600 to-blue-500 dark:from-slate-300 dark:to-sky-400', seasonParam);
+      renderTop10List('overseas-score-list', works.filter(w => w.globalScore > 0).sort((a, b) => b.globalScore - a.globalScore || b.globalCount - a.globalCount).slice(0, 10), 'globalScore', 'globalCount', OVERSEAS_ORDER.length, 'bg-gradient-to-r from-purple-600 via-fuchsia-500 to-pink-400 dark:from-purple-400 dark:to-pink-300', seasonParam);
 
       const surgeWorks = [...works].filter(w => w.maxUp > 0 || w.newCount > 0).sort((a, b) => (b.maxUp * 10 + b.newCount) - (a.maxUp * 10 + a.newCount)).slice(0, 3);
       document.getElementById('surge-list').innerHTML = surgeWorks.length
