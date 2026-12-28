@@ -57,9 +57,9 @@ jobs:
               print(f"[OK] All local platforms updated for {today_str}. No email sent.")
               raise SystemExit(0)
 
-          gmail_user = os.environ.get("GMAIL_USER")
-          gmail_pass = os.environ.get("GMAIL_APP_PASS")
-          notify_to = os.environ.get("NOTIFY_TO")
+          gmail_user = (os.environ.get("GMAIL_USER") or "").strip()
+          gmail_pass = (os.environ.get("GMAIL_APP_PASS") or "").replace(" ", "").strip()
+          notify_to = (os.environ.get("NOTIFY_TO") or "").strip()
 
           if not gmail_user or not gmail_pass:
               print("[ERROR] GMAIL_USER or GMAIL_APP_PASS secret is not set.")
@@ -78,7 +78,11 @@ jobs:
           msg["From"] = gmail_user
           msg["To"] = notify_to
 
-          with smtplib.SMTP_SSL("smtp.gmail.com", 465) as server:
+          # ポート587 (STARTTLS) で接続
+          with smtplib.SMTP("smtp.gmail.com", 587, timeout=30) as server:
+              server.ehlo()
+              server.starttls()
+              server.ehlo()
               server.login(gmail_user, gmail_pass)
               server.send_message(msg)
 
