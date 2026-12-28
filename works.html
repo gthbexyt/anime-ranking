@@ -112,6 +112,7 @@
               <div class="flex flex-wrap items-center gap-2 mb-1.5">
                 <span id="detail-season-badge" class="text-[10px] font-bold px-2 py-0.5 bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 tracking-wide uppercase"></span>
                 <span id="detail-tv-badge" class="hidden text-[10px] font-bold px-2 py-0.5 bg-rose-100 text-rose-700 dark:bg-rose-950/70 dark:text-rose-300">テレビ朝日</span>
+                <span id="detail-unranked-badge" class="hidden text-[10px] font-bold px-2 py-0.5 bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400 tracking-wider uppercase">No Ranking Data</span>
               </div>
               <h2 id="detail-title" class="font-serif text-xl sm:text-2xl font-extrabold leading-snug"></h2>
               <p id="detail-raw" class="text-xs ink-muted mt-1 hidden"></p>
@@ -140,8 +141,19 @@
         </div>
       </div>
 
+      <!-- Unranked Notice (Calm English label above the table) -->
+      <div id="unranked-notice" class="hidden mb-5 px-4 py-3 bg-slate-50 dark:bg-slate-800/40 rule-all flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="text-[10px] font-bold tracking-[0.16em] uppercase px-2 py-0.5 bg-slate-200/80 text-slate-600 dark:bg-slate-700 dark:text-slate-300">
+            No Ranking Data
+          </span>
+          <span class="text-xs ink-muted">Not yet ranked in the tracked period.</span>
+        </div>
+        <span class="text-[11px] ink-muted">※対象期間内のランクイン実績はまだありません</span>
+      </div>
+
       <!-- Trend Chart -->
-      <div class="w-full h-72 mb-6">
+      <div id="chart-wrap" class="w-full h-72 mb-6">
         <canvas id="trend-chart"></canvas>
       </div>
 
@@ -269,6 +281,7 @@
     let allDates = [];
     let pfMeta = [];
     let worksMap = new Map();
+    let tvAsahiRawKeywords = [];
     let tvAsahiKeywords = [];
     let searchQuery = '';
     let chartInstance = null;
@@ -324,7 +337,8 @@
         if (!res.ok) return;
         const json = await res.json();
         const kw = Array.isArray(json.keywords) ? json.keywords : [];
-        tvAsahiKeywords = kw.map(k => String(k).trim().toLowerCase()).filter(Boolean);
+        tvAsahiRawKeywords = kw.map(k => String(k).trim()).filter(Boolean);
+        tvAsahiKeywords = tvAsahiRawKeywords.map(k => k.toLowerCase());
       } catch {}
     }
 
@@ -416,6 +430,27 @@
         });
       });
 
+      // 未ランクインのテレビ朝日作品を一覧に追加（個別ページを生成）
+      tvAsahiRawKeywords.forEach(kw => {
+        const lowerKw = kw.toLowerCase();
+        const exists = Array.from(worksMap.values()).some(w =>
+          `${w.title || ''} ${w.rawTitle || ''}`.toLowerCase().includes(lowerKw)
+        );
+        if (!exists) {
+          const id = `tvasahi_unranked:${kw}`;
+          worksMap.set(id, {
+            id,
+            title: kw,
+            rawTitle: '',
+            counts: {},
+            total: 0,
+            bestRank: 999,
+            history: {},
+            isManualTvAsahi: true
+          });
+        }
+      });
+
       pfMeta = Array.from(pfSet.entries())
         .map(([key, name]) => ({ key, name }))
         .sort((a, b) => {
@@ -457,10 +492,14 @@
         .sort((a, b) => b.total - a.total || a.title.localeCompare(b.title, 'ja'));
 
       tbody.innerHTML = list.map(w => {
-        const tvCls = isTvAsahi(w.title, w.rawTitle) ? 'tv-red font-bold' : 'font-semibold';
+        const isTv = w.isManualTvAsahi || isTvAsahi(w.title, w.rawTitle);
+        const tvCls = isTv ? 'tv-red font-bold' : 'font-semibold';
+        const unrankedTag = w.total === 0
+          ? `<span class="ml-2 text-[9px] font-bold tracking-wider uppercase px-1.5 py-0.5 bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400">No Data</span>`
+          : '';
         return `<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/60 cursor-pointer transition-colors" data-work-id="${escapeHtml(w.id)}">
-          <td class="px-4 py-2.5 sticky left-0 surface max-w-xs truncate ${tvCls}" title="${escapeHtml(w.title)}">${escapeHtml(w.title)}</td>
-          <td class="px-3 py-2.5 text-center font-extrabold tabular text-amber-700 dark:text-amber-300">${w.total}</td>
+          <td class="px-4 py-2.5 sticky left-0 surface max-w-xs truncate ${tvCls}" title="${escapeHtml(w.title)}">${escapeHtml(w.title)}${unrankedTag}</td>
+          <td class="px-3 py-2.5 text-center font-extrabold tabular ${w.total > 0 ? 'text-amber-700 dark:text-amber-300' : 'opacity-35'}">${w.total}</td>
           ${pfMeta.map(pf => {
             const c = w.counts[pf.key] || 0;
             return `<td class="px-3 py-2.5 text-center tabular ${c > 0 ? 'text-emerald-700 dark:text-emerald-400 font-bold' : 'opacity-25'}">${c > 0 ? c : '—'}</td>`;
@@ -478,7 +517,6 @@
       const img = document.getElementById('detail-poster');
       const requestedId = w.id;
 
-      // まずキャッシュを確認
       const cached = thumbCache[(w.title || '').trim().toLowerCase()]?.url
         || (w.rawTitle ? thumbCache[w.rawTitle.trim().toLowerCase()]?.url : '')
         || '';
@@ -517,16 +555,33 @@
       if (!w) return;
 
       currentDetailWorkId = w.id;
+      const isUnranked = w.total === 0;
+      const isTv = w.isManualTvAsahi || isTvAsahi(w.title, w.rawTitle);
+
       const sec = document.getElementById('detail-section');
       sec.classList.remove('hidden');
 
       const titleEl = document.getElementById('detail-title');
       titleEl.textContent = w.title;
-      titleEl.className = `font-serif text-xl sm:text-2xl font-extrabold leading-snug ${isTvAsahi(w.title, w.rawTitle) ? 'tv-red' : ''}`;
+      titleEl.className = `font-serif text-xl sm:text-2xl font-extrabold leading-snug ${isTv ? 'tv-red' : ''}`;
 
       const tvBadge = document.getElementById('detail-tv-badge');
-      if (isTvAsahi(w.title, w.rawTitle)) tvBadge.classList.remove('hidden');
+      if (isTv) tvBadge.classList.remove('hidden');
       else tvBadge.classList.add('hidden');
+
+      const unrankedBadge = document.getElementById('detail-unranked-badge');
+      const unrankedNotice = document.getElementById('unranked-notice');
+      const chartWrap = document.getElementById('chart-wrap');
+
+      if (isUnranked) {
+        unrankedBadge.classList.remove('hidden');
+        unrankedNotice.classList.remove('hidden');
+        chartWrap.classList.add('hidden');
+      } else {
+        unrankedBadge.classList.add('hidden');
+        unrankedNotice.classList.add('hidden');
+        chartWrap.classList.remove('hidden');
+      }
 
       document.getElementById('detail-season-badge').textContent = formatSeasonLabel(activeSeason);
 
@@ -539,62 +594,67 @@
       }
 
       const activePfCount = pfMeta.filter(pf => (w.counts[pf.key] || 0) > 0).length;
-      document.getElementById('stat-total').textContent = `${w.total}回`;
-      document.getElementById('stat-best').textContent = w.bestRank < 999 ? `${w.bestRank}位` : '-';
+      document.getElementById('stat-total').textContent = isUnranked ? '0回' : `${w.total}回`;
+      document.getElementById('stat-best').textContent = w.bestRank < 999 ? `${w.bestRank}位` : '—';
       document.getElementById('stat-pfs').textContent = `${activePfCount} / ${pfMeta.length}`;
       document.getElementById('stat-period').textContent = `${allDates[0] || '-'} 〜 ${allDates[allDates.length - 1] || '-'}`;
 
-      // ポスター画像を読み込み
       loadDetailPoster(w);
 
-      const isDark = document.documentElement.classList.contains('dark');
-      const tickColor = isDark ? '#9BA0AA' : '#5C5952';
-      const gridColor = isDark ? '#2A2D35' : '#E5E1D8';
-      const legendColor = isDark ? '#F2F0EB' : '#141413';
+      if (chartInstance) {
+        chartInstance.destroy();
+        chartInstance = null;
+      }
 
-      const datasets = pfMeta
-        .filter(pf => (w.counts[pf.key] || 0) > 0)
-        .map((pf, idx) => {
-          const color = PF_COLOR_MAP[pf.key] || FALLBACK_COLORS[idx % FALLBACK_COLORS.length];
-          return {
-            label: pf.name,
-            data: allDates.map(d => (w.history[d] && w.history[d][pf.key]) ? w.history[d][pf.key] : null),
-            borderColor: color,
-            backgroundColor: color,
-            spanGaps: false,
-            tension: 0.15,
-            pointRadius: 4,
-            borderWidth: 2.5,
-          };
-        });
+      if (!isUnranked) {
+        const isDark = document.documentElement.classList.contains('dark');
+        const tickColor = isDark ? '#9BA0AA' : '#5C5952';
+        const gridColor = isDark ? '#2A2D35' : '#E5E1D8';
+        const legendColor = isDark ? '#F2F0EB' : '#141413';
 
-      const ctx = document.getElementById('trend-chart').getContext('2d');
-      if (chartInstance) chartInstance.destroy();
-      chartInstance = new Chart(ctx, {
-        type: 'line',
-        data: { labels: allDates, datasets },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          scales: {
-            y: {
-              reverse: true,
-              min: 1,
-              max: 10,
-              ticks: { stepSize: 1, color: tickColor },
-              grid: { color: gridColor },
-              title: { display: true, text: '順位', color: tickColor }
+        const datasets = pfMeta
+          .filter(pf => (w.counts[pf.key] || 0) > 0)
+          .map((pf, idx) => {
+            const color = PF_COLOR_MAP[pf.key] || FALLBACK_COLORS[idx % FALLBACK_COLORS.length];
+            return {
+              label: pf.name,
+              data: allDates.map(d => (w.history[d] && w.history[d][pf.key]) ? w.history[d][pf.key] : null),
+              borderColor: color,
+              backgroundColor: color,
+              spanGaps: false,
+              tension: 0.15,
+              pointRadius: 4,
+              borderWidth: 2.5,
+            };
+          });
+
+        const ctx = document.getElementById('trend-chart').getContext('2d');
+        chartInstance = new Chart(ctx, {
+          type: 'line',
+          data: { labels: allDates, datasets },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              y: {
+                reverse: true,
+                min: 1,
+                max: 10,
+                ticks: { stepSize: 1, color: tickColor },
+                grid: { color: gridColor },
+                title: { display: true, text: '順位', color: tickColor }
+              },
+              x: {
+                ticks: { color: tickColor },
+                grid: { color: gridColor }
+              }
             },
-            x: {
-              ticks: { color: tickColor },
-              grid: { color: gridColor }
+            plugins: {
+              legend: { labels: { color: legendColor, boxWidth: 12, font: { weight: 'bold' } } }
             }
-          },
-          plugins: {
-            legend: { labels: { color: legendColor, boxWidth: 12, font: { weight: 'bold' } } }
           }
-        }
-      });
+        });
+      }
 
       document.getElementById('detail-thead').innerHTML = `<tr class="rule-b">
         <th class="px-3 py-2 font-bold surface ink-muted">日付</th>
