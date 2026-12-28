@@ -1,0 +1,86 @@
+name: Notify Missing Local Data
+
+on:
+  schedule:
+    # 毎日 日本時間 12:00 (UTC 03:00) に自動実行
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+jobs:
+  check-and-notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Check missing local platforms and send email
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASS: ${{ secrets.GMAIL_APP_PASS }}
+          NOTIFY_TO: "yuki_tsudo@ex5ch.com"
+        run: |
+          python - << 'EOF'
+          import datetime
+          import json
+          import os
+          import smtplib
+          from email.mime.text import MIMEText
+
+          LOCAL_PFS = ["netflix", "prime_video", "disney_plus", "abema", "danime"]
+          JSON_PATH = "data/latest.json"
+
+          jst = datetime.timezone(datetime.timedelta(hours=9))
+          today_str = datetime.datetime.now(jst).strftime("%Y-%m-%d")
+
+          missing = []
+          if not os.path.exists(JSON_PATH):
+              missing = ["data/latest.json が存在しません"]
+          else:
+              with open(JSON_PATH, "r", encoding="utf-8") as f:
+                  data = json.load(f)
+              platforms = data.get("platforms", {})
+              for pk in LOCAL_PFS:
+                  pf = platforms.get(pk)
+                  if not pf or not pf.get("items"):
+                      missing.append(pk)
+                  elif pf.get("fetched_date") != today_str:
+                      missing.append(f"{pk} (前回: {pf.get('fetched_date') or '不明'})")
+
+          if not missing:
+              print(f"[OK] All local platforms updated for {today_str}. No email sent.")
+              raise SystemExit(0)
+
+          gmail_user = os.environ.get("GMAIL_USER")
+          gmail_pass = os.environ.get("GMAIL_APP_PASS")
+          notify_to = os.environ.get("NOTIFY_TO")
+
+          if not gmail_user or not gmail_pass:
+              print("[ERROR] GMAIL_USER or GMAIL_APP_PASS secret is not set.")
+              raise SystemExit(1)
+
+          body = (
+              f"本日（{today_str}）のローカル取得データが未更新です。\n"
+              f"update_local.bat の実行忘れがないかご確認ください。\n\n"
+              f"【未取得・未更新のプラットフォーム】\n"
+              + "\n".join(f"・{m}" for m in missing)
+              + "\n\n※送信元: GitHub Actions (Notify Missing Local Data)"
+          )
+
+          msg = MIMEText(body, "plain", "utf-8")
+          msg["Subject"] = f"【要確認】update_local.bat 未実行 ({today_str})"
+          msg["From"] = gmail_user
+          msg["To"] = notify_to
+
+          with smtplib.SMTP_SSL("smtp.gmail.com", 465) as server:
+              server.login(gmail_user, gmail_pass)
+              server.send_message(msg)
+
+          print(f"[SENT] Notification email sent to {notify_to} for missing: {missing}")
+          EOF
