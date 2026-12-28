@@ -370,16 +370,12 @@
         const score = w[scoreKey];
         const pfCount = countKey === 'all' ? (w.jpCount + w.globalCount) : w[countKey];
         const pct = Math.round((score / maxScore) * 100);
-        const streak = streakMap[w.key] || 0;
-        const streakHtml = streak >= 2
-          ? `<span class="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300 font-semibold">🔥${streak}日連続</span>`
-          : '';
         const tCls = titleColorClass(w.title, w.rawTitle, 'font-semibold text-slate-900 dark:text-slate-100');
         const url = `./works.html?season=${seasonParam}&work=${encodeURIComponent(w.key)}`;
         return `<a href="${url}" class="block rounded-lg p-1.5 hover:bg-slate-50 dark:hover:bg-slate-800/70 transition-colors">
           <div class="flex items-center gap-2 text-xs mb-1">
             ${rankBadge(idx + 1)}
-            <span class="truncate flex-1 ${tCls}" title="${escapeHtml(w.title)}">${escapeHtml(w.title)}${streakHtml}</span>
+            <span class="truncate flex-1 ${tCls}" title="${escapeHtml(w.title)}">${escapeHtml(w.title)}</span>
             <span class="text-[11px] font-bold text-indigo-600 dark:text-indigo-300 shrink-0">${formatPt(score)}pt</span>
             <span class="text-[10px] text-slate-500 dark:text-slate-400 shrink-0">(${pfCount}/${totalPfCount}PF)</span>
           </div>
