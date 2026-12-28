@@ -5,7 +5,7 @@ Googleトレンド 自動抽出 & バッチ分割取得スクリプト（日単�
 機能:
 1. data/anime_tracker.db から以下を自動で取得対象としてリストアップ:
    - テレ朝作品すべて (works.is_tv_asahi = 1)
-   - 直近7日間にランキングへ登場したアニメ作品すべて (daily_rankings.is_anime = 1)
+   - 全期間で1度でもランキングへ登場したアニメ作品すべて (daily_rankings.is_anime = 1)
 2. 検索ワードは原作・アニメの総合的な盛り上がりを測るため、ユーザーが実際に検索する「素のタイトル」に正規化:
    - 「アニメ」の自動付与を廃止
    - 「第2期」「2期」「Season 2」「2nd Season」「Part 2」などの続編表記を自動削除
@@ -112,23 +112,23 @@ def collect_target_works(conn: sqlite3.Connection, lookback_days: int = 7) -> li
             w.work_id,
             w.official_title,
             w.is_tv_asahi,
-            COUNT(r.date) AS rank_cnt
+            SUM(CASE WHEN r.date >= ? THEN 1 ELSE 0 END) AS recent_cnt,
+            COUNT(r.date) AS total_cnt
         FROM works w
         LEFT JOIN daily_rankings r
             ON w.work_id = r.work_id
             AND r.is_anime = 1
-            AND r.date >= ?
         WHERE w.is_tv_asahi = 1
-           OR r.date IS NOT NULL
+           OR r.work_id IS NOT NULL
         GROUP BY w.work_id
-        ORDER BY w.is_tv_asahi DESC, rank_cnt DESC, w.official_title ASC
+        ORDER BY w.is_tv_asahi DESC, recent_cnt DESC, total_cnt DESC, w.official_title ASC
         """,
         (since_date,),
     ).fetchall()
 
     targets = []
     seen = set()
-    for wid, title, _is_tv, _cnt in rows:
+    for wid, title, _is_tv, _recent, _total in rows:
         if not wid or not title or wid in seen:
             continue
         seen.add(wid)
@@ -142,7 +142,7 @@ def export_status_json(conn: sqlite3.Connection, timeframe: str, now_iso: str) -
         SELECT date, work_id, keyword, geo, interest_score
         FROM trend_metrics
         ORDER BY date DESC, work_id
-        LIMIT 10000
+        LIMIT 50000
         """
     ).fetchall()
 
@@ -191,10 +191,11 @@ def main() -> int:
 
     all_targets = collect_target_works(conn, lookback_days=7)
 
+    # 本日すでに取得成功 (status='ok') 済みの work_id のみ除外（empty は再試行対象）
     done_today = {
         r[0]
         for r in conn.execute(
-            "SELECT work_id FROM trend_logs WHERE date = ? AND geo = ? AND status IN ('ok', 'empty')",
+            "SELECT work_id FROM trend_logs WHERE date = ? AND geo = ? AND status = 'ok'",
             (today_str, args.geo),
         ).fetchall()
     }
