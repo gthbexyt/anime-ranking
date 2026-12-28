@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>データ検索・取得状況 | アニメ総合ランキング・トラッカー</title>
+  <title>データ検索・取得状況 | アニメ配信ランキング</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Noto+Sans+JP:wght@400;500;700;900&family=Shippori+Mincho:wght@700;800&display=swap" rel="stylesheet" />
@@ -110,11 +110,12 @@
           <button type="button" class="preset-btn px-2.5 py-1 rule-all hover:bg-indigo-50 dark:hover:bg-indigo-950 font-semibold rounded-sm" data-preset="tv_jp">今期テレ朝 × 国内</button>
           <button type="button" class="preset-btn px-2.5 py-1 rule-all hover:bg-indigo-50 dark:hover:bg-indigo-950 font-semibold rounded-sm" data-preset="rank1">1位獲得作品</button>
           <button type="button" class="preset-btn px-2.5 py-1 rule-all hover:bg-indigo-50 dark:hover:bg-indigo-950 font-semibold rounded-sm" data-preset="overseas_top3">海外4PF TOP3</button>
+          <button type="button" class="preset-btn px-2.5 py-1 rule-all hover:bg-indigo-50 dark:hover:bg-indigo-950 font-semibold rounded-sm" data-preset="all_items">総合ランキング全体（非アニメ含む）</button>
           <button type="button" id="btn-reset" class="px-2.5 py-1 rule-all hover:bg-slate-100 dark:hover:bg-slate-800 rounded-sm ink-muted">リセット</button>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
         <div>
           <label class="block text-[10px] font-bold ink-muted uppercase mb-1">キーワード（日本語・英語）</label>
           <input id="f-keyword" type="text" placeholder="例: レイアース / Frieren" class="w-full bg-transparent rule-all rounded-sm px-2.5 py-1.5 focus:outline-none focus:border-indigo-500" />
@@ -131,6 +132,14 @@
         </div>
         <div class="grid grid-cols-2 gap-2">
           <div>
+            <label class="block text-[10px] font-bold ink-muted uppercase mb-1">種別</label>
+            <select id="f-anime" class="w-full bg-transparent rule-all rounded-sm px-2 py-1.5">
+              <option value="1">アニメのみ</option>
+              <option value="all">すべて（非アニメ含む）</option>
+              <option value="0">非アニメのみ</option>
+            </select>
+          </div>
+          <div>
             <label class="block text-[10px] font-bold ink-muted uppercase mb-1">順位上限</label>
             <select id="f-max-rank" class="w-full bg-transparent rule-all rounded-sm px-2 py-1.5">
               <option value="10">TOP 10（すべて）</option>
@@ -139,17 +148,17 @@
               <option value="1">1位のみ</option>
             </select>
           </div>
-          <div>
-            <label class="block text-[10px] font-bold ink-muted uppercase mb-1">テレ朝フィルタ</label>
-            <select id="f-tv" class="w-full bg-transparent rule-all rounded-sm px-2 py-1.5">
-              <option value="all">すべて</option>
-              <option value="1">テレ朝のみ</option>
-              <option value="0">他局のみ</option>
-            </select>
-          </div>
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold ink-muted uppercase mb-1">テレ朝フィルタ</label>
+          <select id="f-tv" class="w-full bg-transparent rule-all rounded-sm px-2 py-1.5">
+            <option value="all">すべて</option>
+            <option value="1">テレ朝のみ</option>
+            <option value="0">他局・非アニメのみ</option>
+          </select>
         </div>
         <div class="flex items-end gap-2">
-          <button id="btn-export-csv" class="flex-1 px-3 py-1.5 font-bold bg-emerald-600 hover:bg-emerald-500 text-white rounded-sm transition-colors">検索結果をCSV出力</button>
+          <button id="btn-export-csv" class="flex-1 px-3 py-1.5 font-bold bg-emerald-600 hover:bg-emerald-500 text-white rounded-sm transition-colors">CSV出力</button>
           <button id="btn-copy-url" class="px-3 py-1.5 font-semibold rule-all hover:bg-slate-100 dark:hover:bg-slate-800 rounded-sm">条件URL</button>
         </div>
       </div>
@@ -171,6 +180,7 @@
               <th class="px-3 py-2 font-bold ink-muted">日付</th>
               <th class="px-3 py-2 font-bold ink-muted">プラットフォーム</th>
               <th class="px-3 py-2 font-bold ink-muted text-center">順位</th>
+              <th class="px-3 py-2 font-bold ink-muted text-center">種別</th>
               <th class="px-3 py-2 font-bold ink-muted">正式タイトル</th>
               <th class="px-3 py-2 font-bold ink-muted">元タイトル (raw)</th>
               <th class="px-3 py-2 font-bold ink-muted text-center">前日比</th>
@@ -297,13 +307,17 @@
       const kw = document.getElementById('f-keyword').value.trim().toLowerCase();
       const from = document.getElementById('f-from').value;
       const to = document.getElementById('f-to').value;
+      const animeFilter = document.getElementById('f-anime').value;
       const maxRank = Number(document.getElementById('f-max-rank').value || 10);
       const tvFilter = document.getElementById('f-tv').value;
 
       lastFiltered = allRecords.filter(r => {
+        const isAnime = (r.length > 11) ? r[11] : 1;
         if (!selectedPfs.has(r[1])) return false;
         if (from && r[0] < from) return false;
         if (to && r[0] > to) return false;
+        if (animeFilter === '1' && isAnime !== 1) return false;
+        if (animeFilter === '0' && isAnime !== 0) return false;
         if (r[2] > maxRank) return false;
         if (tvFilter === '1' && r[7] !== 1) return false;
         if (tvFilter === '0' && r[7] === 1) return false;
@@ -318,19 +332,29 @@
 
       const tbody = document.getElementById('result-tbody');
       tbody.innerHTML = lastFiltered.slice(0, 500).map(r => {
+        const isAnime = (r.length > 11) ? r[11] === 1 : true;
         const isTv = r[7] === 1;
         const seasonParam = encodeURIComponent(r[6] || '');
         const workUrl = `./works.html?season=${seasonParam}&work=${encodeURIComponent(r[3])}`;
+        const typeBadge = isAnime
+          ? `<span class="text-[10px] px-1.5 py-0.5 bg-indigo-50 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300 font-semibold">アニメ</span>`
+          : `<span class="text-[10px] px-1.5 py-0.5 bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400">非アニメ</span>`;
         let diffHtml = '—';
         if (r[9] === 'up') diffHtml = `<span class="text-emerald-700 dark:text-emerald-400 font-bold">▲${r[10]}</span>`;
         else if (r[9] === 'down') diffHtml = `<span class="text-rose-700 dark:text-rose-400 font-bold">▼${Math.abs(r[10])}</span>`;
         else if (r[9] === 'new') diffHtml = `<span class="text-amber-700 dark:text-amber-400 font-bold">NEW</span>`;
-        return `<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
+
+        const titleCell = isAnime
+          ? `<a href="${workUrl}" class="hover:underline">${escapeHtml(r[4])}</a>`
+          : `<span class="ink-muted">${escapeHtml(r[4])}</span>`;
+
+        return `<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 ${isAnime ? '' : 'opacity-75'}">
           <td class="px-3 py-1.5 tabular whitespace-nowrap">${r[0]}</td>
           <td class="px-3 py-1.5 whitespace-nowrap">${escapeHtml(PF_LABELS[r[1]] || r[1])}</td>
           <td class="px-3 py-1.5 text-center font-bold tabular">${r[2]}位</td>
-          <td class="px-3 py-1.5 max-w-xs truncate ${isTv ? 'tv-red font-bold' : 'font-semibold'}">
-            <a href="${workUrl}" class="hover:underline">${escapeHtml(r[4])}</a>
+          <td class="px-3 py-1.5 text-center whitespace-nowrap">${typeBadge}</td>
+          <td class="px-3 py-1.5 max-w-xs truncate ${isTv ? 'tv-red font-bold' : (isAnime ? 'font-semibold' : '')}">
+            ${titleCell}
           </td>
           <td class="px-3 py-1.5 max-w-xs truncate ink-muted text-[11px]">${escapeHtml(r[5])}</td>
           <td class="px-3 py-1.5 text-center tabular">${diffHtml}</td>
@@ -339,10 +363,14 @@
     }
 
     function exportCsv() {
-      const header = ['日付', 'PF', '順位', 'work_id', '正式タイトル', '元タイトル', 'シーズン', 'テレ朝', 'ステータス', '順位差'];
-      const rows = [header, ...lastFiltered.map(r => [
-        r[0], PF_LABELS[r[1]] || r[1], r[2], r[3], r[4], r[5], r[6], r[7] === 1 ? 'true' : 'false', r[9], r[10]
-      ])];
+      const header = ['日付', 'PF', '順位', '種別', 'work_id', '正式タイトル', '元タイトル', 'シーズン', 'テレ朝', 'ステータス', '順位差'];
+      const rows = [header, ...lastFiltered.map(r => {
+        const isAnime = (r.length > 11) ? r[11] === 1 : true;
+        return [
+          r[0], PF_LABELS[r[1]] || r[1], r[2], isAnime ? 'アニメ' : '非アニメ',
+          r[3], r[4], r[5], r[6], r[7] === 1 ? 'true' : 'false', r[9], r[10]
+        ];
+      })];
       const csv = '\uFEFF' + rows.map(row => row.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
@@ -360,11 +388,13 @@
       const kw = document.getElementById('f-keyword').value.trim();
       const from = document.getElementById('f-from').value;
       const to = document.getElementById('f-to').value;
+      const anime = document.getElementById('f-anime').value;
       const maxRank = document.getElementById('f-max-rank').value;
       const tv = document.getElementById('f-tv').value;
       if (kw) p.set('q', kw);
       if (from) p.set('from', from);
       if (to) p.set('to', to);
+      if (anime && anime !== '1') p.set('anime', anime);
       if (maxRank && maxRank !== '10') p.set('max_rank', maxRank);
       if (tv && tv !== 'all') p.set('tv', tv);
       if (selectedPfs.size < allPlatforms.length) p.set('pfs', Array.from(selectedPfs).join(','));
@@ -378,6 +408,7 @@
       if (p.get('q')) document.getElementById('f-keyword').value = p.get('q');
       if (p.get('from')) document.getElementById('f-from').value = p.get('from');
       if (p.get('to')) document.getElementById('f-to').value = p.get('to');
+      if (p.get('anime')) document.getElementById('f-anime').value = p.get('anime');
       if (p.get('max_rank')) document.getElementById('f-max-rank').value = p.get('max_rank');
       if (p.get('tv')) document.getElementById('f-tv').value = p.get('tv');
       if (p.get('pfs')) {
@@ -390,17 +421,25 @@
         const type = btn.getAttribute('data-preset');
         document.getElementById('f-keyword').value = '';
         if (type === 'tv_jp') {
+          document.getElementById('f-anime').value = '1';
           document.getElementById('f-tv').value = '1';
           document.getElementById('f-max-rank').value = '10';
           selectedPfs = new Set(JP_PFS);
         } else if (type === 'rank1') {
+          document.getElementById('f-anime').value = '1';
           document.getElementById('f-tv').value = 'all';
           document.getElementById('f-max-rank').value = '1';
           selectedPfs = new Set(allPlatforms);
         } else if (type === 'overseas_top3') {
+          document.getElementById('f-anime').value = '1';
           document.getElementById('f-tv').value = 'all';
           document.getElementById('f-max-rank').value = '3';
           selectedPfs = new Set(OVERSEAS_PFS);
+        } else if (type === 'all_items') {
+          document.getElementById('f-anime').value = 'all';
+          document.getElementById('f-tv').value = 'all';
+          document.getElementById('f-max-rank').value = '10';
+          selectedPfs = new Set(allPlatforms);
         }
         renderPfCheckboxes();
         applyFilters();
@@ -411,6 +450,7 @@
       document.getElementById('f-keyword').value = '';
       document.getElementById('f-from').value = '';
       document.getElementById('f-to').value = '';
+      document.getElementById('f-anime').value = '1';
       document.getElementById('f-max-rank').value = '10';
       document.getElementById('f-tv').value = 'all';
       selectedPfs = new Set(allPlatforms);
@@ -418,7 +458,7 @@
       applyFilters();
     });
 
-    ['f-keyword', 'f-from', 'f-to', 'f-max-rank', 'f-tv'].forEach(id => {
+    ['f-keyword', 'f-from', 'f-to', 'f-anime', 'f-max-rank', 'f-tv'].forEach(id => {
       document.getElementById(id).addEventListener('input', applyFilters);
       document.getElementById(id).addEventListener('change', applyFilters);
     });
