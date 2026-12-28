@@ -29,8 +29,8 @@
           <a href="./weekly.html" class="bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg px-3 py-1.5 text-xs font-bold shadow-sm transition-colors">
             📅 週間レポート（会議用）
           </a>
-          <a href="./works.html" class="bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg px-3 py-1.5 text-xs font-semibold shadow-sm transition-colors">
-            作品別データ（ランクイン数・推移） →
+          <a id="works-hub-link" href="./works.html" class="bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg px-3 py-1.5 text-xs font-semibold shadow-sm transition-colors">
+            📚 全作品一覧・推移（圏外含む） →
           </a>
           <button id="btn-csv-today" class="bg-sky-600 hover:bg-sky-500 text-white rounded-lg px-2.5 py-1.5 text-xs font-bold shadow-sm transition-colors">
             ⬇ 当日CSV
@@ -44,11 +44,27 @@
       <div class="flex flex-wrap items-center gap-2">
         <span class="text-[11px] font-bold text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-900 rounded-full px-2 py-1">赤文字: テレビ朝日</span>
         <select id="date-select" class="bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 rounded-lg px-2.5 py-1.5 text-xs font-medium shadow-sm"></select>
-        <input id="search-input" type="text" placeholder="作品名で検索・ハイライト" class="bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 rounded-lg px-3 py-1.5 text-xs w-48 sm:w-56 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+
+        <!-- 全作品検索＆即時ジャンプ・ドロップダウン -->
+        <div class="relative">
+          <input id="search-input" type="text" autocomplete="off" placeholder="作品名で検索・圏外もジャンプ" class="bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 rounded-lg px-3 py-1.5 text-xs w-52 sm:w-64 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <div id="search-dropdown" class="hidden absolute left-0 right-0 mt-1 max-h-80 overflow-y-auto thin-scroll rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-xl z-50 divide-y divide-slate-100 dark:divide-slate-800"></div>
+        </div>
+
         <span id="hit-count" class="text-xs bg-indigo-100 text-indigo-700 dark:bg-indigo-900/60 dark:text-indigo-200 px-2 py-1 rounded-full font-bold hidden"></span>
         <button id="toggle-hole" class="bg-white hover:bg-slate-50 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-medium shadow-sm transition-colors">非アニメ: 表示</button>
         <button id="toggle-empty" class="bg-white hover:bg-slate-50 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-medium shadow-sm transition-colors">データなし: 表示</button>
         <button id="toggle-theme" class="bg-slate-900 text-white hover:bg-slate-700 dark:bg-amber-400 dark:text-slate-900 dark:hover:bg-amber-300 rounded-lg px-2.5 py-1.5 text-xs font-bold shadow-sm transition-colors">🌙 ダーク</button>
+      </div>
+    </div>
+
+    <!-- テレビ朝日作品の常設クイックリンクバー（2A） -->
+    <div id="tvasahi-bar" class="hidden border-t border-red-100 dark:border-red-900/50 bg-red-50/70 dark:bg-red-950/25">
+      <div class="max-w-[1680px] mx-auto px-4 py-1.5 flex items-center gap-2 overflow-x-auto thin-scroll">
+        <span class="text-[11px] font-extrabold text-red-700 dark:text-red-300 shrink-0 flex items-center gap-1">
+          <span>📺</span><span>テレ朝作品:</span>
+        </span>
+        <div id="tvasahi-chips" class="flex items-center gap-1.5 shrink-0"></div>
       </div>
     </div>
   </header>
@@ -174,6 +190,7 @@
 
     let currentData = null;
     let tvAsahiKeywords = [];
+    let allWorksIndex = []; // { key, title, rawTitle, lastDate, daysCount, isToday, isTvAsahi }
     let streakMap = {};
     let pfStreakMap = {};
     let returnDaysMap = {};
@@ -324,6 +341,67 @@
       if (rank <= 3) return 'bg-indigo-500 text-white font-bold dark:bg-indigo-500';
       if (rank <= 6) return 'bg-indigo-300 text-indigo-950 font-semibold dark:bg-indigo-700 dark:text-white';
       return 'bg-indigo-100 text-indigo-900 font-medium dark:bg-indigo-900/60 dark:text-indigo-200';
+    }
+
+    // 1. 検索ドロップダウン描画（当日圏外の作品も候補に出して直接 works.html へジャンプ）
+    function renderSearchDropdown(query) {
+      const dd = document.getElementById('search-dropdown');
+      const q = (query || '').trim().toLowerCase();
+      if (!q || allWorksIndex.length === 0) {
+        dd.classList.add('hidden');
+        dd.innerHTML = '';
+        return;
+      }
+
+      const seasonParam = encodeURIComponent((currentData && currentData.season) || '');
+      const matches = allWorksIndex
+        .filter(w => w.title.toLowerCase().includes(q) || (w.rawTitle && w.rawTitle.toLowerCase().includes(q)))
+        .slice(0, 15);
+
+      if (matches.length === 0) {
+        dd.innerHTML = `<div class="px-3 py-2.5 text-xs text-slate-400 text-center">該当する作品が見つかりませんでした</div>`;
+        dd.classList.remove('hidden');
+        return;
+      }
+
+      dd.innerHTML = matches.map(w => {
+        const url = `./works.html?season=${seasonParam}&work=${encodeURIComponent(w.key)}`;
+        const statusBadge = w.isToday
+          ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300 font-bold shrink-0">本日ランクイン</span>`
+          : `<span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400 font-semibold shrink-0">本日圏外 (${w.lastDate})</span>`;
+        const tvCls = w.isTvAsahi ? 'text-red-600 dark:text-red-400 font-bold' : 'font-semibold text-slate-800 dark:text-slate-100';
+        return `<a href="${url}" class="flex items-center justify-between gap-2 px-3 py-2 hover:bg-indigo-50 dark:hover:bg-slate-800 transition-colors">
+          <span class="text-xs truncate ${tvCls}" title="${escapeHtml(w.title)}">${escapeHtml(w.title)}</span>
+          ${statusBadge}
+        </a>`;
+      }).join('');
+      dd.classList.remove('hidden');
+    }
+
+    // 2A. テレビ朝日作品の常設クイックリンクバー描画
+    function renderTvAsahiQuickBar() {
+      const bar = document.getElementById('tvasahi-bar');
+      const chips = document.getElementById('tvasahi-chips');
+      const seasonParam = encodeURIComponent((currentData && currentData.season) || '');
+
+      const tvWorks = allWorksIndex.filter(w => w.isTvAsahi);
+      if (tvWorks.length === 0) {
+        bar.classList.add('hidden');
+        return;
+      }
+      bar.classList.remove('hidden');
+      chips.innerHTML = tvWorks.map(w => {
+        const url = `./works.html?season=${seasonParam}&work=${encodeURIComponent(w.key)}`;
+        const dot = w.isToday
+          ? `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" title="本日ランクイン"></span>`
+          : `<span class="w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600 shrink-0" title="本日圏外"></span>`;
+        const cls = w.isToday
+          ? 'bg-white dark:bg-slate-900 border-red-300 dark:border-red-700 text-red-700 dark:text-red-300 font-bold'
+          : 'bg-white/60 dark:bg-slate-900/50 border-red-200/70 dark:border-red-900/60 text-red-600/80 dark:text-red-300/80';
+        return `<a href="${url}" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border text-[11px] hover:bg-red-100 dark:hover:bg-red-900/50 transition-colors whitespace-nowrap ${cls}" title="${w.isToday ? '本日ランクイン中' : '本日圏外（最終: ' + w.lastDate + '）'}">
+          ${dot}<span>${escapeHtml(w.title)}</span>
+        </a>`;
+      }).join('');
     }
 
     function buildAnalytics(platforms, targetDate) {
@@ -574,6 +652,12 @@
       document.getElementById('meta-info').textContent =
         `対象日: ${targetDate} ／ クール: ${seasonLabel} ／ 最終更新: ${currentData.updated_at}`;
 
+      // 3. ヘッダーの全作品ハブリンクに現在のシーズンを付与
+      const hubLink = document.getElementById('works-hub-link');
+      if (hubLink && currentData.season) {
+        hubLink.href = `./works.html?season=${encodeURIComponent(currentData.season)}`;
+      }
+
       const platforms = currentData.platforms;
 
       const missingAll = ALL_ORDER
@@ -603,6 +687,7 @@
       }).join('');
 
       renderAnalytics(buildAnalytics(platforms, targetDate), platforms, targetDate);
+      renderTvAsahiQuickBar();
 
       if (highlightQuery) {
         hitCountEl.textContent = `${totalHits}件ヒット`;
@@ -625,14 +710,17 @@
       streakMap = {};
       pfStreakMap = {};
       returnDaysMap = {};
+      allWorksIndex = [];
       if (!dates || dates.length === 0) return;
 
       const idx = dates.indexOf(currentDate);
       const targetDates = (idx >= 0 ? dates.slice(idx, idx + 30) : dates.slice(0, 30));
       if (targetDates.length === 0) return;
 
+      const worksMetaMap = new Map();
+
       const dayData = await Promise.all(
-        targetDates.map(async d => {
+        targetDates.map(async (d, dayIdx) => {
           try {
             const res = await fetch(`./data/archive/${d}.json?t=${Date.now()}`, { cache: 'no-store' });
             if (!res.ok) return null;
@@ -647,6 +735,24 @@
                   const wk = it.canonical_id || it.title;
                   allSet.add(wk);
                   s.add(wk);
+
+                  if (!worksMetaMap.has(wk)) {
+                    worksMetaMap.set(wk, {
+                      key: wk,
+                      title: it.title || wk,
+                      rawTitle: it.raw_title || '',
+                      lastDate: d,
+                      daysSet: new Set([d]),
+                      isToday: dayIdx === 0,
+                      isTvAsahi: isTvAsahi(it.title, it.raw_title),
+                    });
+                  } else {
+                    const m = worksMetaMap.get(wk);
+                    m.daysSet.add(d);
+                    if (d > m.lastDate) m.lastDate = d;
+                    if (dayIdx === 0) m.isToday = true;
+                    if (!m.isTvAsahi && isTvAsahi(it.title, it.raw_title)) m.isTvAsahi = true;
+                  }
                 }
               });
               byPf[pk] = s;
@@ -654,6 +760,22 @@
             return { date: d, allSet, byPf };
           } catch { return null; }
         })
+      );
+
+      // 全作品インデックスを生成（本日ランクイン優先 → 最終登場日降順 → 登場日数降順）
+      allWorksIndex = Array.from(worksMetaMap.values()).map(m => ({
+        key: m.key,
+        title: m.title,
+        rawTitle: m.rawTitle,
+        lastDate: m.lastDate,
+        daysCount: m.daysSet.size,
+        isToday: m.isToday,
+        isTvAsahi: m.isTvAsahi,
+      })).sort((a, b) =>
+        (b.isToday ? 1 : 0) - (a.isToday ? 1 : 0) ||
+        b.lastDate.localeCompare(a.lastDate) ||
+        b.daysCount - a.daysCount ||
+        a.title.localeCompare(b.title, 'ja')
       );
 
       const first = dayData[0];
@@ -707,14 +829,31 @@
         render();
         await computeHistoryMetrics(currentData.available_dates || [], currentData.date);
         render();
+        renderSearchDropdown(document.getElementById('search-input').value);
       } catch (e) {
         document.getElementById('meta-info').textContent = 'データ読み込み待機中（data/latest.json 未生成）';
         render();
       }
     }
 
+    const searchInput = document.getElementById('search-input');
+    const searchDropdown = document.getElementById('search-dropdown');
+
+    searchInput.addEventListener('input', e => {
+      highlightQuery = e.target.value.trim().toLowerCase();
+      render();
+      renderSearchDropdown(e.target.value);
+    });
+    searchInput.addEventListener('focus', e => {
+      if (e.target.value.trim()) renderSearchDropdown(e.target.value);
+    });
+    document.addEventListener('click', e => {
+      if (!searchInput.contains(e.target) && !searchDropdown.contains(e.target)) {
+        searchDropdown.classList.add('hidden');
+      }
+    });
+
     document.getElementById('date-select').addEventListener('change', e => loadData(e.target.value));
-    document.getElementById('search-input').addEventListener('input', e => { highlightQuery = e.target.value.trim().toLowerCase(); render(); });
     document.getElementById('toggle-hole').addEventListener('click', e => { hideExcluded = !hideExcluded; e.target.textContent = hideExcluded ? '非アニメ: 非表示' : '非アニメ: 表示'; render(); });
     document.getElementById('toggle-empty').addEventListener('click', e => { hideEmpty = !hideEmpty; e.target.textContent = hideEmpty ? 'データなし: 非表示' : 'データなし: 表示'; render(); });
     document.getElementById('toggle-theme').addEventListener('click', () => { applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark'); });
