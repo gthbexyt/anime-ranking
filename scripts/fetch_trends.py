@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """
-Googleトレンド 自動抽出 & バッチ分割取得スクリプト（日単位固定）
+Googleトレンド 自動抽出 & バッチ分割取得スクリプト（日単位固定・過去日保護）
 
 機能:
 1. data/anime_tracker.db から以下を自動で取得対象としてリストアップ:
    - テレ朝作品すべて (works.is_tv_asahi = 1)
    - 直近7日間にランキングへ登場したアニメ作品すべて (daily_rankings.is_anime = 1)
-2. 最小単位を「日」にするため timeframe='today 3-m'（直近90日）または 'today 1-m'（直近30日）で取得
+2. 最小単位を「日」にするため timeframe='today 3-m'（直近90日）で取得
    -> Googleが返す日次スコア（ピーク日が必ず100）を一切丸めずそのまま保存
-3. 1回の実行で取得する件数を上限 MAX_PER_RUN (デフォルト15件) に制限
-4. 本日まだ取得成功 (status='ok') していない作品を優先的に取得
+3. 【重要】INSERT OR IGNORE により、一度確定した過去日のスコアを上書きしない
+   -> 放送中のピーク100が、放送後の再取得で消えるのを防ぐ
+4. 1回の実行で取得する件数を上限 MAX_PER_RUN (デフォルト15件) に制限
 5. data/trend_status.json に全作品の最新履歴を出力
 """
 
@@ -177,7 +178,7 @@ def main() -> int:
     batch = pending[: args.max_per_run]
 
     print(
-        f"[TRENDS BATCH] timeframe={args.timeframe} (daily) | "
+        f"[TRENDS BATCH] timeframe={args.timeframe} (daily, insert-ignore) | "
         f"total_targets={len(all_targets)} | done_today={len(done_today)} | "
         f"pending={len(pending)} | this_run={len(batch)}"
     )
@@ -209,8 +210,8 @@ def main() -> int:
                 print(f"  [EMPTY] {keyword}")
                 consecutive_429 = 0
             else:
-                # 日単位データをそのまま保存（丸め・平均化なし）
                 series = df[keyword]
+                inserted_cnt = 0
                 peak_date = ""
                 peak_score = -1
                 latest_date = ""
@@ -219,13 +220,16 @@ def main() -> int:
                 for ts, val in series.items():
                     d_str = ts.strftime("%Y-%m-%d")
                     score = int(round(float(val)))
-                    conn.execute(
+                    # INSERT OR IGNORE: 過去日にすでに保存されたスコア（放送中のピーク100等）を上書きしない
+                    cur = conn.execute(
                         """
-                        INSERT OR REPLACE INTO trend_metrics (date, work_id, keyword, geo, interest_score, fetched_at)
+                        INSERT OR IGNORE INTO trend_metrics (date, work_id, keyword, geo, interest_score, fetched_at)
                         VALUES (?, ?, ?, ?, ?, ?)
                         """,
                         (d_str, work_id, keyword, args.geo, score, now_iso),
                     )
+                    if cur.rowcount > 0:
+                        inserted_cnt += 1
                     if score > peak_score:
                         peak_score = score
                         peak_date = d_str
@@ -239,7 +243,10 @@ def main() -> int:
                     """,
                     (today_str, work_id, keyword, args.geo, now_iso),
                 )
-                print(f"  [OK] ({idx+1}/{len(batch)}) {keyword} -> latest {latest_date}: {latest_score} | peak {peak_date}: {peak_score}")
+                print(
+                    f"  [OK] ({idx+1}/{len(batch)}) {keyword} -> "
+                    f"new_days={inserted_cnt} | latest {latest_date}: {latest_score} | peak {peak_date}: {peak_score}"
+                )
                 ok_count += 1
                 consecutive_429 = 0
 
