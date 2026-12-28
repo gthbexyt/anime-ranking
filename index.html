@@ -6,7 +6,7 @@
   <title>アニメ総合ランキング・トラッカー</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Noto+Sans+JP:wght@400;500;700;900&family=Shippori+Mincho:wght@700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -14,22 +14,52 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Inter"', '"Noto Sans JP"', 'system-ui', '-apple-system', 'sans-serif'],
+            sans: ['"Inter"', '"Noto Sans JP"', 'system-ui', 'sans-serif'],
+            serif: ['"Shippori Mincho"', '"Hiragino Mincho ProN"', 'Georgia', 'serif'],
           },
         },
       },
     };
   </script>
   <style>
+    :root {
+      --paper: #F6F4EF;
+      --paper-sub: #ECE9E1;
+      --ink: #111111;
+      --ink-muted: #5A5751;
+      --rule: #D6D1C7;
+      --rule-strong: #111111;
+      --accent: #C8102E;
+    }
+    .dark {
+      --paper: #121211;
+      --paper-sub: #1B1B19;
+      --ink: #F2EFE9;
+      --ink-muted: #9E9A91;
+      --rule: #2E2D29;
+      --rule-strong: #F2EFE9;
+      --accent: #FF4D63;
+    }
     body {
+      background-color: var(--paper);
+      color: var(--ink);
       font-feature-settings: "palt" 1;
       -webkit-font-smoothing: antialiased;
     }
+    .paper-sub { background-color: var(--paper-sub); }
+    .ink-muted { color: var(--ink-muted); }
+    .rule-b { border-bottom: 1px solid var(--rule); }
+    .rule-t { border-top: 1px solid var(--rule); }
+    .rule-r { border-right: 1px solid var(--rule); }
+    .rule-all { border: 1px solid var(--rule); }
+    .rule-strong-b { border-bottom: 2px solid var(--rule-strong); }
+    .rule-strong-t { border-top: 2px solid var(--rule-strong); }
+    .accent-text { color: var(--accent); }
+    .accent-bg { background-color: var(--accent); }
     .tabular { font-variant-numeric: tabular-nums; }
-    .thin-scroll::-webkit-scrollbar { height: 6px; width: 6px; }
+    .thin-scroll::-webkit-scrollbar { height: 5px; width: 5px; }
     .thin-scroll::-webkit-scrollbar-track { background: transparent; }
-    .thin-scroll::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.35); border-radius: 9999px; }
-    .thin-scroll::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.6); }
+    .thin-scroll::-webkit-scrollbar-thumb { background: var(--rule); }
     .line-clamp-2 {
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -38,198 +68,143 @@
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
+<body class="min-h-screen transition-colors duration-150">
 
-  <!-- Header -->
-  <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 dark:border-slate-800/80 dark:bg-slate-900/95 backdrop-blur-md">
-    <div class="max-w-[1720px] mx-auto px-5 py-3 flex flex-wrap items-center justify-between gap-4">
-      <!-- Brand & Primary Nav -->
-      <div class="flex items-center gap-6 flex-wrap">
-        <div class="flex items-center gap-3">
-          <div class="w-8 h-8 rounded-lg bg-slate-900 dark:bg-indigo-500 flex items-center justify-center shrink-0">
-            <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="18" y1="20" x2="18" y2="10"></line>
-              <line x1="12" y1="20" x2="12" y2="4"></line>
-              <line x1="6" y1="20" x2="6" y2="14"></line>
-            </svg>
+  <!-- Masthead -->
+  <header class="sticky top-0 z-30 rule-strong-b" style="background-color: var(--paper);">
+    <div class="max-w-[1680px] mx-auto px-6 py-4 flex flex-wrap items-end justify-between gap-4">
+      <div class="flex flex-wrap items-baseline gap-x-6 gap-y-2">
+        <div>
+          <div class="text-[10px] font-bold tracking-[0.22em] uppercase ink-muted mb-0.5">
+            Anime Streaming Index
           </div>
-          <div>
-            <h1 class="text-sm font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
-              アニメ総合ランキング・トラッカー
-            </h1>
-            <p id="meta-info" class="text-[11px] text-slate-500 dark:text-slate-400 tabular mt-0.5">読み込み中...</p>
-          </div>
+          <h1 class="font-serif text-2xl sm:text-[28px] font-extrabold tracking-tight leading-none">
+            アニメ総合ランキング
+          </h1>
         </div>
-
-        <nav class="flex items-center gap-1.5 flex-wrap">
-          <a href="./weekly.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 dark:text-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition-colors">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-            <span>週間レポート</span>
-          </a>
-          <a id="works-hub-link" href="./works.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 dark:bg-indigo-500 dark:hover:bg-indigo-400 transition-colors shadow-sm">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
-            <span>全作品一覧・推移</span>
-          </a>
-          <div class="h-4 w-px bg-slate-200 dark:bg-slate-700 mx-1 hidden sm:block"></div>
-          <button id="btn-csv-today" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 transition-colors">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-            <span>当日CSV</span>
-          </button>
-          <button id="btn-csv-all" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 transition-colors">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-            <span>全期間CSV</span>
-          </button>
-        </nav>
+        <p id="meta-info" class="text-[11px] ink-muted tabular font-medium">読み込み中...</p>
       </div>
 
-      <!-- Controls -->
-      <div class="flex flex-wrap items-center gap-2">
-        <select id="date-select" aria-label="対象日" class="bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 rounded-md px-2.5 py-1.5 text-xs font-medium tabular focus:outline-none focus:ring-2 focus:ring-indigo-500/40"></select>
+      <!-- Minimal Nav & Controls -->
+      <div class="flex flex-wrap items-center gap-3 text-xs">
+        <nav class="flex items-center gap-4 pr-3 rule-r">
+          <a href="./weekly.html" class="font-semibold hover:underline underline-offset-4">週間レポート</a>
+          <a id="works-hub-link" href="./works.html" class="font-semibold hover:underline underline-offset-4">全作品推移</a>
+          <button id="btn-csv-today" class="ink-muted hover:text-current font-medium">当日CSV</button>
+          <button id="btn-csv-all" class="ink-muted hover:text-current font-medium">全期間CSV</button>
+        </nav>
 
-        <!-- Search & Jump Dropdown -->
+        <select id="date-select" aria-label="対象日" class="bg-transparent rule-all px-2 py-1 text-xs font-semibold tabular focus:outline-none"></select>
+
         <div class="relative">
-          <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-          <input id="search-input" type="text" autocomplete="off" placeholder="作品名で検索・圏外もジャンプ" class="bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-md pl-8 pr-3 py-1.5 text-xs w-52 sm:w-64 placeholder:text-slate-400 focus:outline-none focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 transition-colors" />
-          <div id="search-dropdown" class="hidden absolute left-0 right-0 mt-1.5 max-h-80 overflow-y-auto thin-scroll rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-xl z-50 divide-y divide-slate-100 dark:divide-slate-800"></div>
+          <input id="search-input" type="text" autocomplete="off" placeholder="作品検索・圏外ジャンプ" class="bg-transparent rule-b px-1 py-1 text-xs w-44 sm:w-56 placeholder:opacity-50 focus:outline-none focus:border-current" />
+          <div id="search-dropdown" class="hidden absolute left-0 right-0 mt-2 max-h-80 overflow-y-auto thin-scroll rule-all z-50" style="background-color: var(--paper);"></div>
         </div>
 
-        <span id="hit-count" class="text-[11px] bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 px-2 py-1 rounded-md font-semibold tabular hidden"></span>
-
-        <button id="toggle-hole" class="bg-white hover:bg-slate-50 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors">非アニメ: 表示</button>
-        <button id="toggle-empty" class="bg-white hover:bg-slate-50 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors">データなし: 表示</button>
-
-        <button id="toggle-theme" aria-label="テーマ切替" class="inline-flex items-center gap-1.5 bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors"></button>
+        <span id="hit-count" class="text-[10px] font-bold tabular hidden"></span>
+        <button id="toggle-hole" class="ink-muted hover:text-current text-[11px] font-medium">非アニメ: 表示</button>
+        <button id="toggle-empty" class="ink-muted hover:text-current text-[11px] font-medium">未取得: 表示</button>
+        <button id="toggle-theme" class="text-[11px] font-bold tracking-wider uppercase px-2 py-1 rule-all">DARK</button>
       </div>
     </div>
 
-    <!-- TV Asahi Quick Link Bar -->
-    <div id="tvasahi-bar" class="hidden border-t border-slate-200/80 dark:border-slate-800/80 bg-slate-50/90 dark:bg-slate-950/60">
-      <div class="max-w-[1720px] mx-auto px-5 py-2 flex items-center gap-3 overflow-x-auto thin-scroll">
-        <div class="flex items-center gap-2 shrink-0 pr-3 border-r border-slate-200 dark:border-slate-700">
-          <span class="w-1.5 h-3.5 rounded-sm bg-rose-600"></span>
-          <span id="tvasahi-bar-label" class="text-[11px] font-bold tracking-wide text-slate-700 dark:text-slate-200 uppercase">
-            TV Asahi Works
-          </span>
-        </div>
-        <div id="tvasahi-chips" class="flex items-center gap-1.5 shrink-0"></div>
+    <!-- TV Asahi Index Strip -->
+    <div id="tvasahi-bar" class="hidden rule-t paper-sub">
+      <div class="max-w-[1680px] mx-auto px-6 py-2 flex items-center gap-4 overflow-x-auto thin-scroll">
+        <span id="tvasahi-bar-label" class="text-[10px] font-bold tracking-[0.14em] uppercase accent-text shrink-0">
+          TV Asahi
+        </span>
+        <div id="tvasahi-chips" class="flex items-center gap-4 shrink-0 text-[11px]"></div>
       </div>
     </div>
   </header>
 
-  <main class="max-w-[1720px] mx-auto px-5 py-6 space-y-8">
-    <!-- Alert Banner -->
-    <div id="local-alert" class="hidden rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 px-4 py-3 text-xs font-medium text-rose-800 dark:text-rose-200 flex items-center gap-2.5">
-      <svg class="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
-      <span id="local-alert-text"></span>
-    </div>
+  <main class="max-w-[1680px] mx-auto px-6 py-8 space-y-12">
+    <!-- Alert -->
+    <div id="local-alert" class="hidden rule-all px-4 py-2.5 text-xs font-medium accent-text paper-sub"></div>
 
-    <!-- Summary Analytics Section -->
-    <section id="analytics-section" class="hidden space-y-5">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-          Overview / 総合スコア TOP 10
-        </h2>
-        <div class="flex items-center gap-3 text-[11px] text-slate-500 dark:text-slate-400">
-          <span class="inline-flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-rose-600"></span>
-            <span>赤文字: テレビ朝日</span>
-          </span>
-          <span class="text-slate-300 dark:text-slate-700">|</span>
-          <span>日次 ×1.0 / 週次 ×0.5 / 累計 ×0.3</span>
+    <!-- LEAD ANALYTICS: Overall / Domestic / Overseas -->
+    <section id="analytics-section" class="hidden space-y-8">
+      <div class="flex flex-wrap items-baseline justify-between gap-2 rule-strong-b pb-2">
+        <h2 class="font-serif text-lg font-bold">総合スコア TOP 10</h2>
+        <div class="flex items-center gap-4 text-[11px] ink-muted">
+          <span><span class="font-bold accent-text">赤文字</span> ＝ テレビ朝日</span>
+          <span class="tabular">重み：日次 ×1.0 ／ 週次 ×0.5 ／ 累計 ×0.3</span>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-xl p-5 shadow-sm">
-          <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-100 dark:border-slate-800">
-            <div>
-              <h3 class="text-sm font-bold text-slate-900 dark:text-white">全11PF 総合スコア</h3>
-              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">国内7PF・海外4PFの重み付け合算</p>
-            </div>
-            <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">ALL</span>
-          </div>
-          <div id="overall-score-list" class="space-y-1.5"></div>
-        </div>
-
-        <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-xl p-5 shadow-sm">
-          <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-100 dark:border-slate-800">
-            <div>
-              <h3 class="text-sm font-bold text-slate-900 dark:text-white">国内7PF 総合スコア</h3>
-              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Netflix / Prime / Disney+ / Hulu / U-NEXT / ABEMA / dアニメ</p>
-            </div>
-            <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">JP</span>
-          </div>
-          <div id="domestic-score-list" class="space-y-1.5"></div>
-        </div>
-
-        <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-xl p-5 shadow-sm">
-          <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-100 dark:border-slate-800">
-            <div>
-              <h3 class="text-sm font-bold text-slate-900 dark:text-white">海外4PF 総合スコア</h3>
-              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">AniList / ATrend / ACorner / MAL</p>
-            </div>
-            <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">GLOBAL</span>
-          </div>
-          <div id="overseas-score-list" class="space-y-1.5"></div>
-        </div>
-      </div>
-
-      <!-- Surge Top 3 -->
-      <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-xl px-5 py-4 shadow-sm">
-        <div class="flex items-center gap-2 mb-3">
-          <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
-          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200">本日の急上昇 TOP 3</h3>
-        </div>
-        <div id="surge-list" class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs"></div>
-      </div>
-    </section>
-
-    <!-- Domestic Rankings -->
-    <section class="space-y-3">
-      <div class="flex items-baseline justify-between gap-2 flex-wrap">
-        <div class="flex items-center gap-2.5">
-          <h2 class="text-sm font-bold text-slate-900 dark:text-white tracking-tight">国内プラットフォーム</h2>
-          <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-200/70 text-slate-700 dark:bg-slate-800 dark:text-slate-300">7PF</span>
-        </div>
-        <span class="text-[11px] text-slate-500 dark:text-slate-400">Netflix / Prime Video / Disney+ / Hulu / U-NEXT / ABEMA / dアニメストア</span>
-      </div>
-      <div id="grid-domestic" class="flex gap-3.5 overflow-x-auto pb-3 items-start thin-scroll"></div>
-    </section>
-
-    <!-- Overseas Rankings -->
-    <section class="space-y-3">
-      <div class="flex items-baseline justify-between gap-2 flex-wrap">
-        <div class="flex items-center gap-2.5">
-          <h2 class="text-sm font-bold text-slate-900 dark:text-white tracking-tight">海外プラットフォーム</h2>
-          <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">4PF</span>
-        </div>
-        <span class="text-[11px] text-slate-500 dark:text-slate-400">MyAnimeList（累計×0.3） / AniList（日次×1.0） / Anime Trending（週次×0.5） / Anime Corner（週次×0.5）</span>
-      </div>
-      <div id="grid-overseas" class="flex gap-3.5 overflow-x-auto pb-3 items-start thin-scroll"></div>
-    </section>
-
-    <!-- Heatmap -->
-    <section id="heatmap-section" class="hidden bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-xl overflow-hidden shadow-sm">
-      <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-x-10 gap-y-10">
+        <!-- ALL -->
         <div>
-          <h2 class="text-sm font-bold text-slate-900 dark:text-white">プラットフォーム別 順位マトリクス</h2>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">合計ptは日次×1.0 / 週次×0.5 / 累計×0.3 の重み付けスコア</p>
+          <div class="flex items-baseline justify-between rule-b pb-1.5 mb-2">
+            <h3 class="text-xs font-black tracking-[0.12em] uppercase">All 11 Platforms</h3>
+            <span class="text-[10px] ink-muted">総合</span>
+          </div>
+          <div id="overall-score-list"></div>
         </div>
-        <div class="flex items-center gap-1.5 text-[10px] text-slate-500 dark:text-slate-400">
-          <span>圏外</span>
-          <span class="w-4 h-3 rounded-sm bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 inline-block"></span>
-          <span class="w-4 h-3 rounded-sm bg-indigo-100 dark:bg-indigo-900/50 inline-block"></span>
-          <span class="w-4 h-3 rounded-sm bg-indigo-300 dark:bg-indigo-700 inline-block"></span>
-          <span class="w-4 h-3 rounded-sm bg-indigo-500 inline-block"></span>
-          <span class="w-4 h-3 rounded-sm bg-indigo-700 dark:bg-indigo-400 inline-block"></span>
-          <span>1位</span>
+
+        <!-- DOMESTIC -->
+        <div>
+          <div class="flex items-baseline justify-between rule-b pb-1.5 mb-2">
+            <h3 class="text-xs font-black tracking-[0.12em] uppercase">Domestic 7</h3>
+            <span class="text-[10px] ink-muted">国内</span>
+          </div>
+          <div id="domestic-score-list"></div>
         </div>
+
+        <!-- OVERSEAS -->
+        <div>
+          <div class="flex items-baseline justify-between rule-b pb-1.5 mb-2">
+            <h3 class="text-xs font-black tracking-[0.12em] uppercase">Overseas 4</h3>
+            <span class="text-[10px] ink-muted">海外</span>
+          </div>
+          <div id="overseas-score-list"></div>
+        </div>
+      </div>
+
+      <!-- Surge Strip -->
+      <div class="rule-t rule-b py-4 flex flex-col md:flex-row md:items-center gap-4">
+        <div class="text-[10px] font-black tracking-[0.16em] uppercase ink-muted shrink-0 w-32">
+          急上昇 TOP 3
+        </div>
+        <div id="surge-list" class="flex-1 grid grid-cols-1 md:grid-cols-3 gap-6 text-xs"></div>
+      </div>
+    </section>
+
+    <!-- Domestic Columns -->
+    <section class="space-y-4">
+      <div class="flex items-baseline justify-between gap-2 flex-wrap rule-strong-b pb-2">
+        <h2 class="font-serif text-lg font-bold">国内ランキング <span class="font-sans text-xs font-bold ink-muted ml-1">7 PF</span></h2>
+        <span class="text-[11px] ink-muted">Netflix / Prime Video / Disney+ / Hulu / U-NEXT / ABEMA / dアニメストア</span>
+      </div>
+      <div id="grid-domestic" class="flex gap-8 overflow-x-auto pb-4 items-start thin-scroll"></div>
+    </section>
+
+    <!-- Overseas Columns -->
+    <section class="space-y-4">
+      <div class="flex items-baseline justify-between gap-2 flex-wrap rule-strong-b pb-2">
+        <h2 class="font-serif text-lg font-bold">海外ランキング <span class="font-sans text-xs font-bold ink-muted ml-1">4 PF</span></h2>
+        <span class="text-[11px] ink-muted">MyAnimeList（累計×0.3） / AniList（日次×1.0） / Anime Trending（週次×0.5） / Anime Corner（週次×0.5）</span>
+      </div>
+      <div id="grid-overseas" class="flex gap-8 overflow-x-auto pb-4 items-start thin-scroll"></div>
+    </section>
+
+    <!-- Matrix Table -->
+    <section id="heatmap-section" class="hidden space-y-3">
+      <div class="flex flex-wrap items-baseline justify-between gap-2 rule-strong-b pb-2">
+        <h2 class="font-serif text-lg font-bold">全プラットフォーム 順位マトリクス</h2>
+        <span class="text-[11px] ink-muted tabular">上位25作品 ／ 濃淡は順位（1位ほど濃い）</span>
       </div>
       <div class="overflow-x-auto thin-scroll">
         <table id="heatmap-table" class="w-full text-xs border-collapse min-w-[960px]"></table>
       </div>
     </section>
   </main>
+
+  <footer class="max-w-[1680px] mx-auto px-6 py-8 mt-8 rule-t flex flex-wrap items-center justify-between gap-2 text-[10px] ink-muted tracking-wider uppercase">
+    <span>Anime Streaming Index</span>
+    <span>Domestic 7 &amp; Overseas 4 Platforms</span>
+  </footer>
 
   <script>
     const DOMESTIC_ORDER = ['netflix', 'prime_video', 'disney_plus', 'hulu', 'unext', 'abema', 'danime'];
@@ -238,29 +213,24 @@
     const LOCAL_ONLY_PFS = new Set(['netflix', 'prime_video', 'disney_plus', 'abema', 'danime']);
 
     const PF_META = {
-      netflix:        { label: 'Netflix',        short: 'Netflix',  color: 'bg-red-600',      cycle: 'daily',      weight: 1.0 },
-      prime_video:    { label: 'Prime Video',    short: 'Prime',    color: 'bg-sky-500',      cycle: 'daily',      weight: 1.0 },
-      disney_plus:    { label: 'Disney+',        short: 'Disney+',  color: 'bg-blue-700',     cycle: 'daily',      weight: 1.0 },
-      hulu:           { label: 'Hulu',           short: 'Hulu',     color: 'bg-emerald-600',  cycle: 'daily',      weight: 1.0 },
-      unext:          { label: 'U-NEXT',         short: 'U-NEXT',   color: 'bg-teal-600',     cycle: 'daily',      weight: 1.0 },
-      abema:          { label: 'ABEMA',          short: 'ABEMA',    color: 'bg-lime-600',     cycle: 'daily',      weight: 1.0 },
-      danime:         { label: 'dアニメストア',  short: 'dアニメ',  color: 'bg-orange-500',   cycle: 'daily',      weight: 1.0 },
-      myanimelist:    { label: 'MyAnimeList',    short: 'MAL',      color: 'bg-blue-600',     cycle: 'cumulative', weight: 0.3 },
-      anilist:        { label: 'AniList',        short: 'AniList',  color: 'bg-sky-600',      cycle: 'daily',      weight: 1.0 },
-      anime_trending: { label: 'Anime Trending', short: 'ATrend',   color: 'bg-indigo-600',   cycle: 'weekly',     weight: 0.5 },
-      anime_corner:   { label: 'Anime Corner',   short: 'ACorner',  color: 'bg-rose-600',     cycle: 'weekly',     weight: 0.5 },
+      netflix:        { label: 'Netflix',        short: 'Netflix',  cycle: 'daily',      weight: 1.0 },
+      prime_video:    { label: 'Prime Video',    short: 'Prime',    cycle: 'daily',      weight: 1.0 },
+      disney_plus:    { label: 'Disney+',        short: 'Disney+',  cycle: 'daily',      weight: 1.0 },
+      hulu:           { label: 'Hulu',           short: 'Hulu',     cycle: 'daily',      weight: 1.0 },
+      unext:          { label: 'U-NEXT',         short: 'U-NEXT',   cycle: 'daily',      weight: 1.0 },
+      abema:          { label: 'ABEMA',          short: 'ABEMA',    cycle: 'daily',      weight: 1.0 },
+      danime:         { label: 'dアニメストア',  short: 'dアニメ',  cycle: 'daily',      weight: 1.0 },
+      myanimelist:    { label: 'MyAnimeList',    short: 'MAL',      cycle: 'cumulative', weight: 0.3 },
+      anilist:        { label: 'AniList',        short: 'AniList',  cycle: 'daily',      weight: 1.0 },
+      anime_trending: { label: 'Anime Trending', short: 'ATrend',   cycle: 'weekly',     weight: 0.5 },
+      anime_corner:   { label: 'Anime Corner',   short: 'ACorner',  cycle: 'weekly',     weight: 0.5 },
     };
-
-    const SUN_ICON = `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
-    const MOON_ICON = `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
 
     let currentData = null;
     let tvAsahiConfig = { keywords: [], by_season: {}, display_order: [], exclude_keywords: [] };
     let tvAsahiKeywords = [];
     let tvAsahiRawKeywords = [];
     let allWorksIndex = [];
-    let streakMap = {};
-    let pfStreakMap = {};
     let returnDaysMap = {};
     let hideExcluded = false;
     let hideEmpty = false;
@@ -325,8 +295,8 @@
       return tvAsahiKeywords.some(kw => kw && target.includes(kw));
     }
 
-    function titleColorClass(title, rawTitle = '', fallback = 'text-slate-800 dark:text-slate-100') {
-      return isTvAsahi(title, rawTitle) ? 'text-rose-600 dark:text-rose-400 font-semibold' : fallback;
+    function titleColorClass(title, rawTitle = '', fallback = '') {
+      return isTvAsahi(title, rawTitle) ? 'accent-text font-bold' : fallback;
     }
 
     const savedTheme = localStorage.getItem('anime_tracker_theme') || 'light';
@@ -334,10 +304,10 @@
       const btn = document.getElementById('toggle-theme');
       if (theme === 'dark') {
         document.documentElement.classList.add('dark');
-        btn.innerHTML = `${SUN_ICON}<span>ライト</span>`;
+        btn.textContent = 'LIGHT';
       } else {
         document.documentElement.classList.remove('dark');
-        btn.innerHTML = `${MOON_ICON}<span>ダーク</span>`;
+        btn.textContent = 'DARK';
       }
       localStorage.setItem('anime_tracker_theme', theme);
     }
@@ -404,7 +374,7 @@
     async function downloadAllHistoryCsv() {
       const btn = document.getElementById('btn-csv-all');
       if (!currentData || !currentData.available_dates || currentData.available_dates.length === 0) return;
-      const originalHtml = btn.innerHTML;
+      const originalText = btn.textContent;
       btn.disabled = true;
       btn.textContent = '出力中...';
       try {
@@ -420,49 +390,41 @@
         saveCsvFile(allRows, `anime_ranking_all_history_${currentData.date || 'latest'}.csv`);
       } finally {
         btn.disabled = false;
-        btn.innerHTML = originalHtml;
+        btn.textContent = originalText;
       }
     }
 
-    function cycleBadge(cycle, compact = false) {
-      const sz = compact ? 'text-[9px] px-1 py-0' : 'text-[10px] px-1.5 py-0.5';
-      if (cycle === 'weekly') return `<span class="font-semibold rounded bg-purple-50 text-purple-700 dark:bg-purple-950/60 dark:text-purple-300 border border-purple-200/70 dark:border-purple-800/60 ${sz}">週次</span>`;
-      if (cycle === 'cumulative') return `<span class="font-semibold rounded bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700 ${sz}">累計</span>`;
+    function cycleLabel(cycle) {
+      if (cycle === 'weekly') return '週次';
+      if (cycle === 'cumulative') return '累計';
       return '';
     }
 
-    function rankBadge(rank) {
-      if (rank === 1) return `<span class="w-5 h-5 rounded bg-amber-400 text-amber-950 font-bold text-[11px] flex items-center justify-center shrink-0 tabular">1</span>`;
-      if (rank === 2) return `<span class="w-5 h-5 rounded bg-slate-300 text-slate-900 font-bold text-[11px] flex items-center justify-center shrink-0 tabular">2</span>`;
-      if (rank === 3) return `<span class="w-5 h-5 rounded bg-orange-200 text-orange-950 font-bold text-[11px] flex items-center justify-center shrink-0 tabular">3</span>`;
-      return `<span class="w-5 text-center font-semibold text-xs text-slate-400 dark:text-slate-500 shrink-0 tabular">${rank}</span>`;
-    }
-
-    function diffBadge(status, diff, returnDays) {
+    function diffMark(status, diff, returnDays) {
       if (returnDays && returnDays >= 2) {
-        return `<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-sky-50 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300 border border-sky-200/70 dark:border-sky-800/60 font-semibold text-[10px] whitespace-nowrap tabular">再${returnDays}日</span>`;
+        return `<span class="text-[10px] font-bold ink-muted tabular whitespace-nowrap">再${returnDays}d</span>`;
       }
       if (status === 'up') {
-        return `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 font-semibold text-[10px] tabular">▲${diff}</span>`;
+        return `<span class="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 tabular">▲${diff}</span>`;
       }
       if (status === 'down') {
-        return `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 font-semibold text-[10px] tabular">▼${Math.abs(diff)}</span>`;
+        return `<span class="text-[10px] font-bold text-rose-700 dark:text-rose-400 tabular">▼${Math.abs(diff)}</span>`;
       }
       if (status === 'new') {
-        return `<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/60 font-bold text-[9px] tracking-wide">NEW</span>`;
+        return `<span class="text-[9px] font-black tracking-wider uppercase accent-text">NEW</span>`;
       }
       if (status === 'stay') {
-        return `<span class="text-slate-300 dark:text-slate-600 text-[11px] font-bold px-1">–</span>`;
+        return `<span class="text-[10px] ink-muted opacity-50">—</span>`;
       }
       return '';
     }
 
-    function heatCellClass(rank) {
-      if (!rank) return 'bg-slate-50/70 dark:bg-slate-900/40 text-slate-300 dark:text-slate-700';
-      if (rank === 1) return 'bg-indigo-700 text-white font-bold dark:bg-indigo-400 dark:text-slate-950';
-      if (rank <= 3) return 'bg-indigo-500 text-white font-semibold dark:bg-indigo-500';
-      if (rank <= 6) return 'bg-indigo-200 text-indigo-950 font-semibold dark:bg-indigo-700 dark:text-white';
-      return 'bg-indigo-50 text-indigo-800 font-medium dark:bg-indigo-950/70 dark:text-indigo-200';
+    function heatCellStyle(rank) {
+      if (!rank) return 'opacity:0.25;';
+      if (rank === 1) return 'background-color:var(--ink);color:var(--paper);font-weight:800;';
+      if (rank <= 3) return 'background-color:rgba(17,17,17,0.72);color:#fff;font-weight:700;';
+      if (rank <= 6) return 'background-color:rgba(17,17,17,0.22);font-weight:600;';
+      return 'background-color:rgba(17,17,17,0.08);font-weight:500;';
     }
 
     function renderSearchDropdown(query) {
@@ -480,25 +442,18 @@
         .slice(0, 15);
 
       if (matches.length === 0) {
-        dd.innerHTML = `<div class="px-3 py-3 text-xs text-slate-400 text-center">該当する作品が見つかりませんでした</div>`;
+        dd.innerHTML = `<div class="px-3 py-3 text-xs ink-muted text-center">該当なし</div>`;
         dd.classList.remove('hidden');
         return;
       }
 
       dd.innerHTML = matches.map(w => {
         const url = `./works.html?season=${seasonParam}&work=${encodeURIComponent(w.key)}`;
-        let statusBadge = '';
-        if (w.isToday) {
-          statusBadge = `<span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 font-medium shrink-0">ランクイン中</span>`;
-        } else if (w.neverRanked) {
-          statusBadge = `<span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400 font-medium shrink-0">未ランクイン</span>`;
-        } else {
-          statusBadge = `<span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400 font-medium shrink-0 tabular">圏外 (${w.lastDate})</span>`;
-        }
-        const tvCls = w.isTvAsahi ? 'text-rose-600 dark:text-rose-400 font-semibold' : 'font-medium text-slate-800 dark:text-slate-100';
-        return `<a href="${url}" class="flex items-center justify-between gap-2 px-3 py-2 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+        const status = w.isToday ? 'ランクイン' : (w.neverRanked ? '未ランクイン' : `圏外 ${w.lastDate}`);
+        const tvCls = w.isTvAsahi ? 'accent-text font-bold' : 'font-medium';
+        return `<a href="${url}" class="flex items-center justify-between gap-2 px-3 py-2 rule-b hover:opacity-70 transition-opacity">
           <span class="text-xs truncate ${tvCls}" title="${escapeHtml(w.title)}">${escapeHtml(w.title)}</span>
-          ${statusBadge}
+          <span class="text-[10px] ink-muted tabular shrink-0">${status}</span>
         </a>`;
       }).join('');
       dd.classList.remove('hidden');
@@ -522,7 +477,7 @@
       const seasonParam = encodeURIComponent(seasonStr);
 
       if (label) {
-        label.textContent = `テレ朝作品 (${formatSeasonLabel(seasonStr)})`;
+        label.textContent = `TV Asahi · ${formatSeasonLabel(seasonStr)}`;
       }
 
       const tvWorks = allWorksIndex
@@ -541,25 +496,19 @@
       bar.classList.remove('hidden');
       chips.innerHTML = tvWorks.map(w => {
         const url = `./works.html?season=${seasonParam}&work=${encodeURIComponent(w.key)}`;
-        let dot = '';
-        let cls = '';
+        let styleCls = '';
         let tip = '';
         if (w.isToday) {
-          dot = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>`;
-          cls = 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-medium hover:border-rose-400';
+          styleCls = 'font-bold underline underline-offset-4 decoration-1';
           tip = '本日ランクイン中';
         } else if (w.neverRanked) {
-          dot = `<span class="w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600 shrink-0"></span>`;
-          cls = 'bg-transparent border-dashed border-slate-300 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:border-slate-400';
+          styleCls = 'ink-muted opacity-65';
           tip = '未ランクイン';
         } else {
-          dot = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0"></span>`;
-          cls = 'bg-white/70 dark:bg-slate-900/50 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-slate-400';
+          styleCls = 'ink-muted';
           tip = `本日圏外（最終: ${w.lastDate}）`;
         }
-        return `<a href="${url}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border text-[11px] transition-colors whitespace-nowrap ${cls}" title="${escapeHtml(tip)}">
-          ${dot}<span>${escapeHtml(w.title)}</span>
-        </a>`;
+        return `<a href="${url}" class="whitespace-nowrap hover:underline underline-offset-4 transition-opacity hover:opacity-75 ${styleCls}" title="${escapeHtml(tip)}">${escapeHtml(w.title)}</a>`;
       }).join('');
     }
 
@@ -576,12 +525,16 @@
           if (!workMap.has(key)) {
             workMap.set(key, {
               key, title: item.title, rawTitle: item.raw_title || '',
+              imageUrl: item.image_url || item.cover_image || '',
               totalScore: 0, jpScore: 0, globalScore: 0,
               jpCount: 0, globalCount: 0, ranks: {}, maxUp: 0, newCount: 0,
             });
           }
           const w = workMap.get(key);
           w.title = pickBestTitle(w.title, item.title);
+          if (!w.imageUrl && (item.image_url || item.cover_image)) {
+            w.imageUrl = item.image_url || item.cover_image;
+          }
           const pt = Math.max(0, 11 - item.rank) * meta.weight;
           w.totalScore = Math.round((w.totalScore + pt) * 10) / 10;
           if (isGlobal) { w.globalScore = Math.round((w.globalScore + pt) * 10) / 10; w.globalCount++; }
@@ -596,34 +549,53 @@
       return works;
     }
 
-    function renderTop10List(containerId, list, scoreKey, countKey, totalPfCount, barColorClass, seasonParam) {
+    // TOP10 全作品に画像URLが揃っているときだけサムネイルを表示（歯抜け防止）
+    function renderTop10List(containerId, list, scoreKey, countKey, totalPfCount, seasonParam) {
       const el = document.getElementById(containerId);
       if (!el) return;
       if (list.length === 0) {
-        el.innerHTML = '<div class="text-xs text-slate-400 py-6 text-center">データなし</div>';
+        el.innerHTML = '<div class="text-xs ink-muted py-6">データなし</div>';
         return;
       }
+
+      const showThumbs = list.every(w => Boolean(w.imageUrl));
       const maxScore = list[0]?.[scoreKey] || 1;
+
       el.innerHTML = list.map((w, idx) => {
         const rank = idx + 1;
         const score = w[scoreKey];
         const pfCount = countKey === 'all' ? (w.jpCount + w.globalCount) : w[countKey];
         const pct = Math.max(4, Math.min(100, Math.round((score / maxScore) * 100)));
-        const tCls = titleColorClass(w.title, w.rawTitle, 'font-medium text-slate-800 dark:text-slate-100');
+        const tCls = titleColorClass(w.title, w.rawTitle, 'font-medium');
         const url = `./works.html?season=${seasonParam}&work=${encodeURIComponent(w.key)}`;
 
-        return `<a href="${url}" class="group block rounded-md px-1.5 py-1.5 hover:bg-slate-50 dark:hover:bg-slate-800/70 transition-colors">
-          <div class="flex items-center gap-2.5 text-xs mb-1 min-w-0">
-            ${rankBadge(rank)}
-            <span class="truncate flex-1 ${tCls} group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors" title="${escapeHtml(w.title)}">${escapeHtml(w.title)}</span>
-            <div class="flex items-center gap-2 shrink-0 tabular">
-              <span class="text-[11px] font-bold text-slate-900 dark:text-white">${formatPt(score)}<span class="text-[10px] font-normal text-slate-400 ml-0.5">pt</span></span>
-              <span class="text-[10px] text-slate-400 dark:text-slate-500 w-9 text-right">${pfCount}/${totalPfCount}PF</span>
+        const isTop3 = rank <= 3;
+        const numCls = isTop3
+          ? 'text-xl font-black leading-none w-7 tabular'
+          : 'text-xs font-bold ink-muted w-7 tabular';
+        const rowPad = isTop3 ? 'py-2.5' : 'py-1.5';
+        const titleSize = isTop3 ? 'text-[13px]' : 'text-xs';
+
+        const thumbHtml = showThumbs
+          ? `<img src="${escapeHtml(w.imageUrl)}" alt="" loading="lazy" class="${isTop3 ? 'w-9 h-12' : 'w-7 h-9'} object-cover shrink-0 rule-all" />`
+          : '';
+
+        return `<a href="${url}" class="group block rule-b ${rowPad} hover:opacity-75 transition-opacity">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="${numCls}">${rank}</span>
+            ${thumbHtml}
+            <div class="flex-1 min-w-0">
+              <div class="${titleSize} ${tCls} leading-snug truncate" title="${escapeHtml(w.title)}">${escapeHtml(w.title)}</div>
+              <div class="mt-1.5 flex items-center gap-2">
+                <div class="flex-1 h-[2px] paper-sub">
+                  <div class="h-full" style="width:${pct}%; background-color:${isTvAsahi(w.title, w.rawTitle) ? 'var(--accent)' : 'var(--ink)'};"></div>
+                </div>
+                <span class="text-[10px] ink-muted tabular shrink-0">${pfCount}/${totalPfCount}</span>
+              </div>
             </div>
-          </div>
-          <div class="pl-7 w-full box-border">
-            <div class="h-1 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-              <div class="h-full ${barColorClass} rounded-full transition-all duration-500 ease-out" style="width:${pct}%"></div>
+            <div class="text-right shrink-0 pl-2 tabular">
+              <span class="${isTop3 ? 'text-sm font-black' : 'text-xs font-bold'}">${formatPt(score)}</span>
+              <span class="text-[9px] ink-muted ml-0.5">pt</span>
             </div>
           </div>
         </a>`;
@@ -643,68 +615,66 @@
 
       const seasonParam = encodeURIComponent(currentData.season || '');
 
-      renderTop10List('overall-score-list', works.slice(0, 10), 'totalScore', 'all', ALL_ORDER.length, 'bg-indigo-600 dark:bg-indigo-400', seasonParam);
-      renderTop10List('domestic-score-list', works.filter(w => w.jpScore > 0).sort((a, b) => b.jpScore - a.jpScore || b.jpCount - a.jpCount).slice(0, 10), 'jpScore', 'jpCount', DOMESTIC_ORDER.length, 'bg-slate-700 dark:bg-slate-300', seasonParam);
-      renderTop10List('overseas-score-list', works.filter(w => w.globalScore > 0).sort((a, b) => b.globalScore - a.globalScore || b.globalCount - a.globalCount).slice(0, 10), 'globalScore', 'globalCount', OVERSEAS_ORDER.length, 'bg-violet-600 dark:bg-violet-400', seasonParam);
+      renderTop10List('overall-score-list', works.slice(0, 10), 'totalScore', 'all', ALL_ORDER.length, seasonParam);
+      renderTop10List('domestic-score-list', works.filter(w => w.jpScore > 0).sort((a, b) => b.jpScore - a.jpScore || b.jpCount - a.jpCount).slice(0, 10), 'jpScore', 'jpCount', DOMESTIC_ORDER.length, seasonParam);
+      renderTop10List('overseas-score-list', works.filter(w => w.globalScore > 0).sort((a, b) => b.globalScore - a.globalScore || b.globalCount - a.globalCount).slice(0, 10), 'globalScore', 'globalCount', OVERSEAS_ORDER.length, seasonParam);
 
       const surgeWorks = [...works].filter(w => w.maxUp > 0 || w.newCount > 0).sort((a, b) => (b.maxUp * 10 + b.newCount) - (a.maxUp * 10 + a.newCount)).slice(0, 3);
       document.getElementById('surge-list').innerHTML = surgeWorks.length
         ? surgeWorks.map(w => {
             const url = `./works.html?season=${seasonParam}&work=${encodeURIComponent(w.key)}`;
-            const tCls = titleColorClass(w.title, w.rawTitle, 'font-medium text-slate-800 dark:text-slate-100');
+            const tCls = titleColorClass(w.title, w.rawTitle, 'font-semibold');
             const badge = w.maxUp > 0
-              ? `<span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 font-semibold text-[10px] tabular">最大▲${w.maxUp}</span>`
-              : `<span class="px-2 py-0.5 rounded bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 font-semibold text-[10px] tabular">NEW ×${w.newCount}</span>`;
-            return `<a href="${url}" class="flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200/70 dark:border-slate-700/60 transition-colors">
+              ? `<span class="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 tabular shrink-0">▲${w.maxUp}</span>`
+              : `<span class="text-[10px] font-black accent-text tracking-wider uppercase shrink-0">NEW ×${w.newCount}</span>`;
+            return `<a href="${url}" class="flex items-baseline justify-between gap-2 hover:underline underline-offset-4">
               <span class="truncate ${tCls}" title="${escapeHtml(w.title)}">${escapeHtml(w.title)}</span>
               ${badge}
             </a>`;
           }).join('')
-        : '<div class="text-slate-400 text-xs py-1">前日比の上昇データはまだありません</div>';
+        : '<div class="ink-muted text-xs">前日比の上昇データなし</div>';
 
       const activePfs = ALL_ORDER.filter(pk => isFreshForDate(platforms[pk], targetDate));
       const headCols = activePfs.map(pk => {
         const meta = PF_META[pk] || { short: pk, cycle: 'daily', weight: 1.0 };
-        const isGlobal = OVERSEAS_ORDER.includes(pk);
-        const cls = isGlobal ? 'bg-indigo-50/70 text-indigo-900 dark:bg-indigo-950/40 dark:text-indigo-200' : 'bg-slate-50 text-slate-700 dark:bg-slate-800/60 dark:text-slate-200';
-        const cBadge = cycleBadge(meta.cycle, true);
-        const wText = meta.weight < 1 ? `<div class="text-[9px] font-normal opacity-70 tabular">×${meta.weight}</div>` : '';
-        return `<th class="px-2 py-2.5 text-center font-semibold border-b border-slate-200 dark:border-slate-800 align-bottom ${cls}">
-          <div class="leading-tight">${meta.short}</div>${cBadge ? `<div class="mt-1">${cBadge}</div>` : ''}${wText}
+        const cLabel = cycleLabel(meta.cycle);
+        const wText = meta.weight < 1 ? `<div class="text-[9px] font-normal ink-muted tabular">${cLabel}×${meta.weight}</div>` : '';
+        return `<th class="px-2 py-2.5 text-center font-bold text-[11px] rule-b align-bottom">
+          <div class="leading-tight">${meta.short}</div>${wText}
         </th>`;
       }).join('');
 
       const rows = works.slice(0, 25).map(w => {
         const url = `./works.html?season=${seasonParam}&work=${encodeURIComponent(w.key)}`;
-        const tCls = titleColorClass(w.title, w.rawTitle, 'font-medium text-slate-800 dark:text-slate-100');
+        const tCls = titleColorClass(w.title, w.rawTitle, 'font-medium');
         const cells = activePfs.map(pk => {
           const r = w.ranks[pk];
-          return `<td class="px-1.5 py-2 text-center border-b border-slate-100 dark:border-slate-800/80 tabular ${heatCellClass(r)}">${r ? r : '–'}</td>`;
+          return `<td class="px-1.5 py-2 text-center rule-b tabular text-[11px]" style="${heatCellStyle(r)}">${r ? r : '·'}</td>`;
         }).join('');
-        return `<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
-          <td class="px-4 py-2 border-b border-slate-100 dark:border-slate-800/80 max-w-[280px] truncate ${tCls}" title="${escapeHtml(w.title)}">
-            <a href="${url}" class="hover:underline">${escapeHtml(w.title)}</a>
+        return `<tr class="hover:opacity-80 transition-opacity">
+          <td class="pr-4 py-2 rule-b max-w-[280px] truncate ${tCls}" title="${escapeHtml(w.title)}">
+            <a href="${url}" class="hover:underline underline-offset-4">${escapeHtml(w.title)}</a>
           </td>
-          <td class="px-2 py-2 text-center border-b border-slate-100 dark:border-slate-800/80 font-bold text-slate-900 dark:text-white tabular">${formatPt(w.totalScore)}</td>
+          <td class="px-3 py-2 text-center rule-b font-extrabold tabular">${formatPt(w.totalScore)}</td>
           ${cells}
         </tr>`;
       }).join('');
 
       document.getElementById('heatmap-table').innerHTML = `
         <thead><tr>
-          <th class="px-4 py-2.5 text-left font-semibold border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-300">作品名</th>
-          <th class="px-2 py-2.5 text-center font-semibold border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 text-slate-900 dark:text-white">合計pt</th>
+          <th class="pr-4 py-2.5 text-left text-[10px] font-bold tracking-wider uppercase ink-muted rule-b">作品名</th>
+          <th class="px-3 py-2.5 text-center text-[10px] font-bold tracking-wider uppercase rule-b">合計pt</th>
           ${headCols}
         </tr></thead><tbody>${rows}</tbody>`;
     }
 
-    function renderCardHtml(key, pf, isOverseas, targetDate) {
+    function renderCardHtml(key, pf, targetDate) {
       const isFresh = isFreshForDate(pf, targetDate);
       const items = isFresh ? (pf.items || []) : [];
       if (hideEmpty && !isFresh) return { html: '', hits: 0 };
 
       let hits = 0;
-      const meta = PF_META[key] || { label: pf.name, color: 'bg-slate-500', cycle: 'daily', weight: 1.0 };
+      const meta = PF_META[key] || { label: pf.name, cycle: 'daily', weight: 1.0 };
       const seasonParam = encodeURIComponent(currentData.season || '');
       const isLocal = LOCAL_ONLY_PFS.has(key);
 
@@ -712,8 +682,8 @@
         if (!item.is_anime && hideExcluded) return '';
         if (!item.is_anime) {
           const raw = item.raw_title || item.title || '';
-          return `<div class="px-2 py-1.5 text-xs text-slate-400 dark:text-slate-600 flex items-center gap-2">
-            <span class="w-5 text-center text-[11px] tabular shrink-0">${item.rank}</span>
+          return `<div class="py-1.5 text-[11px] ink-muted opacity-50 flex items-baseline gap-2.5 rule-b">
+            <span class="w-4 text-right tabular shrink-0">${item.rank}</span>
             <span class="truncate" title="${escapeHtml(raw)}">${escapeHtml(raw)}</span>
           </div>`;
         }
@@ -723,46 +693,36 @@
         const workKey = item.canonical_id || item.title;
         const workUrl = `./works.html?season=${seasonParam}&work=${encodeURIComponent(workKey)}`;
         const returnDays = returnDaysMap[`${key}__${workKey}`] || 0;
-        const tvAsahiCls = isTvAsahi(item.title, item.raw_title) ? 'text-rose-600 dark:text-rose-400 font-semibold' : 'font-medium text-slate-800 dark:text-slate-100';
+        const tvAsahiCls = isTvAsahi(item.title, item.raw_title) ? 'accent-text font-bold' : 'font-medium';
 
-        let itemCls = '';
-        if (matched) itemCls = 'bg-amber-50 border-amber-400 ring-1 ring-amber-400 dark:bg-indigo-600/30 dark:border-indigo-400';
-        else if (highlightQuery) itemCls = 'opacity-40 border-transparent';
-        else itemCls = 'border-transparent hover:bg-slate-50 dark:hover:bg-slate-800/70';
+        let rowStyle = 'border-b border-transparent rule-b';
+        if (matched) rowStyle = 'paper-sub rule-all px-1.5 -mx-1.5';
+        else if (highlightQuery) rowStyle = 'opacity-30 rule-b';
 
-        return `<a href="${workUrl}" class="border rounded-md px-2 py-2 text-xs flex items-center gap-2 transition-colors ${itemCls}">
-          ${rankBadge(item.rank)}
-          <div class="flex-1 min-w-0">
-            <div class="leading-snug line-clamp-2 ${tvAsahiCls}" title="${escapeHtml(item.title)}">${escapeHtml(item.title)}</div>
-          </div>
-          <div class="shrink-0">${diffBadge(item.status, item.diff, returnDays)}</div>
+        return `<a href="${workUrl}" class="py-2 text-xs flex items-baseline gap-2.5 hover:opacity-65 transition-opacity ${rowStyle}">
+          <span class="w-4 text-right font-extrabold tabular shrink-0 ${item.rank <= 3 ? 'text-[13px]' : 'text-[11px] ink-muted'}">${item.rank}</span>
+          <span class="flex-1 min-w-0 leading-snug line-clamp-2 ${tvAsahiCls}" title="${escapeHtml(item.title)}">${escapeHtml(item.title)}</span>
+          <span class="shrink-0">${diffMark(item.status, item.diff, returnDays)}</span>
         </a>`;
       }).join('');
 
       const typeLabel = pf.type === 'overall' ? '総合' : 'アニメ';
-      const cBadge = cycleBadge(meta.cycle, true);
-      const weightNote = meta.weight < 1 ? `<div class="text-[10px] text-slate-400 dark:text-slate-500 px-2 pb-2 tabular">重み: ×${meta.weight}（${meta.cycle === 'weekly' ? '週次更新' : '今期累計'}）</div>` : '';
-      const lastDateNote = pf.fetched_date ? `<div class="text-[10px] text-rose-600/80 dark:text-rose-400/80 mt-1 tabular">前回取得: ${escapeHtml(pf.fetched_date)}</div>` : '';
+      const cLabel = cycleLabel(meta.cycle);
+      const subMeta = [typeLabel, cLabel ? `${cLabel}×${meta.weight}` : ''].filter(Boolean).join(' · ');
+      const lastDateNote = pf.fetched_date ? `<div class="text-[10px] ink-muted mt-1 tabular">前回: ${escapeHtml(pf.fetched_date)}</div>` : '';
 
-      const emptyMsg = `<div class="rounded-lg bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200/80 dark:border-rose-900/60 text-rose-700 dark:text-rose-300 text-xs p-4 text-center leading-relaxed">
-        <div class="font-semibold">本日分 未取得</div>
-        <div class="text-[10px] opacity-80 mt-1">${isLocal ? 'update_local.bat が未実行です' : '取得エラーのため非表示です'}</div>
+      const emptyMsg = `<div class="py-6 text-xs ink-muted rule-b">
+        <div class="font-bold accent-text">本日分 未取得</div>
+        <div class="text-[11px] mt-1">${isLocal ? 'update_local.bat 未実行' : '取得エラーのため非表示'}</div>
         ${lastDateNote}
       </div>`;
 
-      const html = `<section class="w-[268px] shrink-0 bg-white dark:bg-slate-900 border ${isFresh ? 'border-slate-200/80 dark:border-slate-800' : 'border-rose-200 dark:border-rose-900/70'} rounded-xl overflow-hidden shadow-sm">
-        <div class="h-1 w-full ${isFresh ? meta.color : 'bg-rose-500'}"></div>
-        <div class="p-3">
-          <div class="flex items-center justify-between gap-2 px-1 pb-2.5 mb-1 border-b border-slate-100 dark:border-slate-800">
-            <h3 class="font-bold text-sm tracking-tight text-slate-900 dark:text-white truncate">${escapeHtml(meta.label)}</h3>
-            <div class="flex items-center gap-1 shrink-0">
-              ${cBadge}
-              <span class="text-[10px] font-medium px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">${typeLabel}</span>
-            </div>
-          </div>
-          ${weightNote}
-          <div class="divide-y divide-slate-50 dark:divide-slate-800/40">${isFresh ? itemsHtml : emptyMsg}</div>
+      const html = `<section class="w-[248px] shrink-0">
+        <div class="flex items-baseline justify-between gap-2 pb-1.5 rule-strong-b">
+          <h3 class="font-bold text-sm tracking-tight truncate">${escapeHtml(meta.label)}</h3>
+          <span class="text-[10px] ink-muted shrink-0 tabular">${subMeta}</span>
         </div>
+        <div>${isFresh ? itemsHtml : emptyMsg}</div>
       </section>`;
 
       return { html, hits };
@@ -773,10 +733,9 @@
       const overseasEl = document.getElementById('grid-overseas');
       const hitCountEl = document.getElementById('hit-count');
       const alertEl = document.getElementById('local-alert');
-      const alertTextEl = document.getElementById('local-alert-text');
 
       if (!currentData || !currentData.platforms) {
-        domesticEl.innerHTML = '<div class="text-slate-500 text-sm py-8">data/latest.json が見つかりません。</div>';
+        domesticEl.innerHTML = '<div class="ink-muted text-sm py-8">data/latest.json が見つかりません。</div>';
         overseasEl.innerHTML = '';
         return;
       }
@@ -784,7 +743,7 @@
       const targetDate = currentData.date;
       const seasonLabel = formatSeasonLabel(currentData.season);
       document.getElementById('meta-info').textContent =
-        `対象日: ${targetDate}  ·  ${seasonLabel}  ·  更新: ${currentData.updated_at}`;
+        `${targetDate}  ·  ${seasonLabel}  ·  Updated ${currentData.updated_at}`;
 
       const hubLink = document.getElementById('works-hub-link');
       if (hubLink && currentData.season) {
@@ -797,7 +756,7 @@
         .map(pk => (PF_META[pk] && PF_META[pk].label) || pk);
 
       if (missingAll.length > 0) {
-        alertTextEl.textContent = `本日分（${targetDate}）未取得: ${missingAll.join(' / ')} — 前日データの誤認を防ぐため非表示にしています。`;
+        alertEl.textContent = `本日分（${targetDate}）未取得: ${missingAll.join(' / ')} — 前日データの誤認を防ぐため非表示にしています。`;
         alertEl.classList.remove('hidden');
       } else {
         alertEl.classList.add('hidden');
@@ -806,14 +765,14 @@
       let totalHits = 0;
       domesticEl.innerHTML = DOMESTIC_ORDER.map(key => {
         if (!platforms[key]) return '';
-        const res = renderCardHtml(key, platforms[key], false, targetDate);
+        const res = renderCardHtml(key, platforms[key], targetDate);
         totalHits += res.hits;
         return res.html;
       }).join('');
 
       overseasEl.innerHTML = OVERSEAS_ORDER.map(key => {
         if (!platforms[key]) return '';
-        const res = renderCardHtml(key, platforms[key], true, targetDate);
+        const res = renderCardHtml(key, platforms[key], targetDate);
         totalHits += res.hits;
         return res.html;
       }).join('');
@@ -822,7 +781,7 @@
       renderTvAsahiQuickBar();
 
       if (highlightQuery) {
-        hitCountEl.textContent = `${totalHits}件ヒット`;
+        hitCountEl.textContent = `${totalHits}件`;
         hitCountEl.classList.remove('hidden');
       } else {
         hitCountEl.classList.add('hidden');
@@ -844,8 +803,6 @@
     }
 
     async function computeHistoryMetrics(dates, currentDate, targetSeason) {
-      streakMap = {};
-      pfStreakMap = {};
       returnDaysMap = {};
       allWorksIndex = [];
       if (!dates || dates.length === 0) return;
@@ -864,8 +821,6 @@
             const json = await res.json();
 
             const isSameSeason = !targetSeason || !json.season || json.season === targetSeason;
-
-            const allSet = new Set();
             const byPf = {};
             Object.entries(json.platforms || {}).forEach(([pk, pf]) => {
               if (!isFreshForDate(pf, json.date)) return;
@@ -873,7 +828,6 @@
               (pf.items || []).forEach(it => {
                 if (it.is_anime) {
                   const wk = it.canonical_id || it.title;
-                  allSet.add(wk);
                   s.add(wk);
 
                   if (isSameSeason) {
@@ -901,7 +855,7 @@
               });
               byPf[pk] = s;
             });
-            return { date: d, allSet, byPf };
+            return { date: d, byPf };
           } catch { return null; }
         })
       );
@@ -947,24 +901,8 @@
       const first = dayData[0];
       if (!first) return;
 
-      first.allSet.forEach(workKey => {
-        let count = 0;
-        for (const day of dayData) {
-          if (day && day.allSet.has(workKey)) count++;
-          else break;
-        }
-        streakMap[workKey] = count;
-      });
-
       Object.entries(first.byPf).forEach(([pk, workSet]) => {
         workSet.forEach(workKey => {
-          let pfCount = 0;
-          for (const day of dayData) {
-            if (day && day.byPf[pk] && day.byPf[pk].has(workKey)) pfCount++;
-            else break;
-          }
-          pfStreakMap[`${pk}__${workKey}`] = pfCount;
-
           if (dayData[1] && dayData[1].byPf[pk] && dayData[1].byPf[pk].has(workKey)) return;
           for (let i = 2; i < dayData.length; i++) {
             const day = dayData[i];
@@ -1022,7 +960,7 @@
 
     document.getElementById('date-select').addEventListener('change', e => loadData(e.target.value));
     document.getElementById('toggle-hole').addEventListener('click', e => { hideExcluded = !hideExcluded; e.target.textContent = hideExcluded ? '非アニメ: 非表示' : '非アニメ: 表示'; render(); });
-    document.getElementById('toggle-empty').addEventListener('click', e => { hideEmpty = !hideEmpty; e.target.textContent = hideEmpty ? 'データなし: 非表示' : 'データなし: 表示'; render(); });
+    document.getElementById('toggle-empty').addEventListener('click', e => { hideEmpty = !hideEmpty; e.target.textContent = hideEmpty ? '未取得: 非表示' : '未取得: 表示'; render(); });
     document.getElementById('toggle-theme').addEventListener('click', () => { applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark'); });
     document.getElementById('btn-csv-today').addEventListener('click', downloadTodayCsv);
     document.getElementById('btn-csv-all').addEventListener('click', downloadAllHistoryCsv);
