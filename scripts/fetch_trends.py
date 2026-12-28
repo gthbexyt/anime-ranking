@@ -4,7 +4,7 @@ Googleトレンド 自動抽出 & バッチ分割取得スクリプト
 - 古い trend_metrics / trend_logs / trend_series の自動マイグレーション（series_id 対応）
 - data/trend_overrides.json による表記ゆれ/例外上書き
 - 検索する人が打たない語（アニメ / 第N期 / seasonN / 編名 / 副題 / restart 等）を自動除去
-- 既存の trend_metrics / trend_logs に残っている旧keywordも起動時に一括正規化
+- キーワードが変更された系列は、旧キーワードで取得した trend_metrics / trend_logs を削除して再取得キューへ戻す
 - 12か月窓（today 12-m）＆ OA前4.5か月(135d)＋OA中＋OA後4.5か月(135d)での自動停止
 - 常時放送IPは継続更新
 - data/trend_status.json 出力
@@ -428,6 +428,40 @@ def resolve_series_records(conn: sqlite3.Connection, now_utc: datetime) -> list[
     return resolved
 
 
+def purge_stale_keyword_data(conn: sqlite3.Connection, all_series: list[dict]) -> int:
+    """
+    正規化後の keyword と DB（trend_metrics / trend_logs）に残っている keyword が
+    一致しない系列をすべて削除し、再取得対象（pending）に戻す。
+    """
+    purged_series = set()
+    target_kw_by_series = {s["series_id"]: s["keyword"] for s in all_series}
+
+    for sid, wid, old_kw in conn.execute(
+        "SELECT DISTINCT series_id, work_id, keyword FROM trend_metrics"
+    ).fetchall():
+        expected_kw = target_kw_by_series.get(sid) or normalize_keyword(wid, old_kw)
+        if old_kw != expected_kw:
+            conn.execute("DELETE FROM trend_metrics WHERE series_id = ?", (sid,))
+            conn.execute("DELETE FROM trend_logs WHERE series_id = ?", (sid,))
+            purged_series.add(sid)
+            print(f"[PURGE] {sid}: '{old_kw}' != '{expected_kw}' -> deleted for re-fetch")
+
+    for sid, wid, old_kw in conn.execute(
+        "SELECT DISTINCT series_id, work_id, keyword FROM trend_logs"
+    ).fetchall():
+        if sid in purged_series:
+            continue
+        expected_kw = target_kw_by_series.get(sid) or normalize_keyword(wid, old_kw)
+        if old_kw != expected_kw:
+            conn.execute("DELETE FROM trend_logs WHERE series_id = ?", (sid,))
+            purged_series.add(sid)
+            print(f"[PURGE LOG] {sid}: '{old_kw}' != '{expected_kw}' -> cleared for re-fetch")
+
+    if purged_series:
+        conn.commit()
+    return len(purged_series)
+
+
 def export_status_json(conn: sqlite3.Connection, timeframe: str, now_iso: str) -> None:
     series_rows = conn.execute(
         """
@@ -495,20 +529,10 @@ def main() -> int:
 
     all_series = resolve_series_records(conn, now_utc)
 
-    # 既存の trend_metrics / trend_logs に残っている旧keyword（Season 2 / 第2期 等）も一括正規化
-    for row in conn.execute("SELECT DISTINCT series_id, work_id, keyword FROM trend_metrics").fetchall():
-        sid, wid, old_kw = row
-        new_kw = normalize_keyword(wid, old_kw)
-        if new_kw and new_kw != old_kw:
-            conn.execute(
-                "UPDATE trend_metrics SET keyword = ? WHERE series_id = ? AND keyword = ?",
-                (new_kw, sid, old_kw),
-            )
-            conn.execute(
-                "UPDATE trend_logs SET keyword = ? WHERE series_id = ? AND keyword = ?",
-                (new_kw, sid, old_kw),
-            )
-    conn.commit()
+    # 旧キーワードのまま取得された古い数値・ログをまとめて削除し、再取得対象に戻す
+    purged_count = purge_stale_keyword_data(conn, all_series)
+    if purged_count:
+        print(f"[PURGE DONE] Cleared {purged_count} series with stale keywords.")
 
     active_series = [s for s in all_series if s["status"] == "active"]
 
