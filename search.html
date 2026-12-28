@@ -101,6 +101,17 @@
       </div>
     </section>
 
+    <!-- 1.5 Googleトレンド（直近7日間の検索ボリューム推移） -->
+    <section class="surface rule-all border-t-[4px] border-t-sky-600 p-5 space-y-3">
+      <div class="flex flex-wrap items-baseline justify-between gap-2 rule-strong-b pb-2">
+        <h2 class="font-serif text-lg font-bold">Googleトレンド（検索インタレスト 0〜100）</h2>
+        <span id="trend-meta" class="text-[11px] ink-muted tabular">読み込み中...</span>
+      </div>
+      <div class="overflow-x-auto thin-scroll">
+        <table id="trend-table" class="w-full text-[11px] border-collapse"></table>
+      </div>
+    </section>
+
     <!-- 2. 多条件 DB 検索 & プリセット -->
     <section class="surface rule-all border-t-[4px] border-t-indigo-600 p-5 space-y-4">
       <div class="flex flex-wrap items-baseline justify-between gap-2 rule-b pb-2">
@@ -280,6 +291,70 @@
           }).join('')}
         </tr>`;
       }).join('');
+      tbl.innerHTML = `<thead>${head}</thead><tbody>${body}</tbody>`;
+    }
+
+    function trendCellClass(score) {
+      if (score === null || score === undefined) return 'ink-muted opacity-40';
+      if (score >= 70) return 'bg-sky-600 text-white font-bold dark:bg-sky-500';
+      if (score >= 40) return 'bg-sky-300 text-sky-950 font-bold dark:bg-sky-700 dark:text-white';
+      if (score >= 15) return 'bg-sky-100 text-sky-900 font-semibold dark:bg-sky-950/80 dark:text-sky-200';
+      return 'bg-slate-50 text-slate-700 dark:bg-slate-800/50 dark:text-slate-300';
+    }
+
+    function renderTrendTable(trendData) {
+      const tbl = document.getElementById('trend-table');
+      const meta = document.getElementById('trend-meta');
+      const items = (trendData && Array.isArray(trendData.items)) ? trendData.items : [];
+      if (items.length === 0) {
+        meta.textContent = 'data/trend_status.json 未生成';
+        tbl.innerHTML = `<tr><td class="p-4 ink-muted text-center">Googleトレンドデータがまだありません。</td></tr>`;
+        return;
+      }
+
+      meta.textContent = `最終取得: ${(trendData.generated_at || '').slice(0, 16).replace('T', ' ')} UTC（直近14日表示）`;
+
+      const dateSet = new Set();
+      const workMap = new Map();
+      items.forEach(it => {
+        if (it.date) dateSet.add(it.date);
+        const key = it.work_id || it.keyword;
+        if (!workMap.has(key)) {
+          workMap.set(key, {
+            work_id: it.work_id,
+            keyword: it.keyword,
+            geo: it.geo || 'JP',
+            scores: {},
+          });
+        }
+        workMap.get(key).scores[it.date] = it.interest_score;
+      });
+
+      const dates = Array.from(dateSet).sort().slice(-14);
+      const works = Array.from(workMap.values());
+
+      const head = `<tr class="rule-b">
+        <th class="px-2.5 py-2 text-left ink-muted font-bold sticky left-0 surface">キーワード</th>
+        <th class="px-2 py-2 text-center ink-muted font-bold whitespace-nowrap">最新</th>
+        ${dates.map(d => `<th class="px-2 py-2 text-center ink-muted font-semibold tabular whitespace-nowrap">${d.slice(5)}</th>`).join('')}
+      </tr>`;
+
+      const body = works.map(w => {
+        const latestDate = dates.slice().reverse().find(d => w.scores[d] !== undefined);
+        const latestScore = latestDate ? w.scores[latestDate] : null;
+        const url = `./works.html?work=${encodeURIComponent(w.work_id || w.keyword)}`;
+        return `<tr class="rule-b hover:bg-slate-50 dark:hover:bg-slate-800/40">
+          <td class="px-2.5 py-2 font-semibold sticky left-0 surface whitespace-nowrap">
+            <a href="${url}" class="hover:underline">${escapeHtml(w.keyword)}</a>
+          </td>
+          <td class="px-2 py-1.5 text-center font-extrabold tabular ${trendCellClass(latestScore)}">${latestScore !== null ? latestScore : '—'}</td>
+          ${dates.map(d => {
+            const sc = w.scores[d];
+            return `<td class="px-1.5 py-1.5 text-center tabular ${trendCellClass(sc)}">${sc !== undefined ? sc : '—'}</td>`;
+          }).join('')}
+        </tr>`;
+      }).join('');
+
       tbl.innerHTML = `<thead>${head}</thead><tbody>${body}</tbody>`;
     }
 
@@ -467,10 +542,11 @@
 
     async function init() {
       try {
-        const [sRes, hRes, rRes] = await Promise.all([
+        const [sRes, hRes, rRes, tRes] = await Promise.all([
           fetch(`./data/search_index.json?t=${Date.now()}`, { cache: 'no-store' }),
           fetch(`./data/health_status.json?t=${Date.now()}`, { cache: 'no-store' }),
           fetch(`./data/needs_review.json?t=${Date.now()}`, { cache: 'no-store' }),
+          fetch(`./data/trend_status.json?t=${Date.now()}`, { cache: 'no-store' }),
         ]);
         if (sRes.ok) {
           const sJson = await sRes.json();
@@ -481,6 +557,7 @@
             `総レコード数: ${allRecords.length.toLocaleString()}件  ·  最終生成: ${(sJson.generated_at || '').slice(0, 16).replace('T', ' ')} UTC`;
         }
         if (hRes.ok) renderHealthTable(await hRes.json());
+        if (tRes.ok) renderTrendTable(await tRes.json());
         if (rRes.ok) renderNeedsReview(await rRes.json());
       } catch (e) {
         document.getElementById('meta-info').textContent = 'DB出力JSONが見つかりません（python scripts/build_db.py を実行してください）';
