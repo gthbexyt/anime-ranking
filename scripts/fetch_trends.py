@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """
-Googleトレンド 自動抽出 & バッチ分割取得スクリプト
+Googleトレンド 自動抽出 & バッチ分割取得スクリプト（日単位固定）
 
 機能:
 1. data/anime_tracker.db から以下を自動で取得対象としてリストアップ:
    - テレ朝作品すべて (works.is_tv_asahi = 1)
    - 直近7日間にランキングへ登場したアニメ作品すべて (daily_rankings.is_anime = 1)
-2. 1回の実行で取得する件数を上限 MAX_PER_RUN (デフォルト15件) に制限
-3. 本日まだ取得成功 (status='ok') していない作品を優先的に取得
-4. 1件ごとにランダムゆらぎ付きスリープを挟み 429 エラーを回避
+2. 最小単位を「日」にするため timeframe='today 3-m'（直近90日）または 'today 1-m'（直近30日）で取得
+   -> Googleが返す日次スコア（ピーク日が必ず100）を一切丸めずそのまま保存
+3. 1回の実行で取得する件数を上限 MAX_PER_RUN (デフォルト15件) に制限
+4. 本日まだ取得成功 (status='ok') していない作品を優先的に取得
 5. data/trend_status.json に全作品の最新履歴を出力
 """
 
@@ -31,7 +32,7 @@ except ImportError:
 DB_PATH = "data/anime_tracker.db"
 STATUS_OUT = "data/trend_status.json"
 DEFAULT_GEO = "JP"
-DEFAULT_TIMEFRAME = "now 7-d"
+DEFAULT_TIMEFRAME = "today 3-m"  # 1日単位で1クール（約90日）をカバー。ピーク日が必ず100になる
 DEFAULT_MAX_PER_RUN = 15
 DEFAULT_SLEEP_MIN = 10.0
 DEFAULT_SLEEP_MAX = 16.0
@@ -71,17 +72,12 @@ def init_tables(conn: sqlite3.Connection) -> None:
 
 def build_keyword(title: str) -> str:
     clean = str(title or "").strip()
-    # 短すぎるタイトルや一般名詞と被りやすいタイトルは「アニメ」を付与
     if len(clean) <= 5 and RE_HAS_JP.search(clean) and "アニメ" not in clean:
         return f"{clean} アニメ"
     return clean
 
 
 def collect_target_works(conn: sqlite3.Connection, lookback_days: int = 7) -> list[tuple[str, str]]:
-    """
-    テレ朝作品すべて ＋ 直近 lookback_days 日間にランキング登場したアニメ作品すべて を返す
-    優先順: テレ朝作品 -> 登場回数が多い作品
-    """
     since_date = (datetime.now(timezone.utc) - timedelta(days=lookback_days)).strftime("%Y-%m-%d")
 
     rows = conn.execute(
@@ -114,13 +110,13 @@ def collect_target_works(conn: sqlite3.Connection, lookback_days: int = 7) -> li
     return targets
 
 
-def export_status_json(conn: sqlite3.Connection, now_iso: str) -> None:
+def export_status_json(conn: sqlite3.Connection, timeframe: str, now_iso: str) -> None:
     rows = conn.execute(
         """
         SELECT date, work_id, keyword, geo, interest_score
         FROM trend_metrics
         ORDER BY date DESC, work_id
-        LIMIT 3000
+        LIMIT 10000
         """
     ).fetchall()
 
@@ -136,11 +132,21 @@ def export_status_json(conn: sqlite3.Connection, now_iso: str) -> None:
     ]
 
     with open(STATUS_OUT, "w", encoding="utf-8") as f:
-        json.dump({"generated_at": now_iso, "items": items}, f, ensure_ascii=False, indent=2)
+        json.dump(
+            {
+                "generated_at": now_iso,
+                "timeframe": timeframe,
+                "granularity": "daily",
+                "items": items,
+            },
+            f,
+            ensure_ascii=False,
+            indent=2,
+        )
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Fetch Google Trends in batches from SQLite DB")
+    parser = argparse.ArgumentParser(description="Fetch daily Google Trends in batches from SQLite DB")
     parser.add_argument("--max-per-run", type=int, default=DEFAULT_MAX_PER_RUN)
     parser.add_argument("--geo", type=str, default=DEFAULT_GEO)
     parser.add_argument("--timeframe", type=str, default=DEFAULT_TIMEFRAME)
@@ -159,7 +165,6 @@ def main() -> int:
 
     all_targets = collect_target_works(conn, lookback_days=7)
 
-    # 本日すでに取得成功 (ok / empty) 済みの work_id を除外
     done_today = {
         r[0]
         for r in conn.execute(
@@ -171,10 +176,14 @@ def main() -> int:
     pending = [(wid, kw) for wid, kw in all_targets if wid not in done_today]
     batch = pending[: args.max_per_run]
 
-    print(f"[TRENDS BATCH] total_targets={len(all_targets)} | done_today={len(done_today)} | pending={len(pending)} | this_run={len(batch)}")
+    print(
+        f"[TRENDS BATCH] timeframe={args.timeframe} (daily) | "
+        f"total_targets={len(all_targets)} | done_today={len(done_today)} | "
+        f"pending={len(pending)} | this_run={len(batch)}"
+    )
 
     if not batch:
-        export_status_json(conn, now_iso)
+        export_status_json(conn, args.timeframe, now_iso)
         conn.close()
         print("[TRENDS DONE] All targets already fetched today.")
         return 0
@@ -200,21 +209,29 @@ def main() -> int:
                 print(f"  [EMPTY] {keyword}")
                 consecutive_429 = 0
             else:
-                series = df[keyword].copy()
-                series.index = series.index.strftime("%Y-%m-%d")
-                daily_avg = series.groupby(series.index).mean().round().astype(int)
+                # 日単位データをそのまま保存（丸め・平均化なし）
+                series = df[keyword]
+                peak_date = ""
+                peak_score = -1
+                latest_date = ""
+                latest_score = 0
 
-                for d_str, score in daily_avg.items():
+                for ts, val in series.items():
+                    d_str = ts.strftime("%Y-%m-%d")
+                    score = int(round(float(val)))
                     conn.execute(
                         """
                         INSERT OR REPLACE INTO trend_metrics (date, work_id, keyword, geo, interest_score, fetched_at)
                         VALUES (?, ?, ?, ?, ?, ?)
                         """,
-                        (d_str, work_id, keyword, args.geo, int(score), now_iso),
+                        (d_str, work_id, keyword, args.geo, score, now_iso),
                     )
+                    if score > peak_score:
+                        peak_score = score
+                        peak_date = d_str
+                    latest_date = d_str
+                    latest_score = score
 
-                latest_date = daily_avg.index.max()
-                latest_score = int(daily_avg[latest_date])
                 conn.execute(
                     """
                     INSERT OR REPLACE INTO trend_logs (date, work_id, keyword, geo, status, error_message, fetched_at)
@@ -222,7 +239,7 @@ def main() -> int:
                     """,
                     (today_str, work_id, keyword, args.geo, now_iso),
                 )
-                print(f"  [OK] ({idx+1}/{len(batch)}) {keyword} -> {latest_date}: {latest_score}")
+                print(f"  [OK] ({idx+1}/{len(batch)}) {keyword} -> latest {latest_date}: {latest_score} | peak {peak_date}: {peak_score}")
                 ok_count += 1
                 consecutive_429 = 0
 
@@ -238,7 +255,6 @@ def main() -> int:
             print(f"  [ERROR] {keyword} -> {err_msg}", file=sys.stderr)
             err_count += 1
 
-            # 429が2回連続したら今回は早めに切り上げて次回バッチに回す
             if "429" in err_msg:
                 consecutive_429 += 1
                 if consecutive_429 >= 2:
@@ -249,7 +265,7 @@ def main() -> int:
             time.sleep(random.uniform(DEFAULT_SLEEP_MIN, DEFAULT_SLEEP_MAX))
 
     conn.commit()
-    export_status_json(conn, now_iso)
+    export_status_json(conn, args.timeframe, now_iso)
     conn.close()
 
     print(f"\n[TRENDS DONE] ok={ok_count} | error={err_count} | remaining={max(0, len(pending) - ok_count)}")
