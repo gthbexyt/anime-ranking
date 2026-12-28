@@ -1,5 +1,7 @@
 {
-  "generated_at": "2026-12-28T17:07:57.476990+00:00",
+  "generated_at": "2026-12-28T20:19:46.887491+00:00",
+  "day_boundary": "UTC 00:00 (JST 09:00)",
+  "current_date_utc": "2026-12-28",
   "min_items_rule": 10,
   "platforms": [
     "netflix",
