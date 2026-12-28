@@ -174,21 +174,18 @@
 
     let currentData = null;
     let tvAsahiKeywords = [];
-    let streakMap = {};      // 全PF横断（TOP10用）
-    let pfStreakMap = {};    // PF単体ごと（各PFカード用）
+    let streakMap = {};
+    let pfStreakMap = {};
     let returnDaysMap = {};
     let hideExcluded = false;
-    let hideEmpty = false;   // 未取得アラートを見えるよう初期値を表示に変更
+    let hideEmpty = false;
     let highlightQuery = '';
 
-    // そのプラットフォームのデータが「表示中の対象日（targetDate）に正しく取得されたものか」を判定
     function isFreshForDate(pf, targetDate) {
       if (!pf || !pf.items || pf.items.length === 0) return false;
-      // fetched_date がある場合は必ず対象日と完全一致することを確認
       if (pf.fetched_date !== undefined && pf.fetched_date !== null) {
         return pf.fetched_date === targetDate;
       }
-      // fetched_date が存在しない古いアーカイブJSONの場合のみ、itemsがあれば表示を許可
       if (pf.fetched_date === undefined) return true;
       return false;
     }
@@ -286,7 +283,7 @@
         const allRows = [CSV_HEADER];
         for (const d of dates) {
           try {
-            const res = await fetch(`./data/archive/${d}.json`);
+            const res = await fetch(`./data/archive/${d}.json?t=${Date.now()}`, { cache: 'no-store' });
             if (!res.ok) continue;
             allRows.push(...buildRowsFromDay(await res.json()));
           } catch {}
@@ -333,7 +330,6 @@
       const workMap = new Map();
       ALL_ORDER.forEach(pk => {
         const pf = platforms[pk];
-        // 当日取得できていない（古い）データはスコア計算から除外
         if (!isFreshForDate(pf, targetDate)) return;
         const meta = PF_META[pk] || { weight: 1.0 };
         const isGlobal = OVERSEAS_ORDER.includes(pk);
@@ -572,7 +568,6 @@
 
       const platforms = currentData.platforms;
 
-      // 本日分が未取得（古いまたは空）のPFをすべて検出して警告表示
       const missingAll = ALL_ORDER
         .filter(pk => !isFreshForDate(platforms[pk], targetDate))
         .map(pk => (PF_META[pk] && PF_META[pk].label) || pk);
@@ -611,7 +606,7 @@
 
     async function loadTvAsahiList() {
       try {
-        const res = await fetch('./data/tv_asahi_works.json');
+        const res = await fetch(`./data/tv_asahi_works.json?t=${Date.now()}`, { cache: 'no-store' });
         if (!res.ok) return;
         const json = await res.json();
         tvAsahiKeywords = (json.keywords || []).map(k => String(k).toLowerCase().trim()).filter(Boolean);
@@ -631,7 +626,7 @@
       const dayData = await Promise.all(
         targetDates.map(async d => {
           try {
-            const res = await fetch(`./data/archive/${d}.json`);
+            const res = await fetch(`./data/archive/${d}.json?t=${Date.now()}`, { cache: 'no-store' });
             if (!res.ok) return null;
             const json = await res.json();
             const allSet = new Set();
@@ -656,7 +651,6 @@
       const first = dayData[0];
       if (!first) return;
 
-      // 全PF横断（TOP10用）
       first.allSet.forEach(workKey => {
         let count = 0;
         for (const day of dayData) {
@@ -666,7 +660,6 @@
         streakMap[workKey] = count;
       });
 
-      // PF単体ごと（各PFカード用）
       Object.entries(first.byPf).forEach(([pk, workSet]) => {
         workSet.forEach(workKey => {
           let pfCount = 0;
@@ -692,10 +685,11 @@
     }
 
     async function loadData(dateStr = null) {
-      const path = dateStr ? `./data/archive/${dateStr}.json` : './data/latest.json';
+      const basePath = dateStr ? `./data/archive/${dateStr}.json` : './data/latest.json';
+      const path = `${basePath}?t=${Date.now()}`;
       try {
         await loadTvAsahiList();
-        const res = await fetch(path);
+        const res = await fetch(path, { cache: 'no-store' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         currentData = await res.json();
         const sel = document.getElementById('date-select');
