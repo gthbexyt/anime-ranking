@@ -1,9 +1,7 @@
 #!/usr/bin/env python3
 """
 Googleトレンド 自動抽出 & バッチ分割取得スクリプト
-- data/trend_overrides.json による外部オーバーライド対応
-- キーワード変更・修正時の自動差し替え（旧 trend_metrics / trend_logs を削除して再取得）
-- data/trend_keyword_candidates.json への正規化結果出力
+- 検索ワードの自動正規化・略称化（副題/期数/編名の除去 + OVERRIDES）
 - 12か月窓（today 12-m）＆ OA前4.5か月＋OA中3か月＋OA後4.5か月での自動停止
 - 常時放送IPは継続更新
 - 取得期間中の第2期等は同一keywordのまま series_slot を分けてDB保存
@@ -27,8 +25,6 @@ except ImportError:
 
 DB_PATH = "data/anime_tracker.db"
 STATUS_OUT = "data/trend_status.json"
-OVERRIDES_PATH = "data/trend_overrides.json"
-CANDIDATES_OUT = "data/trend_keyword_candidates.json"
 DEFAULT_GEO = "JP"
 DEFAULT_TIMEFRAME = "today 12-m"
 DEFAULT_MAX_PER_RUN = 15
@@ -42,13 +38,11 @@ ALWAYS_ON_KEYWORDS = (
     "クレヨンしんちゃん",
 )
 
-# コード側の基本オーバーライド（外部 JSON があればそちらが優先・マージされる）
-DEFAULT_KEYWORD_OVERRIDES: dict[str, str] = {
+KEYWORD_OVERRIDES: dict[str, str] = {
     "魔法少女育成計画": "魔法少女育成計画",
     "東京リベンジャーズ": "東京リベンジャーズ",
     "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する": "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。",
     "ツイステッドワンダーランド": "ツイステッドワンダーランド",
-    "冰剣の魔術師": "冰剣の魔術師が世界を統べる",
 }
 
 RE_REMOVE_PATTERNS = [
@@ -61,26 +55,9 @@ RE_REMOVE_PATTERNS = [
     re.compile(r"\s*cour\s*\d+.*$", re.IGNORECASE),
     re.compile(r"\s*s\d+\s*$", re.IGNORECASE),
     re.compile(r"\s*[^s\s]+編\s*$"),
-    re.compile(r"\s*[ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ]+\s*$"),
-    re.compile(r"\s*(?:I{1,3}|IV|VI{0,3}|IX|X)\s*$", re.IGNORECASE),
     re.compile(r"\s*TVアニメ\s*", re.IGNORECASE),
     re.compile(r"\s+アニメ\s*$"),
 ]
-
-
-def load_overrides() -> dict[str, str]:
-    merged = dict(DEFAULT_KEYWORD_OVERRIDES)
-    if os.path.exists(OVERRIDES_PATH):
-        try:
-            with open(OVERRIDES_PATH, "r", encoding="utf-8") as f:
-                data = json.load(f)
-            if isinstance(data, dict):
-                for k, v in data.items():
-                    if isinstance(k, str) and isinstance(v, str) and v.strip():
-                        merged[k.strip()] = v.strip()
-        except Exception as e:
-            print(f"[WARN] Failed to load {OVERRIDES_PATH}: {e}", file=sys.stderr)
-    return merged
 
 
 def init_tables(conn: sqlite3.Connection) -> None:
@@ -97,7 +74,7 @@ def init_tables(conn: sqlite3.Connection) -> None:
             oa_end TEXT,
             tracking_start TEXT,
             tracking_end TEXT,
-            status TEXT NOT NULL DEFAULT 'active', -- 'active' | 'completed'
+            status TEXT NOT NULL DEFAULT 'active',
             updated_at TEXT NOT NULL
         );
 
@@ -118,7 +95,7 @@ def init_tables(conn: sqlite3.Connection) -> None:
             work_id TEXT NOT NULL,
             keyword TEXT NOT NULL,
             geo TEXT NOT NULL,
-            status TEXT NOT NULL, -- 'ok' | 'empty' | 'error' | 'skipped_completed'
+            status TEXT NOT NULL,
             error_message TEXT,
             fetched_at TEXT NOT NULL,
             PRIMARY KEY (date, series_id, geo)
@@ -130,9 +107,9 @@ def init_tables(conn: sqlite3.Connection) -> None:
     )
 
 
-def normalize_keyword(work_id: str, title: str, overrides: dict[str, str]) -> str:
+def normalize_keyword(work_id: str, title: str) -> str:
     raw = str(title or "").strip()
-    for key, override in overrides.items():
+    for key, override in KEYWORD_OVERRIDES.items():
         if key in work_id or key in raw:
             return override
 
@@ -157,8 +134,6 @@ def normalize_keyword(work_id: str, title: str, overrides: dict[str, str]) -> st
         return "ツイステッドワンダーランド"
     if "追放されたチート付与魔術師" in clean:
         return "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。"
-    if "冰剣の魔術師" in clean:
-        return "冰剣の魔術師が世界を統べる"
 
     return clean or raw
 
@@ -176,9 +151,7 @@ def is_always_on_keyword(keyword: str) -> bool:
     return any(k in keyword for k in ALWAYS_ON_KEYWORDS)
 
 
-def resolve_series_records(
-    conn: sqlite3.Connection, now_utc: datetime, overrides: dict[str, str]
-) -> tuple[list[dict], list[dict]]:
+def resolve_series_records(conn: sqlite3.Connection, now_utc: datetime) -> list[dict]:
     has_oa_cols = {r[1] for r in conn.execute("PRAGMA table_info(works)").fetchall()}
     select_cols = ["w.work_id", "w.official_title", "w.is_tv_asahi"]
     if "oa_start" in has_oa_cols:
@@ -197,8 +170,6 @@ def resolve_series_records(
 
     now_iso = now_utc.isoformat()
     resolved = []
-    candidates = []
-    replaced_count = 0
 
     for row in rows:
         work_id = str(row[0] or "").strip()
@@ -208,7 +179,7 @@ def resolve_series_records(
 
         oa_start_str = row[3] if len(row) > 3 else None
         oa_end_str = row[4] if len(row) > 4 else None
-        keyword = normalize_keyword(work_id, title, overrides)
+        keyword = normalize_keyword(work_id, title)
         always_on = 1 if is_always_on_keyword(keyword) else 0
 
         oa_start_dt = parse_date(oa_start_str)
@@ -245,18 +216,6 @@ def resolve_series_records(
                 t_end = (now_utc + timedelta(days=230)).strftime("%Y-%m-%d")
                 status = "active"
 
-        # 既存キーワードが変わっていたら、古い metrics / logs を自動削除して再取得対象に戻す
-        prev = conn.execute(
-            "SELECT keyword FROM trend_series WHERE series_id = ?",
-            (series_id,),
-        ).fetchone()
-        changed = bool(prev and prev[0] != keyword)
-        if changed:
-            conn.execute("DELETE FROM trend_metrics WHERE series_id = ?", (series_id,))
-            conn.execute("DELETE FROM trend_logs WHERE series_id = ?", (series_id,))
-            replaced_count += 1
-            print(f"  [AUTO-REPLACE] {series_id}: '{prev[0]}' -> '{keyword}'")
-
         conn.execute(
             """
             INSERT INTO trend_series (
@@ -285,30 +244,9 @@ def resolve_series_records(
             "status": status,
             "is_always_on": always_on,
         })
-        candidates.append({
-            "series_id": series_id,
-            "work_id": work_id,
-            "official_title": title,
-            "keyword": keyword,
-            "previous_keyword": prev[0] if prev else None,
-            "changed": changed,
-            "status": status,
-        })
 
     conn.commit()
-    with open(CANDIDATES_OUT, "w", encoding="utf-8") as f:
-        json.dump(
-            {
-                "generated_at": now_iso,
-                "total": len(candidates),
-                "replaced_this_run": replaced_count,
-                "items": candidates,
-            },
-            f,
-            ensure_ascii=False,
-            indent=2,
-        )
-    return resolved, candidates
+    return resolved
 
 
 def export_status_json(conn: sqlite3.Connection, timeframe: str, now_iso: str) -> None:
@@ -360,7 +298,6 @@ def main() -> int:
     parser.add_argument("--max-per-run", type=int, default=DEFAULT_MAX_PER_RUN)
     parser.add_argument("--geo", type=str, default=DEFAULT_GEO)
     parser.add_argument("--timeframe", type=str, default=DEFAULT_TIMEFRAME)
-    parser.add_argument("--dry-run", action="store_true", help="Export keyword candidates without calling pytrends")
     args = parser.parse_args()
 
     if not os.path.exists(DB_PATH):
@@ -371,19 +308,10 @@ def main() -> int:
     now_iso = now_utc.isoformat()
     today_str = now_utc.strftime("%Y-%m-%d")
 
-    overrides = load_overrides()
     conn = sqlite3.connect(DB_PATH)
     init_tables(conn)
 
-    all_series, candidates = resolve_series_records(conn, now_utc, overrides)
-    changed_items = [c for c in candidates if c["changed"]]
-    print(f"[KEYWORDS] total={len(candidates)} | changed_and_reset={len(changed_items)}")
-
-    if args.dry_run:
-        export_status_json(conn, args.timeframe, now_iso)
-        conn.close()
-        return 0
-
+    all_series = resolve_series_records(conn, now_utc)
     active_series = [s for s in all_series if s["status"] == "active"]
 
     for s in all_series:
