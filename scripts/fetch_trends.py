@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
 Googleトレンド 自動抽出 & バッチ分割取得スクリプト
+- 古い trend_metrics / trend_logs / trend_series の自動マイグレーション（series_id 対応）
 - data/trend_overrides.json による表記ゆれ/例外上書き
 - 12か月窓（today 12-m）＆ OA前4.5か月(135d)＋OA中＋OA後4.5か月(135d)での自動停止
 - 常時放送IPは継続更新
@@ -85,6 +86,144 @@ def load_overrides_config() -> tuple[dict[str, str], tuple[str, ...]]:
 KEYWORD_OVERRIDES, ALWAYS_ON_KEYWORDS = load_overrides_config()
 
 
+def _table_exists(conn: sqlite3.Connection, table_name: str) -> bool:
+    row = conn.execute(
+        "SELECT 1 FROM sqlite_master WHERE type='table' AND name = ?",
+        (table_name,),
+    ).fetchone()
+    return row is not None
+
+
+def _table_columns(conn: sqlite3.Connection, table_name: str) -> set[str]:
+    return {r[1] for r in conn.execute(f"PRAGMA table_info({table_name})").fetchall()}
+
+
+def ensure_trend_schema(conn: sqlite3.Connection, now_utc: datetime) -> None:
+    """
+    旧スキーマ（series_id 無し）を検知したら安全に退避し、新スキーマへ移行する。
+    """
+    stamp = now_utc.strftime("%Y%m%d%H%M%S")
+    now_iso = now_utc.isoformat()
+
+    conn.execute("PRAGMA foreign_keys = OFF")
+
+    # 1. trend_series
+    if _table_exists(conn, "trend_series") and "series_id" not in _table_columns(conn, "trend_series"):
+        legacy_name = f"trend_series_legacy_{stamp}"
+        print(f"[MIGRATE] Renaming legacy trend_series -> {legacy_name}")
+        conn.execute(f"ALTER TABLE trend_series RENAME TO {legacy_name}")
+
+    conn.execute(
+        """
+        CREATE TABLE IF NOT EXISTS trend_series (
+            series_id TEXT PRIMARY KEY,
+            work_id TEXT NOT NULL,
+            keyword TEXT NOT NULL,
+            geo TEXT NOT NULL DEFAULT 'JP',
+            series_slot TEXT NOT NULL DEFAULT 'default',
+            is_always_on INTEGER NOT NULL DEFAULT 0,
+            oa_start TEXT,
+            oa_end TEXT,
+            tracking_start TEXT,
+            tracking_end TEXT,
+            status TEXT NOT NULL DEFAULT 'active',
+            updated_at TEXT NOT NULL
+        )
+        """
+    )
+
+    # 2. trend_metrics
+    if _table_exists(conn, "trend_metrics") and "series_id" not in _table_columns(conn, "trend_metrics"):
+        legacy_name = f"trend_metrics_legacy_{stamp}"
+        old_cols = _table_columns(conn, "trend_metrics")
+        print(f"[MIGRATE] Migrating legacy trend_metrics -> {legacy_name}")
+        conn.execute(f"ALTER TABLE trend_metrics RENAME TO {legacy_name}")
+
+        conn.execute(
+            """
+            CREATE TABLE trend_metrics (
+                date TEXT NOT NULL,
+                series_id TEXT NOT NULL,
+                work_id TEXT NOT NULL,
+                keyword TEXT NOT NULL,
+                geo TEXT NOT NULL DEFAULT 'JP',
+                interest_score INTEGER,
+                fetched_at TEXT NOT NULL,
+                PRIMARY KEY (date, series_id, geo)
+            )
+            """
+        )
+
+        geo_expr = "COALESCE(geo, 'JP')" if "geo" in old_cols else "'JP'"
+        score_expr = "interest_score" if "interest_score" in old_cols else "NULL"
+        fetched_expr = "COALESCE(fetched_at, ?)" if "fetched_at" in old_cols else "?"
+        params = [now_iso] if "fetched_at" in old_cols else [now_iso]
+
+        conn.execute(
+            f"""
+            INSERT OR IGNORE INTO trend_metrics
+                (date, series_id, work_id, keyword, geo, interest_score, fetched_at)
+            SELECT
+                date,
+                COALESCE(work_id, keyword) || '::legacy',
+                COALESCE(work_id, keyword),
+                keyword,
+                {geo_expr},
+                {score_expr},
+                {fetched_expr}
+            FROM {legacy_name}
+            """,
+            params,
+        )
+
+    # 3. trend_logs
+    if _table_exists(conn, "trend_logs") and "series_id" not in _table_columns(conn, "trend_logs"):
+        legacy_name = f"trend_logs_legacy_{stamp}"
+        old_cols = _table_columns(conn, "trend_logs")
+        print(f"[MIGRATE] Migrating legacy trend_logs -> {legacy_name}")
+        conn.execute(f"ALTER TABLE trend_logs RENAME TO {legacy_name}")
+
+        conn.execute(
+            """
+            CREATE TABLE trend_logs (
+                date TEXT NOT NULL,
+                series_id TEXT NOT NULL,
+                work_id TEXT NOT NULL,
+                keyword TEXT NOT NULL,
+                geo TEXT NOT NULL,
+                status TEXT NOT NULL,
+                error_message TEXT,
+                fetched_at TEXT NOT NULL,
+                PRIMARY KEY (date, series_id, geo)
+            )
+            """
+        )
+
+        geo_expr = "COALESCE(geo, 'JP')" if "geo" in old_cols else "'JP'"
+        err_expr = "error_message" if "error_message" in old_cols else "NULL"
+        fetched_expr = "COALESCE(fetched_at, ?)" if "fetched_at" in old_cols else "?"
+
+        conn.execute(
+            f"""
+            INSERT OR IGNORE INTO trend_logs
+                (date, series_id, work_id, keyword, geo, status, error_message, fetched_at)
+            SELECT
+                date,
+                COALESCE(work_id, keyword) || '::legacy',
+                COALESCE(work_id, keyword),
+                keyword,
+                {geo_expr},
+                status,
+                {err_expr},
+                {fetched_expr}
+            FROM {legacy_name}
+            """,
+            (now_iso,),
+        )
+
+    conn.commit()
+
+
 def init_tables(conn: sqlite3.Connection) -> None:
     conn.executescript(
         """
@@ -135,20 +274,13 @@ def init_tables(conn: sqlite3.Connection) -> None:
 def require_schema(conn: sqlite3.Connection) -> None:
     tables = {
         r[0]
-        for r in conn.execute(
-            "SELECT name FROM sqlite_master WHERE type='table'"
-        ).fetchall()
+        for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()
     }
-    missing_tables = {"trend_series", "trend_metrics", "trend_logs"} - tables
-    if missing_tables:
-        raise RuntimeError(f"Schema mismatch: missing tables {sorted(missing_tables)}")
-
-    cols = {r[1] for r in conn.execute("PRAGMA table_info(trend_metrics)").fetchall()}
-    if "series_id" not in cols:
-        raise RuntimeError(
-            "Schema mismatch: trend_metrics is missing series_id. "
-            "Recreate or migrate DB before running fetch_trends.py."
-        )
+    missing = {"trend_series", "trend_metrics", "trend_logs"} - tables
+    if missing:
+        raise RuntimeError(f"Schema mismatch: missing tables {sorted(missing)}")
+    if "series_id" not in _table_columns(conn, "trend_metrics"):
+        raise RuntimeError("Schema mismatch: trend_metrics is missing series_id.")
 
 
 def normalize_keyword(work_id: str, title: str) -> str:
@@ -191,9 +323,7 @@ def is_always_on_keyword(keyword: str) -> bool:
 
 
 def resolve_series_records(conn: sqlite3.Connection, now_utc: datetime) -> list[dict]:
-    has_oa_cols = {
-        r[1] for r in conn.execute("PRAGMA table_info(works)").fetchall()
-    }
+    has_oa_cols = _table_columns(conn, "works")
     select_cols = ["w.work_id", "w.official_title", "w.is_tv_asahi"]
     if "oa_start" in has_oa_cols:
         select_cols.append("w.oa_start")
@@ -351,6 +481,7 @@ def main() -> int:
     today_str = now_utc.strftime("%Y-%m-%d")
 
     conn = sqlite3.connect(DB_PATH)
+    ensure_trend_schema(conn, now_utc)
     init_tables(conn)
     require_schema(conn)
 
