@@ -114,7 +114,6 @@ def normalize_keyword(work_id: str, title: str) -> str:
         if key in work_id or key in raw:
             return override
 
-    # 長すぎる副題・句点以降の過剰な修飾を整理
     clean = re.sub(r"[〜～].*$", "", raw)
     clean = re.sub(r"[！!？?]+.*$", "", clean) if len(clean) > 28 else clean
     for pat in RE_REMOVE_PATTERNS:
@@ -122,14 +121,12 @@ def normalize_keyword(work_id: str, title: str) -> str:
 
     clean = re.sub(r"\s+", " ", clean).strip("  -–—:：#")
     if len(clean) > 36:
-        # 文節の切れ目（。、・）で短く切る
         m = re.match(r"^(.{12,36}?[。、・])", clean)
         if m:
             clean = m.group(1).rstrip("、・")
         else:
             clean = clean[:36].strip()
 
-    # 特殊ケースの最終ガード
     if "魔法少女育成計画" in clean:
         return "魔法少女育成計画"
     if "東京リベンジャーズ" in clean:
@@ -164,11 +161,11 @@ def resolve_series_records(conn: sqlite3.Connection, now_utc: datetime) -> list[
     has_oa_cols = {
         r[1] for r in conn.execute("PRAGMA table_info(works)").fetchall()
     }
-    select_cols = ["work_id", "official_title", "is_tv_asahi"]
+    select_cols = ["w.work_id", "w.official_title", "w.is_tv_asahi"]
     if "oa_start" in has_oa_cols:
-        select_cols.append("oa_start")
+        select_cols.append("w.oa_start")
     if "oa_end" in has_oa_cols:
-        select_cols.append("oa_end")
+        select_cols.append("w.oa_end")
 
     rows = conn.execute(
         f"""
@@ -209,24 +206,8 @@ def resolve_series_records(conn: sqlite3.Connection, now_utc: datetime) -> list[
             series_id = f"{work_id}::{slot}"
             t_start = t_start_dt.strftime("%Y-%m-%d")
             t_end = t_end_dt.strftime("%Y-%m-%d")
-
-            # 既存アクティブ枠があり、今回のOA開始が別クールなら新枠（同一keywordでDB2枠目）へ分離
-            existing_active = conn.execute(
-                """
-                SELECT series_id, tracking_end FROM trend_series
-                WHERE keyword = ? AND status = 'active' AND series_id != ?
-                """,
-                (keyword, series_id),
-            ).fetchall()
-            for ex_id, ex_end in existing_active:
-                ex_end_dt = parse_date(ex_end)
-                if ex_end_dt and now_utc <= ex_end_dt:
-                    # 重複期間中は両方activeにして別series_idで保持
-                    pass
-
             status = "completed" if now_utc > t_end_dt else "active"
         else:
-            # OA日未登録作品：直近1年窓で初回登録（12か月経過で停止）
             existing = conn.execute(
                 "SELECT series_id, tracking_start, tracking_end FROM trend_series WHERE work_id = ? ORDER BY updated_at DESC LIMIT 1",
                 (work_id,),
@@ -341,7 +322,6 @@ def main() -> int:
     all_series = resolve_series_records(conn, now_utc)
     active_series = [s for s in all_series if s["status"] == "active"]
 
-    # 完了済み枠はスキップログを記録して停止
     for s in all_series:
         if s["status"] == "completed":
             conn.execute(
