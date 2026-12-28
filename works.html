@@ -180,6 +180,21 @@
         <canvas id="trend-chart"></canvas>
       </div>
 
+      <!-- Google Trends Sub-Chart -->
+      <div id="google-trend-box" class="hidden mb-6 p-4 bg-sky-50/50 dark:bg-sky-950/20 rule-all border-t-[3px] border-t-sky-600">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-[10px] font-black tracking-[0.12em] uppercase px-1.5 py-0.5 bg-sky-600 text-white">Google Trends</span>
+            <h3 class="text-xs font-bold">検索インタレスト推移（0〜100）</h3>
+            <span id="gt-keyword" class="text-[11px] ink-muted"></span>
+          </div>
+          <div id="gt-latest" class="text-xs font-extrabold tabular text-sky-700 dark:text-sky-300"></div>
+        </div>
+        <div class="w-full h-44">
+          <canvas id="gt-chart"></canvas>
+        </div>
+      </div>
+
       <!-- Daily Table -->
       <div class="overflow-x-auto thin-scroll rule-all">
         <table class="w-full text-xs text-left border-collapse">
@@ -240,7 +255,6 @@
       '#f472b6', '#2dd4bf', '#fb923c', '#94a3b8', '#4ade80'
     ];
 
-    // index.html と共通のサムネイルキャッシュ
     const THUMB_CACHE_KEY = 'anime_tracker_thumbs_v1';
     const THUMB_TTL_MS = 7 * 24 * 60 * 60 * 1000;
     const thumbCache = loadThumbCache();
@@ -298,7 +312,6 @@
       return /[\u3040-\u30FF\u3400-\u9FFF]/.test(String(str || ''));
     }
 
-    // 比較用の文字列正規化（波ダッシュ〜/～統一、空白・記号除去）
     function normalizeTitle(s) {
       return String(s || '')
         .toLowerCase()
@@ -313,15 +326,16 @@
     let allDates = [];
     let pfMeta = [];
     let worksMap = new Map();
-    let tvAsahiKeywords = [];       // 判定用（赤字表示）
-    let tvAsahiDisplayOrder = [];   // 正式タイトル一覧（表示用）
-    let tvAsahiBySeason = {};       // クール別の正式タイトル一覧
+    let tvAsahiKeywords = [];
+    let tvAsahiDisplayOrder = [];
+    let tvAsahiBySeason = {};
+    let trendItems = [];
     let searchQuery = '';
     let chartInstance = null;
+    let gtChartInstance = null;
     let currentDetailWorkId = null;
-    let currentRange = '7';         // '7' | '30' | 'all'
+    let currentRange = '7';
 
-    // テーマ初期化（index.htmlと共有）
     const savedTheme = localStorage.getItem('anime_tracker_theme') || 'light';
     function applyTheme(theme) {
       const btn = document.getElementById('toggle-theme');
@@ -388,10 +402,94 @@
       } catch {}
     }
 
+    async function loadTrendStatus() {
+      try {
+        const res = await fetch(`./data/trend_status.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const json = await res.json();
+        trendItems = Array.isArray(json.items) ? json.items : [];
+      } catch {
+        trendItems = [];
+      }
+    }
+
+    function findTrendSeriesForWork(w) {
+      if (!trendItems.length || !w) return null;
+      const normTitle = normalizeTitle(w.title);
+      const normId = normalizeTitle(w.id);
+
+      const matched = trendItems.filter(it => {
+        if (it.interest_score === null || it.interest_score === undefined) return false;
+        if (it.work_id && (it.work_id === w.id || normalizeTitle(it.work_id) === normId)) return true;
+        const normKw = normalizeTitle(String(it.keyword || '').replace(/\s*アニメ\s*$/, ''));
+        return normKw && normTitle && (normTitle.includes(normKw) || normKw.includes(normTitle));
+      });
+
+      if (!matched.length) return null;
+      const byDate = {};
+      let keyword = matched[0].keyword || '';
+      matched.forEach(it => {
+        byDate[it.date] = it.interest_score;
+        if (it.keyword) keyword = it.keyword;
+      });
+      const dates = Object.keys(byDate).sort();
+      return { keyword, dates, byDate };
+    }
+
+    function destroyGoogleTrendChart() {
+      if (gtChartInstance) {
+        gtChartInstance.destroy();
+        gtChartInstance = null;
+      }
+      document.getElementById('google-trend-box').classList.add('hidden');
+    }
+
+    function renderGoogleTrendChart(w) {
+      destroyGoogleTrendChart();
+      const series = findTrendSeriesForWork(w);
+      if (!series || !series.dates.length) return;
+
+      const box = document.getElementById('google-trend-box');
+      box.classList.remove('hidden');
+      document.getElementById('gt-keyword').textContent = `（検索語: ${series.keyword}）`;
+      const lastDate = series.dates[series.dates.length - 1];
+      document.getElementById('gt-latest').textContent = `最新 (${lastDate}): ${series.byDate[lastDate]}`;
+
+      const isDark = document.documentElement.classList.contains('dark');
+      const tickColor = isDark ? '#9BA0AA' : '#5C5952';
+      const gridColor = isDark ? '#2A2D35' : '#E5E1D8';
+
+      gtChartInstance = new Chart(document.getElementById('gt-chart').getContext('2d'), {
+        type: 'line',
+        data: {
+          labels: series.dates,
+          datasets: [{
+            label: '検索インタレスト',
+            data: series.dates.map(d => series.byDate[d]),
+            borderColor: '#0284C7',
+            backgroundColor: 'rgba(2, 132, 199, 0.12)',
+            fill: true,
+            tension: 0.2,
+            pointRadius: 4,
+            borderWidth: 2.5,
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: { min: 0, max: 100, ticks: { color: tickColor }, grid: { color: gridColor } },
+            x: { ticks: { color: tickColor }, grid: { color: gridColor } }
+          },
+          plugins: { legend: { display: false } }
+        }
+      });
+    }
+
     async function loadAllArchives() {
       const metaEl = document.getElementById('meta-info');
       try {
-        await loadTvAsahiList();
+        await Promise.all([loadTvAsahiList(), loadTrendStatus()]);
         const params = new URLSearchParams(window.location.search);
         const paramSeason = params.get('season');
         const paramWork = params.get('work');
@@ -526,6 +624,7 @@
       document.getElementById('next-season').disabled = idx < 0 || idx >= availableSeasons.length - 1;
 
       currentDetailWorkId = null;
+      destroyGoogleTrendChart();
       document.getElementById('detail-section').classList.add('hidden');
       renderTable();
     }
@@ -717,6 +816,8 @@
         });
       }
 
+      renderGoogleTrendChart(w);
+
       document.getElementById('detail-thead').innerHTML = `<tr class="rule-b">
         <th class="px-3 py-2 font-bold surface ink-muted">日付</th>
         ${pfMeta.map(pf => {
@@ -764,6 +865,7 @@
     });
     document.getElementById('close-detail').addEventListener('click', () => {
       currentDetailWorkId = null;
+      destroyGoogleTrendChart();
       document.getElementById('detail-section').classList.add('hidden');
     });
     document.getElementById('toggle-theme').addEventListener('click', () => {
