@@ -43,40 +43,46 @@ jobs:
           if "oa_end" not in work_cols:
               conn.execute("ALTER TABLE works ADD COLUMN oa_end TEXT")
 
-          # 3. daily_rankings の season から概算の放送開始日・終了日を補完（未設定のもののみ）
-          season_bounds = {
-              "winter": ("01-01", "03-31"),
-              "spring": ("04-01", "06-30"),
-              "summer": ("07-01", "09-30"),
-              "fall":   ("10-01", "12-31"),
-          }
-          rows = conn.execute("""
-              SELECT w.work_id, MAX(r.season) AS latest_season
-              FROM works w
-              LEFT JOIN daily_rankings r ON w.work_id = r.work_id
-              WHERE w.oa_start IS NULL OR w.oa_end IS NULL
-              GROUP BY w.work_id
-          """).fetchall()
-
+          # 3. daily_rankings の最新日付（YYYY-MM-DD）から概算の放送クールを補完
+          rank_cols = {r[1] for r in conn.execute("PRAGMA table_info(daily_rankings)").fetchall()}
           seeded = 0
-          for work_id, season in rows:
-              if not season or "-" not in season:
-                  continue
-              parts = season.split("-", 1)
-              year, term = parts[0], parts[1].lower()
-              if term not in season_bounds:
-                  continue
-              s_mmdd, e_mmdd = season_bounds[term]
-              conn.execute(
-                  """
-                  UPDATE works
-                  SET oa_start = COALESCE(oa_start, ?),
-                      oa_end   = COALESCE(oa_end, ?)
-                  WHERE work_id = ?
-                  """,
-                  (f"{year}-{s_mmdd}", f"{year}-{e_mmdd}", work_id),
-              )
-              seeded += 1
+          if "date" in rank_cols:
+              rows = conn.execute("""
+                  SELECT w.work_id, MAX(r.date) AS latest_date
+                  FROM works w
+                  LEFT JOIN daily_rankings r ON w.work_id = r.work_id
+                  WHERE w.oa_start IS NULL OR w.oa_end IS NULL
+                  GROUP BY w.work_id
+              """).fetchall()
+
+              for work_id, latest_date in rows:
+                  if not latest_date or len(latest_date) < 7:
+                      continue
+                  year = latest_date[:4]
+                  try:
+                      month = int(latest_date[5:7])
+                  except ValueError:
+                      continue
+
+                  if month <= 3:
+                      s_mmdd, e_mmdd = "01-01", "03-31"
+                  elif month <= 6:
+                      s_mmdd, e_mmdd = "04-01", "06-30"
+                  elif month <= 9:
+                      s_mmdd, e_mmdd = "07-01", "09-30"
+                  else:
+                      s_mmdd, e_mmdd = "10-01", "12-31"
+
+                  conn.execute(
+                      """
+                      UPDATE works
+                      SET oa_start = COALESCE(oa_start, ?),
+                          oa_end   = COALESCE(oa_end, ?)
+                      WHERE work_id = ?
+                      """,
+                      (f"{year}-{s_mmdd}", f"{year}-{e_mmdd}", work_id),
+                  )
+                  seeded += 1
 
           conn.commit()
           conn.close()
