@@ -164,8 +164,8 @@ def is_always_on_keyword(keyword: str) -> bool:
 def resolve_series_records(conn: sqlite3.Connection, now_utc: datetime) -> list[dict]:
     """
     DBの works / 放送情報から対象シリーズを解決する。
-- OA前4.5か月(135d) + OA中(既定90d) + OA後4.5か月(135d)
-- 取得期間中に別クール/第2期が始まる場合は同一keywordで別series_id(slot)を作成
+    - OA前4.5か月(135d) + OA中(既定90d) + OA後4.5か月(135d)
+    - 取得期間中に別クール/第2期が始まる場合は同一keywordで別series_id(slot)を作成
     """
     has_oa_cols = {
         r[1] for r in conn.execute("PRAGMA table_info(works)").fetchall()
