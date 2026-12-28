@@ -2,9 +2,10 @@
 """
 Googleトレンド 自動抽出 & バッチ分割取得スクリプト
 - 古い trend_metrics / trend_logs / trend_series の自動マイグレーション（series_id 対応）
-- data/trend_overrides.json による表記ゆれ/例外上書き
+- data/trend_overrides.json による表記ゆれ/例外上書き（【リボ払い】等も保持）
 - 検索する人が打たない語（アニメ / 第N期 / seasonN / 編名 / 副題 / restart 等）を自動除去
-- キーワードが変更された系列は、旧キーワードで取得した trend_metrics / trend_logs を削除して再取得キューへ戻す
+- キーワード変更・表記ゆれの旧データを削除して再取得キューへ戻す
+- 同一 keyword で重複している系列は、データ件数の多い正規1件だけ残してゴミデータを自動削除
 - 12か月窓（today 12-m）＆ OA前4.5か月(135d)＋OA中＋OA後4.5か月(135d)での自動停止
 - 常時放送IPは継続更新
 - data/trend_status.json 出力
@@ -43,6 +44,7 @@ DEFAULT_ALWAYS_ON_KEYWORDS = (
 )
 
 DEFAULT_KEYWORD_OVERRIDES: dict[str, str] = {
+    "貸した魔力は": "貸した魔力は【リボ払い】で強制徴収",
     "魔法少女育成計画": "魔法少女育成計画",
     "東京リベンジャーズ": "東京リベンジャーズ",
     "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する": "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。",
@@ -462,6 +464,48 @@ def purge_stale_keyword_data(conn: sqlite3.Connection, all_series: list[dict]) -
     return len(purged_series)
 
 
+def dedupe_duplicate_series(conn: sqlite3.Connection) -> int:
+    """
+    同一 keyword で複数の series_id（::legacy や旧 work_id 由来など）が重複している場合、
+    trend_metrics の件数が最も多い正規の1件（非 legacy 優先）だけを残し、
+    残りのゴミデータ（trend_metrics / trend_logs / trend_series）を削除する。
+    """
+    rows = conn.execute(
+        """
+        SELECT s.series_id, s.keyword,
+               (SELECT COUNT(*) FROM trend_metrics m WHERE m.series_id = s.series_id) AS cnt,
+               CASE WHEN s.series_id LIKE '%::legacy' THEN 1 ELSE 0 END AS is_legacy,
+               s.updated_at
+        FROM trend_series s
+        ORDER BY s.keyword, is_legacy ASC, cnt DESC, s.updated_at DESC
+        """
+    ).fetchall()
+
+    seen_keywords = set()
+    removed = 0
+    for sid, kw, cnt, is_legacy, _ in rows:
+        if kw in seen_keywords:
+            conn.execute("DELETE FROM trend_metrics WHERE series_id = ?", (sid,))
+            conn.execute("DELETE FROM trend_logs WHERE series_id = ?", (sid,))
+            conn.execute("DELETE FROM trend_series WHERE series_id = ?", (sid,))
+            removed += 1
+            print(f"[DEDUPE] Removed duplicate series: {sid} ({kw}, rows={cnt}, legacy={is_legacy})")
+        else:
+            seen_keywords.add(kw)
+
+    # trend_series に存在しない孤立した trend_metrics / trend_logs も削除
+    conn.execute(
+        "DELETE FROM trend_metrics WHERE series_id NOT IN (SELECT series_id FROM trend_series)"
+    )
+    conn.execute(
+        "DELETE FROM trend_logs WHERE series_id NOT IN (SELECT series_id FROM trend_series)"
+    )
+
+    if removed:
+        conn.commit()
+    return removed
+
+
 def export_status_json(conn: sqlite3.Connection, timeframe: str, now_iso: str) -> None:
     series_rows = conn.execute(
         """
@@ -529,11 +573,21 @@ def main() -> int:
 
     all_series = resolve_series_records(conn, now_utc)
 
-    # 旧キーワードのまま取得された古い数値・ログをまとめて削除し、再取得対象に戻す
+    # 1. 旧キーワードのまま取得された古い数値・ログを削除し、再取得対象に戻す
     purged_count = purge_stale_keyword_data(conn, all_series)
     if purged_count:
         print(f"[PURGE DONE] Cleared {purged_count} series with stale keywords.")
 
+    # 2. 同一キーワードの重複・legacy ゴミデータを削除する
+    deduped_count = dedupe_duplicate_series(conn)
+    if deduped_count:
+        print(f"[DEDUPE DONE] Removed {deduped_count} duplicate series.")
+
+    # dedupe 後の最新 active 系列を取得し直す
+    remaining_ids = {
+        r[0] for r in conn.execute("SELECT series_id FROM trend_series").fetchall()
+    }
+    all_series = [s for s in all_series if s["series_id"] in remaining_ids]
     active_series = [s for s in all_series if s["status"] == "active"]
 
     for s in all_series:
