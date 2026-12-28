@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
 """
-Googleトレンド 自動抽出 & バッチ分割取得スクリプト（日単位固定・過去日保護）
+Googleトレンド 自動抽出 & バッチ分割取得スクリプト（日単位固定・過去日保護・検索ワード最適化）
 
 機能:
 1. data/anime_tracker.db から以下を自動で取得対象としてリストアップ:
    - テレ朝作品すべて (works.is_tv_asahi = 1)
    - 直近7日間にランキングへ登場したアニメ作品すべて (daily_rankings.is_anime = 1)
-2. 最小単位を「日」にするため timeframe='today 3-m'（直近90日）で取得
-   -> Googleが返す日次スコア（ピーク日が必ず100）を一切丸めずそのまま保存
-3. 【重要】INSERT OR IGNORE により、一度確定した過去日のスコアを上書きしない
-   -> 放送中のピーク100が、放送後の再取得で消えるのを防ぐ
-4. 1回の実行で取得する件数を上限 MAX_PER_RUN (デフォルト15件) に制限
+2. 検索ワードは原作・アニメの総合的な盛り上がりを測るため、ユーザーが実際に検索する「素のタイトル」に正規化:
+   - 「アニメ」の自動付与を廃止
+   - 「第2期」「2期」「Season 2」「2nd Season」「Part 2」などの続編表記を自動削除
+   - 個別に調整したい作品（略称など）は KEYWORD_OVERRIDES で上書き可能
+3. 最小単位を「日」にするため timeframe='today 3-m'（直近90日）で取得
+4. INSERT OR IGNORE により、一度確定した過去日のスコア（放送中のピーク100等）を上書きしない
 5. data/trend_status.json に全作品の最新履歴を出力
 """
 
@@ -38,7 +39,24 @@ DEFAULT_MAX_PER_RUN = 15
 DEFAULT_SLEEP_MIN = 10.0
 DEFAULT_SLEEP_MAX = 16.0
 
-RE_HAS_JP = re.compile(r"[\u3040-\u30FF\u3400-\u9FFF]")
+# 検索ワードを個別に上書きしたい作品があればここに追加
+# 例: "作品のwork_id": "実際に検索される略称"
+KEYWORD_OVERRIDES = {
+    # "例: 正式タイトルが長すぎる作品": "略称",
+}
+
+# 自動で取り除く「検索する人が付けない表記」のパターン
+RE_REMOVE_PATTERNS = [
+    re.compile(r"\s*第\s*\d+\s*期\s*", re.IGNORECASE),
+    re.compile(r"\s*第[一二三四五六七八九十]+期\s*", re.IGNORECASE),
+    re.compile(r"\s*\d+(st|nd|rd|th)\s*season\s*", re.IGNORECASE),
+    re.compile(r"\s*season\s*\d+\s*", re.IGNORECASE),
+    re.compile(r"\s*part\s*\d+\s*", re.IGNORECASE),
+    re.compile(r"\s*cour\s*\d+\s*", re.IGNORECASE),
+    re.compile(r"\s*s\d+\s*$", re.IGNORECASE),
+    re.compile(r"\s*TVアニメ\s*", re.IGNORECASE),
+    re.compile(r"\s+アニメ\s*$"),
+]
 
 
 def init_tables(conn: sqlite3.Connection) -> None:
@@ -71,11 +89,18 @@ def init_tables(conn: sqlite3.Connection) -> None:
     )
 
 
-def build_keyword(title: str) -> str:
+def build_keyword(work_id: str, title: str) -> str:
+    if work_id in KEYWORD_OVERRIDES:
+        return KEYWORD_OVERRIDES[work_id]
+
     clean = str(title or "").strip()
-    if len(clean) <= 5 and RE_HAS_JP.search(clean) and "アニメ" not in clean:
-        return f"{clean} アニメ"
-    return clean
+    for pat in RE_REMOVE_PATTERNS:
+        clean = pat.sub(" ", clean)
+
+    # 連続空白を整理し、前後の余計な記号を落とす
+    clean = re.sub(r"\s+", " ", clean).strip()
+    clean = clean.strip(" -–—:：")
+    return clean or str(title or "").strip()
 
 
 def collect_target_works(conn: sqlite3.Connection, lookback_days: int = 7) -> list[tuple[str, str]]:
@@ -107,7 +132,7 @@ def collect_target_works(conn: sqlite3.Connection, lookback_days: int = 7) -> li
         if not wid or not title or wid in seen:
             continue
         seen.add(wid)
-        targets.append((wid, build_keyword(title)))
+        targets.append((wid, build_keyword(wid, title)))
     return targets
 
 
@@ -220,7 +245,6 @@ def main() -> int:
                 for ts, val in series.items():
                     d_str = ts.strftime("%Y-%m-%d")
                     score = int(round(float(val)))
-                    # INSERT OR IGNORE: 過去日にすでに保存されたスコア（放送中のピーク100等）を上書きしない
                     cur = conn.execute(
                         """
                         INSERT OR IGNORE INTO trend_metrics (date, work_id, keyword, geo, interest_score, fetched_at)
