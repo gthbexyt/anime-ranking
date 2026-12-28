@@ -1,0 +1,97 @@
+name: Rollback Trends to Pre-Hyoken
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_sha:
+        description: "戻したい『直前』のコミットSHA（空欄なら直近の氷剣関連コミットを自動検索）"
+        required: false
+        default: ""
+      mode:
+        description: "revert（履歴を残して打ち消す推奨） or reset_force（mainを強制巻き戻し）"
+        required: true
+        default: "revert"
+        type: choice
+        options:
+          - revert
+          - reset_force
+      dry_run:
+        description: "trueなら確認ログのみ（pushしない）"
+        required: true
+        default: "true"
+        type: choice
+        options:
+          - "true"
+          - "false"
+
+permissions:
+  contents: write
+
+jobs:
+  rollback:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main (full history)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ github.token }}
+
+      - name: Inspect recent commits
+        id: inspect
+        run: |
+          set -euo pipefail
+          echo "=== Recent 25 commits ==="
+          git log --oneline -n 25
+
+          TARGET="${{ inputs.target_sha }}"
+          if [ -z "$TARGET" ]; then
+            # 氷剣・overrides・cleanup 関連コミットの直前を探す
+            BAD_SHA=$(git log -n 40 --grep="Hyoken\|hyoken\|override\|cleanup" -i --format="%H" | tail -n 1 || true)
+            if [ -n "$BAD_SHA" ]; then
+              TARGET=$(git rev-parse "${BAD_SHA}^")
+              echo "Auto-detected pre-Hyoken commit: $TARGET (before $BAD_SHA)"
+            else
+              echo "Could not auto-detect Hyoken commit. Please pass target_sha manually."
+              exit 1
+            fi
+          fi
+
+          echo "target=$TARGET" >> "$GITHUB_OUTPUT"
+          echo "=== Commits to roll back (TARGET..HEAD) ==="
+          git log --oneline "${TARGET}..HEAD"
+
+      - name: Apply rollback
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          TARGET="${{ steps.inspect.outputs.target }}"
+          MODE="${{ inputs.mode }}"
+          DRY_RUN="${{ inputs.dry_run }}"
+
+          if [ "$MODE" = "revert" ]; then
+            # 新しい順に打ち消す（バイナリDBの競合時はHEAD側を優先）
+            git revert --no-commit "${TARGET}..HEAD" || {
+              echo "Conflict detected during revert. Resolving DB/JSON/workflow files to TARGET..."
+              git checkout "$TARGET" -- data/anime_tracker.db data/trend_status.json scripts/fetch_trends.py || true
+              git rm -f --ignore-unmatch data/trend_overrides.json data/trend_keyword_candidates.json .github/workflows/cleanup_hyoken.yml || true
+              git add -A
+            }
+            git diff --cached --stat
+            if [ "$DRY_RUN" = "true" ]; then
+              echo "[DRY RUN] Skipping commit & push."
+              exit 0
+            fi
+            git commit -m "revert: roll back to ${TARGET::7} (pre-Hyoken state)"
+            git push origin HEAD:main
+          else
+            git reset --hard "$TARGET"
+            git status --short
+            if [ "$DRY_RUN" = "true" ]; then
+              echo "[DRY RUN] Skipping force push."
+              exit 0
+            fi
+            git push --force-with-lease origin HEAD:main
+          fi
