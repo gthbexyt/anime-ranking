@@ -1,0 +1,42 @@
+name: Remove Google Trends
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  remove:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ github.token }}
+
+      - name: Remove Google Trends files and workflows
+        run: |
+          set -euo pipefail
+          git rm -rf --ignore-unmatch \
+            scripts/fetch_trends.py \
+            scripts/migrate_trend_schema.py \
+            data/trend_status.json \
+            data/trend_overrides.json \
+            data/trend_keyword_candidates.json \
+            data/anime_tracker.db.bak \
+            .github/workflows/migrate_trend_schema.yml \
+            .github/workflows/migrate_and_seed_oa.yml \
+            .github/workflows/cleanup_hyoken.yml \
+            .github/workflows/cleanup_temp_workflows.yml \
+            .github/workflows/rollback_trends.yml \
+            .github/workflows/restore_commit.yml
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --cached --quiet; then
+            echo "Nothing to remove."
+            exit 0
+          fi
+          git commit -m "chore: remove Google Trends scripts, data, and temp workflows"
+          git push origin main
