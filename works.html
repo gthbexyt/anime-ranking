@@ -62,6 +62,16 @@
     .thin-scroll::-webkit-scrollbar { height: 6px; width: 6px; }
     .thin-scroll::-webkit-scrollbar-track { background: transparent; }
     .thin-scroll::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.35); border-radius: 9999px; }
+    .range-btn.active {
+      background-color: #4F46E5;
+      color: #FFFFFF;
+      border-color: #4F46E5;
+    }
+    .dark .range-btn.active {
+      background-color: #6366F1;
+      color: #FFFFFF;
+      border-color: #6366F1;
+    }
   </style>
 </head>
 <body class="min-h-screen transition-colors duration-150">
@@ -150,6 +160,16 @@
           <span class="text-xs ink-muted">Not yet ranked in the tracked period.</span>
         </div>
         <span class="text-[11px] ink-muted">※対象期間内のランクイン実績はまだありません</span>
+      </div>
+
+      <!-- Range Filter Buttons -->
+      <div id="range-bar" class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div class="text-[11px] font-bold ink-muted tracking-wider uppercase">表示期間</div>
+        <div class="inline-flex items-center gap-1 text-xs">
+          <button type="button" class="range-btn active px-3 py-1 font-semibold rule-all rounded-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" data-range="7">直近7日</button>
+          <button type="button" class="range-btn px-3 py-1 font-semibold rule-all rounded-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" data-range="30">直近30日</button>
+          <button type="button" class="range-btn px-3 py-1 font-semibold rule-all rounded-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" data-range="all">全期間</button>
+        </div>
       </div>
 
       <!-- Trend Chart -->
@@ -296,6 +316,7 @@
     let searchQuery = '';
     let chartInstance = null;
     let currentDetailWorkId = null;
+    let currentRange = '7';         // '7' | '30' | 'all'
 
     // テーマ初期化（index.htmlと共有）
     const savedTheme = localStorage.getItem('anime_tracker_theme') || 'light';
@@ -339,6 +360,13 @@
       if (!ma || !mb) return a.localeCompare(b);
       if (ma[1] !== mb[1]) return Number(ma[1]) - Number(mb[1]);
       return (SEASON_ORDER[ma[2].toLowerCase()] || 0) - (SEASON_ORDER[mb[2].toLowerCase()] || 0);
+    }
+
+    function getDisplayDates() {
+      if (currentRange === 'all') return allDates;
+      const n = Number(currentRange);
+      if (!n || allDates.length <= n) return allDates;
+      return allDates.slice(-n);
     }
 
     async function loadTvAsahiList() {
@@ -584,6 +612,7 @@
       currentDetailWorkId = w.id;
       const isUnranked = w.total === 0;
       const isTv = w.isManualTvAsahi || isTvAsahi(w.title, w.rawTitle);
+      const displayDates = getDisplayDates();
 
       const sec = document.getElementById('detail-section');
       sec.classList.remove('hidden');
@@ -598,15 +627,18 @@
 
       const unrankedBadge = document.getElementById('detail-unranked-badge');
       const unrankedNotice = document.getElementById('unranked-notice');
+      const rangeBar = document.getElementById('range-bar');
       const chartWrap = document.getElementById('chart-wrap');
 
       if (isUnranked) {
         unrankedBadge.classList.remove('hidden');
         unrankedNotice.classList.remove('hidden');
+        rangeBar.classList.add('hidden');
         chartWrap.classList.add('hidden');
       } else {
         unrankedBadge.classList.add('hidden');
         unrankedNotice.classList.add('hidden');
+        rangeBar.classList.remove('hidden');
         chartWrap.classList.remove('hidden');
       }
 
@@ -645,7 +677,7 @@
             const color = PF_COLOR_MAP[pf.key] || FALLBACK_COLORS[idx % FALLBACK_COLORS.length];
             return {
               label: pf.name,
-              data: allDates.map(d => (w.history[d] && w.history[d][pf.key]) ? w.history[d][pf.key] : null),
+              data: displayDates.map(d => (w.history[d] && w.history[d][pf.key]) ? w.history[d][pf.key] : null),
               borderColor: color,
               backgroundColor: color,
               spanGaps: false,
@@ -658,7 +690,7 @@
         const ctx = document.getElementById('trend-chart').getContext('2d');
         chartInstance = new Chart(ctx, {
           type: 'line',
-          data: { labels: allDates, datasets },
+          data: { labels: displayDates, datasets },
           options: {
             responsive: true,
             maintainAspectRatio: false,
@@ -691,7 +723,7 @@
         }).join('')}
       </tr>`;
 
-      document.getElementById('detail-tbody').innerHTML = allDates.slice().reverse().map(d => `
+      document.getElementById('detail-tbody').innerHTML = displayDates.slice().reverse().map(d => `
         <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
           <td class="px-3 py-1.5 tabular ink-muted whitespace-nowrap">${d}</td>
           ${pfMeta.map(pf => {
@@ -706,6 +738,15 @@
 
       if (shouldScroll) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
+
+    document.querySelectorAll('.range-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentRange = btn.getAttribute('data-range') || '7';
+        document.querySelectorAll('.range-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        if (currentDetailWorkId) showDetail(currentDetailWorkId, false);
+      });
+    });
 
     document.getElementById('prev-season').addEventListener('click', () => {
       const idx = availableSeasons.indexOf(activeSeason);
