@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T18:42:41.034080+00:00",
+  "generated_at": "2026-12-28T18:50:52.522709+00:00",
   "timeframe": "today 12-m",
   "granularity": "weekly_or_window",
   "series": [
@@ -329,19 +329,6 @@
       "status": "active"
     },
     {
-      "series_id": "mal_64254::oa_2026-10",
-      "work_id": "mal_64254",
-      "keyword": "冰剣の魔術師が世界を統べるⅡ",
-      "geo": "JP",
-      "series_slot": "oa_2026-10",
-      "is_always_on": false,
-      "oa_start": "2026-10-01",
-      "oa_end": "2026-12-31",
-      "tracking_start": "2026-05-19",
-      "tracking_end": "2027-05-15",
-      "status": "active"
-    },
-    {
       "series_id": "mal_64340::oa_2026-10",
       "work_id": "mal_64340",
       "keyword": "テムパル",
@@ -643,14 +630,6 @@
     },
     {
       "date": "2026-12-27",
-      "series_id": "mal_64254::oa_2026-10",
-      "work_id": "mal_64254",
-      "keyword": "冰剣の魔術師が世界を統べるⅡ",
-      "geo": "JP",
-      "interest_score": 19
-    },
-    {
-      "date": "2026-12-27",
       "series_id": "mal_64340::oa_2026-10",
       "work_id": "mal_64340",
       "keyword": "テムパル",
@@ -883,14 +862,6 @@
     },
     {
       "date": "2026-12-20",
-      "series_id": "mal_64254::oa_2026-10",
-      "work_id": "mal_64254",
-      "keyword": "冰剣の魔術師が世界を統べるⅡ",
-      "geo": "JP",
-      "interest_score": 27
-    },
-    {
-      "date": "2026-12-20",
       "series_id": "mal_64340::oa_2026-10",
       "work_id": "mal_64340",
       "keyword": "テムパル",
@@ -1120,14 +1091,6 @@
       "keyword": "世界最強の魔女、始めました",
       "geo": "JP",
       "interest_score": 42
-    },
-    {
-      "date": "2026-12-13",
-      "series_id": "mal_64254::oa_2026-10",
-      "work_id": "mal_64254",
-      "keyword": "冰剣の魔術師が世界を統べるⅡ",
-      "geo": "JP",
-      "interest_score": 14
     },
     {
       "date": "2026-12-13",
@@ -1363,14 +1326,6 @@
     },
     {
       "date": "2026-12-06",
-      "series_id": "mal_64254::oa_2026-10",
-      "work_id": "mal_64254",
-      "keyword": "冰剣の魔術師が世界を統べるⅡ",
-      "geo": "JP",
-      "interest_score": 0
-    },
-    {
-      "date": "2026-12-06",
       "series_id": "mal_64340::oa_2026-10",
       "work_id": "mal_64340",
       "keyword": "テムパル",
@@ -1600,14 +1555,6 @@
       "keyword": "世界最強の魔女、始めました",
       "geo": "JP",
       "interest_score": 46
-    },
-    {
-      "date": "2026-11-29",
-      "series_id": "mal_64254::oa_2026-10",
-      "work_id": "mal_64254",
-      "keyword": "冰剣の魔術師が世界を統べるⅡ",
-      "geo": "JP",
-      "interest_score": 0
     },
     {
       "date": "2026-11-29",
@@ -1843,14 +1790,6 @@
     },
     {
       "date": "2026-11-22",
-      "series_id": "mal_64254::oa_2026-10",
-      "work_id": "mal_64254",
-      "keyword": "冰剣の魔術師が世界を統べるⅡ",
-      "geo": "JP",
-      "interest_score": 0
-    },
-    {
-      "date": "2026-11-22",
       "series_id": "mal_64340::oa_2026-10",
       "work_id": "mal_64340",
       "keyword": "テムパル",
@@ -2080,14 +2019,6 @@
       "keyword": "世界最強の魔女、始めました",
       "geo": "JP",
       "interest_score": 50
-    },
-    {
-      "date": "2026-11-15",
-      "series_id": "mal_64254::oa_2026-10",
-      "work_id": "mal_64254",
-      "keyword": "冰剣の魔術師が世界を統べるⅡ",
-      "geo": "JP",
-      "interest_score": 0
     },
     {
       "date": "2026-11-15",
@@ -2323,14 +2254,6 @@
     },
     {
       "date": "2026-11-08",
-      "series_id": "mal_64254::oa_2026-10",
-      "work_id": "mal_64254",
-      "keyword": "冰剣の魔術師が世界を統べるⅡ",
-      "geo": "JP",
-      "interest_score": 0
-    },
-    {
-      "date": "2026-11-08",
       "series_id": "mal_64340::oa_2026-10",
       "work_id": "mal_64340",
       "keyword": "テムパル",
@@ -2563,14 +2486,6 @@
     },
     {
       "date": "2026-11-01",
-      "series_id": "mal_64254::oa_2026-10",
-      "work_id": "mal_64254",
-      "keyword": "冰剣の魔術師が世界を統べるⅡ",
-      "geo": "JP",
-      "interest_score": 0
-    },
-    {
-      "date": "2026-11-01",
       "series_id": "mal_64340::oa_2026-10",
       "work_id": "mal_64340",
       "keyword": "テムパル",
@@ -2800,14 +2715,6 @@
       "keyword": "世界最強の魔女、始めました",
       "geo": "JP",
       "interest_score": 64
-    },
-    {
-      "date": "2026-10-25",
-      "series_id": "mal_64254::oa_2026-10",
-      "work_id": "mal_64254",
-      "keyword": "冰剣の魔術師が世界を統べるⅡ",
-      "geo": "JP",
-      "interest_score": 0
     },
     {
       "date": "2026-10-25",
@@ -3043,14 +2950,6 @@
     },
     {
       "date": "2026-10-18",
-      "series_id": "mal_64254::oa_2026-10",
-      "work_id": "mal_64254",
-      "keyword": "冰剣の魔術師が世界を統べるⅡ",
-      "geo": "JP",
-      "interest_score": 0
-    },
-    {
-      "date": "2026-10-18",
       "series_id": "mal_64340::oa_2026-10",
       "work_id": "mal_64340",
       "keyword": "テムパル",
@@ -3280,14 +3179,6 @@
       "keyword": "世界最強の魔女、始めました",
       "geo": "JP",
       "interest_score": 100
-    },
-    {
-      "date": "2026-10-11",
-      "series_id": "mal_64254::oa_2026-10",
-      "work_id": "mal_64254",
-      "keyword": "冰剣の魔術師が世界を統べるⅡ",
-      "geo": "JP",
-      "interest_score": 0
     },
     {
       "date": "2026-10-11",
@@ -3523,14 +3414,6 @@
     },
     {
       "date": "2026-10-04",
-      "series_id": "mal_64254::oa_2026-10",
-      "work_id": "mal_64254",
-      "keyword": "冰剣の魔術師が世界を統べるⅡ",
-      "geo": "JP",
-      "interest_score": 100
-    },
-    {
-      "date": "2026-10-04",
       "series_id": "mal_64340::oa_2026-10",
       "work_id": "mal_64340",
       "keyword": "テムパル",
@@ -3760,14 +3643,6 @@
       "keyword": "世界最強の魔女、始めました",
       "geo": "JP",
       "interest_score": 40
-    },
-    {
-      "date": "2026-09-27",
-      "series_id": "mal_64254::oa_2026-10",
-      "work_id": "mal_64254",
-      "keyword": "冰剣の魔術師が世界を統べるⅡ",
-      "geo": "JP",
-      "interest_score": 0
     },
     {
       "date": "2026-09-27",
@@ -4003,14 +3878,6 @@
     },
     {
       "date": "2026-09-20",
-      "series_id": "mal_64254::oa_2026-10",
-      "work_id": "mal_64254",
-      "keyword": "冰剣の魔術師が世界を統べるⅡ",
-      "geo": "JP",
-      "interest_score": 0
-    },
-    {
-      "date": "2026-09-20",
       "series_id": "mal_64340::oa_2026-10",
       "work_id": "mal_64340",
       "keyword": "テムパル",
@@ -4240,14 +4107,6 @@
       "keyword": "世界最強の魔女、始めました",
       "geo": "JP",
       "interest_score": 7
-    },
-    {
-      "date": "2026-09-13",
-      "series_id": "mal_64254::oa_2026-10",
-      "work_id": "mal_64254",
-      "keyword": "冰剣の魔術師が世界を統べるⅡ",
-      "geo": "JP",
-      "interest_score": 0
     },
     {
       "date": "2026-09-13",
@@ -4483,14 +4342,6 @@
     },
     {
       "date": "2026-09-06",
-      "series_id": "mal_64254::oa_2026-10",
-      "work_id": "mal_64254",
-      "keyword": "冰剣の魔術師が世界を統べるⅡ",
-      "geo": "JP",
-      "interest_score": 0
-    },
-    {
-      "date": "2026-09-06",
       "series_id": "mal_64340::oa_2026-10",
       "work_id": "mal_64340",
       "keyword": "テムパル",
@@ -4718,14 +4569,6 @@
       "series_id": "mal_64084::oa_2026-10",
       "work_id": "mal_64084",
       "keyword": "世界最強の魔女、始めました",
-      "geo": "JP",
-      "interest_score": 0
-    },
-    {
-      "date": "2026-08-30",
-      "series_id": "mal_64254::oa_2026-10",
-      "work_id": "mal_64254",
-      "keyword": "冰剣の魔術師が世界を統べるⅡ",
       "geo": "JP",
       "interest_score": 0
     },
@@ -4963,14 +4806,6 @@
     },
     {
       "date": "2026-08-23",
-      "series_id": "mal_64254::oa_2026-10",
-      "work_id": "mal_64254",
-      "keyword": "冰剣の魔術師が世界を統べるⅡ",
-      "geo": "JP",
-      "interest_score": 0
-    },
-    {
-      "date": "2026-08-23",
       "series_id": "mal_64340::oa_2026-10",
       "work_id": "mal_64340",
       "keyword": "テムパル",
@@ -5200,14 +5035,6 @@
       "keyword": "世界最強の魔女、始めました",
       "geo": "JP",
       "interest_score": 15
-    },
-    {
-      "date": "2026-08-16",
-      "series_id": "mal_64254::oa_2026-10",
-      "work_id": "mal_64254",
-      "keyword": "冰剣の魔術師が世界を統べるⅡ",
-      "geo": "JP",
-      "interest_score": 0
     },
     {
       "date": "2026-08-16",
@@ -5443,14 +5270,6 @@
     },
     {
       "date": "2026-08-09",
-      "series_id": "mal_64254::oa_2026-10",
-      "work_id": "mal_64254",
-      "keyword": "冰剣の魔術師が世界を統べるⅡ",
-      "geo": "JP",
-      "interest_score": 0
-    },
-    {
-      "date": "2026-08-09",
       "series_id": "mal_64340::oa_2026-10",
       "work_id": "mal_64340",
       "keyword": "テムパル",
@@ -5683,14 +5502,6 @@
     },
     {
       "date": "2026-08-02",
-      "series_id": "mal_64254::oa_2026-10",
-      "work_id": "mal_64254",
-      "keyword": "冰剣の魔術師が世界を統べるⅡ",
-      "geo": "JP",
-      "interest_score": 0
-    },
-    {
-      "date": "2026-08-02",
       "series_id": "mal_64340::oa_2026-10",
       "work_id": "mal_64340",
       "keyword": "テムパル",
@@ -5918,14 +5729,6 @@
       "series_id": "mal_64084::oa_2026-10",
       "work_id": "mal_64084",
       "keyword": "世界最強の魔女、始めました",
-      "geo": "JP",
-      "interest_score": 0
-    },
-    {
-      "date": "2026-07-26",
-      "series_id": "mal_64254::oa_2026-10",
-      "work_id": "mal_64254",
-      "keyword": "冰剣の魔術師が世界を統べるⅡ",
       "geo": "JP",
       "interest_score": 0
     },
@@ -6163,14 +5966,6 @@
     },
     {
       "date": "2026-07-19",
-      "series_id": "mal_64254::oa_2026-10",
-      "work_id": "mal_64254",
-      "keyword": "冰剣の魔術師が世界を統べるⅡ",
-      "geo": "JP",
-      "interest_score": 0
-    },
-    {
-      "date": "2026-07-19",
       "series_id": "mal_64340::oa_2026-10",
       "work_id": "mal_64340",
       "keyword": "テムパル",
@@ -6398,14 +6193,6 @@
       "series_id": "mal_64084::oa_2026-10",
       "work_id": "mal_64084",
       "keyword": "世界最強の魔女、始めました",
-      "geo": "JP",
-      "interest_score": 0
-    },
-    {
-      "date": "2026-07-12",
-      "series_id": "mal_64254::oa_2026-10",
-      "work_id": "mal_64254",
-      "keyword": "冰剣の魔術師が世界を統べるⅡ",
       "geo": "JP",
       "interest_score": 0
     },
@@ -6643,14 +6430,6 @@
     },
     {
       "date": "2026-07-05",
-      "series_id": "mal_64254::oa_2026-10",
-      "work_id": "mal_64254",
-      "keyword": "冰剣の魔術師が世界を統べるⅡ",
-      "geo": "JP",
-      "interest_score": 0
-    },
-    {
-      "date": "2026-07-05",
       "series_id": "mal_64340::oa_2026-10",
       "work_id": "mal_64340",
       "keyword": "テムパル",
@@ -6883,14 +6662,6 @@
     },
     {
       "date": "2026-06-28",
-      "series_id": "mal_64254::oa_2026-10",
-      "work_id": "mal_64254",
-      "keyword": "冰剣の魔術師が世界を統べるⅡ",
-      "geo": "JP",
-      "interest_score": 0
-    },
-    {
-      "date": "2026-06-28",
       "series_id": "mal_64340::oa_2026-10",
       "work_id": "mal_64340",
       "keyword": "テムパル",
@@ -7118,14 +6889,6 @@
       "series_id": "mal_64084::oa_2026-10",
       "work_id": "mal_64084",
       "keyword": "世界最強の魔女、始めました",
-      "geo": "JP",
-      "interest_score": 0
-    },
-    {
-      "date": "2026-06-21",
-      "series_id": "mal_64254::oa_2026-10",
-      "work_id": "mal_64254",
-      "keyword": "冰剣の魔術師が世界を統べるⅡ",
       "geo": "JP",
       "interest_score": 0
     },
@@ -7363,14 +7126,6 @@
     },
     {
       "date": "2026-06-14",
-      "series_id": "mal_64254::oa_2026-10",
-      "work_id": "mal_64254",
-      "keyword": "冰剣の魔術師が世界を統べるⅡ",
-      "geo": "JP",
-      "interest_score": 0
-    },
-    {
-      "date": "2026-06-14",
       "series_id": "mal_64340::oa_2026-10",
       "work_id": "mal_64340",
       "keyword": "テムパル",
@@ -7598,14 +7353,6 @@
       "series_id": "mal_64084::oa_2026-10",
       "work_id": "mal_64084",
       "keyword": "世界最強の魔女、始めました",
-      "geo": "JP",
-      "interest_score": 0
-    },
-    {
-      "date": "2026-06-07",
-      "series_id": "mal_64254::oa_2026-10",
-      "work_id": "mal_64254",
-      "keyword": "冰剣の魔術師が世界を統べるⅡ",
       "geo": "JP",
       "interest_score": 0
     },
@@ -7843,14 +7590,6 @@
     },
     {
       "date": "2026-05-31",
-      "series_id": "mal_64254::oa_2026-10",
-      "work_id": "mal_64254",
-      "keyword": "冰剣の魔術師が世界を統べるⅡ",
-      "geo": "JP",
-      "interest_score": 0
-    },
-    {
-      "date": "2026-05-31",
       "series_id": "mal_64340::oa_2026-10",
       "work_id": "mal_64340",
       "keyword": "テムパル",
@@ -8078,14 +7817,6 @@
       "series_id": "mal_64084::oa_2026-10",
       "work_id": "mal_64084",
       "keyword": "世界最強の魔女、始めました",
-      "geo": "JP",
-      "interest_score": 0
-    },
-    {
-      "date": "2026-05-24",
-      "series_id": "mal_64254::oa_2026-10",
-      "work_id": "mal_64254",
-      "keyword": "冰剣の魔術師が世界を統べるⅡ",
       "geo": "JP",
       "interest_score": 0
     },
@@ -8323,14 +8054,6 @@
     },
     {
       "date": "2026-05-17",
-      "series_id": "mal_64254::oa_2026-10",
-      "work_id": "mal_64254",
-      "keyword": "冰剣の魔術師が世界を統べるⅡ",
-      "geo": "JP",
-      "interest_score": 0
-    },
-    {
-      "date": "2026-05-17",
       "series_id": "mal_64340::oa_2026-10",
       "work_id": "mal_64340",
       "keyword": "テムパル",
@@ -8560,14 +8283,6 @@
       "keyword": "世界最強の魔女、始めました",
       "geo": "JP",
       "interest_score": 25
-    },
-    {
-      "date": "2026-05-10",
-      "series_id": "mal_64254::oa_2026-10",
-      "work_id": "mal_64254",
-      "keyword": "冰剣の魔術師が世界を統べるⅡ",
-      "geo": "JP",
-      "interest_score": 0
     },
     {
       "date": "2026-05-10",
@@ -8803,14 +8518,6 @@
     },
     {
       "date": "2026-05-03",
-      "series_id": "mal_64254::oa_2026-10",
-      "work_id": "mal_64254",
-      "keyword": "冰剣の魔術師が世界を統べるⅡ",
-      "geo": "JP",
-      "interest_score": 0
-    },
-    {
-      "date": "2026-05-03",
       "series_id": "mal_64340::oa_2026-10",
       "work_id": "mal_64340",
       "keyword": "テムパル",
@@ -9043,14 +8750,6 @@
     },
     {
       "date": "2026-04-26",
-      "series_id": "mal_64254::oa_2026-10",
-      "work_id": "mal_64254",
-      "keyword": "冰剣の魔術師が世界を統べるⅡ",
-      "geo": "JP",
-      "interest_score": 0
-    },
-    {
-      "date": "2026-04-26",
       "series_id": "mal_64340::oa_2026-10",
       "work_id": "mal_64340",
       "keyword": "テムパル",
@@ -9278,14 +8977,6 @@
       "series_id": "mal_64084::oa_2026-10",
       "work_id": "mal_64084",
       "keyword": "世界最強の魔女、始めました",
-      "geo": "JP",
-      "interest_score": 0
-    },
-    {
-      "date": "2026-04-19",
-      "series_id": "mal_64254::oa_2026-10",
-      "work_id": "mal_64254",
-      "keyword": "冰剣の魔術師が世界を統べるⅡ",
       "geo": "JP",
       "interest_score": 0
     },
@@ -9523,14 +9214,6 @@
     },
     {
       "date": "2026-04-12",
-      "series_id": "mal_64254::oa_2026-10",
-      "work_id": "mal_64254",
-      "keyword": "冰剣の魔術師が世界を統べるⅡ",
-      "geo": "JP",
-      "interest_score": 0
-    },
-    {
-      "date": "2026-04-12",
       "series_id": "mal_64340::oa_2026-10",
       "work_id": "mal_64340",
       "keyword": "テムパル",
@@ -9758,14 +9441,6 @@
       "series_id": "mal_64084::oa_2026-10",
       "work_id": "mal_64084",
       "keyword": "世界最強の魔女、始めました",
-      "geo": "JP",
-      "interest_score": 0
-    },
-    {
-      "date": "2026-04-05",
-      "series_id": "mal_64254::oa_2026-10",
-      "work_id": "mal_64254",
-      "keyword": "冰剣の魔術師が世界を統べるⅡ",
       "geo": "JP",
       "interest_score": 0
     },
@@ -10003,14 +9678,6 @@
     },
     {
       "date": "2026-03-29",
-      "series_id": "mal_64254::oa_2026-10",
-      "work_id": "mal_64254",
-      "keyword": "冰剣の魔術師が世界を統べるⅡ",
-      "geo": "JP",
-      "interest_score": 0
-    },
-    {
-      "date": "2026-03-29",
       "series_id": "mal_64340::oa_2026-10",
       "work_id": "mal_64340",
       "keyword": "テムパル",
@@ -10238,14 +9905,6 @@
       "series_id": "mal_64084::oa_2026-10",
       "work_id": "mal_64084",
       "keyword": "世界最強の魔女、始めました",
-      "geo": "JP",
-      "interest_score": 0
-    },
-    {
-      "date": "2026-03-22",
-      "series_id": "mal_64254::oa_2026-10",
-      "work_id": "mal_64254",
-      "keyword": "冰剣の魔術師が世界を統べるⅡ",
       "geo": "JP",
       "interest_score": 0
     },
@@ -10483,14 +10142,6 @@
     },
     {
       "date": "2026-03-15",
-      "series_id": "mal_64254::oa_2026-10",
-      "work_id": "mal_64254",
-      "keyword": "冰剣の魔術師が世界を統べるⅡ",
-      "geo": "JP",
-      "interest_score": 0
-    },
-    {
-      "date": "2026-03-15",
       "series_id": "mal_64340::oa_2026-10",
       "work_id": "mal_64340",
       "keyword": "テムパル",
@@ -10718,14 +10369,6 @@
       "series_id": "mal_64084::oa_2026-10",
       "work_id": "mal_64084",
       "keyword": "世界最強の魔女、始めました",
-      "geo": "JP",
-      "interest_score": 0
-    },
-    {
-      "date": "2026-03-08",
-      "series_id": "mal_64254::oa_2026-10",
-      "work_id": "mal_64254",
-      "keyword": "冰剣の魔術師が世界を統べるⅡ",
       "geo": "JP",
       "interest_score": 0
     },
@@ -10963,14 +10606,6 @@
     },
     {
       "date": "2026-03-01",
-      "series_id": "mal_64254::oa_2026-10",
-      "work_id": "mal_64254",
-      "keyword": "冰剣の魔術師が世界を統べるⅡ",
-      "geo": "JP",
-      "interest_score": 0
-    },
-    {
-      "date": "2026-03-01",
       "series_id": "mal_64340::oa_2026-10",
       "work_id": "mal_64340",
       "keyword": "テムパル",
@@ -11198,14 +10833,6 @@
       "series_id": "mal_64084::oa_2026-10",
       "work_id": "mal_64084",
       "keyword": "世界最強の魔女、始めました",
-      "geo": "JP",
-      "interest_score": 0
-    },
-    {
-      "date": "2026-02-22",
-      "series_id": "mal_64254::oa_2026-10",
-      "work_id": "mal_64254",
-      "keyword": "冰剣の魔術師が世界を統べるⅡ",
       "geo": "JP",
       "interest_score": 0
     },
@@ -11443,14 +11070,6 @@
     },
     {
       "date": "2026-02-15",
-      "series_id": "mal_64254::oa_2026-10",
-      "work_id": "mal_64254",
-      "keyword": "冰剣の魔術師が世界を統べるⅡ",
-      "geo": "JP",
-      "interest_score": 0
-    },
-    {
-      "date": "2026-02-15",
       "series_id": "mal_64340::oa_2026-10",
       "work_id": "mal_64340",
       "keyword": "テムパル",
@@ -11678,14 +11297,6 @@
       "series_id": "mal_64084::oa_2026-10",
       "work_id": "mal_64084",
       "keyword": "世界最強の魔女、始めました",
-      "geo": "JP",
-      "interest_score": 0
-    },
-    {
-      "date": "2026-02-08",
-      "series_id": "mal_64254::oa_2026-10",
-      "work_id": "mal_64254",
-      "keyword": "冰剣の魔術師が世界を統べるⅡ",
       "geo": "JP",
       "interest_score": 0
     },
@@ -11923,14 +11534,6 @@
     },
     {
       "date": "2026-02-01",
-      "series_id": "mal_64254::oa_2026-10",
-      "work_id": "mal_64254",
-      "keyword": "冰剣の魔術師が世界を統べるⅡ",
-      "geo": "JP",
-      "interest_score": 0
-    },
-    {
-      "date": "2026-02-01",
       "series_id": "mal_64340::oa_2026-10",
       "work_id": "mal_64340",
       "keyword": "テムパル",
@@ -12158,14 +11761,6 @@
       "series_id": "mal_64084::oa_2026-10",
       "work_id": "mal_64084",
       "keyword": "世界最強の魔女、始めました",
-      "geo": "JP",
-      "interest_score": 0
-    },
-    {
-      "date": "2026-01-25",
-      "series_id": "mal_64254::oa_2026-10",
-      "work_id": "mal_64254",
-      "keyword": "冰剣の魔術師が世界を統べるⅡ",
       "geo": "JP",
       "interest_score": 0
     },
@@ -12403,14 +11998,6 @@
     },
     {
       "date": "2026-01-18",
-      "series_id": "mal_64254::oa_2026-10",
-      "work_id": "mal_64254",
-      "keyword": "冰剣の魔術師が世界を統べるⅡ",
-      "geo": "JP",
-      "interest_score": 0
-    },
-    {
-      "date": "2026-01-18",
       "series_id": "mal_64340::oa_2026-10",
       "work_id": "mal_64340",
       "keyword": "テムパル",
@@ -12640,14 +12227,6 @@
       "keyword": "世界最強の魔女、始めました",
       "geo": "JP",
       "interest_score": 7
-    },
-    {
-      "date": "2026-01-11",
-      "series_id": "mal_64254::oa_2026-10",
-      "work_id": "mal_64254",
-      "keyword": "冰剣の魔術師が世界を統べるⅡ",
-      "geo": "JP",
-      "interest_score": 0
     },
     {
       "date": "2026-01-11",
@@ -12883,14 +12462,6 @@
     },
     {
       "date": "2026-01-04",
-      "series_id": "mal_64254::oa_2026-10",
-      "work_id": "mal_64254",
-      "keyword": "冰剣の魔術師が世界を統べるⅡ",
-      "geo": "JP",
-      "interest_score": 0
-    },
-    {
-      "date": "2026-01-04",
       "series_id": "mal_64340::oa_2026-10",
       "work_id": "mal_64340",
       "keyword": "テムパル",
@@ -13118,14 +12689,6 @@
       "series_id": "mal_64084::oa_2026-10",
       "work_id": "mal_64084",
       "keyword": "世界最強の魔女、始めました",
-      "geo": "JP",
-      "interest_score": 0
-    },
-    {
-      "date": "2025-12-28",
-      "series_id": "mal_64254::oa_2026-10",
-      "work_id": "mal_64254",
-      "keyword": "冰剣の魔術師が世界を統べるⅡ",
       "geo": "JP",
       "interest_score": 0
     },
