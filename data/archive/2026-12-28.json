@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T00:00:32.083604+09:00",
+  "updated_at": "2026-12-28T10:00:35.528585+09:00",
   "date": "2026-12-28",
   "season": "2026-fall",
   "available_dates": [
@@ -23,7 +23,7 @@
           "raw_title": "Kusuriya no Hitorigoto 3rd Season",
           "is_anime": true,
           "url": "https://myanimelist.net/anime/61987/Kusuriya_no_Hitorigoto_3rd_Season",
-          "score": "8.40",
+          "score": "8.39",
           "diff": 0,
           "status": "stay"
         },
@@ -35,7 +35,7 @@
           "raw_title": "Black Clover 2nd Season",
           "is_anime": true,
           "url": "https://myanimelist.net/anime/61967/Black_Clover_2nd_Season",
-          "score": "8.93",
+          "score": "8.92",
           "diff": 0,
           "status": "stay"
         },
@@ -71,7 +71,7 @@
           "raw_title": "Hotaru no Yomeiri",
           "is_anime": true,
           "url": "https://myanimelist.net/anime/63293/Hotaru_no_Yomeiri",
-          "score": "7.71",
+          "score": "7.70",
           "diff": 0,
           "status": "stay"
         },
@@ -83,7 +83,7 @@
           "raw_title": "Ao no Hako Season 2",
           "is_anime": true,
           "url": "https://myanimelist.net/anime/61323/Ao_no_Hako_Season_2",
-          "score": "8.34",
+          "score": "8.32",
           "diff": 0,
           "status": "stay"
         },
@@ -95,7 +95,7 @@
           "raw_title": "Seitokai ni mo Ana wa Aru!",
           "is_anime": true,
           "url": "https://myanimelist.net/anime/61578/Seitokai_ni_mo_Ana_wa_Aru",
-          "score": "8.08",
+          "score": "8.09",
           "diff": 0,
           "status": "stay"
         },
@@ -119,7 +119,7 @@
           "raw_title": "Tokyo Revengers: Santen Sensou-hen",
           "is_anime": true,
           "url": "https://myanimelist.net/anime/59088/Tokyo_Revengers__Santen_Sensou-hen",
-          "score": "7.60",
+          "score": "7.58",
           "diff": 0,
           "status": "stay"
         },
@@ -179,54 +179,6 @@
         },
         {
           "rank": 4,
-          "canonical_id": "mal_61578",
-          "canonical_title": "生徒会にも穴はある！",
-          "title": "生徒会にも穴はある！",
-          "raw_title": "生徒会にも穴はある！",
-          "is_anime": true,
-          "url": "https://anilist.co/anime/191656",
-          "score": "77",
-          "diff": -1,
-          "status": "down"
-        },
-        {
-          "rank": 5,
-          "canonical_id": "mal_63293",
-          "canonical_title": "ホタルの嫁入り",
-          "title": "ホタルの嫁入り",
-          "raw_title": "ホタルの嫁入り",
-          "is_anime": true,
-          "url": "https://anilist.co/anime/205909",
-          "score": "77",
-          "diff": -1,
-          "status": "down"
-        },
-        {
-          "rank": 6,
-          "canonical_id": "mal_61987",
-          "canonical_title": "薬屋のひとりごと 第3期",
-          "title": "薬屋のひとりごと 第3期",
-          "raw_title": "薬屋のひとりごと 第3期",
-          "is_anime": true,
-          "url": "https://anilist.co/anime/195516",
-          "score": "84",
-          "diff": 0,
-          "status": "stay"
-        },
-        {
-          "rank": 7,
-          "canonical_id": "mal_64534",
-          "canonical_title": "氷の城壁 第2期",
-          "title": "氷の城壁 第2期",
-          "raw_title": "氷の城壁 第2期",
-          "is_anime": true,
-          "url": "https://anilist.co/anime/213805",
-          "score": "86",
-          "diff": -2,
-          "status": "down"
-        },
-        {
-          "rank": 8,
           "canonical_id": "mal_63292",
           "canonical_title": "信者ゼロの女神サマと始める異世界攻略",
           "title": "信者ゼロの女神サマと始める異世界攻略",
@@ -238,27 +190,75 @@
           "diff": 0
         },
         {
-          "rank": 9,
-          "canonical_id": "mal_59088",
-          "canonical_title": "東京リベンジャーズ 三天戦争編",
-          "title": "東京リベンジャーズ 三天戦争編",
-          "raw_title": "東京リベンジャーズ 三天戦争編",
+          "rank": 5,
+          "canonical_id": "mal_61578",
+          "canonical_title": "生徒会にも穴はある！",
+          "title": "生徒会にも穴はある！",
+          "raw_title": "生徒会にも穴はある！",
           "is_anime": true,
-          "url": "https://anilist.co/anime/178083",
-          "score": "76",
+          "url": "https://anilist.co/anime/191656",
+          "score": "77",
           "diff": -2,
           "status": "down"
         },
         {
-          "rank": 10,
-          "canonical_id": "mal_64503",
-          "canonical_title": "夜桜さんちの大作戦 第2期 第2クール",
-          "title": "夜桜さんちの大作戦 第2期 第2クール",
-          "raw_title": "夜桜さんちの大作戦 第2期 第2クール",
+          "rank": 6,
+          "canonical_id": "mal_63367",
+          "canonical_title": "ドラゴンボール超 ビルス",
+          "title": "ドラゴンボール超 ビルス",
+          "raw_title": "ドラゴンボール超 ビルス",
           "is_anime": true,
-          "url": "https://anilist.co/anime/213657",
-          "score": "73",
+          "url": "https://anilist.co/anime/206814",
+          "score": "79",
+          "status": "new",
+          "diff": 0
+        },
+        {
+          "rank": 7,
+          "canonical_id": "mal_61987",
+          "canonical_title": "薬屋のひとりごと 第3期",
+          "title": "薬屋のひとりごと 第3期",
+          "raw_title": "薬屋のひとりごと 第3期",
+          "is_anime": true,
+          "url": "https://anilist.co/anime/195516",
+          "score": "84",
           "diff": -1,
+          "status": "down"
+        },
+        {
+          "rank": 8,
+          "canonical_id": "mal_63293",
+          "canonical_title": "ホタルの嫁入り",
+          "title": "ホタルの嫁入り",
+          "raw_title": "ホタルの嫁入り",
+          "is_anime": true,
+          "url": "https://anilist.co/anime/205909",
+          "score": "77",
+          "diff": -4,
+          "status": "down"
+        },
+        {
+          "rank": 9,
+          "canonical_id": "mal_64534",
+          "canonical_title": "氷の城壁 第2期",
+          "title": "氷の城壁 第2期",
+          "raw_title": "氷の城壁 第2期",
+          "is_anime": true,
+          "url": "https://anilist.co/anime/213805",
+          "score": "86",
+          "diff": -4,
+          "status": "down"
+        },
+        {
+          "rank": 10,
+          "canonical_id": "mal_64340",
+          "canonical_title": "テムパル～アイテムの力～",
+          "title": "テムパル～アイテムの力～",
+          "raw_title": "テムパル～アイテムの力～",
+          "is_anime": true,
+          "url": "https://anilist.co/anime/212888",
+          "score": "80",
+          "diff": -2,
           "status": "down"
         }
       ]
@@ -892,61 +892,39 @@
         },
         {
           "rank": 4,
+          "canonical_id": "mal_61153",
+          "canonical_title": "転生した大聖女は、聖女であることをひた隠す",
+          "title": "転生した大聖女は、聖女であることをひた隠す",
+          "raw_title": "転生した大聖女は、聖女であることをひた隠す",
+          "is_anime": true,
+          "url": "/a-tale-of-the-secret-saint",
+          "status": "new",
+          "diff": 0
+        },
+        {
+          "rank": 5,
           "canonical_id": "mal_61987",
           "canonical_title": "薬屋のひとりごと 第3期",
           "title": "薬屋のひとりごと 第3期",
           "raw_title": "薬屋のひとりごと 第3期",
           "is_anime": true,
           "url": "/the-apothecary-diaries-season-3",
-          "diff": 0,
-          "status": "stay"
-        },
-        {
-          "rank": 5,
-          "canonical_id": null,
-          "canonical_title": "白銀山荘占拠",
-          "title": "白銀山荘占拠",
-          "raw_title": "白銀山荘占拠",
-          "is_anime": false,
-          "url": "/hakugin-sansou-senkyo",
-          "status": "excluded",
-          "diff": 0
+          "diff": -1,
+          "status": "down"
         },
         {
           "rank": 6,
-          "canonical_id": null,
-          "canonical_title": "ダウト －15年目の復讐－",
-          "title": "ダウト －15年目の復讐－",
-          "raw_title": "ダウト －15年目の復讐－",
-          "is_anime": false,
-          "url": "/doubt-tv",
-          "status": "excluded",
+          "canonical_id": "mal_63409",
+          "canonical_title": "どうも、好きな人に惚れ薬を依頼された魔女です。",
+          "title": "どうも、好きな人に惚れ薬を依頼された魔女です。",
+          "raw_title": "どうも、好きな人に惚れ薬を依頼された魔女です。",
+          "is_anime": true,
+          "url": "/hello-i-am-a-witch-and-my-crush-wants-me-to-make-a-love-potion",
+          "status": "new",
           "diff": 0
         },
         {
           "rank": 7,
-          "canonical_id": "mal_63431",
-          "canonical_title": "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。　～俺は武器だけじゃなく、あらゆるものに『強化ポイント』を付与できるし、俺の意思でいつでも効果を解除できるけど、残った人たち大丈夫？～",
-          "title": "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。　～俺は武器だけじゃなく、あらゆるものに『強化ポイント』を付与できるし、俺の意思でいつでも効果を解除できるけど、残った人たち大丈夫？～",
-          "raw_title": "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。 ～俺は武器だけじゃなく、あらゆるものに『強化ポイント』を付与できるし、俺の意思でいつでも効果を解除できるけど、残った人たち大丈夫? ～",
-          "is_anime": true,
-          "url": "/the-laid-off-cheat-granting-mage-enjoys-a-second-lease-on-life",
-          "diff": 0,
-          "status": "stay"
-        },
-        {
-          "rank": 8,
-          "canonical_id": "mal_63293",
-          "canonical_title": "ホタルの嫁入り",
-          "title": "ホタルの嫁入り",
-          "raw_title": "ホタルの嫁入り",
-          "is_anime": true,
-          "url": "/firefly-wedding",
-          "diff": 0,
-          "status": "stay"
-        },
-        {
-          "rank": 9,
           "canonical_id": null,
           "canonical_title": "謎とき冒険バラエティー 世界の果てまでイッテＱ!",
           "title": "謎とき冒険バラエティー 世界の果てまでイッテＱ!",
@@ -957,15 +935,37 @@
           "diff": 0
         },
         {
-          "rank": 10,
-          "canonical_id": "mal_60948",
-          "canonical_title": "目覚めたら最強装備と宇宙船持ちだったので、一戸建て目指して傭兵として自由に生きたい",
-          "title": "目覚めたら最強装備と宇宙船持ちだったので、一戸建て目指して傭兵として自由に生きたい",
-          "raw_title": "目覚めたら最強装備と宇宙船持ちだったので、一戸建て目指して傭兵として自由に生きたい",
+          "rank": 8,
+          "canonical_id": null,
+          "canonical_title": "白銀山荘占拠",
+          "title": "白銀山荘占拠",
+          "raw_title": "白銀山荘占拠",
+          "is_anime": false,
+          "url": "/hakugin-sansou-senkyo",
+          "status": "excluded",
+          "diff": 0
+        },
+        {
+          "rank": 9,
+          "canonical_id": "mal_63292",
+          "canonical_title": "信者ゼロの女神サマと始める異世界攻略",
+          "title": "信者ゼロの女神サマと始める異世界攻略",
+          "raw_title": "信者ゼロの女神サマと始める異世界攻略",
           "is_anime": true,
-          "url": "/reborn-as-a-space-mercenary-i-woke-up-piloting-the-strongest-starship",
-          "diff": 0,
-          "status": "stay"
+          "url": "/full-clearing-another-world-under-a-goddess-with-zero-believers",
+          "status": "new",
+          "diff": 0
+        },
+        {
+          "rank": 10,
+          "canonical_id": null,
+          "canonical_title": "ダウト －15年目の復讐－",
+          "title": "ダウト －15年目の復讐－",
+          "raw_title": "ダウト －15年目の復讐－",
+          "is_anime": false,
+          "url": "/doubt-tv",
+          "status": "excluded",
+          "diff": 0
         }
       ]
     },
