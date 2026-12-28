@@ -2,8 +2,8 @@ name: Fetch Google Trends
 
 on:
   schedule:
-    # 毎日 12:30 JST (03:30 UTC) に実行（DB構築の後）
-    - cron: '30 3 * * *'
+    # 1日4回（6時間ごと）に分割実行: 03:30 / 09:30 / 15:30 / 21:30 JST
+    - cron: '30 0,6,12,18 * * *'
   workflow_dispatch:
 
 permissions:
@@ -26,9 +26,9 @@ jobs:
           pip install --upgrade pip
           pip install pytrends pandas
 
-      - name: Fetch Google Trends and update SQLite DB
+      - name: Fetch Google Trends batch and update SQLite DB
         run: |
-          python scripts/fetch_trends.py
+          python scripts/fetch_trends.py --max-per-run 15
 
       - name: Commit updated DB and trend_status.json
         run: |
@@ -38,6 +38,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "chore: update Google Trends metrics"
+            git commit -m "chore: update Google Trends batch metrics"
             git push
           fi
