@@ -1,0 +1,159 @@
+{
+  "generated_at": "2026-12-28T16:49:37.124665+00:00",
+  "min_items_rule": 10,
+  "platforms": [
+    "netflix",
+    "prime_video",
+    "disney_plus",
+    "hulu",
+    "unext",
+    "abema",
+    "danime",
+    "myanimelist",
+    "anilist",
+    "anime_trending",
+    "anime_corner"
+  ],
+  "dates": [
+    "2026-12-27",
+    "2026-12-28"
+  ],
+  "matrix": {
+    "2026-12-27": {
+      "abema": {
+        "status": "ok",
+        "count": 10,
+        "anime_count": 5,
+        "error": ""
+      },
+      "anilist": {
+        "status": "ok",
+        "count": 10,
+        "anime_count": 10,
+        "error": ""
+      },
+      "anime_corner": {
+        "status": "ok",
+        "count": 10,
+        "anime_count": 10,
+        "error": ""
+      },
+      "anime_trending": {
+        "status": "ok",
+        "count": 10,
+        "anime_count": 10,
+        "error": ""
+      },
+      "danime": {
+        "status": "ok",
+        "count": 10,
+        "anime_count": 10,
+        "error": ""
+      },
+      "disney_plus": {
+        "status": "ok",
+        "count": 10,
+        "anime_count": 4,
+        "error": ""
+      },
+      "hulu": {
+        "status": "ok",
+        "count": 10,
+        "anime_count": 5,
+        "error": ""
+      },
+      "myanimelist": {
+        "status": "ok",
+        "count": 10,
+        "anime_count": 10,
+        "error": ""
+      },
+      "netflix": {
+        "status": "ok",
+        "count": 10,
+        "anime_count": 3,
+        "error": ""
+      },
+      "prime_video": {
+        "status": "ok",
+        "count": 10,
+        "anime_count": 4,
+        "error": ""
+      },
+      "unext": {
+        "status": "ok",
+        "count": 10,
+        "anime_count": 6,
+        "error": ""
+      }
+    },
+    "2026-12-28": {
+      "abema": {
+        "status": "ok",
+        "count": 10,
+        "anime_count": 4,
+        "error": ""
+      },
+      "anilist": {
+        "status": "ok",
+        "count": 10,
+        "anime_count": 10,
+        "error": ""
+      },
+      "anime_corner": {
+        "status": "ok",
+        "count": 10,
+        "anime_count": 10,
+        "error": ""
+      },
+      "anime_trending": {
+        "status": "ok",
+        "count": 10,
+        "anime_count": 10,
+        "error": ""
+      },
+      "danime": {
+        "status": "ok",
+        "count": 10,
+        "anime_count": 10,
+        "error": ""
+      },
+      "disney_plus": {
+        "status": "ok",
+        "count": 10,
+        "anime_count": 4,
+        "error": ""
+      },
+      "hulu": {
+        "status": "ok",
+        "count": 10,
+        "anime_count": 5,
+        "error": ""
+      },
+      "myanimelist": {
+        "status": "ok",
+        "count": 10,
+        "anime_count": 10,
+        "error": ""
+      },
+      "netflix": {
+        "status": "ok",
+        "count": 10,
+        "anime_count": 2,
+        "error": ""
+      },
+      "prime_video": {
+        "status": "ok",
+        "count": 10,
+        "anime_count": 4,
+        "error": ""
+      },
+      "unext": {
+        "status": "ok",
+        "count": 10,
+        "anime_count": 6,
+        "error": ""
+      }
+    }
+  }
+}
