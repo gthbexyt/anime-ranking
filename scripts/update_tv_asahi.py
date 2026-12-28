@@ -16,7 +16,13 @@ NOISE_WORDS = [
     "オンデマンド", "tver", "abema", "telasa", "動画", "サイト", "プライバシー", "利用規約",
     "お問い合わせ", "メニュー", "閉じる", "もっと見る", "back", "next", "top", "home", "news",
     "onair", "streaming", "goods", "music", "movie", "staff", "cast", "story", "character",
-    "copyright", "all rights reserved", "©", "numanimation", "imanimation", "アニメ",
+    "copyright", "all rights reserved", "©", "numanimation", "imanimation", "animazing", "アニメ",
+]
+
+# 恒久的に除外するキーワード（ANiMAZiNG!!!枠のみ）
+DEFAULT_EXCLUDE_KEYWORDS = [
+    "animazing",
+    "アニメイジング",
 ]
 
 def get_current_season_jst():
@@ -45,15 +51,22 @@ def normalize_title(text):
         return ""
     s = re.sub(r"\s+", " ", text).strip()
     s = s.replace("＃", "#").replace("〜", "～")
-    # 末尾や先頭の装飾を簡易除去
     s = re.sub(r"^(TVアニメ|アニメ)\s*", "", s, flags=re.IGNORECASE)
     s = re.sub(r"\s*(公式サイト|公式HP|｜テレビ朝日|\|\s*テレビ朝日).*$", "", s)
     return s.strip()
 
-def is_valid_title(text):
+def is_excluded(text, exclude_keywords):
+    if not text:
+        return True
+    low = text.lower()
+    return any(ex in low for ex in exclude_keywords if ex)
+
+def is_valid_title(text, exclude_keywords):
     if not text or len(text) < 2 or len(text) > 50:
         return False
     if not has_japanese(text):
+        return False
+    if is_excluded(text, exclude_keywords):
         return False
     low = text.lower()
     for nw in NOISE_WORDS:
@@ -93,7 +106,7 @@ class TitleExtractor(HTMLParser):
         if self.in_target:
             self.buffer.append(data)
 
-def fetch_titles_from_url(url):
+def fetch_titles_from_url(url, exclude_keywords):
     found = set()
     try:
         req = urllib.request.Request(url, headers=HEADERS)
@@ -105,7 +118,7 @@ def fetch_titles_from_url(url):
         parser.feed(html)
         for cand in parser.candidates:
             title = normalize_title(cand)
-            if is_valid_title(title):
+            if is_valid_title(title, exclude_keywords):
                 found.add(title)
     except Exception as e:
         print(f"[WARN] Failed to fetch {url}: {e}")
@@ -120,7 +133,16 @@ def main():
         data = json.load(f)
 
     sources = data.get("sources", [])
-    existing_keywords = data.get("keywords", [])
+    # ANiMAZiNG!!!枠のURLは恒久的にスキップ
+    sources = [u for u in sources if "animazing" not in u.lower()]
+
+    exclude_keywords = sorted(set(
+        [k.lower() for k in data.get("exclude_keywords", [])] +
+        [k.lower() for k in DEFAULT_EXCLUDE_KEYWORDS]
+    ))
+
+    existing_keywords = [k for k in data.get("keywords", []) if not is_excluded(k, exclude_keywords)]
+    display_order = [k for k in data.get("display_order", []) if not is_excluded(k, exclude_keywords)]
     by_season = data.get("by_season", {})
     if not isinstance(by_season, dict):
         by_season = {}
@@ -128,34 +150,30 @@ def main():
     season = get_current_season_jst()
     today = get_today_str_jst()
 
-    # 既存リストを取得（同クール内は消さずに追記・保持）
-    season_list = list(by_season.get(season, []))
+    season_list = [s for s in by_season.get(season, []) if not is_excluded(s, exclude_keywords)]
     season_set_lower = {s.lower() for s in season_list}
     kw_set_lower = {k.lower() for k in existing_keywords}
 
-    # 公式サイトからタイトルを収集
     scraped_titles = set()
     for url in sources:
-        scraped_titles.update(fetch_titles_from_url(url))
+        scraped_titles.update(fetch_titles_from_url(url, exclude_keywords))
 
-    # すでに keywords に登録されている日本語タイトルが公式ページに見つかったら優先して当クールに追加
     added_count = 0
     for kw in existing_keywords:
         kw_norm = normalize_title(kw)
-        if not has_japanese(kw_norm):
+        if not has_japanese(kw_norm) or is_excluded(kw_norm, exclude_keywords):
             continue
         if kw_norm.lower() in season_set_lower:
             continue
-        # スクレイピング結果と部分一致すれば放送中とみなす
         if any(kw_norm.lower() in st.lower() or st.lower() in kw_norm.lower() for st in scraped_titles):
             season_list.append(kw)
             season_set_lower.add(kw_norm.lower())
             added_count += 1
 
-    # 未知の新規作品があれば keywords と 当クール の両方に自動追記
     for st in sorted(scraped_titles):
         st_low = st.lower()
-        # 既存のキーワードと部分一致するものは重複追加しない
+        if is_excluded(st, exclude_keywords):
+            continue
         if any(st_low in ek or ek in st_low for ek in kw_set_lower if has_japanese(ek)):
             continue
         existing_keywords.append(st)
@@ -165,8 +183,18 @@ def main():
             season_set_lower.add(st_low)
             added_count += 1
 
-    # 重複整理してソート
-    by_season[season] = sorted(set(season_list))
+    def order_key(title):
+        t_low = title.lower()
+        for idx, ord_name in enumerate(display_order):
+            o_low = ord_name.lower()
+            if o_low in t_low or t_low in o_low:
+                return (0, idx, title)
+        return (1, 9999, title)
+
+    by_season[season] = sorted(set(season_list), key=order_key)
+    data["sources"] = sources
+    data["exclude_keywords"] = exclude_keywords
+    data["display_order"] = display_order
     data["keywords"] = sorted(set(existing_keywords))
     data["by_season"] = by_season
     data["updated_at"] = today
