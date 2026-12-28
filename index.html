@@ -163,12 +163,13 @@
         </div>
       </div>
 
-      <!-- Surge Strip -->
-      <div class="surface rule-all px-5 py-3.5 flex flex-col md:flex-row md:items-center gap-4">
-        <div class="text-[11px] font-black tracking-[0.12em] uppercase text-emerald-700 dark:text-emerald-400 shrink-0 w-32">
-          急上昇 TOP 3
+      <!-- TV Asahi Today Summary Bar -->
+      <div id="tvasahi-summary-bar" class="surface rule-all border-l-[4px] border-l-[#C8102E] dark:border-l-[#FF5C72] px-5 py-3.5 flex flex-col lg:flex-row lg:items-center gap-4">
+        <div class="shrink-0 lg:w-44">
+          <div class="text-[10px] font-black tracking-[0.12em] uppercase tv-red">TV Asahi Summary</div>
+          <div class="text-xs font-bold mt-0.5">テレ朝 本日の状況</div>
         </div>
-        <div id="surge-list" class="flex-1 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs"></div>
+        <div id="tvasahi-summary-content" class="flex-1 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs"></div>
       </div>
     </section>
 
@@ -291,7 +292,6 @@
       if (thumbsFetchInFlight || !works || works.length === 0) return;
       thumbsFetchInFlight = true;
       try {
-        // 全11 / 国内7 / 海外4 のTOP10対象作品のユニーク集合を収集
         const targets = new Map();
         const addList = (arr) => arr.slice(0, 10).forEach(w => targets.set(w.key, w));
         addList(works);
@@ -309,7 +309,6 @@
             updated = true;
             continue;
           }
-          // rawTitle（英語が多い）を優先、なければ title で検索
           let url = '';
           if (w.rawTitle && !hasJapanese(w.rawTitle)) url = await fetchAnilistCover(w.rawTitle);
           if (!url) url = await fetchAnilistCover(w.title);
@@ -626,6 +625,93 @@
       }).join('');
     }
 
+    function renderTvAsahiSummary(platforms, targetDate, seasonParam) {
+      const container = document.getElementById('tvasahi-summary-content');
+      if (!container) return;
+
+      const tvWorks = allWorksIndex.filter(w => w.isTvAsahi && hasJapanese(w.title) && !isExcludedTvTitle(w.title));
+      const totalSeasonTv = tvWorks.length;
+      const rankedTodayWorkSet = new Set();
+
+      let bestEntry = null;
+      let upCount = 0;
+      let stayCount = 0;
+      let downCount = 0;
+      let newCount = 0;
+
+      ALL_ORDER.forEach(pk => {
+        const pf = platforms[pk];
+        if (!isFreshForDate(pf, targetDate)) return;
+        const pfLabel = (PF_META[pk] && PF_META[pk].short) || pf.name || pk;
+        (pf.items || []).forEach(item => {
+          if (!item.is_anime) return;
+          if (!isTvAsahi(item.title, item.raw_title)) return;
+
+          const workKey = item.canonical_id || item.title;
+          rankedTodayWorkSet.add(workKey);
+
+          if (!bestEntry || item.rank < bestEntry.rank) {
+            bestEntry = {
+              key: workKey,
+              title: item.title,
+              rank: item.rank,
+              pfLabel,
+            };
+          }
+
+          if (item.status === 'up') upCount++;
+          else if (item.status === 'down') downCount++;
+          else if (item.status === 'stay') stayCount++;
+          else if (item.status === 'new') newCount++;
+        });
+      });
+
+      const rankedTodayCount = rankedTodayWorkSet.size;
+      const totalSlots = upCount + stayCount + downCount + newCount;
+
+      const card1 = `
+        <a href="./works.html?season=${seasonParam}" class="px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800/60 rule-all hover:border-rose-400 transition-colors flex items-center justify-between gap-2">
+          <div>
+            <div class="text-[10px] ink-muted font-bold tracking-wider uppercase">ランクイン状況</div>
+            <div class="text-sm font-extrabold tabular mt-0.5">
+              ${totalSeasonTv > 0 ? `<span class="tv-red">${rankedTodayCount}</span> / ${totalSeasonTv}本` : `<span class="tv-red">${rankedTodayCount}</span>本`}
+              <span class="text-[11px] font-medium ink-muted ml-1">（延べ ${totalSlots}枠）</span>
+            </div>
+          </div>
+          <span class="text-[10px] ink-muted">一覧 →</span>
+        </a>`;
+
+      const card2 = bestEntry
+        ? `<a href="./works.html?season=${seasonParam}&work=${encodeURIComponent(bestEntry.key)}" class="px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800/60 rule-all hover:border-rose-400 transition-colors flex items-center justify-between gap-2 min-w-0">
+            <div class="min-w-0">
+              <div class="text-[10px] ink-muted font-bold tracking-wider uppercase">本日の最高順位</div>
+              <div class="text-xs font-bold tv-red truncate mt-0.5" title="${escapeHtml(bestEntry.title)}">${escapeHtml(bestEntry.title)}</div>
+            </div>
+            <span class="text-[11px] font-black px-2 py-0.5 bg-rose-100 text-rose-700 dark:bg-rose-950/70 dark:text-rose-300 tabular shrink-0">${escapeHtml(bestEntry.pfLabel)} ${bestEntry.rank}位</span>
+          </a>`
+        : `<div class="px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800/60 rule-all flex items-center justify-between gap-2">
+            <div>
+              <div class="text-[10px] ink-muted font-bold tracking-wider uppercase">本日の最高順位</div>
+              <div class="text-xs ink-muted mt-0.5">該当なし</div>
+            </div>
+          </div>`;
+
+      const card3 = `
+        <div class="px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800/60 rule-all flex items-center justify-between gap-2">
+          <div>
+            <div class="text-[10px] ink-muted font-bold tracking-wider uppercase">前日比の動き（枠数）</div>
+            <div class="flex flex-wrap items-center gap-2 mt-1 text-[11px] font-bold tabular">
+              <span class="text-emerald-700 dark:text-emerald-400">▲ ${upCount}</span>
+              <span class="ink-muted">― ${stayCount}</span>
+              <span class="text-rose-700 dark:text-rose-400">▼ ${downCount}</span>
+              <span class="text-amber-700 dark:text-amber-400">NEW ${newCount}</span>
+            </div>
+          </div>
+        </div>`;
+
+      container.innerHTML = card1 + card2 + card3;
+    }
+
     function buildAnalytics(platforms, targetDate) {
       const workMap = new Map();
       ALL_ORDER.forEach(pk => {
@@ -734,20 +820,7 @@
       renderTop10List('domestic-score-list', works.filter(w => w.jpScore > 0).sort((a, b) => b.jpScore - a.jpScore || b.jpCount - a.jpCount).slice(0, 10), 'jpScore', 'jpCount', DOMESTIC_ORDER.length, 'bg-slate-700 dark:bg-slate-300', seasonParam);
       renderTop10List('overseas-score-list', works.filter(w => w.globalScore > 0).sort((a, b) => b.globalScore - a.globalScore || b.globalCount - a.globalCount).slice(0, 10), 'globalScore', 'globalCount', OVERSEAS_ORDER.length, 'bg-violet-600 dark:bg-violet-400', seasonParam);
 
-      const surgeWorks = [...works].filter(w => w.maxUp > 0 || w.newCount > 0).sort((a, b) => (b.maxUp * 10 + b.newCount) - (a.maxUp * 10 + a.newCount)).slice(0, 3);
-      document.getElementById('surge-list').innerHTML = surgeWorks.length
-        ? surgeWorks.map(w => {
-            const url = `./works.html?season=${seasonParam}&work=${encodeURIComponent(w.key)}`;
-            const tCls = titleColorClass(w.title, w.rawTitle, 'font-semibold');
-            const badge = w.maxUp > 0
-              ? `<span class="text-[11px] font-bold px-1.5 py-0.5 bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300 tabular shrink-0">最大▲${w.maxUp}</span>`
-              : `<span class="text-[10px] font-black px-1.5 py-0.5 bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-300 shrink-0">NEW ×${w.newCount}</span>`;
-            return `<a href="${url}" class="flex items-center justify-between gap-2 px-3 py-2 bg-slate-50 dark:bg-slate-800/60 rule-all hover:border-indigo-400 transition-colors">
-              <span class="truncate ${tCls}" title="${escapeHtml(w.title)}">${escapeHtml(w.title)}</span>
-              ${badge}
-            </a>`;
-          }).join('')
-        : '<div class="ink-muted text-xs">前日比の上昇データなし</div>';
+      renderTvAsahiSummary(platforms, targetDate, seasonParam);
 
       const activePfs = ALL_ORDER.filter(pk => isFreshForDate(platforms[pk], targetDate));
       const headCols = activePfs.map(pk => {
@@ -902,7 +975,6 @@
       renderAnalytics(works, platforms, targetDate);
       renderTvAsahiQuickBar();
 
-      // 初回のみバックグラウンドでTOP10のサムネイルURLをAniListから補完
       if (works.some(w => !w.imageUrl)) {
         hydrateTop10Thumbs(works);
       }
