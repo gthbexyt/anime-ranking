@@ -108,6 +108,15 @@ def init_tables(conn: sqlite3.Connection) -> None:
     )
 
 
+def require_schema(conn: sqlite3.Connection) -> None:
+    cols = {r[1] for r in conn.execute("PRAGMA table_info(trend_metrics)").fetchall()}
+    if "series_id" not in cols:
+        raise RuntimeError(
+            "Schema mismatch: trend_metrics is missing series_id. "
+            "Run scripts/migrate_trend_schema.py first."
+        )
+
+
 def normalize_keyword(work_id: str, title: str) -> str:
     raw = str(title or "").strip()
     for key, override in KEYWORD_OVERRIDES.items():
@@ -155,8 +164,8 @@ def is_always_on_keyword(keyword: str) -> bool:
 def resolve_series_records(conn: sqlite3.Connection, now_utc: datetime) -> list[dict]:
     """
     DBの works / 放送情報から対象シリーズを解決する。
-    - OA前4.5か月(135d) + OA中(既定90d) + OA後4.5か月(135d)
-    - 取得期間中に別クール/第2期が始まる場合は同一keywordで別series_id(slot)を作成
+- OA前4.5か月(135d) + OA中(既定90d) + OA後4.5か月(135d)
+- 取得期間中に別クール/第2期が始まる場合は同一keywordで別series_id(slot)を作成
     """
     has_oa_cols = {
         r[1] for r in conn.execute("PRAGMA table_info(works)").fetchall()
@@ -318,6 +327,7 @@ def main() -> int:
 
     conn = sqlite3.connect(DB_PATH)
     init_tables(conn)
+    require_schema(conn)
 
     all_series = resolve_series_records(conn, now_utc)
     active_series = [s for s in all_series if s["status"] == "active"]
