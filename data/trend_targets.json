@@ -1,0 +1,19 @@
+{
+  "geo": "JP",
+  "timeframe": "now 7-d",
+  "sleep_seconds": 8,
+  "targets": [
+    {
+      "work_id": "tv_asahi:メダリスト",
+      "keyword": "メダリスト アニメ"
+    },
+    {
+      "work_id": "tv_asahi:魔術師クノンは見えている",
+      "keyword": "魔術師クノンは見えている"
+    },
+    {
+      "work_id": "tv_asahi:勇者刑に処す",
+      "keyword": "勇者刑に処す"
+    }
+  ]
+}
