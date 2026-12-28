@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Noto+Sans+JP:wght@400;500;700;900&family=Shippori+Mincho:wght@700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -101,14 +102,23 @@
       </div>
     </section>
 
-    <!-- 1.5 Googleトレンド（直近7日間の検索ボリューム推移） -->
-    <section class="surface rule-all border-t-[4px] border-t-sky-600 p-5 space-y-3">
-      <div class="flex flex-wrap items-baseline justify-between gap-2 rule-strong-b pb-2">
-        <h2 class="font-serif text-lg font-bold">Googleトレンド（検索インタレスト 0〜100）</h2>
-        <span id="trend-meta" class="text-[11px] ink-muted tabular">読み込み中...</span>
+    <!-- 1.5 Googleトレンド（1作品ずつ折れ線グラフ表示・他作品比較不可を明記） -->
+    <section class="surface rule-all border-t-[4px] border-t-[#4285F4] p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 rule-strong-b pb-2.5">
+        <div>
+          <h2 class="font-serif text-lg font-bold">人気度の動向（Google トレンド）</h2>
+          <p class="text-[11px] ink-muted mt-0.5">
+            ※各作品の取得期間内ピークを <strong>100</strong> とした相対値です。<strong>他作品との比較はできません。</strong>
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <select id="trend-work-select" class="bg-transparent rule-all rounded-sm px-2.5 py-1.5 font-semibold max-w-xs"></select>
+          <span id="trend-meta" class="text-[11px] ink-muted tabular">読み込み中...</span>
+        </div>
       </div>
-      <div class="overflow-x-auto thin-scroll">
-        <table id="trend-table" class="w-full text-[11px] border-collapse"></table>
+
+      <div class="w-full h-64">
+        <canvas id="trend-line-chart"></canvas>
       </div>
     </section>
 
@@ -227,6 +237,8 @@
     let allPlatforms = Object.keys(PF_LABELS);
     let selectedPfs = new Set(allPlatforms);
     let lastFiltered = [];
+    let trendWorksMap = new Map();
+    let trendChartInstance = null;
 
     // テーマ
     const savedTheme = localStorage.getItem('anime_tracker_theme') || 'light';
@@ -235,6 +247,8 @@
       if (t === 'dark') { document.documentElement.classList.add('dark'); btn.textContent = 'LIGHT'; }
       else { document.documentElement.classList.remove('dark'); btn.textContent = 'DARK'; }
       localStorage.setItem('anime_tracker_theme', t);
+      const sel = document.getElementById('trend-work-select');
+      if (sel && sel.value) renderSelectedTrendChart(sel.value);
     }
     applyTheme(savedTheme);
     document.getElementById('toggle-theme').addEventListener('click', () => {
@@ -294,68 +308,104 @@
       tbl.innerHTML = `<thead>${head}</thead><tbody>${body}</tbody>`;
     }
 
-    function trendCellClass(score) {
-      if (score === null || score === undefined) return 'ink-muted opacity-40';
-      if (score >= 70) return 'bg-sky-600 text-white font-bold dark:bg-sky-500';
-      if (score >= 40) return 'bg-sky-300 text-sky-950 font-bold dark:bg-sky-700 dark:text-white';
-      if (score >= 15) return 'bg-sky-100 text-sky-900 font-semibold dark:bg-sky-950/80 dark:text-sky-200';
-      return 'bg-slate-50 text-slate-700 dark:bg-slate-800/50 dark:text-slate-300';
-    }
-
-    function renderTrendTable(trendData) {
-      const tbl = document.getElementById('trend-table');
+    function setupTrendSection(trendData) {
+      const sel = document.getElementById('trend-work-select');
       const meta = document.getElementById('trend-meta');
       const items = (trendData && Array.isArray(trendData.items)) ? trendData.items : [];
+      trendWorksMap = new Map();
+
       if (items.length === 0) {
         meta.textContent = 'data/trend_status.json 未生成';
-        tbl.innerHTML = `<tr><td class="p-4 ink-muted text-center">Googleトレンドデータがまだありません。</td></tr>`;
+        sel.innerHTML = `<option value="">データなし</option>`;
         return;
       }
 
-      meta.textContent = `最終取得: ${(trendData.generated_at || '').slice(0, 16).replace('T', ' ')} UTC（直近14日表示）`;
+      meta.textContent = `最終取得: ${(trendData.generated_at || '').slice(0, 16).replace('T', ' ')} UTC`;
 
-      const dateSet = new Set();
-      const workMap = new Map();
       items.forEach(it => {
-        if (it.date) dateSet.add(it.date);
         const key = it.work_id || it.keyword;
-        if (!workMap.has(key)) {
-          workMap.set(key, {
-            work_id: it.work_id,
+        if (!trendWorksMap.has(key)) {
+          trendWorksMap.set(key, {
+            work_id: key,
             keyword: it.keyword,
-            geo: it.geo || 'JP',
             scores: {},
           });
         }
-        workMap.get(key).scores[it.date] = it.interest_score;
+        trendWorksMap.get(key).scores[it.date] = it.interest_score;
       });
 
-      const dates = Array.from(dateSet).sort().slice(-14);
-      const works = Array.from(workMap.values());
-
-      const head = `<tr class="rule-b">
-        <th class="px-2.5 py-2 text-left ink-muted font-bold sticky left-0 surface">キーワード</th>
-        <th class="px-2 py-2 text-center ink-muted font-bold whitespace-nowrap">最新</th>
-        ${dates.map(d => `<th class="px-2 py-2 text-center ink-muted font-semibold tabular whitespace-nowrap">${d.slice(5)}</th>`).join('')}
-      </tr>`;
-
-      const body = works.map(w => {
-        const latestDate = dates.slice().reverse().find(d => w.scores[d] !== undefined);
-        const latestScore = latestDate ? w.scores[latestDate] : null;
-        const url = `./works.html?work=${encodeURIComponent(w.work_id || w.keyword)}`;
-        return `<tr class="rule-b hover:bg-slate-50 dark:hover:bg-slate-800/40">
-          <td class="px-2.5 py-2 font-semibold sticky left-0 surface whitespace-nowrap">
-            <a href="${url}" class="hover:underline">${escapeHtml(w.keyword)}</a>
-          </td>
-          <td class="px-2 py-1.5 text-center font-extrabold tabular ${trendCellClass(latestScore)}">${latestScore !== null ? latestScore : '—'}</td>
-          ${dates.map(d => {
-            const sc = w.scores[d];
-            return `<td class="px-1.5 py-1.5 text-center tabular ${trendCellClass(sc)}">${sc !== undefined ? sc : '—'}</td>`;
-          }).join('')}
-        </tr>`;
+      const keys = Array.from(trendWorksMap.keys());
+      sel.innerHTML = keys.map(k => {
+        const w = trendWorksMap.get(k);
+        return `<option value="${escapeHtml(k)}">${escapeHtml(w.keyword)}</option>`;
       }).join('');
 
-      tbl.innerHTML = `<thead>${head}</thead><tbody>${body}</tbody>`;
+      sel.onchange = () => renderSelectedTrendChart(sel.value);
+      if (keys.length > 0) renderSelectedTrendChart(keys[0]);
+    }
+
+    function renderSelectedTrendChart(workKey) {
+      if (trendChartInstance) {
+        trendChartInstance.destroy();
+        trendChartInstance = null;
+      }
+      const w = trendWorksMap.get(workKey);
+      if (!w) return;
+
+      const dates = Object.keys(w.scores).sort();
+      const values = dates.map(d => w.scores[d]);
+
+      const isDark = document.documentElement.classList.contains('dark');
+      const tickColor = isDark ? '#9BA0AA' : '#5F6368';
+      const gridColor = isDark ? '#2A2D35' : '#E0E0E0';
+
+      const ctx = document.getElementById('trend-line-chart').getContext('2d');
+      trendChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: dates.map(d => d.slice(5)),
+          datasets: [{
+            label: w.keyword,
+            data: values,
+            borderColor: '#4285F4',
+            backgroundColor: 'rgba(66, 133, 244, 0.12)',
+            fill: true,
+            tension: 0,
+            borderWidth: 2,
+            pointRadius: 3,
+            pointHoverRadius: 5,
+            pointBackgroundColor: '#4285F4',
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          scales: {
+            y: {
+              min: 0,
+              max: 100,
+              ticks: { stepSize: 25, color: tickColor },
+              grid: { color: gridColor },
+              border: { display: false },
+            },
+            x: {
+              ticks: { color: tickColor },
+              grid: { display: false },
+              border: { color: gridColor },
+            }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                title: items => dates[items[0].dataIndex] || '',
+                label: item => `${w.keyword}（相対値）: ${item.raw}`,
+              }
+            }
+          }
+        }
+      });
     }
 
     function renderNeedsReview(review) {
@@ -557,7 +607,7 @@
             `総レコード数: ${allRecords.length.toLocaleString()}件  ·  最終生成: ${(sJson.generated_at || '').slice(0, 16).replace('T', ' ')} UTC`;
         }
         if (hRes.ok) renderHealthTable(await hRes.json());
-        if (tRes.ok) renderTrendTable(await tRes.json());
+        if (tRes.ok) setupTrendSection(await tRes.json());
         if (rRes.ok) renderNeedsReview(await rRes.json());
       } catch (e) {
         document.getElementById('meta-info').textContent = 'DB出力JSONが見つかりません（python scripts/build_db.py を実行してください）';
