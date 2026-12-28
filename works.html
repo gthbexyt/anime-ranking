@@ -217,6 +217,16 @@
       '#f472b6', '#2dd4bf', '#fb923c', '#94a3b8', '#4ade80'
     ];
 
+    // 未ランクイン一覧で重複している英語別名キーワードを除外するためのリスト（RE-MAINは残す）
+    const UNRANKED_DUPE_EXCLUDE = new Set([
+      'blue lock',
+      'crayon shin-chan',
+      'doraemon',
+      'magic knight rayearth',
+      'medalist',
+      'world trigger'
+    ]);
+
     // index.html と共通のサムネイルキャッシュ
     const THUMB_CACHE_KEY = 'anime_tracker_thumbs_v1';
     const THUMB_TTL_MS = 7 * 24 * 60 * 60 * 1000;
@@ -431,9 +441,12 @@
       });
 
       // 1) 未ランクインのテレビ朝日作品を一覧に追加
-      //    すでに worksMap 内のタイトルまたは rawTitle に含まれているキーワードは重複なので追加しない
+      //    ・すでに worksMap 内のタイトルまたは rawTitle に含まれているキーワードは追加しない
+      //    ・重複している英語別名キーワード（UNRANKED_DUPE_EXCLUDE）も追加しない
       tvAsahiRawKeywords.forEach(kw => {
         const lowerKw = kw.toLowerCase();
+        if (UNRANKED_DUPE_EXCLUDE.has(lowerKw)) return;
+
         const exists = Array.from(worksMap.values()).some(w =>
           `${w.title || ''} ${w.rawTitle || ''}`.toLowerCase().includes(lowerKw)
         );
@@ -452,8 +465,7 @@
         }
       });
 
-      // 2) 重複エントリの自動除外（例外リスト不要）
-      //    すでに日本語タイトルを持つ作品の rawTitle と一致する重複エントリだけを削除する
+      // 2) 既存のランクイン作品からも、日本語タイトルの rawTitle と一致する重複エントリを除外
       const existingRawTitles = new Set();
       for (const w of worksMap.values()) {
         if (hasJapanese(w.title) && w.rawTitle) {
