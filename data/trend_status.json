@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T20:10:02.505119+00:00",
+  "generated_at": "2026-12-29T07:14:12.660667+00:00",
   "timeframe": "today 12-m",
   "granularity": "weekly_or_window",
   "series": [
@@ -105,6 +105,19 @@
       "oa_end": null,
       "tracking_start": "2026-08-15",
       "tracking_end": "2027-08-15",
+      "status": "active"
+    },
+    {
+      "series_id": "mal_58518::win_2026-12",
+      "work_id": "mal_58518",
+      "keyword": "佐々木とピーちゃん シーズン２",
+      "geo": "JP",
+      "series_slot": "win_2026-12",
+      "is_always_on": false,
+      "oa_start": null,
+      "oa_end": null,
+      "tracking_start": "2026-08-16",
+      "tracking_end": "2027-08-16",
       "status": "active"
     },
     {
@@ -225,6 +238,19 @@
       "status": "active"
     },
     {
+      "series_id": "mal_63098::win_2026-12",
+      "work_id": "mal_63098",
+      "keyword": "PSYREN -サイレン",
+      "geo": "JP",
+      "series_slot": "win_2026-12",
+      "is_always_on": false,
+      "oa_start": null,
+      "oa_end": null,
+      "tracking_start": "2026-08-16",
+      "tracking_end": "2027-08-16",
+      "status": "active"
+    },
+    {
       "series_id": "mal_63292::win_2026-12",
       "work_id": "mal_63292",
       "keyword": "信者ゼロの女神サマと始める異世界攻略",
@@ -303,6 +329,19 @@
       "status": "active"
     },
     {
+      "series_id": "mal_63712::win_2026-12",
+      "work_id": "mal_63712",
+      "keyword": "転生ゴブリンだけど質問ある？",
+      "geo": "JP",
+      "series_slot": "win_2026-12",
+      "is_always_on": false,
+      "oa_start": null,
+      "oa_end": null,
+      "tracking_start": "2026-08-16",
+      "tracking_end": "2027-08-16",
+      "status": "active"
+    },
+    {
       "series_id": "mal_64084::win_2026-12",
       "work_id": "mal_64084",
       "keyword": "世界最強の魔女、始めました",
@@ -339,6 +378,19 @@
       "oa_end": null,
       "tracking_start": "2026-08-15",
       "tracking_end": "2027-08-15",
+      "status": "active"
+    },
+    {
+      "series_id": "mal_64459::win_2026-12",
+      "work_id": "mal_64459",
+      "keyword": "フールナイト",
+      "geo": "JP",
+      "series_slot": "win_2026-12",
+      "is_always_on": false,
+      "oa_start": null,
+      "oa_end": null,
+      "tracking_start": "2026-08-16",
+      "tracking_end": "2027-08-16",
       "status": "active"
     },
     {
