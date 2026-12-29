@@ -1,36 +1,11 @@
 {
   "sources": [
-    "https://www.tv-asahi.co.jp/imanimation_w/",
-    "https://www.tv-asahi.co.jp/imanimation/",
+    "https://www.tv-asahi.co.jp/anime/",
     "https://www.tv-asahi.co.jp/numanimation/",
-    "https://www.tv-asahi.co.jp/picoani/program/",
-    "https://www.tv-asahi.co.jp/anime/"
+    "https://www.tv-asahi.co.jp/imanimation/",
+    "https://www.tv-asahi.co.jp/imanimation_w/"
   ],
   "updated_at": "2026-12-29",
-  "exclude_keywords": [
-    "animazing",
-    "アニメイジング"
-  ],
-  "display_order": [
-    "魔法騎士レイアース",
-    "#ゾンビさがしてます",
-    "貸した魔力は【リボ払い】で強制徴収",
-    "クレヨンしんちゃん",
-    "ドラえもん",
-    "しろたん",
-    "コウペンちゃん",
-    "ポップパップポルターズ"
-  ],
-  "slot_map": {
-    "魔法騎士レイアース": "imanimation_w",
-    "#ゾンビさがしてます": "numanimation",
-    "貸した魔力は【リボ払い】で強制徴収": "numanimation",
-    "クレヨンしんちゃん": "regular_shinchan",
-    "ドラえもん": "regular_doraemon",
-    "しろたん": "picoani",
-    "コウペンちゃん": "picoani",
-    "ポップパップポルターズ": "picoani"
-  },
   "keywords": [
     "#ゾンビさがしてます",
     "Blue Lock",
@@ -90,17 +65,5 @@
     "高度に発達した医学は魔法と区別がつかない",
     "魔法騎士レイアース",
     "＃ゾンビさがしてます"
-  ],
-  "by_season": {
-    "2026-fall": [
-      "魔法騎士レイアース",
-      "#ゾンビさがしてます",
-      "貸した魔力は【リボ払い】で強制徴収",
-      "クレヨンしんちゃん",
-      "ドラえもん",
-      "しろたん",
-      "コウペンちゃん",
-      "ポップパップポルターズ"
-    ]
-  }
+  ]
 }
