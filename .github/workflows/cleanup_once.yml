@@ -1,0 +1,80 @@
+name: Cleanup Once
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install pytrends pandas
+
+      - name: Delete blocked works and duplicate series from DB
+        run: |
+          python3 - <<'EOF'
+          import sqlite3
+
+          db = "data/anime_tracker.db"
+          targets = ("メダリスト", "勇者刑に処す", "魔術師クノンは見えている", "クノン")
+
+          conn = sqlite3.connect(db)
+          conn.execute("PRAGMA foreign_keys = OFF")
+
+          wids = set()
+          for wid, title in conn.execute("SELECT work_id, official_title FROM works"):
+              if any(t in (wid or "") or t in (title or "") for t in targets):
+                  wids.add(wid)
+
+          if wids:
+              ph = ",".join("?" * len(wids))
+              p = list(wids)
+              for tbl in ("daily_rankings", "work_aliases", "works", "trend_metrics", "trend_logs", "trend_series"):
+                  exists = conn.execute(
+                      "SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (tbl,)
+                  ).fetchone()
+                  if exists:
+                      conn.execute(f"DELETE FROM {tbl} WHERE work_id IN ({ph})", p)
+
+          rows = conn.execute("""
+              SELECT series_id, keyword,
+                     (SELECT COUNT(*) FROM trend_metrics m WHERE m.series_id = s.series_id) AS cnt
+              FROM trend_series s
+              WHERE keyword LIKE '%ゾンビさがしてます%'
+              ORDER BY cnt DESC, series_id ASC
+          """).fetchall()
+          if len(rows) > 1:
+              for sid, _, _ in rows[1:]:
+                  conn.execute("DELETE FROM trend_metrics WHERE series_id = ?", (sid,))
+                  conn.execute("DELETE FROM trend_logs WHERE series_id = ?", (sid,))
+                  conn.execute("DELETE FROM trend_series WHERE series_id = ?", (sid,))
+
+          conn.commit()
+          conn.execute("VACUUM")
+          conn.close()
+          print("deleted work_ids:", sorted(wids))
+          EOF
+
+      - name: Rebuild JSONs
+        run: |
+          python3 scripts/build_db.py
+          python3 scripts/fetch_trends.py --max-per-run 0
+
+      - name: Commit and push updated DB and JSONs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/anime_tracker.db data/search_index.json data/health_status.json data/needs_review.json data/trend_status.json
+          git diff --staged --quiet || git commit -m "chore: remove blocked works and duplicate series"
+          git push
