@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T18:42:18.729413+00:00",
+  "generated_at": "2026-12-30T18:40:06.017585+00:00",
   "timeframe": "today 12-m",
   "granularity": "weekly_or_window",
   "series": [
@@ -526,7 +526,7 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 33
+      "interest_score": 32
     },
     {
       "date": "2026-12-27",
@@ -534,7 +534,7 @@
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 36
+      "interest_score": 37
     },
     {
       "date": "2026-12-27",
@@ -542,7 +542,7 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 40
+      "interest_score": 39
     },
     {
       "date": "2026-12-27",
@@ -550,7 +550,7 @@
       "work_id": "mal_58518",
       "keyword": "佐々木とピーちゃん シーズン２",
       "geo": "JP",
-      "interest_score": 78
+      "interest_score": 84
     },
     {
       "date": "2026-12-27",
@@ -558,7 +558,7 @@
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 67
+      "interest_score": 60
     },
     {
       "date": "2026-12-27",
@@ -566,7 +566,7 @@
       "work_id": "mal_59787",
       "keyword": "ロメリア戦記",
       "geo": "JP",
-      "interest_score": 25
+      "interest_score": 23
     },
     {
       "date": "2026-12-27",
@@ -574,7 +574,7 @@
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 74
+      "interest_score": 69
     },
     {
       "date": "2026-12-27",
@@ -582,7 +582,7 @@
       "work_id": "mal_61014",
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
-      "interest_score": 55
+      "interest_score": 51
     },
     {
       "date": "2026-12-27",
@@ -590,7 +590,7 @@
       "work_id": "mal_61153",
       "keyword": "転生した大聖女は、聖女であることをひた隠す",
       "geo": "JP",
-      "interest_score": 100
+      "interest_score": 94
     },
     {
       "date": "2026-12-27",
@@ -598,7 +598,7 @@
       "work_id": "mal_61323",
       "keyword": "アオのハコ",
       "geo": "JP",
-      "interest_score": 87
+      "interest_score": 79
     },
     {
       "date": "2026-12-27",
@@ -606,7 +606,7 @@
       "work_id": "mal_61578",
       "keyword": "生徒会にも穴はある！",
       "geo": "JP",
-      "interest_score": 45
+      "interest_score": 44
     },
     {
       "date": "2026-12-27",
@@ -614,7 +614,7 @@
       "work_id": "mal_61967",
       "keyword": "ブラッククローバー",
       "geo": "JP",
-      "interest_score": 87
+      "interest_score": 81
     },
     {
       "date": "2026-12-27",
@@ -622,7 +622,7 @@
       "work_id": "mal_61987",
       "keyword": "薬屋のひとりごと",
       "geo": "JP",
-      "interest_score": 61
+      "interest_score": 66
     },
     {
       "date": "2026-12-27",
@@ -814,7 +814,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 41
+      "interest_score": 49
     },
     {
       "date": "2026-12-20",
@@ -822,7 +822,7 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 31
+      "interest_score": 32
     },
     {
       "date": "2026-12-20",
@@ -838,7 +838,7 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 55
+      "interest_score": 58
     },
     {
       "date": "2026-12-20",
@@ -854,7 +854,7 @@
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 51
+      "interest_score": 50
     },
     {
       "date": "2026-12-20",
@@ -862,7 +862,7 @@
       "work_id": "mal_59787",
       "keyword": "ロメリア戦記",
       "geo": "JP",
-      "interest_score": 41
+      "interest_score": 42
     },
     {
       "date": "2026-12-20",
@@ -870,7 +870,7 @@
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 41
+      "interest_score": 48
     },
     {
       "date": "2026-12-20",
@@ -886,7 +886,7 @@
       "work_id": "mal_61153",
       "keyword": "転生した大聖女は、聖女であることをひた隠す",
       "geo": "JP",
-      "interest_score": 75
+      "interest_score": 79
     },
     {
       "date": "2026-12-20",
@@ -894,7 +894,7 @@
       "work_id": "mal_61323",
       "keyword": "アオのハコ",
       "geo": "JP",
-      "interest_score": 47
+      "interest_score": 51
     },
     {
       "date": "2026-12-20",
@@ -902,7 +902,7 @@
       "work_id": "mal_61578",
       "keyword": "生徒会にも穴はある！",
       "geo": "JP",
-      "interest_score": 36
+      "interest_score": 37
     },
     {
       "date": "2026-12-20",
@@ -910,7 +910,7 @@
       "work_id": "mal_61967",
       "keyword": "ブラッククローバー",
       "geo": "JP",
-      "interest_score": 70
+      "interest_score": 71
     },
     {
       "date": "2026-12-20",
@@ -918,7 +918,7 @@
       "work_id": "mal_61987",
       "keyword": "薬屋のひとりごと",
       "geo": "JP",
-      "interest_score": 67
+      "interest_score": 71
     },
     {
       "date": "2026-12-20",
@@ -1110,7 +1110,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 52
+      "interest_score": 61
     },
     {
       "date": "2026-12-13",
@@ -1118,7 +1118,7 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 20
+      "interest_score": 19
     },
     {
       "date": "2026-12-13",
@@ -1126,7 +1126,7 @@
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 35
+      "interest_score": 38
     },
     {
       "date": "2026-12-13",
@@ -1134,7 +1134,7 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 47
+      "interest_score": 44
     },
     {
       "date": "2026-12-13",
@@ -1142,7 +1142,7 @@
       "work_id": "mal_58518",
       "keyword": "佐々木とピーちゃん シーズン２",
       "geo": "JP",
-      "interest_score": 54
+      "interest_score": 46
     },
     {
       "date": "2026-12-13",
@@ -1150,7 +1150,7 @@
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 41
+      "interest_score": 39
     },
     {
       "date": "2026-12-13",
@@ -1158,7 +1158,7 @@
       "work_id": "mal_59787",
       "keyword": "ロメリア戦記",
       "geo": "JP",
-      "interest_score": 35
+      "interest_score": 34
     },
     {
       "date": "2026-12-13",
@@ -1174,7 +1174,7 @@
       "work_id": "mal_61014",
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
-      "interest_score": 48
+      "interest_score": 49
     },
     {
       "date": "2026-12-13",
@@ -1182,7 +1182,7 @@
       "work_id": "mal_61153",
       "keyword": "転生した大聖女は、聖女であることをひた隠す",
       "geo": "JP",
-      "interest_score": 79
+      "interest_score": 82
     },
     {
       "date": "2026-12-13",
@@ -1190,7 +1190,7 @@
       "work_id": "mal_61323",
       "keyword": "アオのハコ",
       "geo": "JP",
-      "interest_score": 57
+      "interest_score": 59
     },
     {
       "date": "2026-12-13",
@@ -1198,7 +1198,7 @@
       "work_id": "mal_61578",
       "keyword": "生徒会にも穴はある！",
       "geo": "JP",
-      "interest_score": 42
+      "interest_score": 41
     },
     {
       "date": "2026-12-13",
@@ -1206,7 +1206,7 @@
       "work_id": "mal_61967",
       "keyword": "ブラッククローバー",
       "geo": "JP",
-      "interest_score": 67
+      "interest_score": 69
     },
     {
       "date": "2026-12-13",
@@ -1222,7 +1222,7 @@
       "work_id": "mal_63098",
       "keyword": "PSYREN -サイレン",
       "geo": "JP",
-      "interest_score": 8
+      "interest_score": 17
     },
     {
       "date": "2026-12-13",
@@ -1406,7 +1406,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 42
+      "interest_score": 49
     },
     {
       "date": "2026-12-06",
@@ -1414,7 +1414,7 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 24
+      "interest_score": 23
     },
     {
       "date": "2026-12-06",
@@ -1422,7 +1422,7 @@
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 44
+      "interest_score": 43
     },
     {
       "date": "2026-12-06",
@@ -1430,7 +1430,7 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 42
+      "interest_score": 41
     },
     {
       "date": "2026-12-06",
@@ -1446,7 +1446,7 @@
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 32
+      "interest_score": 29
     },
     {
       "date": "2026-12-06",
@@ -1470,7 +1470,7 @@
       "work_id": "mal_61014",
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
-      "interest_score": 58
+      "interest_score": 59
     },
     {
       "date": "2026-12-06",
@@ -1478,7 +1478,7 @@
       "work_id": "mal_61153",
       "keyword": "転生した大聖女は、聖女であることをひた隠す",
       "geo": "JP",
-      "interest_score": 79
+      "interest_score": 84
     },
     {
       "date": "2026-12-06",
@@ -1486,7 +1486,7 @@
       "work_id": "mal_61323",
       "keyword": "アオのハコ",
       "geo": "JP",
-      "interest_score": 71
+      "interest_score": 73
     },
     {
       "date": "2026-12-06",
@@ -1502,7 +1502,7 @@
       "work_id": "mal_61967",
       "keyword": "ブラッククローバー",
       "geo": "JP",
-      "interest_score": 65
+      "interest_score": 64
     },
     {
       "date": "2026-12-06",
@@ -1510,7 +1510,7 @@
       "work_id": "mal_61987",
       "keyword": "薬屋のひとりごと",
       "geo": "JP",
-      "interest_score": 100
+      "interest_score": 98
     },
     {
       "date": "2026-12-06",
@@ -1518,7 +1518,7 @@
       "work_id": "mal_63098",
       "keyword": "PSYREN -サイレン",
       "geo": "JP",
-      "interest_score": 11
+      "interest_score": 15
     },
     {
       "date": "2026-12-06",
@@ -1702,7 +1702,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 38
+      "interest_score": 46
     },
     {
       "date": "2026-11-29",
@@ -1710,7 +1710,7 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 33
+      "interest_score": 32
     },
     {
       "date": "2026-11-29",
@@ -1718,7 +1718,7 @@
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 41
+      "interest_score": 42
     },
     {
       "date": "2026-11-29",
@@ -1742,7 +1742,7 @@
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 29
+      "interest_score": 30
     },
     {
       "date": "2026-11-29",
@@ -1750,7 +1750,7 @@
       "work_id": "mal_59787",
       "keyword": "ロメリア戦記",
       "geo": "JP",
-      "interest_score": 35
+      "interest_score": 34
     },
     {
       "date": "2026-11-29",
@@ -1758,7 +1758,7 @@
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 32
+      "interest_score": 31
     },
     {
       "date": "2026-11-29",
@@ -1766,7 +1766,7 @@
       "work_id": "mal_61014",
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
-      "interest_score": 54
+      "interest_score": 55
     },
     {
       "date": "2026-11-29",
@@ -1774,7 +1774,7 @@
       "work_id": "mal_61153",
       "keyword": "転生した大聖女は、聖女であることをひた隠す",
       "geo": "JP",
-      "interest_score": 67
+      "interest_score": 72
     },
     {
       "date": "2026-11-29",
@@ -1782,7 +1782,7 @@
       "work_id": "mal_61323",
       "keyword": "アオのハコ",
       "geo": "JP",
-      "interest_score": 79
+      "interest_score": 82
     },
     {
       "date": "2026-11-29",
@@ -1790,7 +1790,7 @@
       "work_id": "mal_61578",
       "keyword": "生徒会にも穴はある！",
       "geo": "JP",
-      "interest_score": 43
+      "interest_score": 42
     },
     {
       "date": "2026-11-29",
@@ -1798,7 +1798,7 @@
       "work_id": "mal_61967",
       "keyword": "ブラッククローバー",
       "geo": "JP",
-      "interest_score": 63
+      "interest_score": 64
     },
     {
       "date": "2026-11-29",
@@ -1806,7 +1806,7 @@
       "work_id": "mal_61987",
       "keyword": "薬屋のひとりごと",
       "geo": "JP",
-      "interest_score": 41
+      "interest_score": 42
     },
     {
       "date": "2026-11-29",
@@ -1814,7 +1814,7 @@
       "work_id": "mal_63098",
       "keyword": "PSYREN -サイレン",
       "geo": "JP",
-      "interest_score": 13
+      "interest_score": 14
     },
     {
       "date": "2026-11-29",
@@ -1998,7 +1998,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 43
+      "interest_score": 51
     },
     {
       "date": "2026-11-22",
@@ -2014,7 +2014,7 @@
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 41
+      "interest_score": 42
     },
     {
       "date": "2026-11-22",
@@ -2038,7 +2038,7 @@
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 39
+      "interest_score": 40
     },
     {
       "date": "2026-11-22",
@@ -2046,7 +2046,7 @@
       "work_id": "mal_59787",
       "keyword": "ロメリア戦記",
       "geo": "JP",
-      "interest_score": 41
+      "interest_score": 40
     },
     {
       "date": "2026-11-22",
@@ -2062,7 +2062,7 @@
       "work_id": "mal_61014",
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
-      "interest_score": 63
+      "interest_score": 64
     },
     {
       "date": "2026-11-22",
@@ -2070,7 +2070,7 @@
       "work_id": "mal_61153",
       "keyword": "転生した大聖女は、聖女であることをひた隠す",
       "geo": "JP",
-      "interest_score": 70
+      "interest_score": 73
     },
     {
       "date": "2026-11-22",
@@ -2078,7 +2078,7 @@
       "work_id": "mal_61323",
       "keyword": "アオのハコ",
       "geo": "JP",
-      "interest_score": 49
+      "interest_score": 51
     },
     {
       "date": "2026-11-22",
@@ -2086,7 +2086,7 @@
       "work_id": "mal_61578",
       "keyword": "生徒会にも穴はある！",
       "geo": "JP",
-      "interest_score": 56
+      "interest_score": 55
     },
     {
       "date": "2026-11-22",
@@ -2094,7 +2094,7 @@
       "work_id": "mal_61967",
       "keyword": "ブラッククローバー",
       "geo": "JP",
-      "interest_score": 69
+      "interest_score": 70
     },
     {
       "date": "2026-11-22",
@@ -2110,7 +2110,7 @@
       "work_id": "mal_63098",
       "keyword": "PSYREN -サイレン",
       "geo": "JP",
-      "interest_score": 23
+      "interest_score": 25
     },
     {
       "date": "2026-11-22",
@@ -2294,7 +2294,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 44
+      "interest_score": 52
     },
     {
       "date": "2026-11-15",
@@ -2302,7 +2302,7 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 18
+      "interest_score": 19
     },
     {
       "date": "2026-11-15",
@@ -2310,7 +2310,7 @@
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 43
+      "interest_score": 42
     },
     {
       "date": "2026-11-15",
@@ -2318,7 +2318,7 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 53
+      "interest_score": 55
     },
     {
       "date": "2026-11-15",
@@ -2334,7 +2334,7 @@
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 41
+      "interest_score": 42
     },
     {
       "date": "2026-11-15",
@@ -2358,7 +2358,7 @@
       "work_id": "mal_61014",
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
-      "interest_score": 59
+      "interest_score": 58
     },
     {
       "date": "2026-11-15",
@@ -2366,7 +2366,7 @@
       "work_id": "mal_61153",
       "keyword": "転生した大聖女は、聖女であることをひた隠す",
       "geo": "JP",
-      "interest_score": 57
+      "interest_score": 59
     },
     {
       "date": "2026-11-15",
@@ -2374,7 +2374,7 @@
       "work_id": "mal_61323",
       "keyword": "アオのハコ",
       "geo": "JP",
-      "interest_score": 47
+      "interest_score": 49
     },
     {
       "date": "2026-11-15",
@@ -2382,7 +2382,7 @@
       "work_id": "mal_61578",
       "keyword": "生徒会にも穴はある！",
       "geo": "JP",
-      "interest_score": 48
+      "interest_score": 47
     },
     {
       "date": "2026-11-15",
@@ -2390,7 +2390,7 @@
       "work_id": "mal_61967",
       "keyword": "ブラッククローバー",
       "geo": "JP",
-      "interest_score": 66
+      "interest_score": 67
     },
     {
       "date": "2026-11-15",
@@ -2398,7 +2398,7 @@
       "work_id": "mal_61987",
       "keyword": "薬屋のひとりごと",
       "geo": "JP",
-      "interest_score": 26
+      "interest_score": 27
     },
     {
       "date": "2026-11-15",
@@ -2406,7 +2406,7 @@
       "work_id": "mal_63098",
       "keyword": "PSYREN -サイレン",
       "geo": "JP",
-      "interest_score": 23
+      "interest_score": 24
     },
     {
       "date": "2026-11-15",
@@ -2590,7 +2590,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 42
+      "interest_score": 50
     },
     {
       "date": "2026-11-08",
@@ -2598,7 +2598,7 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 25
+      "interest_score": 24
     },
     {
       "date": "2026-11-08",
@@ -2606,7 +2606,7 @@
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 45
+      "interest_score": 46
     },
     {
       "date": "2026-11-08",
@@ -2614,7 +2614,7 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 50
+      "interest_score": 49
     },
     {
       "date": "2026-11-08",
@@ -2630,7 +2630,7 @@
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 41
+      "interest_score": 40
     },
     {
       "date": "2026-11-08",
@@ -2646,7 +2646,7 @@
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 46
+      "interest_score": 45
     },
     {
       "date": "2026-11-08",
@@ -2654,7 +2654,7 @@
       "work_id": "mal_61014",
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
-      "interest_score": 42
+      "interest_score": 45
     },
     {
       "date": "2026-11-08",
@@ -2662,7 +2662,7 @@
       "work_id": "mal_61153",
       "keyword": "転生した大聖女は、聖女であることをひた隠す",
       "geo": "JP",
-      "interest_score": 59
+      "interest_score": 64
     },
     {
       "date": "2026-11-08",
@@ -2670,7 +2670,7 @@
       "work_id": "mal_61323",
       "keyword": "アオのハコ",
       "geo": "JP",
-      "interest_score": 42
+      "interest_score": 43
     },
     {
       "date": "2026-11-08",
@@ -2678,7 +2678,7 @@
       "work_id": "mal_61578",
       "keyword": "生徒会にも穴はある！",
       "geo": "JP",
-      "interest_score": 61
+      "interest_score": 60
     },
     {
       "date": "2026-11-08",
@@ -2702,7 +2702,7 @@
       "work_id": "mal_63098",
       "keyword": "PSYREN -サイレン",
       "geo": "JP",
-      "interest_score": 38
+      "interest_score": 41
     },
     {
       "date": "2026-11-08",
@@ -2886,7 +2886,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 44
+      "interest_score": 52
     },
     {
       "date": "2026-11-01",
@@ -2902,7 +2902,7 @@
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 50
+      "interest_score": 51
     },
     {
       "date": "2026-11-01",
@@ -2910,7 +2910,7 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 57
+      "interest_score": 55
     },
     {
       "date": "2026-11-01",
@@ -2926,7 +2926,7 @@
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 36
+      "interest_score": 35
     },
     {
       "date": "2026-11-01",
@@ -2942,7 +2942,7 @@
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 49
+      "interest_score": 44
     },
     {
       "date": "2026-11-01",
@@ -2950,7 +2950,7 @@
       "work_id": "mal_61014",
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
-      "interest_score": 62
+      "interest_score": 61
     },
     {
       "date": "2026-11-01",
@@ -2958,7 +2958,7 @@
       "work_id": "mal_61153",
       "keyword": "転生した大聖女は、聖女であることをひた隠す",
       "geo": "JP",
-      "interest_score": 71
+      "interest_score": 73
     },
     {
       "date": "2026-11-01",
@@ -2966,7 +2966,7 @@
       "work_id": "mal_61323",
       "keyword": "アオのハコ",
       "geo": "JP",
-      "interest_score": 47
+      "interest_score": 49
     },
     {
       "date": "2026-11-01",
@@ -2974,7 +2974,7 @@
       "work_id": "mal_61578",
       "keyword": "生徒会にも穴はある！",
       "geo": "JP",
-      "interest_score": 66
+      "interest_score": 65
     },
     {
       "date": "2026-11-01",
@@ -2982,7 +2982,7 @@
       "work_id": "mal_61967",
       "keyword": "ブラッククローバー",
       "geo": "JP",
-      "interest_score": 65
+      "interest_score": 64
     },
     {
       "date": "2026-11-01",
@@ -2990,7 +2990,7 @@
       "work_id": "mal_61987",
       "keyword": "薬屋のひとりごと",
       "geo": "JP",
-      "interest_score": 31
+      "interest_score": 32
     },
     {
       "date": "2026-11-01",
@@ -3182,7 +3182,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 52
+      "interest_score": 61
     },
     {
       "date": "2026-10-25",
@@ -3206,7 +3206,7 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 56
+      "interest_score": 55
     },
     {
       "date": "2026-10-25",
@@ -3222,7 +3222,7 @@
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 35
+      "interest_score": 34
     },
     {
       "date": "2026-10-25",
@@ -3230,7 +3230,7 @@
       "work_id": "mal_59787",
       "keyword": "ロメリア戦記",
       "geo": "JP",
-      "interest_score": 39
+      "interest_score": 38
     },
     {
       "date": "2026-10-25",
@@ -3238,7 +3238,7 @@
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 66
+      "interest_score": 64
     },
     {
       "date": "2026-10-25",
@@ -3246,7 +3246,7 @@
       "work_id": "mal_61014",
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
-      "interest_score": 63
+      "interest_score": 65
     },
     {
       "date": "2026-10-25",
@@ -3254,7 +3254,7 @@
       "work_id": "mal_61153",
       "keyword": "転生した大聖女は、聖女であることをひた隠す",
       "geo": "JP",
-      "interest_score": 76
+      "interest_score": 81
     },
     {
       "date": "2026-10-25",
@@ -3262,7 +3262,7 @@
       "work_id": "mal_61323",
       "keyword": "アオのハコ",
       "geo": "JP",
-      "interest_score": 48
+      "interest_score": 50
     },
     {
       "date": "2026-10-25",
@@ -3286,7 +3286,7 @@
       "work_id": "mal_61987",
       "keyword": "薬屋のひとりごと",
       "geo": "JP",
-      "interest_score": 29
+      "interest_score": 30
     },
     {
       "date": "2026-10-25",
@@ -3294,7 +3294,7 @@
       "work_id": "mal_63098",
       "keyword": "PSYREN -サイレン",
       "geo": "JP",
-      "interest_score": 33
+      "interest_score": 37
     },
     {
       "date": "2026-10-25",
@@ -3478,7 +3478,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 52
+      "interest_score": 62
     },
     {
       "date": "2026-10-18",
@@ -3494,7 +3494,7 @@
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 64
+      "interest_score": 65
     },
     {
       "date": "2026-10-18",
@@ -3502,7 +3502,7 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 62
+      "interest_score": 63
     },
     {
       "date": "2026-10-18",
@@ -3518,7 +3518,7 @@
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 43
+      "interest_score": 42
     },
     {
       "date": "2026-10-18",
@@ -3534,7 +3534,7 @@
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 98
+      "interest_score": 97
     },
     {
       "date": "2026-10-18",
@@ -3542,7 +3542,7 @@
       "work_id": "mal_61014",
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
-      "interest_score": 75
+      "interest_score": 73
     },
     {
       "date": "2026-10-18",
@@ -3550,7 +3550,7 @@
       "work_id": "mal_61153",
       "keyword": "転生した大聖女は、聖女であることをひた隠す",
       "geo": "JP",
-      "interest_score": 76
+      "interest_score": 80
     },
     {
       "date": "2026-10-18",
@@ -3558,7 +3558,7 @@
       "work_id": "mal_61323",
       "keyword": "アオのハコ",
       "geo": "JP",
-      "interest_score": 53
+      "interest_score": 55
     },
     {
       "date": "2026-10-18",
@@ -3566,7 +3566,7 @@
       "work_id": "mal_61578",
       "keyword": "生徒会にも穴はある！",
       "geo": "JP",
-      "interest_score": 77
+      "interest_score": 75
     },
     {
       "date": "2026-10-18",
@@ -3590,7 +3590,7 @@
       "work_id": "mal_63098",
       "keyword": "PSYREN -サイレン",
       "geo": "JP",
-      "interest_score": 35
+      "interest_score": 39
     },
     {
       "date": "2026-10-18",
@@ -3774,7 +3774,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 57
+      "interest_score": 67
     },
     {
       "date": "2026-10-11",
@@ -3782,7 +3782,7 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 24
+      "interest_score": 23
     },
     {
       "date": "2026-10-11",
@@ -3790,7 +3790,7 @@
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 85
+      "interest_score": 83
     },
     {
       "date": "2026-10-11",
@@ -3798,7 +3798,7 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 88
+      "interest_score": 86
     },
     {
       "date": "2026-10-11",
@@ -3822,7 +3822,7 @@
       "work_id": "mal_59787",
       "keyword": "ロメリア戦記",
       "geo": "JP",
-      "interest_score": 95
+      "interest_score": 94
     },
     {
       "date": "2026-10-11",
@@ -3830,7 +3830,7 @@
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 87
+      "interest_score": 88
     },
     {
       "date": "2026-10-11",
@@ -3846,7 +3846,7 @@
       "work_id": "mal_61153",
       "keyword": "転生した大聖女は、聖女であることをひた隠す",
       "geo": "JP",
-      "interest_score": 96
+      "interest_score": 100
     },
     {
       "date": "2026-10-11",
@@ -3854,7 +3854,7 @@
       "work_id": "mal_61323",
       "keyword": "アオのハコ",
       "geo": "JP",
-      "interest_score": 68
+      "interest_score": 70
     },
     {
       "date": "2026-10-11",
@@ -3862,7 +3862,7 @@
       "work_id": "mal_61578",
       "keyword": "生徒会にも穴はある！",
       "geo": "JP",
-      "interest_score": 87
+      "interest_score": 86
     },
     {
       "date": "2026-10-11",
@@ -3878,7 +3878,7 @@
       "work_id": "mal_61987",
       "keyword": "薬屋のひとりごと",
       "geo": "JP",
-      "interest_score": 30
+      "interest_score": 31
     },
     {
       "date": "2026-10-11",
@@ -3886,7 +3886,7 @@
       "work_id": "mal_63098",
       "keyword": "PSYREN -サイレン",
       "geo": "JP",
-      "interest_score": 52
+      "interest_score": 55
     },
     {
       "date": "2026-10-11",
@@ -4070,7 +4070,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 52
+      "interest_score": 62
     },
     {
       "date": "2026-10-04",
@@ -4078,7 +4078,7 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 21
+      "interest_score": 23
     },
     {
       "date": "2026-10-04",
@@ -4110,7 +4110,7 @@
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 61
+      "interest_score": 59
     },
     {
       "date": "2026-10-04",
@@ -4134,7 +4134,7 @@
       "work_id": "mal_61014",
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
-      "interest_score": 96
+      "interest_score": 98
     },
     {
       "date": "2026-10-04",
@@ -4142,7 +4142,7 @@
       "work_id": "mal_61153",
       "keyword": "転生した大聖女は、聖女であることをひた隠す",
       "geo": "JP",
-      "interest_score": 79
+      "interest_score": 84
     },
     {
       "date": "2026-10-04",
@@ -4174,7 +4174,7 @@
       "work_id": "mal_61987",
       "keyword": "薬屋のひとりごと",
       "geo": "JP",
-      "interest_score": 33
+      "interest_score": 34
     },
     {
       "date": "2026-10-04",
@@ -4366,7 +4366,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 47
+      "interest_score": 56
     },
     {
       "date": "2026-09-27",
@@ -4382,7 +4382,7 @@
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 68
+      "interest_score": 70
     },
     {
       "date": "2026-09-27",
@@ -4390,7 +4390,7 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 41
+      "interest_score": 42
     },
     {
       "date": "2026-09-27",
@@ -4406,7 +4406,7 @@
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 61
+      "interest_score": 60
     },
     {
       "date": "2026-09-27",
@@ -4414,7 +4414,7 @@
       "work_id": "mal_59787",
       "keyword": "ロメリア戦記",
       "geo": "JP",
-      "interest_score": 29
+      "interest_score": 30
     },
     {
       "date": "2026-09-27",
@@ -4430,7 +4430,7 @@
       "work_id": "mal_61014",
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
-      "interest_score": 38
+      "interest_score": 36
     },
     {
       "date": "2026-09-27",
@@ -4438,7 +4438,7 @@
       "work_id": "mal_61153",
       "keyword": "転生した大聖女は、聖女であることをひた隠す",
       "geo": "JP",
-      "interest_score": 53
+      "interest_score": 58
     },
     {
       "date": "2026-09-27",
@@ -4446,7 +4446,7 @@
       "work_id": "mal_61323",
       "keyword": "アオのハコ",
       "geo": "JP",
-      "interest_score": 53
+      "interest_score": 55
     },
     {
       "date": "2026-09-27",
@@ -4470,7 +4470,7 @@
       "work_id": "mal_61987",
       "keyword": "薬屋のひとりごと",
       "geo": "JP",
-      "interest_score": 34
+      "interest_score": 36
     },
     {
       "date": "2026-09-27",
@@ -4662,7 +4662,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 31
+      "interest_score": 37
     },
     {
       "date": "2026-09-20",
@@ -4702,7 +4702,7 @@
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 94
+      "interest_score": 91
     },
     {
       "date": "2026-09-20",
@@ -4710,7 +4710,7 @@
       "work_id": "mal_59787",
       "keyword": "ロメリア戦記",
       "geo": "JP",
-      "interest_score": 8
+      "interest_score": 9
     },
     {
       "date": "2026-09-20",
@@ -4726,7 +4726,7 @@
       "work_id": "mal_61014",
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
-      "interest_score": 14
+      "interest_score": 18
     },
     {
       "date": "2026-09-20",
@@ -4734,7 +4734,7 @@
       "work_id": "mal_61153",
       "keyword": "転生した大聖女は、聖女であることをひた隠す",
       "geo": "JP",
-      "interest_score": 25
+      "interest_score": 26
     },
     {
       "date": "2026-09-20",
@@ -4742,7 +4742,7 @@
       "work_id": "mal_61323",
       "keyword": "アオのハコ",
       "geo": "JP",
-      "interest_score": 35
+      "interest_score": 37
     },
     {
       "date": "2026-09-20",
@@ -4750,7 +4750,7 @@
       "work_id": "mal_61578",
       "keyword": "生徒会にも穴はある！",
       "geo": "JP",
-      "interest_score": 10
+      "interest_score": 11
     },
     {
       "date": "2026-09-20",
@@ -4758,7 +4758,7 @@
       "work_id": "mal_61967",
       "keyword": "ブラッククローバー",
       "geo": "JP",
-      "interest_score": 27
+      "interest_score": 28
     },
     {
       "date": "2026-09-20",
@@ -4958,7 +4958,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 34
+      "interest_score": 41
     },
     {
       "date": "2026-09-13",
@@ -4966,7 +4966,7 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 22
+      "interest_score": 23
     },
     {
       "date": "2026-09-13",
@@ -4974,7 +4974,7 @@
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 25
+      "interest_score": 26
     },
     {
       "date": "2026-09-13",
@@ -4998,7 +4998,7 @@
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 79
+      "interest_score": 82
     },
     {
       "date": "2026-09-13",
@@ -5006,7 +5006,7 @@
       "work_id": "mal_59787",
       "keyword": "ロメリア戦記",
       "geo": "JP",
-      "interest_score": 5
+      "interest_score": 4
     },
     {
       "date": "2026-09-13",
@@ -5014,7 +5014,7 @@
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 17
+      "interest_score": 22
     },
     {
       "date": "2026-09-13",
@@ -5022,7 +5022,7 @@
       "work_id": "mal_61014",
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
-      "interest_score": 15
+      "interest_score": 11
     },
     {
       "date": "2026-09-13",
@@ -5030,7 +5030,7 @@
       "work_id": "mal_61153",
       "keyword": "転生した大聖女は、聖女であることをひた隠す",
       "geo": "JP",
-      "interest_score": 16
+      "interest_score": 17
     },
     {
       "date": "2026-09-13",
@@ -5038,7 +5038,7 @@
       "work_id": "mal_61323",
       "keyword": "アオのハコ",
       "geo": "JP",
-      "interest_score": 26
+      "interest_score": 27
     },
     {
       "date": "2026-09-13",
@@ -5046,7 +5046,7 @@
       "work_id": "mal_61578",
       "keyword": "生徒会にも穴はある！",
       "geo": "JP",
-      "interest_score": 7
+      "interest_score": 6
     },
     {
       "date": "2026-09-13",
@@ -5062,7 +5062,7 @@
       "work_id": "mal_61987",
       "keyword": "薬屋のひとりごと",
       "geo": "JP",
-      "interest_score": 17
+      "interest_score": 18
     },
     {
       "date": "2026-09-13",
@@ -5070,7 +5070,7 @@
       "work_id": "mal_63098",
       "keyword": "PSYREN -サイレン",
       "geo": "JP",
-      "interest_score": 12
+      "interest_score": 13
     },
     {
       "date": "2026-09-13",
@@ -5254,7 +5254,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 37
+      "interest_score": 43
     },
     {
       "date": "2026-09-06",
@@ -5262,7 +5262,7 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 21
+      "interest_score": 22
     },
     {
       "date": "2026-09-06",
@@ -5278,7 +5278,7 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 19
+      "interest_score": 18
     },
     {
       "date": "2026-09-06",
@@ -5294,7 +5294,7 @@
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 72
+      "interest_score": 71
     },
     {
       "date": "2026-09-06",
@@ -5310,7 +5310,7 @@
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 12
+      "interest_score": 14
     },
     {
       "date": "2026-09-06",
@@ -5318,7 +5318,7 @@
       "work_id": "mal_61014",
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
-      "interest_score": 35
+      "interest_score": 38
     },
     {
       "date": "2026-09-06",
@@ -5334,7 +5334,7 @@
       "work_id": "mal_61323",
       "keyword": "アオのハコ",
       "geo": "JP",
-      "interest_score": 23
+      "interest_score": 24
     },
     {
       "date": "2026-09-06",
@@ -5366,7 +5366,7 @@
       "work_id": "mal_63098",
       "keyword": "PSYREN -サイレン",
       "geo": "JP",
-      "interest_score": 15
+      "interest_score": 17
     },
     {
       "date": "2026-09-06",
@@ -5550,7 +5550,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 35
+      "interest_score": 42
     },
     {
       "date": "2026-08-30",
@@ -5558,7 +5558,7 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 23
+      "interest_score": 24
     },
     {
       "date": "2026-08-30",
@@ -5574,7 +5574,7 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 12
+      "interest_score": 11
     },
     {
       "date": "2026-08-30",
@@ -5606,7 +5606,7 @@
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 13
+      "interest_score": 12
     },
     {
       "date": "2026-08-30",
@@ -5622,7 +5622,7 @@
       "work_id": "mal_61153",
       "keyword": "転生した大聖女は、聖女であることをひた隠す",
       "geo": "JP",
-      "interest_score": 8
+      "interest_score": 7
     },
     {
       "date": "2026-08-30",
@@ -5630,7 +5630,7 @@
       "work_id": "mal_61323",
       "keyword": "アオのハコ",
       "geo": "JP",
-      "interest_score": 26
+      "interest_score": 27
     },
     {
       "date": "2026-08-30",
@@ -5638,7 +5638,7 @@
       "work_id": "mal_61578",
       "keyword": "生徒会にも穴はある！",
       "geo": "JP",
-      "interest_score": 6
+      "interest_score": 5
     },
     {
       "date": "2026-08-30",
@@ -5654,7 +5654,7 @@
       "work_id": "mal_61987",
       "keyword": "薬屋のひとりごと",
       "geo": "JP",
-      "interest_score": 30
+      "interest_score": 29
     },
     {
       "date": "2026-08-30",
@@ -5662,7 +5662,7 @@
       "work_id": "mal_63098",
       "keyword": "PSYREN -サイレン",
       "geo": "JP",
-      "interest_score": 8
+      "interest_score": 9
     },
     {
       "date": "2026-08-30",
@@ -5846,7 +5846,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 30
+      "interest_score": 35
     },
     {
       "date": "2026-08-23",
@@ -5862,7 +5862,7 @@
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 20
+      "interest_score": 21
     },
     {
       "date": "2026-08-23",
@@ -5870,7 +5870,7 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 12
+      "interest_score": 11
     },
     {
       "date": "2026-08-23",
@@ -5886,7 +5886,7 @@
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 50
+      "interest_score": 49
     },
     {
       "date": "2026-08-23",
@@ -5894,7 +5894,7 @@
       "work_id": "mal_59787",
       "keyword": "ロメリア戦記",
       "geo": "JP",
-      "interest_score": 3
+      "interest_score": 2
     },
     {
       "date": "2026-08-23",
@@ -5902,7 +5902,7 @@
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 12
+      "interest_score": 15
     },
     {
       "date": "2026-08-23",
@@ -5910,7 +5910,7 @@
       "work_id": "mal_61014",
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
-      "interest_score": 7
+      "interest_score": 0
     },
     {
       "date": "2026-08-23",
@@ -5926,7 +5926,7 @@
       "work_id": "mal_61323",
       "keyword": "アオのハコ",
       "geo": "JP",
-      "interest_score": 32
+      "interest_score": 34
     },
     {
       "date": "2026-08-23",
@@ -6142,7 +6142,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 38
+      "interest_score": 46
     },
     {
       "date": "2026-08-16",
@@ -6150,7 +6150,7 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 18
+      "interest_score": 19
     },
     {
       "date": "2026-08-16",
@@ -6158,7 +6158,7 @@
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 28
+      "interest_score": 30
     },
     {
       "date": "2026-08-16",
@@ -6166,7 +6166,7 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 8
+      "interest_score": 10
     },
     {
       "date": "2026-08-16",
@@ -6182,7 +6182,7 @@
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 59
+      "interest_score": 58
     },
     {
       "date": "2026-08-16",
@@ -6222,7 +6222,7 @@
       "work_id": "mal_61323",
       "keyword": "アオのハコ",
       "geo": "JP",
-      "interest_score": 23
+      "interest_score": 24
     },
     {
       "date": "2026-08-16",
@@ -6246,7 +6246,7 @@
       "work_id": "mal_61987",
       "keyword": "薬屋のひとりごと",
       "geo": "JP",
-      "interest_score": 11
+      "interest_score": 12
     },
     {
       "date": "2026-08-16",
@@ -6254,7 +6254,7 @@
       "work_id": "mal_63098",
       "keyword": "PSYREN -サイレン",
       "geo": "JP",
-      "interest_score": 7
+      "interest_score": 4
     },
     {
       "date": "2026-08-16",
@@ -6438,7 +6438,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 35
+      "interest_score": 41
     },
     {
       "date": "2026-08-09",
@@ -6454,7 +6454,7 @@
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 24
+      "interest_score": 21
     },
     {
       "date": "2026-08-09",
@@ -6494,7 +6494,7 @@
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 11
+      "interest_score": 12
     },
     {
       "date": "2026-08-09",
@@ -6510,7 +6510,7 @@
       "work_id": "mal_61153",
       "keyword": "転生した大聖女は、聖女であることをひた隠す",
       "geo": "JP",
-      "interest_score": 10
+      "interest_score": 11
     },
     {
       "date": "2026-08-09",
@@ -6518,7 +6518,7 @@
       "work_id": "mal_61323",
       "keyword": "アオのハコ",
       "geo": "JP",
-      "interest_score": 25
+      "interest_score": 26
     },
     {
       "date": "2026-08-09",
@@ -6734,7 +6734,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 30
+      "interest_score": 36
     },
     {
       "date": "2026-08-02",
@@ -6742,7 +6742,7 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 20
+      "interest_score": 21
     },
     {
       "date": "2026-08-02",
@@ -6750,7 +6750,7 @@
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 25
+      "interest_score": 24
     },
     {
       "date": "2026-08-02",
@@ -6774,7 +6774,7 @@
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 83
+      "interest_score": 84
     },
     {
       "date": "2026-08-02",
@@ -6790,7 +6790,7 @@
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 10
+      "interest_score": 9
     },
     {
       "date": "2026-08-02",
@@ -6806,7 +6806,7 @@
       "work_id": "mal_61153",
       "keyword": "転生した大聖女は、聖女であることをひた隠す",
       "geo": "JP",
-      "interest_score": 7
+      "interest_score": 8
     },
     {
       "date": "2026-08-02",
@@ -6822,7 +6822,7 @@
       "work_id": "mal_61578",
       "keyword": "生徒会にも穴はある！",
       "geo": "JP",
-      "interest_score": 6
+      "interest_score": 7
     },
     {
       "date": "2026-08-02",
@@ -6846,7 +6846,7 @@
       "work_id": "mal_63098",
       "keyword": "PSYREN -サイレン",
       "geo": "JP",
-      "interest_score": 0
+      "interest_score": 4
     },
     {
       "date": "2026-08-02",
@@ -7030,7 +7030,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 26
+      "interest_score": 32
     },
     {
       "date": "2026-07-26",
@@ -7070,7 +7070,7 @@
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 57
+      "interest_score": 58
     },
     {
       "date": "2026-07-26",
@@ -7086,7 +7086,7 @@
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 11
+      "interest_score": 10
     },
     {
       "date": "2026-07-26",
@@ -7102,7 +7102,7 @@
       "work_id": "mal_61153",
       "keyword": "転生した大聖女は、聖女であることをひた隠す",
       "geo": "JP",
-      "interest_score": 10
+      "interest_score": 13
     },
     {
       "date": "2026-07-26",
@@ -7110,7 +7110,7 @@
       "work_id": "mal_61323",
       "keyword": "アオのハコ",
       "geo": "JP",
-      "interest_score": 28
+      "interest_score": 29
     },
     {
       "date": "2026-07-26",
@@ -7126,7 +7126,7 @@
       "work_id": "mal_61967",
       "keyword": "ブラッククローバー",
       "geo": "JP",
-      "interest_score": 22
+      "interest_score": 23
     },
     {
       "date": "2026-07-26",
@@ -7326,7 +7326,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 27
+      "interest_score": 32
     },
     {
       "date": "2026-07-19",
@@ -7334,7 +7334,7 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 19
+      "interest_score": 20
     },
     {
       "date": "2026-07-19",
@@ -7342,7 +7342,7 @@
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 19
+      "interest_score": 20
     },
     {
       "date": "2026-07-19",
@@ -7350,7 +7350,7 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 6
+      "interest_score": 5
     },
     {
       "date": "2026-07-19",
@@ -7366,7 +7366,7 @@
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 54
+      "interest_score": 55
     },
     {
       "date": "2026-07-19",
@@ -7382,7 +7382,7 @@
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 9
+      "interest_score": 0
     },
     {
       "date": "2026-07-19",
@@ -7398,7 +7398,7 @@
       "work_id": "mal_61153",
       "keyword": "転生した大聖女は、聖女であることをひた隠す",
       "geo": "JP",
-      "interest_score": 9
+      "interest_score": 11
     },
     {
       "date": "2026-07-19",
@@ -7406,7 +7406,7 @@
       "work_id": "mal_61323",
       "keyword": "アオのハコ",
       "geo": "JP",
-      "interest_score": 32
+      "interest_score": 33
     },
     {
       "date": "2026-07-19",
@@ -7438,7 +7438,7 @@
       "work_id": "mal_63098",
       "keyword": "PSYREN -サイレン",
       "geo": "JP",
-      "interest_score": 7
+      "interest_score": 8
     },
     {
       "date": "2026-07-19",
@@ -7622,7 +7622,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 29
+      "interest_score": 36
     },
     {
       "date": "2026-07-12",
@@ -7662,7 +7662,7 @@
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 68
+      "interest_score": 69
     },
     {
       "date": "2026-07-12",
@@ -7678,7 +7678,7 @@
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 8
+      "interest_score": 9
     },
     {
       "date": "2026-07-12",
@@ -7694,7 +7694,7 @@
       "work_id": "mal_61153",
       "keyword": "転生した大聖女は、聖女であることをひた隠す",
       "geo": "JP",
-      "interest_score": 8
+      "interest_score": 9
     },
     {
       "date": "2026-07-12",
@@ -7702,7 +7702,7 @@
       "work_id": "mal_61323",
       "keyword": "アオのハコ",
       "geo": "JP",
-      "interest_score": 86
+      "interest_score": 91
     },
     {
       "date": "2026-07-12",
@@ -7726,7 +7726,7 @@
       "work_id": "mal_61987",
       "keyword": "薬屋のひとりごと",
       "geo": "JP",
-      "interest_score": 8
+      "interest_score": 9
     },
     {
       "date": "2026-07-12",
@@ -7734,7 +7734,7 @@
       "work_id": "mal_63098",
       "keyword": "PSYREN -サイレン",
       "geo": "JP",
-      "interest_score": 14
+      "interest_score": 15
     },
     {
       "date": "2026-07-12",
@@ -7918,7 +7918,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 37
+      "interest_score": 44
     },
     {
       "date": "2026-07-05",
@@ -7926,7 +7926,7 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 24
+      "interest_score": 23
     },
     {
       "date": "2026-07-05",
@@ -7942,7 +7942,7 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 8
+      "interest_score": 7
     },
     {
       "date": "2026-07-05",
@@ -7974,7 +7974,7 @@
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 11
+      "interest_score": 10
     },
     {
       "date": "2026-07-05",
@@ -7982,7 +7982,7 @@
       "work_id": "mal_61014",
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
-      "interest_score": 7
+      "interest_score": 8
     },
     {
       "date": "2026-07-05",
@@ -7990,7 +7990,7 @@
       "work_id": "mal_61153",
       "keyword": "転生した大聖女は、聖女であることをひた隠す",
       "geo": "JP",
-      "interest_score": 6
+      "interest_score": 7
     },
     {
       "date": "2026-07-05",
@@ -7998,7 +7998,7 @@
       "work_id": "mal_61323",
       "keyword": "アオのハコ",
       "geo": "JP",
-      "interest_score": 46
+      "interest_score": 48
     },
     {
       "date": "2026-07-05",
@@ -8214,7 +8214,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 41
+      "interest_score": 49
     },
     {
       "date": "2026-06-28",
@@ -8238,7 +8238,7 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 13
+      "interest_score": 12
     },
     {
       "date": "2026-06-28",
@@ -8262,7 +8262,7 @@
       "work_id": "mal_59787",
       "keyword": "ロメリア戦記",
       "geo": "JP",
-      "interest_score": 2
+      "interest_score": 1
     },
     {
       "date": "2026-06-28",
@@ -8270,7 +8270,7 @@
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 10
+      "interest_score": 11
     },
     {
       "date": "2026-06-28",
@@ -8286,7 +8286,7 @@
       "work_id": "mal_61153",
       "keyword": "転生した大聖女は、聖女であることをひた隠す",
       "geo": "JP",
-      "interest_score": 11
+      "interest_score": 12
     },
     {
       "date": "2026-06-28",
@@ -8294,7 +8294,7 @@
       "work_id": "mal_61323",
       "keyword": "アオのハコ",
       "geo": "JP",
-      "interest_score": 57
+      "interest_score": 58
     },
     {
       "date": "2026-06-28",
@@ -8326,7 +8326,7 @@
       "work_id": "mal_63098",
       "keyword": "PSYREN -サイレン",
       "geo": "JP",
-      "interest_score": 7
+      "interest_score": 6
     },
     {
       "date": "2026-06-28",
@@ -8510,7 +8510,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 34
+      "interest_score": 41
     },
     {
       "date": "2026-06-21",
@@ -8518,7 +8518,7 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 22
+      "interest_score": 21
     },
     {
       "date": "2026-06-21",
@@ -8534,7 +8534,7 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 14
+      "interest_score": 12
     },
     {
       "date": "2026-06-21",
@@ -8566,7 +8566,7 @@
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 5
+      "interest_score": 6
     },
     {
       "date": "2026-06-21",
@@ -8582,7 +8582,7 @@
       "work_id": "mal_61153",
       "keyword": "転生した大聖女は、聖女であることをひた隠す",
       "geo": "JP",
-      "interest_score": 10
+      "interest_score": 8
     },
     {
       "date": "2026-06-21",
@@ -8606,7 +8606,7 @@
       "work_id": "mal_61967",
       "keyword": "ブラッククローバー",
       "geo": "JP",
-      "interest_score": 13
+      "interest_score": 14
     },
     {
       "date": "2026-06-21",
@@ -8622,7 +8622,7 @@
       "work_id": "mal_63098",
       "keyword": "PSYREN -サイレン",
       "geo": "JP",
-      "interest_score": 5
+      "interest_score": 4
     },
     {
       "date": "2026-06-21",
@@ -8806,7 +8806,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 34
+      "interest_score": 41
     },
     {
       "date": "2026-06-14",
@@ -8814,7 +8814,7 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 24
+      "interest_score": 26
     },
     {
       "date": "2026-06-14",
@@ -8822,7 +8822,7 @@
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 23
+      "interest_score": 24
     },
     {
       "date": "2026-06-14",
@@ -8830,7 +8830,7 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 13
+      "interest_score": 12
     },
     {
       "date": "2026-06-14",
@@ -8854,7 +8854,7 @@
       "work_id": "mal_59787",
       "keyword": "ロメリア戦記",
       "geo": "JP",
-      "interest_score": 0
+      "interest_score": 2
     },
     {
       "date": "2026-06-14",
@@ -8862,7 +8862,7 @@
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 11
+      "interest_score": 10
     },
     {
       "date": "2026-06-14",
@@ -8878,7 +8878,7 @@
       "work_id": "mal_61153",
       "keyword": "転生した大聖女は、聖女であることをひた隠す",
       "geo": "JP",
-      "interest_score": 10
+      "interest_score": 11
     },
     {
       "date": "2026-06-14",
@@ -8886,7 +8886,7 @@
       "work_id": "mal_61323",
       "keyword": "アオのハコ",
       "geo": "JP",
-      "interest_score": 26
+      "interest_score": 27
     },
     {
       "date": "2026-06-14",
@@ -8894,7 +8894,7 @@
       "work_id": "mal_61578",
       "keyword": "生徒会にも穴はある！",
       "geo": "JP",
-      "interest_score": 5
+      "interest_score": 4
     },
     {
       "date": "2026-06-14",
@@ -8918,7 +8918,7 @@
       "work_id": "mal_63098",
       "keyword": "PSYREN -サイレン",
       "geo": "JP",
-      "interest_score": 14
+      "interest_score": 12
     },
     {
       "date": "2026-06-14",
@@ -9102,7 +9102,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 38
+      "interest_score": 44
     },
     {
       "date": "2026-06-07",
@@ -9126,7 +9126,7 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 15
+      "interest_score": 14
     },
     {
       "date": "2026-06-07",
@@ -9142,7 +9142,7 @@
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 12
+      "interest_score": 11
     },
     {
       "date": "2026-06-07",
@@ -9158,7 +9158,7 @@
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 7
+      "interest_score": 8
     },
     {
       "date": "2026-06-07",
@@ -9174,7 +9174,7 @@
       "work_id": "mal_61153",
       "keyword": "転生した大聖女は、聖女であることをひた隠す",
       "geo": "JP",
-      "interest_score": 8
+      "interest_score": 11
     },
     {
       "date": "2026-06-07",
@@ -9398,7 +9398,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 39
+      "interest_score": 46
     },
     {
       "date": "2026-05-31",
@@ -9414,7 +9414,7 @@
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 31
+      "interest_score": 32
     },
     {
       "date": "2026-05-31",
@@ -9422,7 +9422,7 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 12
+      "interest_score": 13
     },
     {
       "date": "2026-05-31",
@@ -9454,7 +9454,7 @@
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 12
+      "interest_score": 13
     },
     {
       "date": "2026-05-31",
@@ -9478,7 +9478,7 @@
       "work_id": "mal_61323",
       "keyword": "アオのハコ",
       "geo": "JP",
-      "interest_score": 22
+      "interest_score": 24
     },
     {
       "date": "2026-05-31",
@@ -9486,7 +9486,7 @@
       "work_id": "mal_61578",
       "keyword": "生徒会にも穴はある！",
       "geo": "JP",
-      "interest_score": 5
+      "interest_score": 4
     },
     {
       "date": "2026-05-31",
@@ -9502,7 +9502,7 @@
       "work_id": "mal_61987",
       "keyword": "薬屋のひとりごと",
       "geo": "JP",
-      "interest_score": 10
+      "interest_score": 9
     },
     {
       "date": "2026-05-31",
@@ -9510,7 +9510,7 @@
       "work_id": "mal_63098",
       "keyword": "PSYREN -サイレン",
       "geo": "JP",
-      "interest_score": 5
+      "interest_score": 0
     },
     {
       "date": "2026-05-31",
@@ -9694,7 +9694,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 43
+      "interest_score": 51
     },
     {
       "date": "2026-05-24",
@@ -9702,7 +9702,7 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 34
+      "interest_score": 37
     },
     {
       "date": "2026-05-24",
@@ -9710,7 +9710,7 @@
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 29
+      "interest_score": 30
     },
     {
       "date": "2026-05-24",
@@ -9718,7 +9718,7 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 13
+      "interest_score": 12
     },
     {
       "date": "2026-05-24",
@@ -9734,7 +9734,7 @@
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 11
+      "interest_score": 8
     },
     {
       "date": "2026-05-24",
@@ -9750,7 +9750,7 @@
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 9
+      "interest_score": 8
     },
     {
       "date": "2026-05-24",
@@ -9758,7 +9758,7 @@
       "work_id": "mal_61014",
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
-      "interest_score": 0
+      "interest_score": 7
     },
     {
       "date": "2026-05-24",
@@ -9766,7 +9766,7 @@
       "work_id": "mal_61153",
       "keyword": "転生した大聖女は、聖女であることをひた隠す",
       "geo": "JP",
-      "interest_score": 13
+      "interest_score": 12
     },
     {
       "date": "2026-05-24",
@@ -9774,7 +9774,7 @@
       "work_id": "mal_61323",
       "keyword": "アオのハコ",
       "geo": "JP",
-      "interest_score": 21
+      "interest_score": 22
     },
     {
       "date": "2026-05-24",
@@ -9790,7 +9790,7 @@
       "work_id": "mal_61967",
       "keyword": "ブラッククローバー",
       "geo": "JP",
-      "interest_score": 16
+      "interest_score": 15
     },
     {
       "date": "2026-05-24",
@@ -9990,7 +9990,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 43
+      "interest_score": 50
     },
     {
       "date": "2026-05-17",
@@ -9998,7 +9998,7 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 41
+      "interest_score": 42
     },
     {
       "date": "2026-05-17",
@@ -10030,7 +10030,7 @@
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 9
+      "interest_score": 7
     },
     {
       "date": "2026-05-17",
@@ -10062,7 +10062,7 @@
       "work_id": "mal_61153",
       "keyword": "転生した大聖女は、聖女であることをひた隠す",
       "geo": "JP",
-      "interest_score": 7
+      "interest_score": 10
     },
     {
       "date": "2026-05-17",
@@ -10070,7 +10070,7 @@
       "work_id": "mal_61323",
       "keyword": "アオのハコ",
       "geo": "JP",
-      "interest_score": 21
+      "interest_score": 22
     },
     {
       "date": "2026-05-17",
@@ -10102,7 +10102,7 @@
       "work_id": "mal_63098",
       "keyword": "PSYREN -サイレン",
       "geo": "JP",
-      "interest_score": 5
+      "interest_score": 0
     },
     {
       "date": "2026-05-17",
@@ -10286,7 +10286,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 51
+      "interest_score": 60
     },
     {
       "date": "2026-05-10",
@@ -10294,7 +10294,7 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 51
+      "interest_score": 50
     },
     {
       "date": "2026-05-10",
@@ -10302,7 +10302,7 @@
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 33
+      "interest_score": 31
     },
     {
       "date": "2026-05-10",
@@ -10310,7 +10310,7 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 15
+      "interest_score": 16
     },
     {
       "date": "2026-05-10",
@@ -10326,7 +10326,7 @@
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 8
+      "interest_score": 9
     },
     {
       "date": "2026-05-10",
@@ -10334,7 +10334,7 @@
       "work_id": "mal_59787",
       "keyword": "ロメリア戦記",
       "geo": "JP",
-      "interest_score": 0
+      "interest_score": 2
     },
     {
       "date": "2026-05-10",
@@ -10342,7 +10342,7 @@
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 11
+      "interest_score": 13
     },
     {
       "date": "2026-05-10",
@@ -10350,7 +10350,7 @@
       "work_id": "mal_61014",
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
-      "interest_score": 0
+      "interest_score": 6
     },
     {
       "date": "2026-05-10",
@@ -10358,7 +10358,7 @@
       "work_id": "mal_61153",
       "keyword": "転生した大聖女は、聖女であることをひた隠す",
       "geo": "JP",
-      "interest_score": 13
+      "interest_score": 12
     },
     {
       "date": "2026-05-10",
@@ -10374,7 +10374,7 @@
       "work_id": "mal_61578",
       "keyword": "生徒会にも穴はある！",
       "geo": "JP",
-      "interest_score": 3
+      "interest_score": 4
     },
     {
       "date": "2026-05-10",
@@ -10390,7 +10390,7 @@
       "work_id": "mal_61987",
       "keyword": "薬屋のひとりごと",
       "geo": "JP",
-      "interest_score": 7
+      "interest_score": 8
     },
     {
       "date": "2026-05-10",
@@ -10582,7 +10582,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 54
+      "interest_score": 65
     },
     {
       "date": "2026-05-03",
@@ -10598,7 +10598,7 @@
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 39
+      "interest_score": 36
     },
     {
       "date": "2026-05-03",
@@ -10622,7 +10622,7 @@
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 8
+      "interest_score": 7
     },
     {
       "date": "2026-05-03",
@@ -10630,7 +10630,7 @@
       "work_id": "mal_59787",
       "keyword": "ロメリア戦記",
       "geo": "JP",
-      "interest_score": 0
+      "interest_score": 1
     },
     {
       "date": "2026-05-03",
@@ -10638,7 +10638,7 @@
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 13
+      "interest_score": 12
     },
     {
       "date": "2026-05-03",
@@ -10662,7 +10662,7 @@
       "work_id": "mal_61323",
       "keyword": "アオのハコ",
       "geo": "JP",
-      "interest_score": 30
+      "interest_score": 31
     },
     {
       "date": "2026-05-03",
@@ -10670,7 +10670,7 @@
       "work_id": "mal_61578",
       "keyword": "生徒会にも穴はある！",
       "geo": "JP",
-      "interest_score": 5
+      "interest_score": 6
     },
     {
       "date": "2026-05-03",
@@ -10694,7 +10694,7 @@
       "work_id": "mal_63098",
       "keyword": "PSYREN -サイレン",
       "geo": "JP",
-      "interest_score": 6
+      "interest_score": 5
     },
     {
       "date": "2026-05-03",
@@ -10878,7 +10878,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 44
+      "interest_score": 53
     },
     {
       "date": "2026-04-26",
@@ -10886,7 +10886,7 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 61
+      "interest_score": 59
     },
     {
       "date": "2026-04-26",
@@ -10918,7 +10918,7 @@
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 7
+      "interest_score": 5
     },
     {
       "date": "2026-04-26",
@@ -10934,7 +10934,7 @@
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 15
+      "interest_score": 14
     },
     {
       "date": "2026-04-26",
@@ -10958,7 +10958,7 @@
       "work_id": "mal_61323",
       "keyword": "アオのハコ",
       "geo": "JP",
-      "interest_score": 27
+      "interest_score": 28
     },
     {
       "date": "2026-04-26",
@@ -11174,7 +11174,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 50
+      "interest_score": 59
     },
     {
       "date": "2026-04-19",
@@ -11190,7 +11190,7 @@
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 36
+      "interest_score": 35
     },
     {
       "date": "2026-04-19",
@@ -11246,7 +11246,7 @@
       "work_id": "mal_61153",
       "keyword": "転生した大聖女は、聖女であることをひた隠す",
       "geo": "JP",
-      "interest_score": 10
+      "interest_score": 12
     },
     {
       "date": "2026-04-19",
@@ -11254,7 +11254,7 @@
       "work_id": "mal_61323",
       "keyword": "アオのハコ",
       "geo": "JP",
-      "interest_score": 21
+      "interest_score": 22
     },
     {
       "date": "2026-04-19",
@@ -11470,7 +11470,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 60
+      "interest_score": 71
     },
     {
       "date": "2026-04-12",
@@ -11478,7 +11478,7 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 100
+      "interest_score": 99
     },
     {
       "date": "2026-04-12",
@@ -11526,7 +11526,7 @@
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 13
+      "interest_score": 11
     },
     {
       "date": "2026-04-12",
@@ -11542,7 +11542,7 @@
       "work_id": "mal_61153",
       "keyword": "転生した大聖女は、聖女であることをひた隠す",
       "geo": "JP",
-      "interest_score": 13
+      "interest_score": 15
     },
     {
       "date": "2026-04-12",
@@ -11766,7 +11766,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 85
+      "interest_score": 100
     },
     {
       "date": "2026-04-05",
@@ -11774,7 +11774,7 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 96
+      "interest_score": 100
     },
     {
       "date": "2026-04-05",
@@ -11806,7 +11806,7 @@
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 10
+      "interest_score": 13
     },
     {
       "date": "2026-04-05",
@@ -11822,7 +11822,7 @@
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 8
+      "interest_score": 7
     },
     {
       "date": "2026-04-05",
@@ -11838,7 +11838,7 @@
       "work_id": "mal_61153",
       "keyword": "転生した大聖女は、聖女であることをひた隠す",
       "geo": "JP",
-      "interest_score": 15
+      "interest_score": 17
     },
     {
       "date": "2026-04-05",
@@ -11846,7 +11846,7 @@
       "work_id": "mal_61323",
       "keyword": "アオのハコ",
       "geo": "JP",
-      "interest_score": 28
+      "interest_score": 29
     },
     {
       "date": "2026-04-05",
@@ -11870,7 +11870,7 @@
       "work_id": "mal_61987",
       "keyword": "薬屋のひとりごと",
       "geo": "JP",
-      "interest_score": 8
+      "interest_score": 9
     },
     {
       "date": "2026-04-05",
@@ -12062,7 +12062,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 67
+      "interest_score": 79
     },
     {
       "date": "2026-03-29",
@@ -12070,7 +12070,7 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 50
+      "interest_score": 52
     },
     {
       "date": "2026-03-29",
@@ -12078,7 +12078,7 @@
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 51
+      "interest_score": 53
     },
     {
       "date": "2026-03-29",
@@ -12102,7 +12102,7 @@
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 5
+      "interest_score": 7
     },
     {
       "date": "2026-03-29",
@@ -12118,7 +12118,7 @@
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 15
+      "interest_score": 17
     },
     {
       "date": "2026-03-29",
@@ -12126,7 +12126,7 @@
       "work_id": "mal_61014",
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
-      "interest_score": 8
+      "interest_score": 9
     },
     {
       "date": "2026-03-29",
@@ -12134,7 +12134,7 @@
       "work_id": "mal_61153",
       "keyword": "転生した大聖女は、聖女であることをひた隠す",
       "geo": "JP",
-      "interest_score": 11
+      "interest_score": 12
     },
     {
       "date": "2026-03-29",
@@ -12142,7 +12142,7 @@
       "work_id": "mal_61323",
       "keyword": "アオのハコ",
       "geo": "JP",
-      "interest_score": 37
+      "interest_score": 38
     },
     {
       "date": "2026-03-29",
@@ -12358,7 +12358,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 56
+      "interest_score": 67
     },
     {
       "date": "2026-03-22",
@@ -12366,7 +12366,7 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 37
+      "interest_score": 38
     },
     {
       "date": "2026-03-22",
@@ -12398,7 +12398,7 @@
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 8
+      "interest_score": 5
     },
     {
       "date": "2026-03-22",
@@ -12414,7 +12414,7 @@
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 33
+      "interest_score": 34
     },
     {
       "date": "2026-03-22",
@@ -12422,7 +12422,7 @@
       "work_id": "mal_61014",
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
-      "interest_score": 9
+      "interest_score": 8
     },
     {
       "date": "2026-03-22",
@@ -12430,7 +12430,7 @@
       "work_id": "mal_61153",
       "keyword": "転生した大聖女は、聖女であることをひた隠す",
       "geo": "JP",
-      "interest_score": 9
+      "interest_score": 12
     },
     {
       "date": "2026-03-22",
@@ -12438,7 +12438,7 @@
       "work_id": "mal_61323",
       "keyword": "アオのハコ",
       "geo": "JP",
-      "interest_score": 38
+      "interest_score": 39
     },
     {
       "date": "2026-03-22",
@@ -12470,7 +12470,7 @@
       "work_id": "mal_63098",
       "keyword": "PSYREN -サイレン",
       "geo": "JP",
-      "interest_score": 9
+      "interest_score": 10
     },
     {
       "date": "2026-03-22",
@@ -12654,7 +12654,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 54
+      "interest_score": 66
     },
     {
       "date": "2026-03-15",
@@ -12662,7 +12662,7 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 29
+      "interest_score": 30
     },
     {
       "date": "2026-03-15",
@@ -12670,7 +12670,7 @@
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 47
+      "interest_score": 49
     },
     {
       "date": "2026-03-15",
@@ -12694,7 +12694,7 @@
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 9
+      "interest_score": 8
     },
     {
       "date": "2026-03-15",
@@ -12710,7 +12710,7 @@
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 12
+      "interest_score": 11
     },
     {
       "date": "2026-03-15",
@@ -12726,7 +12726,7 @@
       "work_id": "mal_61153",
       "keyword": "転生した大聖女は、聖女であることをひた隠す",
       "geo": "JP",
-      "interest_score": 11
+      "interest_score": 13
     },
     {
       "date": "2026-03-15",
@@ -12734,7 +12734,7 @@
       "work_id": "mal_61323",
       "keyword": "アオのハコ",
       "geo": "JP",
-      "interest_score": 31
+      "interest_score": 32
     },
     {
       "date": "2026-03-15",
@@ -12750,7 +12750,7 @@
       "work_id": "mal_61967",
       "keyword": "ブラッククローバー",
       "geo": "JP",
-      "interest_score": 17
+      "interest_score": 18
     },
     {
       "date": "2026-03-15",
@@ -12758,7 +12758,7 @@
       "work_id": "mal_61987",
       "keyword": "薬屋のひとりごと",
       "geo": "JP",
-      "interest_score": 9
+      "interest_score": 10
     },
     {
       "date": "2026-03-15",
@@ -12950,7 +12950,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 54
+      "interest_score": 64
     },
     {
       "date": "2026-03-08",
@@ -12958,7 +12958,7 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 25
+      "interest_score": 26
     },
     {
       "date": "2026-03-08",
@@ -12966,7 +12966,7 @@
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 48
+      "interest_score": 49
     },
     {
       "date": "2026-03-08",
@@ -12998,7 +12998,7 @@
       "work_id": "mal_59787",
       "keyword": "ロメリア戦記",
       "geo": "JP",
-      "interest_score": 0
+      "interest_score": 2
     },
     {
       "date": "2026-03-08",
@@ -13006,7 +13006,7 @@
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 10
+      "interest_score": 9
     },
     {
       "date": "2026-03-08",
@@ -13022,7 +13022,7 @@
       "work_id": "mal_61153",
       "keyword": "転生した大聖女は、聖女であることをひた隠す",
       "geo": "JP",
-      "interest_score": 7
+      "interest_score": 8
     },
     {
       "date": "2026-03-08",
@@ -13030,7 +13030,7 @@
       "work_id": "mal_61323",
       "keyword": "アオのハコ",
       "geo": "JP",
-      "interest_score": 29
+      "interest_score": 30
     },
     {
       "date": "2026-03-08",
@@ -13246,7 +13246,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 41
+      "interest_score": 49
     },
     {
       "date": "2026-03-01",
@@ -13254,7 +13254,7 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 26
+      "interest_score": 25
     },
     {
       "date": "2026-03-01",
@@ -13262,7 +13262,7 @@
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 45
+      "interest_score": 44
     },
     {
       "date": "2026-03-01",
@@ -13270,7 +13270,7 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 11
+      "interest_score": 10
     },
     {
       "date": "2026-03-01",
@@ -13302,7 +13302,7 @@
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 7
+      "interest_score": 8
     },
     {
       "date": "2026-03-01",
@@ -13326,7 +13326,7 @@
       "work_id": "mal_61323",
       "keyword": "アオのハコ",
       "geo": "JP",
-      "interest_score": 31
+      "interest_score": 32
     },
     {
       "date": "2026-03-01",
@@ -13542,7 +13542,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 24
+      "interest_score": 29
     },
     {
       "date": "2026-02-22",
@@ -13550,7 +13550,7 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 26
+      "interest_score": 27
     },
     {
       "date": "2026-02-22",
@@ -13558,7 +13558,7 @@
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 54
+      "interest_score": 55
     },
     {
       "date": "2026-02-22",
@@ -13566,7 +13566,7 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 7
+      "interest_score": 4
     },
     {
       "date": "2026-02-22",
@@ -13606,7 +13606,7 @@
       "work_id": "mal_61014",
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
-      "interest_score": 21
+      "interest_score": 22
     },
     {
       "date": "2026-02-22",
@@ -13614,7 +13614,7 @@
       "work_id": "mal_61153",
       "keyword": "転生した大聖女は、聖女であることをひた隠す",
       "geo": "JP",
-      "interest_score": 9
+      "interest_score": 8
     },
     {
       "date": "2026-02-22",
@@ -13622,7 +13622,7 @@
       "work_id": "mal_61323",
       "keyword": "アオのハコ",
       "geo": "JP",
-      "interest_score": 35
+      "interest_score": 37
     },
     {
       "date": "2026-02-22",
@@ -13638,7 +13638,7 @@
       "work_id": "mal_61967",
       "keyword": "ブラッククローバー",
       "geo": "JP",
-      "interest_score": 15
+      "interest_score": 16
     },
     {
       "date": "2026-02-22",
@@ -13646,7 +13646,7 @@
       "work_id": "mal_61987",
       "keyword": "薬屋のひとりごと",
       "geo": "JP",
-      "interest_score": 9
+      "interest_score": 8
     },
     {
       "date": "2026-02-22",
@@ -13838,7 +13838,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 21
+      "interest_score": 25
     },
     {
       "date": "2026-02-15",
@@ -13854,7 +13854,7 @@
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 57
+      "interest_score": 58
     },
     {
       "date": "2026-02-15",
@@ -13878,7 +13878,7 @@
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 5
+      "interest_score": 7
     },
     {
       "date": "2026-02-15",
@@ -13886,7 +13886,7 @@
       "work_id": "mal_59787",
       "keyword": "ロメリア戦記",
       "geo": "JP",
-      "interest_score": 2
+      "interest_score": 0
     },
     {
       "date": "2026-02-15",
@@ -13894,7 +13894,7 @@
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 11
+      "interest_score": 10
     },
     {
       "date": "2026-02-15",
@@ -13910,7 +13910,7 @@
       "work_id": "mal_61153",
       "keyword": "転生した大聖女は、聖女であることをひた隠す",
       "geo": "JP",
-      "interest_score": 7
+      "interest_score": 8
     },
     {
       "date": "2026-02-15",
@@ -13918,7 +13918,7 @@
       "work_id": "mal_61323",
       "keyword": "アオのハコ",
       "geo": "JP",
-      "interest_score": 35
+      "interest_score": 36
     },
     {
       "date": "2026-02-15",
@@ -13934,7 +13934,7 @@
       "work_id": "mal_61967",
       "keyword": "ブラッククローバー",
       "geo": "JP",
-      "interest_score": 18
+      "interest_score": 19
     },
     {
       "date": "2026-02-15",
@@ -13950,7 +13950,7 @@
       "work_id": "mal_63098",
       "keyword": "PSYREN -サイレン",
       "geo": "JP",
-      "interest_score": 4
+      "interest_score": 0
     },
     {
       "date": "2026-02-15",
@@ -14134,7 +14134,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 21
+      "interest_score": 25
     },
     {
       "date": "2026-02-08",
@@ -14142,7 +14142,7 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 20
+      "interest_score": 21
     },
     {
       "date": "2026-02-08",
@@ -14150,7 +14150,7 @@
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 61
+      "interest_score": 63
     },
     {
       "date": "2026-02-08",
@@ -14174,7 +14174,7 @@
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 0
+      "interest_score": 4
     },
     {
       "date": "2026-02-08",
@@ -14190,7 +14190,7 @@
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 10
+      "interest_score": 9
     },
     {
       "date": "2026-02-08",
@@ -14206,7 +14206,7 @@
       "work_id": "mal_61153",
       "keyword": "転生した大聖女は、聖女であることをひた隠す",
       "geo": "JP",
-      "interest_score": 10
+      "interest_score": 12
     },
     {
       "date": "2026-02-08",
@@ -14214,7 +14214,7 @@
       "work_id": "mal_61323",
       "keyword": "アオのハコ",
       "geo": "JP",
-      "interest_score": 34
+      "interest_score": 35
     },
     {
       "date": "2026-02-08",
@@ -14222,7 +14222,7 @@
       "work_id": "mal_61578",
       "keyword": "生徒会にも穴はある！",
       "geo": "JP",
-      "interest_score": 6
+      "interest_score": 5
     },
     {
       "date": "2026-02-08",
@@ -14430,7 +14430,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 16
+      "interest_score": 19
     },
     {
       "date": "2026-02-01",
@@ -14438,7 +14438,7 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 20
+      "interest_score": 21
     },
     {
       "date": "2026-02-01",
@@ -14446,7 +14446,7 @@
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 53
+      "interest_score": 55
     },
     {
       "date": "2026-02-01",
@@ -14470,7 +14470,7 @@
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 7
+      "interest_score": 5
     },
     {
       "date": "2026-02-01",
@@ -14486,7 +14486,7 @@
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 8
+      "interest_score": 9
     },
     {
       "date": "2026-02-01",
@@ -14502,7 +14502,7 @@
       "work_id": "mal_61153",
       "keyword": "転生した大聖女は、聖女であることをひた隠す",
       "geo": "JP",
-      "interest_score": 10
+      "interest_score": 11
     },
     {
       "date": "2026-02-01",
@@ -14510,7 +14510,7 @@
       "work_id": "mal_61323",
       "keyword": "アオのハコ",
       "geo": "JP",
-      "interest_score": 35
+      "interest_score": 36
     },
     {
       "date": "2026-02-01",
@@ -14726,7 +14726,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 15
+      "interest_score": 18
     },
     {
       "date": "2026-01-25",
@@ -14750,7 +14750,7 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 5
+      "interest_score": 6
     },
     {
       "date": "2026-01-25",
@@ -14766,7 +14766,7 @@
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 5
+      "interest_score": 8
     },
     {
       "date": "2026-01-25",
@@ -14806,7 +14806,7 @@
       "work_id": "mal_61323",
       "keyword": "アオのハコ",
       "geo": "JP",
-      "interest_score": 33
+      "interest_score": 34
     },
     {
       "date": "2026-01-25",
@@ -15022,7 +15022,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 17
+      "interest_score": 20
     },
     {
       "date": "2026-01-18",
@@ -15030,7 +15030,7 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 23
+      "interest_score": 24
     },
     {
       "date": "2026-01-18",
@@ -15038,7 +15038,7 @@
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 68
+      "interest_score": 69
     },
     {
       "date": "2026-01-18",
@@ -15046,7 +15046,7 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 0
+      "interest_score": 6
     },
     {
       "date": "2026-01-18",
@@ -15062,7 +15062,7 @@
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 9
+      "interest_score": 8
     },
     {
       "date": "2026-01-18",
@@ -15078,7 +15078,7 @@
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 8
+      "interest_score": 9
     },
     {
       "date": "2026-01-18",
@@ -15094,7 +15094,7 @@
       "work_id": "mal_61153",
       "keyword": "転生した大聖女は、聖女であることをひた隠す",
       "geo": "JP",
-      "interest_score": 13
+      "interest_score": 12
     },
     {
       "date": "2026-01-18",
@@ -15118,7 +15118,7 @@
       "work_id": "mal_61967",
       "keyword": "ブラッククローバー",
       "geo": "JP",
-      "interest_score": 15
+      "interest_score": 14
     },
     {
       "date": "2026-01-18",
@@ -15134,7 +15134,7 @@
       "work_id": "mal_63098",
       "keyword": "PSYREN -サイレン",
       "geo": "JP",
-      "interest_score": 4
+      "interest_score": 0
     },
     {
       "date": "2026-01-18",
@@ -15318,7 +15318,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 16
+      "interest_score": 19
     },
     {
       "date": "2026-01-11",
@@ -15334,7 +15334,7 @@
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 72
+      "interest_score": 71
     },
     {
       "date": "2026-01-11",
@@ -15358,7 +15358,7 @@
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 7
+      "interest_score": 8
     },
     {
       "date": "2026-01-11",
@@ -15374,7 +15374,7 @@
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 12
+      "interest_score": 14
     },
     {
       "date": "2026-01-11",
@@ -15398,7 +15398,7 @@
       "work_id": "mal_61323",
       "keyword": "アオのハコ",
       "geo": "JP",
-      "interest_score": 34
+      "interest_score": 35
     },
     {
       "date": "2026-01-11",
@@ -15406,7 +15406,7 @@
       "work_id": "mal_61578",
       "keyword": "生徒会にも穴はある！",
       "geo": "JP",
-      "interest_score": 5
+      "interest_score": 4
     },
     {
       "date": "2026-01-11",
@@ -15422,7 +15422,7 @@
       "work_id": "mal_61987",
       "keyword": "薬屋のひとりごと",
       "geo": "JP",
-      "interest_score": 10
+      "interest_score": 11
     },
     {
       "date": "2026-01-11",
@@ -15430,7 +15430,7 @@
       "work_id": "mal_63098",
       "keyword": "PSYREN -サイレン",
       "geo": "JP",
-      "interest_score": 6
+      "interest_score": 7
     },
     {
       "date": "2026-01-11",
@@ -15614,7 +15614,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 18
+      "interest_score": 22
     },
     {
       "date": "2026-01-04",
@@ -15622,7 +15622,7 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 26
+      "interest_score": 27
     },
     {
       "date": "2026-01-04",
@@ -15630,7 +15630,7 @@
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 74
+      "interest_score": 75
     },
     {
       "date": "2026-01-04",
@@ -15638,7 +15638,7 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 7
+      "interest_score": 8
     },
     {
       "date": "2026-01-04",
@@ -15670,7 +15670,7 @@
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 12
+      "interest_score": 13
     },
     {
       "date": "2026-01-04",
@@ -15686,7 +15686,7 @@
       "work_id": "mal_61153",
       "keyword": "転生した大聖女は、聖女であることをひた隠す",
       "geo": "JP",
-      "interest_score": 13
+      "interest_score": 12
     },
     {
       "date": "2026-01-04",
@@ -15694,7 +15694,7 @@
       "work_id": "mal_61323",
       "keyword": "アオのハコ",
       "geo": "JP",
-      "interest_score": 35
+      "interest_score": 36
     },
     {
       "date": "2026-01-04",
@@ -15710,7 +15710,7 @@
       "work_id": "mal_61967",
       "keyword": "ブラッククローバー",
       "geo": "JP",
-      "interest_score": 18
+      "interest_score": 17
     },
     {
       "date": "2026-01-04",
@@ -15726,7 +15726,7 @@
       "work_id": "mal_63098",
       "keyword": "PSYREN -サイレン",
       "geo": "JP",
-      "interest_score": 9
+      "interest_score": 10
     },
     {
       "date": "2026-01-04",
@@ -15910,7 +15910,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 22
+      "interest_score": 27
     },
     {
       "date": "2025-12-28",
@@ -15918,7 +15918,7 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 27
+      "interest_score": 29
     },
     {
       "date": "2025-12-28",
@@ -15934,7 +15934,7 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 7
+      "interest_score": 6
     },
     {
       "date": "2025-12-28",
@@ -15958,7 +15958,7 @@
       "work_id": "mal_59787",
       "keyword": "ロメリア戦記",
       "geo": "JP",
-      "interest_score": 2
+      "interest_score": 0
     },
     {
       "date": "2025-12-28",
@@ -15966,7 +15966,7 @@
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 17
+      "interest_score": 15
     },
     {
       "date": "2025-12-28",
@@ -15982,7 +15982,7 @@
       "work_id": "mal_61153",
       "keyword": "転生した大聖女は、聖女であることをひた隠す",
       "geo": "JP",
-      "interest_score": 10
+      "interest_score": 11
     },
     {
       "date": "2025-12-28",
@@ -15990,7 +15990,7 @@
       "work_id": "mal_61323",
       "keyword": "アオのハコ",
       "geo": "JP",
-      "interest_score": 40
+      "interest_score": 42
     },
     {
       "date": "2025-12-28",
@@ -16014,7 +16014,7 @@
       "work_id": "mal_61987",
       "keyword": "薬屋のひとりごと",
       "geo": "JP",
-      "interest_score": 12
+      "interest_score": 14
     },
     {
       "date": "2025-12-28",
@@ -16022,7 +16022,7 @@
       "work_id": "mal_63098",
       "keyword": "PSYREN -サイレン",
       "geo": "JP",
-      "interest_score": 11
+      "interest_score": 12
     },
     {
       "date": "2025-12-28",
