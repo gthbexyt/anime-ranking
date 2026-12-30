@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T04:05:22.363711+00:00",
+  "generated_at": "2026-12-30T04:07:27.049906+00:00",
   "day_boundary": "UTC 00:00 (JST 09:00)",
   "current_date_utc": "2026-12-30",
   "min_items_rule": 10,
@@ -229,10 +229,10 @@
     },
     "2026-12-30": {
       "abema": {
-        "status": "missing",
-        "count": 0,
-        "anime_count": 0,
-        "error": "0 items fetched"
+        "status": "ok",
+        "count": 10,
+        "anime_count": 5,
+        "error": ""
       },
       "anilist": {
         "status": "ok",
@@ -253,16 +253,16 @@
         "error": ""
       },
       "danime": {
-        "status": "missing",
-        "count": 0,
-        "anime_count": 0,
-        "error": "0 items fetched"
+        "status": "ok",
+        "count": 10,
+        "anime_count": 10,
+        "error": ""
       },
       "disney_plus": {
-        "status": "missing",
-        "count": 0,
-        "anime_count": 0,
-        "error": "0 items fetched"
+        "status": "ok",
+        "count": 10,
+        "anime_count": 2,
+        "error": ""
       },
       "hulu": {
         "status": "ok",
@@ -277,16 +277,16 @@
         "error": ""
       },
       "netflix": {
-        "status": "missing",
-        "count": 0,
-        "anime_count": 0,
-        "error": "0 items fetched"
+        "status": "ok",
+        "count": 10,
+        "anime_count": 2,
+        "error": ""
       },
       "prime_video": {
-        "status": "missing",
-        "count": 0,
-        "anime_count": 0,
-        "error": "0 items fetched"
+        "status": "ok",
+        "count": 10,
+        "anime_count": 4,
+        "error": ""
       },
       "unext": {
         "status": "ok",
