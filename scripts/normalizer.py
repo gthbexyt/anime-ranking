@@ -6,12 +6,23 @@ import unicodedata
 MASTER_PATH = "data/works_master.json"
 HISTORY_PATH = "data/history.jsonl"
 
+RE_BADGE_PREFIX = re.compile(
+    r"^(?:[^\s]+?のバッジ|新エピソードのバッジ|シーズン最終話のバッジ|新シーズンのバッジ|新シリーズのバッジ|新着のバッジ|新エピソード|新シーズン|新シリーズ|最新話配信中|配信中|独占配信|新着)\s*"
+)
+
+
+def strip_badge_prefix(text: str) -> str:
+    """タイトル先頭に混入したバッジ文言（例: 新エピソードのバッジ）を除去する"""
+    if not text:
+        return ""
+    return RE_BADGE_PREFIX.sub("", text.strip()).strip()
+
 
 def normalize_text(text: str) -> str:
     """文字コード・全角半角・記号・スペース・期数表記を正規化して比較用キーを作る"""
     if not text:
         return ""
-    s = unicodedata.normalize("NFKC", text).lower().strip()
+    s = unicodedata.normalize("NFKC", strip_badge_prefix(text)).lower().strip()
     s = re.sub(r"(第\s*\d+\s*期|season\s*\d+|\d+(st|nd|rd|th)\s*season|part\s*\d+)", "", s)
     s = re.sub(r"[\s:：!！?？・\-―〜~'\"（）()\[\]【】]", "", s)
     return s
@@ -40,7 +51,7 @@ class WorkNormalizer:
         if key in self.alias_map:
             w = self.alias_map[key]
             return w["canonical_id"], w["canonical_title"], True
-        return None, raw_title, False
+        return None, strip_badge_prefix(raw_title), False
 
     def save_unmatched_log(self, unmatched_titles: list, path: str = "data/unmatched.json"):
         unique = sorted(set(unmatched_titles))
