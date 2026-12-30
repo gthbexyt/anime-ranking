@@ -223,6 +223,18 @@
     const ALL_ORDER = [...DOMESTIC_ORDER, ...OVERSEAS_ORDER];
     const LOCAL_ONLY_PFS = new Set(['netflix', 'prime_video', 'disney_plus', 'abema', 'danime']);
 
+    // テレビ朝日 固定表示順（枠順）
+    const TV_SLOT_ORDER = [
+      'IMAnimationW',
+      'IMAnimation',
+      'NUMAnimation',
+      'クレヨンしんちゃん',
+      'ドラえもん',
+      'しろたん',
+      'コウペンちゃん',
+      'ポップパップポルターズ',
+    ];
+
     // プラットフォーム別の識別カラー
     const PF_META = {
       netflix:        { label: 'Netflix',        short: 'Netflix',  hex: '#E50914', cycle: 'daily',      weight: 1.0 },
@@ -327,7 +339,7 @@
     }
 
     let currentData = null;
-    let tvAsahiConfig = { keywords: [], by_season: {}, display_order: [], exclude_keywords: [] };
+    let tvAsahiConfig = { keywords: [], by_season: {}, display_order: [], slot_map: {}, exclude_keywords: [] };
     let tvAsahiKeywords = [];
     let tvAsahiRawKeywords = [];
     let allWorksIndex = [];
@@ -338,6 +350,13 @@
 
     function hasJapanese(str) {
       return /[\u3040-\u30FF\u3400-\u9FFF]/.test(String(str || ''));
+    }
+
+    function normalizeMatchKey(str) {
+      return String(str || '')
+        .toLowerCase()
+        .replace(/[#＃]/g, '')
+        .replace(/[\s・：:！!？?「」『』（）()【】\[\]\-_]/g, '');
     }
 
     function pickBestTitle(existingTitle, candidateTitle) {
@@ -570,12 +589,31 @@
     }
 
     function getTvDisplayOrderIndex(title) {
-      const order = tvAsahiConfig.display_order || [];
-      const tLow = String(title || '').toLowerCase();
-      for (let i = 0; i < order.length; i++) {
-        const oLow = String(order[i] || '').toLowerCase();
-        if (oLow && (tLow.includes(oLow) || oLow.includes(tLow))) return i;
+      const tNorm = normalizeMatchKey(title);
+      const slotMap = tvAsahiConfig.slot_map || {};
+
+      // 1. slot_map から枠名を引き、TV_SLOT_ORDER の順番を最優先で返す
+      for (const [k, slotName] of Object.entries(slotMap)) {
+        const kNorm = normalizeMatchKey(k);
+        if (kNorm && (tNorm.includes(kNorm) || kNorm.includes(tNorm))) {
+          const sIdx = TV_SLOT_ORDER.indexOf(slotName);
+          if (sIdx !== -1) return sIdx;
+        }
       }
+
+      // 2. display_order の正規化一致
+      const order = tvAsahiConfig.display_order || [];
+      for (let i = 0; i < order.length; i++) {
+        const oNorm = normalizeMatchKey(order[i]);
+        if (oNorm && (tNorm.includes(oNorm) || oNorm.includes(tNorm))) return i;
+      }
+
+      // 3. タイトル自体に枠名・常時放送作品名が含まれる場合
+      for (let i = 0; i < TV_SLOT_ORDER.length; i++) {
+        const sNorm = normalizeMatchKey(TV_SLOT_ORDER[i]);
+        if (sNorm && tNorm.includes(sNorm)) return i;
+      }
+
       return 9999;
     }
 
@@ -756,7 +794,6 @@
       return works;
     }
 
-    // TOP10全作品に画像URLが揃っているときだけサムネイルを表示（歯抜け防止）
     function renderTop10List(containerId, list, scoreKey, countKey, totalPfCount, barColorClass, seasonParam) {
       const el = document.getElementById(containerId);
       if (!el) return;
@@ -997,6 +1034,7 @@
           keywords: Array.isArray(json.keywords) ? json.keywords : [],
           by_season: (json.by_season && typeof json.by_season === 'object') ? json.by_season : {},
           display_order: Array.isArray(json.display_order) ? json.display_order : [],
+          slot_map: (json.slot_map && typeof json.slot_map === 'object') ? json.slot_map : {},
           exclude_keywords: Array.isArray(json.exclude_keywords) ? json.exclude_keywords : [],
         };
       } catch {}
