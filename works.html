@@ -236,6 +236,18 @@
     const OVERSEAS_ORDER = ['myanimelist', 'anilist', 'anime_trending', 'anime_corner'];
     const ALL_ORDER = [...DOMESTIC_ORDER, ...OVERSEAS_ORDER];
 
+    // テレビ朝日 固定表示順（枠順）
+    const TV_SLOT_ORDER = [
+      'IMAnimationW',
+      'IMAnimation',
+      'NUMAnimation',
+      'クレヨンしんちゃん',
+      'ドラえもん',
+      'しろたん',
+      'コウペンちゃん',
+      'ポップパップポルターズ',
+    ];
+
     const SEASON_ORDER = { winter: 1, spring: 2, summer: 3, fall: 4 };
     const PF_COLOR_MAP = {
       netflix: '#E50914',
@@ -317,7 +329,7 @@
         .toLowerCase()
         .replace(/[〜～]/g, '~')
         .replace(/[#＃]/g, '')
-        .replace(/[\s ・：:！!？?「」『』（）()\-_]/g, '');
+        .replace(/[\s ・：:！!？?「」『』（）()【】\[\]\-_]/g, '');
     }
 
     let allSnapshots = [];
@@ -328,6 +340,7 @@
     let worksMap = new Map();
     let tvAsahiKeywords = [];
     let tvAsahiDisplayOrder = [];
+    let tvAsahiSlotMap = {};
     let tvAsahiBySeason = {};
     let trendItems = [];
     let searchQuery = '';
@@ -363,6 +376,33 @@
       return tvAsahiKeywords.some(kw => kw && target.includes(kw));
     }
 
+    function getTvDisplayOrderIndex(title) {
+      const tNorm = normalizeTitle(title);
+
+      // 1. slot_map から枠名を引き、TV_SLOT_ORDER の順番を最優先で返す
+      for (const [k, slotName] of Object.entries(tvAsahiSlotMap)) {
+        const kNorm = normalizeTitle(k);
+        if (kNorm && (tNorm.includes(kNorm) || kNorm.includes(tNorm))) {
+          const sIdx = TV_SLOT_ORDER.indexOf(slotName);
+          if (sIdx !== -1) return sIdx;
+        }
+      }
+
+      // 2. display_order の正規化一致
+      for (let i = 0; i < tvAsahiDisplayOrder.length; i++) {
+        const oNorm = normalizeTitle(tvAsahiDisplayOrder[i]);
+        if (oNorm && (tNorm.includes(oNorm) || oNorm.includes(tNorm))) return i;
+      }
+
+      // 3. タイトル自体に枠名・常時放送作品名が含まれる場合
+      for (let i = 0; i < TV_SLOT_ORDER.length; i++) {
+        const sNorm = normalizeTitle(TV_SLOT_ORDER[i]);
+        if (sNorm && tNorm.includes(sNorm)) return i;
+      }
+
+      return 9999;
+    }
+
     function formatSeasonLabel(seasonStr) {
       if (!seasonStr) return '-';
       const m = seasonStr.match(/^(\d{4})-(winter|spring|summer|fall)$/i);
@@ -396,6 +436,9 @@
         tvAsahiDisplayOrder = Array.isArray(json.display_order)
           ? json.display_order.map(k => String(k).trim()).filter(Boolean)
           : [];
+        tvAsahiSlotMap = (json.slot_map && typeof json.slot_map === 'object')
+          ? json.slot_map
+          : {};
         tvAsahiBySeason = (json.by_season && typeof json.by_season === 'object')
           ? json.by_season
           : {};
@@ -644,7 +687,17 @@
 
       const list = Array.from(worksMap.values())
         .filter(w => !searchQuery || w.title.toLowerCase().includes(searchQuery) || (w.rawTitle && w.rawTitle.toLowerCase().includes(searchQuery)))
-        .sort((a, b) => b.total - a.total || a.title.localeCompare(b.title, 'ja'));
+        .sort((a, b) => {
+          const aTv = a.isManualTvAsahi || isTvAsahi(a.title, a.rawTitle);
+          const bTv = b.isManualTvAsahi || isTvAsahi(b.title, b.rawTitle);
+          if (aTv && bTv) {
+            const oa = getTvDisplayOrderIndex(a.title);
+            const ob = getTvDisplayOrderIndex(b.title);
+            if (oa !== ob) return oa - ob;
+          }
+          if (aTv !== bTv) return aTv ? -1 : 1;
+          return b.total - a.total || a.title.localeCompare(b.title, 'ja');
+        });
 
       tbody.innerHTML = list.map(w => {
         const isTv = w.isManualTvAsahi || isTvAsahi(w.title, w.rawTitle);
