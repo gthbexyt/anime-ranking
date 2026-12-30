@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T13:05:51.558564+09:00",
+  "updated_at": "2026-12-30T13:26:06.280179+09:00",
   "date": "2026-12-30",
   "season": "2026-fall",
   "available_dates": [
@@ -1199,9 +1199,9 @@
         {
           "rank": 10,
           "canonical_id": null,
-          "canonical_title": "新エピソードのバッジ マーダーズ・イン・ビルディング",
-          "title": "新エピソードのバッジ マーダーズ・イン・ビルディング",
-          "raw_title": "新エピソードのバッジ マーダーズ・イン・ビルディング",
+          "canonical_title": "マーダーズ・イン・ビルディング",
+          "title": "マーダーズ・イン・ビルディング",
+          "raw_title": "マーダーズ・イン・ビルディング",
           "is_anime": false,
           "url": "",
           "status": "excluded",
