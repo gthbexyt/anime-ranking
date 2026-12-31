@@ -526,6 +526,13 @@
       document.getElementById('google-trend-box').classList.add('hidden');
     }
 
+    function formatWeekLabel(dateStr) {
+      if (!dateStr) return '';
+      const m = String(dateStr).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!m) return dateStr;
+      return `${Number(m[2])}/${Number(m[3])}週`;
+    }
+
     function renderGoogleTrendChart(w) {
       destroyGoogleTrendChart();
       const series = findTrendSeriesForWork(w);
@@ -535,7 +542,7 @@
       box.classList.remove('hidden');
       document.getElementById('gt-keyword').textContent = `（検索語: ${series.keyword}）`;
       const lastDate = series.dates[series.dates.length - 1];
-      document.getElementById('gt-latest').textContent = `最新 (${lastDate}): ${series.byDate[lastDate]}`;
+      document.getElementById('gt-latest').textContent = `最新 (${formatWeekLabel(lastDate)}): ${series.byDate[lastDate]}`;
 
       const isDark = document.documentElement.classList.contains('dark');
       const tickColor = isDark ? '#9BA0AA' : '#5C5952';
@@ -544,7 +551,7 @@
       gtChartInstance = new Chart(document.getElementById('gt-chart').getContext('2d'), {
         type: 'line',
         data: {
-          labels: series.dates,
+          labels: series.dates.map(formatWeekLabel),
           datasets: [{
             label: '検索インタレスト',
             data: series.dates.map(d => series.byDate[d]),
@@ -563,7 +570,15 @@
             y: { min: 0, max: 100, ticks: { color: tickColor }, grid: { color: gridColor } },
             x: { ticks: { color: tickColor }, grid: { color: gridColor } }
           },
-          plugins: { legend: { display: false } }
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                title: (items) => items[0] ? `${series.dates[items[0].dataIndex]} 週` : '',
+                label: (ctx) => `検索インタレスト: ${ctx.parsed.y}`
+              }
+            }
+          }
         }
       });
     }
