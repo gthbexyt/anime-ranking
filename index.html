@@ -660,13 +660,12 @@
       const tvWorks = allWorksIndex
         .filter(w => w.isTvAsahi && hasJapanese(w.title) && !isExcludedTvTitle(w.title))
         .sort((a, b) => {
-          const oa = getTvDisplayOrderIndex(a.title, seasonList);
-          const ob = getTvDisplayOrderIndex(b.title, seasonList);
           const sa = getTvSlotOrderIndex(a.title);
           const sb = getTvSlotOrderIndex(b.title);
-          // display_order / by_season に両方あればそれを最優先、なければ枠順
-          if (oa !== 9999 && ob !== 9999 && oa !== ob) return oa - ob;
+          // 枠順（IMAnimationW → IMAnimation → NUMAnimation → クレヨンしんちゃん → ドラえもん → しろたん → コウペンちゃん → ポップパップポルターズ）を最優先
           if (sa !== sb) return sa - sb;
+          const oa = getTvDisplayOrderIndex(a.title, seasonList);
+          const ob = getTvDisplayOrderIndex(b.title, seasonList);
           if (oa !== ob) return oa - ob;
           return a.title.localeCompare(b.title, 'ja');
         });
