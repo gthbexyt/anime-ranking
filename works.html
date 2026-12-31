@@ -62,12 +62,14 @@
     .thin-scroll::-webkit-scrollbar { height: 6px; width: 6px; }
     .thin-scroll::-webkit-scrollbar-track { background: transparent; }
     .thin-scroll::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.35); border-radius: 9999px; }
-    .range-btn.active {
+    .range-btn.active,
+    .pf-filter-btn.active {
       background-color: #4F46E5;
       color: #FFFFFF;
       border-color: #4F46E5;
     }
-    .dark .range-btn.active {
+    .dark .range-btn.active,
+    .dark .pf-filter-btn.active {
       background-color: #6366F1;
       color: #FFFFFF;
       border-color: #6366F1;
@@ -154,7 +156,7 @@
         </div>
       </div>
 
-      <!-- Unranked Notice (Calm English label above the table) -->
+      <!-- Unranked Notice -->
       <div id="unranked-notice" class="hidden mb-5 px-4 py-3 bg-slate-50 dark:bg-slate-800/40 rule-all flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2.5">
           <span class="text-[10px] font-bold tracking-[0.16em] uppercase px-2 py-0.5 bg-slate-200/80 text-slate-600 dark:bg-slate-700 dark:text-slate-300">
@@ -165,18 +167,29 @@
         <span class="text-[11px] ink-muted">※対象期間内のランクイン実績はまだありません</span>
       </div>
 
-      <!-- Range Filter Buttons -->
-      <div id="range-bar" class="flex flex-wrap items-center justify-between gap-2 mb-4">
-        <div class="text-[11px] font-bold ink-muted tracking-wider uppercase">表示期間</div>
-        <div class="inline-flex items-center gap-1 text-xs">
-          <button type="button" class="range-btn active px-3 py-1 font-semibold rule-all rounded-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" data-range="7">直近7日</button>
-          <button type="button" class="range-btn px-3 py-1 font-semibold rule-all rounded-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" data-range="30">直近30日</button>
-          <button type="button" class="range-btn px-3 py-1 font-semibold rule-all rounded-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" data-range="all">全期間</button>
+      <!-- Filter Bar (PF Group + Range) -->
+      <div id="range-bar" class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-[11px] font-bold ink-muted tracking-wider uppercase">表示PF</span>
+          <div class="inline-flex items-center gap-1 text-xs">
+            <button type="button" class="pf-filter-btn active px-3 py-1 font-semibold rule-all rounded-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" data-pf-group="all">すべて</button>
+            <button type="button" class="pf-filter-btn px-3 py-1 font-semibold rule-all rounded-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" data-pf-group="domestic">国内のみ（実線）</button>
+            <button type="button" class="pf-filter-btn px-3 py-1 font-semibold rule-all rounded-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" data-pf-group="overseas">海外のみ（破線）</button>
+          </div>
+          <span class="text-[10px] ink-muted hidden sm:inline">※線や凡例にカーソルを合わせると強調表示</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-[11px] font-bold ink-muted tracking-wider uppercase">表示期間</span>
+          <div class="inline-flex items-center gap-1 text-xs">
+            <button type="button" class="range-btn active px-3 py-1 font-semibold rule-all rounded-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" data-range="7">直近7日</button>
+            <button type="button" class="range-btn px-3 py-1 font-semibold rule-all rounded-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" data-range="30">直近30日</button>
+            <button type="button" class="range-btn px-3 py-1 font-semibold rule-all rounded-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" data-range="all">全期間</button>
+          </div>
         </div>
       </div>
 
       <!-- Trend Chart -->
-      <div id="chart-wrap" class="w-full h-72 mb-6">
+      <div id="chart-wrap" class="w-full h-80 mb-6">
         <canvas id="trend-chart"></canvas>
       </div>
 
@@ -236,13 +249,16 @@
     const OVERSEAS_ORDER = ['myanimelist', 'anilist', 'anime_trending', 'anime_corner'];
     const ALL_ORDER = [...DOMESTIC_ORDER, ...OVERSEAS_ORDER];
 
-    // テレビ朝日 固定表示順（枠順）
+    // テレビ朝日 固定表示順（枠順：IMAnimation W → IMAnimation → NUMAnimation → ドラえもん → クレヨンしんちゃん → PicoAni）
     const TV_SLOT_ORDER = [
-      'IMAnimationW',
-      'IMAnimation',
-      'NUMAnimation',
-      'クレヨンしんちゃん',
+      'imanimationw',
+      'imanimation',
+      'numanimation',
+      'regulardoraemon',
       'ドラえもん',
+      'regularshinchan',
+      'クレヨンしんちゃん',
+      'picoani',
       'しろたん',
       'コウペンちゃん',
       'ポップパップポルターズ',
@@ -259,7 +275,7 @@
       danime: '#EA580C',
       myanimelist: '#2E51A2',
       anilist: '#0284C7',
-      anime_trending: '#4F46E5',
+      anime_trending: '#7C3AED',
       anime_corner: '#E11D48',
     };
     const FALLBACK_COLORS = [
@@ -332,6 +348,16 @@
         .replace(/[\s ・：:！!？?「」『』（）()【】\[\]\-_]/g, '');
     }
 
+    function hexToRgba(hex, alpha) {
+      const h = String(hex || '#64748B').replace('#', '');
+      const full = h.length === 3 ? h.split('').map(c => c + c).join('') : h;
+      const num = parseInt(full, 16);
+      const r = (num >> 16) & 255;
+      const g = (num >> 8) & 255;
+      const b = num & 255;
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
     let allSnapshots = [];
     let availableSeasons = [];
     let activeSeason = '';
@@ -348,6 +374,8 @@
     let gtChartInstance = null;
     let currentDetailWorkId = null;
     let currentRange = '7';
+    let currentPfGroup = 'all';
+    let hoveredDatasetIndex = null;
 
     const savedTheme = localStorage.getItem('anime_tracker_theme') || 'light';
     function applyTheme(theme) {
@@ -379,22 +407,23 @@
     function getTvDisplayOrderIndex(title) {
       const tNorm = normalizeTitle(title);
 
-      // 1. slot_map から枠名を引き、TV_SLOT_ORDER の順番を最優先で返す
+      if (tNorm.includes(normalizeTitle('ドラえもん'))) return 3;
+      if (tNorm.includes(normalizeTitle('クレヨンしんちゃん'))) return 4;
+
       for (const [k, slotName] of Object.entries(tvAsahiSlotMap)) {
         const kNorm = normalizeTitle(k);
         if (kNorm && (tNorm.includes(kNorm) || kNorm.includes(tNorm))) {
-          const sIdx = TV_SLOT_ORDER.indexOf(slotName);
+          const sKey = normalizeTitle(slotName);
+          const sIdx = TV_SLOT_ORDER.findIndex(s => normalizeTitle(s) === sKey);
           if (sIdx !== -1) return sIdx;
         }
       }
 
-      // 2. display_order の正規化一致
       for (let i = 0; i < tvAsahiDisplayOrder.length; i++) {
         const oNorm = normalizeTitle(tvAsahiDisplayOrder[i]);
         if (oNorm && (tNorm.includes(oNorm) || oNorm.includes(tNorm))) return i;
       }
 
-      // 3. タイトル自体に枠名・常時放送作品名が含まれる場合
       for (let i = 0; i < TV_SLOT_ORDER.length; i++) {
         const sNorm = normalizeTitle(TV_SLOT_ORDER[i]);
         if (sNorm && tNorm.includes(sNorm)) return i;
@@ -527,6 +556,34 @@
           plugins: { legend: { display: false } }
         }
       });
+    }
+
+    function updateChartHighlight(chart, activeIdx) {
+      if (!chart || hoveredDatasetIndex === activeIdx) return;
+      hoveredDatasetIndex = activeIdx;
+      chart.data.datasets.forEach((ds, i) => {
+        const base = ds._baseColor;
+        if (activeIdx === null) {
+          ds.borderColor = base;
+          ds.backgroundColor = base;
+          ds.borderWidth = 2;
+          ds.pointRadius = 3.5;
+          ds.order = ds._isOverseas ? 2 : 1;
+        } else if (i === activeIdx) {
+          ds.borderColor = base;
+          ds.backgroundColor = base;
+          ds.borderWidth = 4;
+          ds.pointRadius = 5.5;
+          ds.order = 0; // 最前面
+        } else {
+          ds.borderColor = hexToRgba(base, 0.16);
+          ds.backgroundColor = hexToRgba(base, 0.16);
+          ds.borderWidth = 1.5;
+          ds.pointRadius = 2;
+          ds.order = 5;
+        }
+      });
+      chart.update('none');
     }
 
     async function loadAllArchives() {
@@ -764,6 +821,7 @@
       if (!w) return;
 
       currentDetailWorkId = w.id;
+      hoveredDatasetIndex = null;
       const isUnranked = w.total === 0;
       const isTv = w.isManualTvAsahi || isTvAsahi(w.title, w.rawTitle);
       const displayDates = getDisplayDates();
@@ -825,35 +883,66 @@
         const gridColor = isDark ? '#2A2D35' : '#E5E1D8';
         const legendColor = isDark ? '#F2F0EB' : '#141413';
 
-        const datasets = pfMeta
-          .filter(pf => (w.counts[pf.key] || 0) > 0)
-          .map((pf, idx) => {
-            const color = PF_COLOR_MAP[pf.key] || FALLBACK_COLORS[idx % FALLBACK_COLORS.length];
-            return {
-              label: pf.name,
-              data: displayDates.map(d => (w.history[d] && w.history[d][pf.key]) ? w.history[d][pf.key] : null),
-              borderColor: color,
-              backgroundColor: color,
-              spanGaps: false,
-              tension: 0.15,
-              pointRadius: 4,
-              borderWidth: 2.5,
-            };
-          });
+        const visiblePfs = pfMeta.filter(pf => {
+          if ((w.counts[pf.key] || 0) <= 0) return false;
+          if (currentPfGroup === 'domestic') return DOMESTIC_ORDER.includes(pf.key);
+          if (currentPfGroup === 'overseas') return OVERSEAS_ORDER.includes(pf.key);
+          return true;
+        });
 
-        const ctx = document.getElementById('trend-chart').getContext('2d');
+        const datasets = visiblePfs.map((pf, idx) => {
+          const color = PF_COLOR_MAP[pf.key] || FALLBACK_COLORS[idx % FALLBACK_COLORS.length];
+          const isOverseas = OVERSEAS_ORDER.includes(pf.key);
+          return {
+            label: pf.name,
+            data: displayDates.map(d => (w.history[d] && w.history[d][pf.key]) ? w.history[d][pf.key] : null),
+            borderColor: color,
+            backgroundColor: color,
+            _baseColor: color,
+            _isOverseas: isOverseas,
+            borderDash: isOverseas ? [6, 4] : [],
+            spanGaps: false,
+            tension: 0.15,
+            pointRadius: 3.5,
+            pointHoverRadius: 6,
+            borderWidth: 2,
+            order: isOverseas ? 2 : 1,
+          };
+        });
+
+        const canvas = document.getElementById('trend-chart');
+        const ctx = canvas.getContext('2d');
         chartInstance = new Chart(ctx, {
           type: 'line',
           data: { labels: displayDates, datasets },
           options: {
             responsive: true,
             maintainAspectRatio: false,
+            layout: {
+              padding: { top: 6, right: 12, bottom: 4, left: 4 }
+            },
+            interaction: {
+              mode: 'nearest',
+              axis: 'xy',
+              intersect: false,
+            },
+            onHover: (evt, activeElements, chart) => {
+              if (activeElements && activeElements.length > 0) {
+                updateChartHighlight(chart, activeElements[0].datasetIndex);
+              } else {
+                updateChartHighlight(chart, null);
+              }
+            },
             scales: {
               y: {
                 reverse: true,
-                min: 1,
-                max: 10,
-                ticks: { stepSize: 1, color: tickColor },
+                min: 0.5,
+                max: 10.5,
+                ticks: {
+                  stepSize: 1,
+                  color: tickColor,
+                  callback: (val) => (Number.isInteger(val) && val >= 1 && val <= 10 ? val : ''),
+                },
                 grid: { color: gridColor },
                 title: { display: true, text: '順位', color: tickColor }
               },
@@ -863,10 +952,32 @@
               }
             },
             plugins: {
-              legend: { labels: { color: legendColor, boxWidth: 12, font: { weight: 'bold' } } }
+              legend: {
+                onHover: (evt, legendItem, legend) => {
+                  updateChartHighlight(legend.chart, legendItem.datasetIndex);
+                },
+                onLeave: (evt, legendItem, legend) => {
+                  updateChartHighlight(legend.chart, null);
+                },
+                labels: {
+                  color: legendColor,
+                  boxWidth: 14,
+                  padding: 14,
+                  font: { weight: 'bold', size: 11 }
+                }
+              },
+              tooltip: {
+                mode: 'index',
+                intersect: false,
+                callbacks: {
+                  label: (ctx) => `${ctx.dataset.label}: ${ctx.parsed.y !== null ? ctx.parsed.y + '位' : '圏外'}`
+                }
+              }
             }
           }
         });
+
+        canvas.onmouseleave = () => updateChartHighlight(chartInstance, null);
       }
 
       renderGoogleTrendChart(w);
@@ -899,6 +1010,15 @@
       btn.addEventListener('click', () => {
         currentRange = btn.getAttribute('data-range') || '7';
         document.querySelectorAll('.range-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        if (currentDetailWorkId) showDetail(currentDetailWorkId, false);
+      });
+    });
+
+    document.querySelectorAll('.pf-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentPfGroup = btn.getAttribute('data-pf-group') || 'all';
+        document.querySelectorAll('.pf-filter-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         if (currentDetailWorkId) showDetail(currentDetailWorkId, false);
       });
