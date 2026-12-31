@@ -349,6 +349,12 @@ def process_snapshot(conn: sqlite3.Connection, snap: dict, tv_cfg: dict, now_iso
             canonical_id = str(it.get("canonical_id") or "").strip()
             work_id = resolve_work_id(conn, canonical_id, title, raw_title)
 
+            # 総集編・特別総集編・ダイジェストは過去データも含めて別番組として分離
+            if re.match(r"^(総集編|特別総集編|ダイジェスト)", raw_title) and not work_id.endswith("_recap"):
+                work_id = f"{work_id}_recap"
+                if not re.match(r"^(総集編|特別総集編|ダイジェスト)", title):
+                    title = f"総集編 {title}"
+
             is_anime = 1 if it.get("is_anime") else 0
             is_tv = is_anime == 1 and is_tv_asahi_title(title, raw_title, tv_cfg)
             tv_slot = slot_map.get(title, "") if is_tv else ""
