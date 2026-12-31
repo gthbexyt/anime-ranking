@@ -1210,7 +1210,7 @@
         return;
       }
       box.classList.remove('hidden');
-      document.getElementById('trend-detail-title').textContent = `${r.keyword}（最新 ${formatWeekLabel(r.latestDate)}: ${r.latest}）`;
+      document.getElementById('trend-detail-title').textContent = `検索語: ${r.keyword}（最新 ${formatWeekLabel(r.latestDate)}: ${r.latest}）`;
 
       if (trendChartInstance) {
         trendChartInstance.destroy();
