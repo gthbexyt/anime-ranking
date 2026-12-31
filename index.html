@@ -223,28 +223,28 @@
     const ALL_ORDER = [...DOMESTIC_ORDER, ...OVERSEAS_ORDER];
     const LOCAL_ONLY_PFS = new Set(['netflix', 'prime_video', 'disney_plus', 'abema', 'danime']);
 
-    // テレビ朝日 固定表示順（枠順）
+    // テレビ朝日 放送枠の固定優先順（時期で作品が変わっても枠順は不変）
     const TV_SLOT_ORDER = [
-      'IMAnimationW',
-      'IMAnimation',
-      'NUMAnimation',
+      'imanimationw',
+      'imanimation_w',
+      'imanimation',
+      'numanimation',
+      'regular_shinchan',
       'クレヨンしんちゃん',
+      'regular_doraemon',
       'ドラえもん',
       'しろたん',
       'コウペンちゃん',
       'ポップパップポルターズ',
+      'picoani',
     ];
 
-    // 作品名での直接固定順（slot_mapやdisplay_orderがどうなっていても最優先）
-    const TV_TITLE_PRIORITY = [
-      '魔法騎士レイアース',
-      'ゾンビさがしてます',
-      '貸した魔力は',
-      'クレヨンしんちゃん',
-      'ドラえもん',
-      'しろたん',
-      'コウペンちゃん',
-      'ポップパップポルターズ',
+    // 恒久的に除外する作品
+    const BLOCKED_TV_TITLES = [
+      'メダリスト',
+      '勇者刑に処す',
+      '魔術師クノンは見えている',
+      'クノン',
     ];
 
     // プラットフォーム別の識別カラー
@@ -385,14 +385,28 @@
 
     function isExcludedTvTitle(title) {
       const low = String(title || '').toLowerCase();
+      if (BLOCKED_TV_TITLES.some(b => low.includes(b.toLowerCase()))) return true;
       return (tvAsahiConfig.exclude_keywords || []).some(ex => ex && low.includes(ex.toLowerCase()));
     }
 
-    function applyTvAsahiSeasonFilter(seasonStr) {
+    function getSeasonListFromConfig(seasonStr) {
       const bySeason = tvAsahiConfig.by_season || {};
-      const seasonList = (seasonStr && Array.isArray(bySeason[seasonStr])) ? bySeason[seasonStr] : null;
-      const baseList = seasonList || tvAsahiConfig.keywords || [];
-      tvAsahiRawKeywords = baseList
+      const jpLabel = formatSeasonLabel(seasonStr);
+      if (seasonStr && Array.isArray(bySeason[seasonStr]) && bySeason[seasonStr].length > 0) {
+        return bySeason[seasonStr];
+      }
+      if (jpLabel && Array.isArray(bySeason[jpLabel]) && bySeason[jpLabel].length > 0) {
+        return bySeason[jpLabel];
+      }
+      if (Array.isArray(tvAsahiConfig.display_order) && tvAsahiConfig.display_order.length > 0) {
+        return tvAsahiConfig.display_order;
+      }
+      return tvAsahiConfig.keywords || [];
+    }
+
+    function applyTvAsahiSeasonFilter(seasonStr) {
+      const seasonList = getSeasonListFromConfig(seasonStr);
+      tvAsahiRawKeywords = seasonList
         .map(k => String(k).trim())
         .filter(k => k && !isExcludedTvTitle(k));
 
@@ -401,12 +415,10 @@
         const s = String(k).trim().toLowerCase();
         if (s && !isExcludedTvTitle(s)) judgeSet.add(s);
       });
-      if (seasonList) {
-        seasonList.forEach(k => {
-          const s = String(k).trim().toLowerCase();
-          if (s && !isExcludedTvTitle(s)) judgeSet.add(s);
-        });
-      }
+      seasonList.forEach(k => {
+        const s = String(k).trim().toLowerCase();
+        if (s && !isExcludedTvTitle(s)) judgeSet.add(s);
+      });
       tvAsahiKeywords = Array.from(judgeSet);
     }
 
@@ -600,38 +612,36 @@
       dd.classList.remove('hidden');
     }
 
-    function getTvDisplayOrderIndex(title) {
+    function getTvSlotOrderIndex(title) {
       const tNorm = normalizeMatchKey(title);
-
-      // 1. 作品名での直接一致（最優先）
-      for (let i = 0; i < TV_TITLE_PRIORITY.length; i++) {
-        const pNorm = normalizeMatchKey(TV_TITLE_PRIORITY[i]);
-        if (pNorm && tNorm.includes(pNorm)) return i;
-      }
-
-      // 2. slot_map から枠名を引き、TV_SLOT_ORDER の順番を返す
       const slotMap = tvAsahiConfig.slot_map || {};
+
+      // 1. slot_map の枠名を TV_SLOT_ORDER と照合（大文字小文字・表記揺れを吸収）
       for (const [k, slotName] of Object.entries(slotMap)) {
         const kNorm = normalizeMatchKey(k);
         if (kNorm && (tNorm.includes(kNorm) || kNorm.includes(tNorm))) {
-          const sIdx = TV_SLOT_ORDER.indexOf(slotName);
+          const sKey = String(slotName || '').trim().toLowerCase();
+          const sIdx = TV_SLOT_ORDER.findIndex(s => s.toLowerCase() === sKey);
           if (sIdx !== -1) return sIdx;
         }
       }
 
-      // 3. display_order の正規化一致
-      const order = tvAsahiConfig.display_order || [];
-      for (let i = 0; i < order.length; i++) {
-        const oNorm = normalizeMatchKey(order[i]);
-        if (oNorm && (tNorm.includes(oNorm) || oNorm.includes(tNorm))) return i;
-      }
-
-      // 4. タイトル自体に枠名・常時放送作品名が含まれる場合
+      // 2. タイトル自体に常時枠（クレヨンしんちゃん等）が含まれる場合
       for (let i = 0; i < TV_SLOT_ORDER.length; i++) {
         const sNorm = normalizeMatchKey(TV_SLOT_ORDER[i]);
         if (sNorm && tNorm.includes(sNorm)) return i;
       }
 
+      return 9999;
+    }
+
+    function getTvDisplayOrderIndex(title) {
+      const tNorm = normalizeMatchKey(title);
+      const order = tvAsahiConfig.display_order || [];
+      for (let i = 0; i < order.length; i++) {
+        const oNorm = normalizeMatchKey(order[i]);
+        if (oNorm && (tNorm.includes(oNorm) || oNorm.includes(tNorm))) return i;
+      }
       return 9999;
     }
 
@@ -647,6 +657,9 @@
       const tvWorks = allWorksIndex
         .filter(w => w.isTvAsahi && hasJapanese(w.title) && !isExcludedTvTitle(w.title))
         .sort((a, b) => {
+          const sa = getTvSlotOrderIndex(a.title);
+          const sb = getTvSlotOrderIndex(b.title);
+          if (sa !== sb) return sa - sb;
           const oa = getTvDisplayOrderIndex(a.title);
           const ob = getTvDisplayOrderIndex(b.title);
           if (oa !== ob) return oa - ob;
