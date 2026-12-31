@@ -223,20 +223,19 @@
     const ALL_ORDER = [...DOMESTIC_ORDER, ...OVERSEAS_ORDER];
     const LOCAL_ONLY_PFS = new Set(['netflix', 'prime_video', 'disney_plus', 'abema', 'danime']);
 
-    // テレビ朝日 放送枠の固定優先順（時期で作品が変わっても枠順は不変）
+    // テレビ朝日 放送枠の固定優先順（IMAnimation W → IMAnimation → NUMAnimation → ドラえもん → クレヨンしんちゃん → PicoAni）
     const TV_SLOT_ORDER = [
       'imanimationw',
-      'imanimation_w',
       'imanimation',
       'numanimation',
-      'regular_shinchan',
-      'クレヨンしんちゃん',
-      'regular_doraemon',
+      'regulardoraemon',
       'ドラえもん',
+      'regularshinchan',
+      'クレヨンしんちゃん',
+      'picoani',
       'しろたん',
       'コウペンちゃん',
       'ポップパップポルターズ',
-      'picoani',
     ];
 
     // 恒久的に除外する作品
@@ -616,17 +615,22 @@
       const tNorm = normalizeMatchKey(title);
       const slotMap = tvAsahiConfig.slot_map || {};
 
-      // 1. slot_map の枠名を TV_SLOT_ORDER と照合（大文字小文字・表記揺れを吸収）
+      // 1. タイトル自体に常時枠（ドラえもん / クレヨンしんちゃん）が含まれる場合
+      if (tNorm.includes(normalizeMatchKey('ドラえもん'))) return 3;
+      if (tNorm.includes(normalizeMatchKey('クレヨンしんちゃん'))) return 4;
+
+      // 2. slot_map の枠名を TV_SLOT_ORDER と照合（正規化一致・otherはスキップ）
       for (const [k, slotName] of Object.entries(slotMap)) {
         const kNorm = normalizeMatchKey(k);
         if (kNorm && (tNorm.includes(kNorm) || kNorm.includes(tNorm))) {
           const sKey = normalizeMatchKey(slotName);
+          if (!sKey || sKey === 'other') continue;
           const sIdx = TV_SLOT_ORDER.findIndex(s => normalizeMatchKey(s) === sKey);
           if (sIdx !== -1) return sIdx;
         }
       }
 
-      // 2. タイトル自体に常時枠（クレヨンしんちゃん等）が含まれる場合
+      // 3. タイトル自体に PicoAni 枠名・既知作品名が含まれる場合
       for (let i = 0; i < TV_SLOT_ORDER.length; i++) {
         const sNorm = normalizeMatchKey(TV_SLOT_ORDER[i]);
         if (sNorm && tNorm.includes(sNorm)) return i;
@@ -662,8 +666,9 @@
         .sort((a, b) => {
           const sa = getTvSlotOrderIndex(a.title);
           const sb = getTvSlotOrderIndex(b.title);
-          // 枠順（IMAnimationW → IMAnimation → NUMAnimation → クレヨンしんちゃん → ドラえもん → しろたん → コウペンちゃん → ポップパップポルターズ）を最優先
+          // 1. 枠順（IMAnimation W → IMAnimation → NUMAnimation → ドラえもん → クレヨンしんちゃん → PicoAni）
           if (sa !== sb) return sa - sb;
+          // 2. 同じ枠内（PicoAni等）は by_season / display_order（放送曜日・時間の早い順）
           const oa = getTvDisplayOrderIndex(a.title, seasonList);
           const ob = getTvDisplayOrderIndex(b.title, seasonList);
           if (oa !== ob) return oa - ob;
