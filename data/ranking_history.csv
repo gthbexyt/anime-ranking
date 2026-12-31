@@ -494,7 +494,7 @@
 2026-12-31,2026-fall,abema,ABEMA,daily,3,薬屋のひとりごと 第3期,薬屋のひとりごと,mal_61987,true,down,-1
 2026-12-31,2026-fall,abema,ABEMA,daily,4,ナオキマンの都市伝説ワイドショー,ナオキマンの都市伝説ワイドショー,,false,excluded,0
 2026-12-31,2026-fall,abema,ABEMA,daily,5,この最低な夫婦の終わり | この最低な夫婦の終わり,この最低な夫婦の終わり | この最低な夫婦の終わり,,false,excluded,0
-2026-12-31,2026-fall,abema,ABEMA,daily,6,冰剣の魔術師が世界を統べる,冰剣の魔術師が世界を統べる,,false,excluded,0
+2026-12-31,2026-fall,abema,ABEMA,daily,6,冰剣の魔術師が世界を統べるⅡ,冰剣の魔術師が世界を統べる,mal_64254,true,new,0
 2026-12-31,2026-fall,abema,ABEMA,daily,7,有吉弘行のこの世に毒は必要なのか？,有吉弘行のこの世に毒は必要なのか？,,false,excluded,0
 2026-12-31,2026-fall,abema,ABEMA,daily,8,K-1,K-1 2026,,false,excluded,0
 2026-12-31,2026-fall,abema,ABEMA,daily,9,しくじり先生 俺みたいになるな!!,しくじり先生 俺みたいになるな!!,,false,excluded,0
@@ -504,7 +504,7 @@
 2026-12-31,2026-fall,unext,U-NEXT,daily,3,LOST10,LOST10,,false,excluded,0
 2026-12-31,2026-fall,unext,U-NEXT,daily,4,薬屋のひとりごと 第3期,薬屋のひとりごと 第3期,mal_61987,true,stay,0
 2026-12-31,2026-fall,unext,U-NEXT,daily,5,VIVANT(2023),VIVANT(2023),,false,excluded,0
-2026-12-31,2026-fall,unext,U-NEXT,daily,6,総集編 薬屋のひとりごと 第3期,総集編 薬屋のひとりごと,mal_61987_recap,true,stay,0
+2026-12-31,2026-fall,unext,U-NEXT,daily,6,薬屋のひとりごと 第3期,総集編 薬屋のひとりごと,mal_61987,true,down,-2
 2026-12-31,2026-fall,unext,U-NEXT,daily,7,追放された転生重騎士はゲーム知識で無双する,追放された転生重騎士はゲーム知識で無双する,mal_59741,true,stay,0
 2026-12-31,2026-fall,unext,U-NEXT,daily,8,どうも、好きな人に惚れ薬を依頼された魔女です。,どうも、好きな人に惚れ薬を依頼された魔女です。,mal_63409,true,stay,0
 2026-12-31,2026-fall,unext,U-NEXT,daily,9,凶乱令嬢ニア・リストン,凶乱令嬢ニア・リストン 病弱令嬢に転生した神殺しの武人の華麗なる無双録,mal_63382,true,stay,0
@@ -516,7 +516,7 @@
 2026-12-31,2026-fall,hulu,Hulu,daily,5,白銀山荘占拠,白銀山荘占拠,,false,excluded,0
 2026-12-31,2026-fall,hulu,Hulu,daily,6,薬屋のひとりごと 第3期,薬屋のひとりごと 第3期,mal_61987,true,up,3
 2026-12-31,2026-fall,hulu,Hulu,daily,7,2026 MUSIC BANK GLOBAL FESTIVAL IN JAPAN,2026 MUSIC BANK GLOBAL FESTIVAL IN JAPAN,,false,excluded,0
-2026-12-31,2026-fall,hulu,Hulu,daily,8,凶乱令嬢ニア･リストン 病弱令嬢に転生した神殺しの武人の華麗なる無双録,凶乱令嬢ニア･リストン 病弱令嬢に転生した神殺しの武人の華麗なる無双録,,false,excluded,0
+2026-12-31,2026-fall,hulu,Hulu,daily,8,凶乱令嬢ニア・リストン,凶乱令嬢ニア･リストン 病弱令嬢に転生した神殺しの武人の華麗なる無双録,mal_63382,true,new,0
 2026-12-31,2026-fall,hulu,Hulu,daily,9,世界最強の魔女、始めました,世界最強の魔女、始めました,mal_64084,true,down,-2
 2026-12-31,2026-fall,hulu,Hulu,daily,10,冰剣の魔術師が世界を統べるⅡ,冰剣の魔術師が世界を統べるⅡ,mal_64254,true,new,0
 2026-12-31,2026-fall,danime,dアニメストア,daily,1,追放された転生重騎士はゲーム知識で無双する,追放された転生重騎士はゲーム知識で無双する,mal_59741,true,up,2
