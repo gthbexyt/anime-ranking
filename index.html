@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Noto+Sans+JP:wght@400;500;700;900&family=Shippori+Mincho:wght@700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -66,6 +67,16 @@
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
+    }
+    .trend-mode-btn.active {
+      background-color: #1E293B;
+      color: #FFFFFF;
+      border-color: #1E293B;
+    }
+    .dark .trend-mode-btn.active {
+      background-color: #E2E8F0;
+      color: #0F172A;
+      border-color: #E2E8F0;
     }
   </style>
 </head>
@@ -192,6 +203,60 @@
       <div id="grid-overseas" class="flex gap-4 overflow-x-auto pb-2 items-start thin-scroll"></div>
     </section>
 
+    <!-- Google Trends (Moved between Overseas and Matrix) -->
+    <section id="trend-section" class="hidden surface rule-all border-t-[4px] border-t-[#4285F4] p-5 space-y-4">
+      <div class="flex flex-wrap items-baseline justify-between gap-3 rule-strong-b pb-2.5">
+        <div>
+          <h2 class="font-serif text-lg font-bold">急上昇・圏外チェック <span class="font-sans text-[11px] font-bold px-1.5 py-0.5 bg-[#4285F4] text-white ml-1">Google トレンド</span></h2>
+          <p class="text-[11px] ink-muted mt-0.5">
+            ※各作品の取得期間内ピークを <strong>100</strong> とした相対値（週次・日曜始まり）です。行をクリックすると下に拡大グラフが表示されます。
+          </p>
+        </div>
+        <span id="trend-meta" class="text-[11px] ink-muted tabular"></span>
+      </div>
+
+      <!-- Mode Switch + Search -->
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="inline-flex flex-wrap items-center gap-1">
+          <button type="button" class="trend-mode-btn active px-3 py-1.5 font-semibold rule-all rounded-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" data-mode="top10">急上昇 TOP10</button>
+          <button type="button" class="trend-mode-btn px-3 py-1.5 font-semibold rule-all rounded-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" data-mode="unranked">圏外で注目</button>
+          <button type="button" id="trend-mode-all-btn" class="trend-mode-btn px-3 py-1.5 font-semibold rule-all rounded-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" data-mode="all">全件</button>
+        </div>
+        <input id="trend-search" type="text" placeholder="作品名で絞り込み" class="bg-transparent rule-all rounded-sm px-2.5 py-1.5 text-xs w-48 focus:outline-none focus:border-blue-500" />
+      </div>
+
+      <!-- Compact Table with Sparklines -->
+      <div class="overflow-x-auto thin-scroll rule-all">
+        <table class="w-full text-xs text-left border-collapse">
+          <thead class="surface rule-b">
+            <tr>
+              <th class="px-3 py-2 font-bold ink-muted text-center w-12">#</th>
+              <th class="px-3 py-2 font-bold ink-muted">作品名 / 検索語</th>
+              <th id="trend-th-latest" class="px-3 py-2 font-bold ink-muted text-center whitespace-nowrap">最新</th>
+              <th class="px-3 py-2 font-bold ink-muted text-center whitespace-nowrap">前週比</th>
+              <th class="px-3 py-2 font-bold ink-muted text-center whitespace-nowrap">推移（ミニ）</th>
+              <th class="px-3 py-2 font-bold ink-muted text-center whitespace-nowrap">配信ランキング</th>
+            </tr>
+          </thead>
+          <tbody id="trend-tbody" class="divide-y divide-slate-100 dark:divide-slate-800/80"></tbody>
+        </table>
+      </div>
+
+      <!-- Expanded Detail Chart -->
+      <div id="trend-detail-box" class="hidden p-4 bg-sky-50/40 dark:bg-sky-950/20 rule-all border-t-[3px] border-t-[#4285F4] space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="text-[10px] font-black tracking-wider uppercase px-1.5 py-0.5 bg-[#4285F4] text-white">詳細推移</span>
+            <h3 id="trend-detail-title" class="text-sm font-bold"></h3>
+          </div>
+          <button type="button" id="trend-detail-close" class="px-2.5 py-0.5 text-[11px] font-semibold rule-all rounded-sm hover:bg-slate-100 dark:hover:bg-slate-800">閉じる</button>
+        </div>
+        <div class="w-full h-56">
+          <canvas id="trend-line-chart"></canvas>
+        </div>
+      </div>
+    </section>
+
     <!-- Matrix Table -->
     <section id="heatmap-section" class="hidden space-y-3">
       <div class="flex flex-wrap items-baseline justify-between gap-2 rule-strong-b pb-2">
@@ -223,7 +288,6 @@
     const ALL_ORDER = [...DOMESTIC_ORDER, ...OVERSEAS_ORDER];
     const LOCAL_ONLY_PFS = new Set(['netflix', 'prime_video', 'disney_plus', 'abema', 'danime']);
 
-    // テレビ朝日 放送枠の固定優先順（IMAnimation W → IMAnimation → NUMAnimation → ドラえもん → クレヨンしんちゃん → PicoAni）
     const TV_SLOT_ORDER = [
       'imanimationw',
       'imanimation',
@@ -238,7 +302,6 @@
       'ポップパップポルターズ',
     ];
 
-    // 恒久的に除外する作品
     const BLOCKED_TV_TITLES = [
       'メダリスト',
       '勇者刑に処す',
@@ -246,7 +309,6 @@
       'クノン',
     ];
 
-    // プラットフォーム別の識別カラー
     const PF_META = {
       netflix:        { label: 'Netflix',        short: 'Netflix',  hex: '#E50914', cycle: 'daily',      weight: 1.0 },
       prime_video:    { label: 'Prime Video',    short: 'Prime',    hex: '#00A8E1', cycle: 'daily',      weight: 1.0 },
@@ -359,6 +421,14 @@
     let hideEmpty = false;
     let highlightQuery = '';
 
+    // Google Trends State
+    let rawTrendData = null;
+    let trendRows = [];
+    let trendMode = 'top10'; // 'top10' | 'unranked' | 'all'
+    let trendSearchQuery = '';
+    let selectedTrendKey = '';
+    let trendChartInstance = null;
+
     function hasJapanese(str) {
       return /[\u3040-\u30FF\u3400-\u9FFF]/.test(String(str || ''));
     }
@@ -366,8 +436,35 @@
     function normalizeMatchKey(str) {
       return String(str || '')
         .toLowerCase()
+        .replace(/[〜～]/g, '~')
         .replace(/[#＃]/g, '')
         .replace(/[\s・：:！!？?「」『』（）()【】\[\]\-_]/g, '');
+    }
+
+    function formatWeekLabel(dateStr) {
+      if (!dateStr) return '';
+      const m = String(dateStr).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!m) return dateStr;
+      return `${Number(m[2])}/${Number(m[3])}週`;
+    }
+
+    function buildSparklineSvg(values, diff) {
+      if (!values || values.length === 0) return '—';
+      const w = 96;
+      const h = 24;
+      const pad = 2;
+      const max = Math.max(...values, 1);
+      const min = Math.min(...values, 0);
+      const span = max - min || 1;
+      const pts = values.map((v, i) => {
+        const x = values.length === 1 ? w / 2 : pad + (i / (values.length - 1)) * (w - pad * 2);
+        const y = h - pad - ((v - min) / span) * (h - pad * 2);
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      }).join(' ');
+      const stroke = diff > 0 ? '#10B981' : (diff < 0 ? '#F43F5E' : '#4285F4');
+      return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" class="inline-block align-middle overflow-visible">
+        <polyline fill="none" stroke="${stroke}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="${pts}" />
+      </svg>`;
     }
 
     function pickBestTitle(existingTitle, candidateTitle) {
@@ -452,6 +549,9 @@
         btn.textContent = 'DARK';
       }
       localStorage.setItem('anime_tracker_theme', theme);
+      if (selectedTrendKey && !document.getElementById('trend-detail-box').classList.contains('hidden')) {
+        renderSelectedTrendChart(selectedTrendKey);
+      }
     }
     applyTheme(savedTheme);
 
@@ -615,11 +715,9 @@
       const tNorm = normalizeMatchKey(title);
       const slotMap = tvAsahiConfig.slot_map || {};
 
-      // 1. タイトル自体に常時枠（ドラえもん / クレヨンしんちゃん）が含まれる場合
       if (tNorm.includes(normalizeMatchKey('ドラえもん'))) return 3;
       if (tNorm.includes(normalizeMatchKey('クレヨンしんちゃん'))) return 4;
 
-      // 2. slot_map の枠名を TV_SLOT_ORDER と照合（正規化一致・otherはスキップ）
       for (const [k, slotName] of Object.entries(slotMap)) {
         const kNorm = normalizeMatchKey(k);
         if (kNorm && (tNorm.includes(kNorm) || kNorm.includes(tNorm))) {
@@ -630,7 +728,6 @@
         }
       }
 
-      // 3. タイトル自体に PicoAni 枠名・既知作品名が含まれる場合
       for (let i = 0; i < TV_SLOT_ORDER.length; i++) {
         const sNorm = normalizeMatchKey(TV_SLOT_ORDER[i]);
         if (sNorm && tNorm.includes(sNorm)) return i;
@@ -666,9 +763,7 @@
         .sort((a, b) => {
           const sa = getTvSlotOrderIndex(a.title);
           const sb = getTvSlotOrderIndex(b.title);
-          // 1. 枠順（IMAnimation W → IMAnimation → NUMAnimation → ドラえもん → クレヨンしんちゃん → PicoAni）
           if (sa !== sb) return sa - sb;
-          // 2. 同じ枠内（PicoAni等）は by_season / display_order（放送曜日・時間の早い順）
           const oa = getTvDisplayOrderIndex(a.title, seasonList);
           const ob = getTvDisplayOrderIndex(b.title, seasonList);
           if (oa !== ob) return oa - ob;
@@ -1000,6 +1095,200 @@
       return { html, hits };
     }
 
+    // ---------- Google Trends Functions ----------
+    function checkIsRankedInCurrentIndex(workId, keyword) {
+      if (workId && allWorksIndex.some(w => !w.neverRanked && w.key === workId)) return true;
+      const normKw = normalizeMatchKey(String(keyword || '').replace(/\s*アニメ\s*$/, ''));
+      if (!normKw) return false;
+      return allWorksIndex.some(w => {
+        if (w.neverRanked) return false;
+        const nT = normalizeMatchKey(w.title);
+        const nR = normalizeMatchKey(w.rawTitle);
+        return (nT && (nT.includes(normKw) || normKw.includes(nT)))
+            || (nR && (nR.includes(normKw) || normKw.includes(nR)));
+      });
+    }
+
+    function buildTrendRows() {
+      const section = document.getElementById('trend-section');
+      const meta = document.getElementById('trend-meta');
+      const items = (rawTrendData && Array.isArray(rawTrendData.items)) ? rawTrendData.items : [];
+      const map = new Map();
+
+      if (items.length === 0) {
+        section.classList.add('hidden');
+        return;
+      }
+
+      items.forEach(it => {
+        const key = it.series_id || it.work_id || it.keyword;
+        if (!key) return;
+        if (!map.has(key)) {
+          map.set(key, { key, workId: it.work_id || '', keyword: it.keyword || key, scores: {} });
+        }
+        if (it.interest_score !== null && it.interest_score !== undefined) {
+          map.get(key).scores[it.date] = Number(it.interest_score);
+        }
+      });
+
+      trendRows = Array.from(map.values()).map(entry => {
+        const dates = Object.keys(entry.scores).sort();
+        const values = dates.map(d => entry.scores[d]);
+        const latestDate = dates[dates.length - 1] || '';
+        const latest = values.length > 0 ? values[values.length - 1] : 0;
+        const prev = values.length > 1 ? values[values.length - 2] : latest;
+        const diff = latest - prev;
+        const isRanked = checkIsRankedInCurrentIndex(entry.workId, entry.keyword);
+        return { ...entry, dates, values, latestDate, latest, prev, diff, isRanked };
+      }).filter(r => r.dates.length > 0);
+
+      if (trendRows.length === 0) {
+        section.classList.add('hidden');
+        return;
+      }
+
+      section.classList.remove('hidden');
+      const latestAny = trendRows.reduce((acc, r) => (r.latestDate > acc ? r.latestDate : acc), '');
+      document.getElementById('trend-th-latest').textContent = latestAny ? `最新(${formatWeekLabel(latestAny)})` : '最新';
+      document.getElementById('trend-mode-all-btn').textContent = `全件(${trendRows.length}件)`;
+      meta.textContent = `最終取得: ${(rawTrendData.generated_at || '').slice(0, 16).replace('T', ' ')} UTC`;
+
+      renderTrendTable();
+    }
+
+    function renderTrendTable() {
+      const tbody = document.getElementById('trend-tbody');
+      if (!tbody) return;
+      const q = trendSearchQuery.trim().toLowerCase();
+
+      let list = trendRows.filter(r => !q || String(r.keyword).toLowerCase().includes(q));
+      if (trendMode === 'unranked') list = list.filter(r => !r.isRanked);
+
+      list.sort((a, b) => (b.diff - a.diff) || (b.latest - a.latest));
+      if (trendMode === 'top10' && !q) list = list.slice(0, 10);
+
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="px-3 py-6 text-center ink-muted">該当する作品はありません。</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map((r, i) => {
+        const diffHtml = r.diff > 0
+          ? `<span class="text-emerald-700 dark:text-emerald-400 font-extrabold">▲ +${r.diff}</span>`
+          : (r.diff < 0
+            ? `<span class="text-rose-700 dark:text-rose-400 font-bold">▼ ${r.diff}</span>`
+            : `<span class="ink-muted font-medium">±0</span>`);
+        const rankBadgeHtml = r.isRanked
+          ? `<span class="text-[10px] font-bold px-2 py-0.5 bg-indigo-50 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300 rounded-sm">ランクイン中</span>`
+          : `<span class="text-[10px] font-bold px-2 py-0.5 bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200 rounded-sm">圏外（要注目）</span>`;
+        const isSel = selectedTrendKey === r.key;
+        return `<tr class="cursor-pointer transition-colors ${isSel ? 'bg-sky-50/70 dark:bg-sky-950/30' : 'hover:bg-slate-50 dark:hover:bg-slate-800/50'}" data-trend-key="${escapeHtml(r.key)}">
+          <td class="px-3 py-2 text-center font-bold tabular ink-muted">${i + 1}</td>
+          <td class="px-3 py-2 font-bold">${escapeHtml(r.keyword)}</td>
+          <td class="px-3 py-2 text-center font-black tabular">${r.latest}</td>
+          <td class="px-3 py-2 text-center tabular whitespace-nowrap">${diffHtml}</td>
+          <td class="px-3 py-2 text-center whitespace-nowrap">${buildSparklineSvg(r.values.slice(-12), r.diff)}</td>
+          <td class="px-3 py-2 text-center whitespace-nowrap">${rankBadgeHtml}</td>
+        </tr>`;
+      }).join('');
+
+      tbody.querySelectorAll('tr[data-trend-key]').forEach(tr => {
+        tr.addEventListener('click', () => {
+          const key = tr.getAttribute('data-trend-key');
+          selectedTrendKey = key;
+          renderTrendTable();
+          renderSelectedTrendChart(key);
+        });
+      });
+    }
+
+    function renderSelectedTrendChart(seriesKey) {
+      const box = document.getElementById('trend-detail-box');
+      const r = trendRows.find(x => x.key === seriesKey);
+      if (!r) {
+        box.classList.add('hidden');
+        return;
+      }
+      box.classList.remove('hidden');
+      document.getElementById('trend-detail-title').textContent = `${r.keyword}（最新 ${formatWeekLabel(r.latestDate)}: ${r.latest}）`;
+
+      if (trendChartInstance) {
+        trendChartInstance.destroy();
+        trendChartInstance = null;
+      }
+      const isDark = document.documentElement.classList.contains('dark');
+      const tickColor = isDark ? '#9BA0AA' : '#5F6368';
+      const gridColor = isDark ? '#2A2D35' : '#E0E0E0';
+
+      const ctx = document.getElementById('trend-line-chart').getContext('2d');
+      trendChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: r.dates.map(formatWeekLabel),
+          datasets: [{
+            label: r.keyword,
+            data: r.values,
+            borderColor: '#4285F4',
+            backgroundColor: 'rgba(66, 133, 244, 0.12)',
+            fill: true,
+            tension: 0.15,
+            borderWidth: 2,
+            pointRadius: 3,
+            pointHoverRadius: 5,
+            pointBackgroundColor: '#4285F4',
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          scales: {
+            y: { min: 0, max: 100, ticks: { stepSize: 25, color: tickColor }, grid: { color: gridColor }, border: { display: false } },
+            x: { ticks: { color: tickColor }, grid: { display: false }, border: { color: gridColor } }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                title: items => r.dates[items[0].dataIndex] ? `${r.dates[items[0].dataIndex]} 週` : '',
+                label: item => `${r.keyword}（相対値）: ${item.raw}`,
+              }
+            }
+          }
+        }
+      });
+    }
+
+    async function loadTrendStatus() {
+      try {
+        const res = await fetch(`./data/trend_status.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return;
+        rawTrendData = await res.json();
+      } catch {
+        rawTrendData = null;
+      }
+    }
+
+    document.querySelectorAll('.trend-mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        trendMode = btn.getAttribute('data-mode') || 'top10';
+        document.querySelectorAll('.trend-mode-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderTrendTable();
+      });
+    });
+
+    document.getElementById('trend-search').addEventListener('input', e => {
+      trendSearchQuery = e.target.value || '';
+      renderTrendTable();
+    });
+
+    document.getElementById('trend-detail-close').addEventListener('click', () => {
+      selectedTrendKey = '';
+      document.getElementById('trend-detail-box').classList.add('hidden');
+      renderTrendTable();
+    });
+
     function render() {
       const domesticEl = document.getElementById('grid-domestic');
       const overseasEl = document.getElementById('grid-overseas');
@@ -1200,7 +1489,7 @@
       const basePath = dateStr ? `./data/archive/${dateStr}.json` : './data/latest.json';
       const path = `${basePath}?t=${Date.now()}`;
       try {
-        await loadTvAsahiList();
+        await Promise.all([loadTvAsahiList(), loadTrendStatus()]);
         const res = await fetch(path, { cache: 'no-store' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         currentData = await res.json();
@@ -1212,6 +1501,7 @@
         render();
         await computeHistoryMetrics(currentData.available_dates || [], currentData.date, currentData.season);
         render();
+        buildTrendRows();
         renderSearchDropdown(document.getElementById('search-input').value);
       } catch (e) {
         document.getElementById('meta-info').textContent = 'データ読み込み待機中（data/latest.json 未生成）';
