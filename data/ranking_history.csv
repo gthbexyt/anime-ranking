@@ -403,7 +403,7 @@
 2026-12-30,2026-fall,hulu,Hulu,daily,2,ダウンタウンのガキの使いやあらへんで! 絶対に笑ってはいけない／罰ゲーム シリーズ,ダウンタウンのガキの使いやあらへんで! 絶対に笑ってはいけない／罰ゲーム シリーズ,,false,excluded,0
 2026-12-30,2026-fall,hulu,Hulu,daily,3,謎とき冒険バラエティー 世界の果てまでイッテＱ!,謎とき冒険バラエティー 世界の果てまでイッテＱ!,,false,excluded,0
 2026-12-30,2026-fall,hulu,Hulu,daily,4,名探偵コナン,名探偵コナン,mal_235,true,up,1
-2026-12-30,2026-fall,hulu,Hulu,daily,5,凶乱令嬢ニア･リストン 病弱令嬢に転生した神殺しの武人の華麗なる無双録,凶乱令嬢ニア･リストン 病弱令嬢に転生した神殺しの武人の華麗なる無双録,,false,excluded,0
+2026-12-30,2026-fall,hulu,Hulu,daily,5,凶乱令嬢ニア・リストン,凶乱令嬢ニア･リストン 病弱令嬢に転生した神殺しの武人の華麗なる無双録,mal_63382,true,stay,0
 2026-12-30,2026-fall,hulu,Hulu,daily,6,転生ゴブリンだけど質問ある？,転生ゴブリンだけど質問ある?,mal_63712,true,new,0
 2026-12-30,2026-fall,hulu,Hulu,daily,7,世界最強の魔女、始めました,世界最強の魔女、始めました,mal_64084,true,new,0
 2026-12-30,2026-fall,hulu,Hulu,daily,8,白銀山荘占拠,白銀山荘占拠,,false,excluded,0
@@ -450,15 +450,15 @@
 2026-12-31,2026-fall,myanimelist,MyAnimeList,cumulative,9,追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。　～俺は武器だけじゃなく、あらゆるものに『強化ポイント』を付与できるし、俺の意思でいつでも効果を解除できるけど、残った人たち大丈夫？～,"Tsuihou sareta Cheat Fuyo Majutsushi wa Kimama na Second Life wo Ouka suru. Ore wa Buki dake ja Naku, Arayuru Mono ni ""Kyouka Point"" wo Fuyo Dekiru shi, Ore no Ishi de Itsudemo Kouka wo Kaijo Dekiru kedo, Nokotta Hitotachi Daijoubu?",mal_63431,true,stay,0
 2026-12-31,2026-fall,myanimelist,MyAnimeList,cumulative,10,東京リベンジャーズ 三天戦争編,Tokyo Revengers: Santen Sensou-hen,tokyo_revengers,true,new,0
 2026-12-31,2026-fall,anilist,AniList,daily,1,ブラッククローバー 第2期,ブラッククローバー 第2期,mal_61967,true,stay,0
-2026-12-31,2026-fall,anilist,AniList,daily,2,テムパル～アイテムの力～,テムパル～アイテムの力～,mal_64340,true,up,1
-2026-12-31,2026-fall,anilist,AniList,daily,3,生徒会にも穴はある！,生徒会にも穴はある！,mal_61578,true,down,-1
-2026-12-31,2026-fall,anilist,AniList,daily,4,アオのハコ Season２,アオのハコ Season２,mal_61323,true,up,5
-2026-12-31,2026-fall,anilist,AniList,daily,5,ホタルの嫁入り,ホタルの嫁入り,mal_63293,true,up,1
-2026-12-31,2026-fall,anilist,AniList,daily,6,フールナイト,フールナイト,mal_64459,true,down,-2
-2026-12-31,2026-fall,anilist,AniList,daily,7,薬屋のひとりごと 第3期,薬屋のひとりごと 第3期,mal_61987,true,down,-2
-2026-12-31,2026-fall,anilist,AniList,daily,8,追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。　～俺は武器だけじゃなく、あらゆるものに『強化ポイント』を付与できるし、俺の意思でいつでも効果を解除できるけど、残った人たち大丈夫？～,追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。　～俺は武器だけじゃなく、あらゆるものに『強化ポイント』を付与できるし、俺の意思でいつでも効果を解除できるけど、残った人たち大丈夫？～,mal_63431,true,new,0
-2026-12-31,2026-fall,anilist,AniList,daily,9,目覚めたら最強装備と宇宙船持ちだったので、一戸建て目指して傭兵として自由に生きたい,目覚めたら最強装備と宇宙船持ちだったので、一戸建て目指して傭兵として自由に生きたい,mal_60948,true,down,-2
-2026-12-31,2026-fall,anilist,AniList,daily,10,信者ゼロの女神サマと始める異世界攻略,信者ゼロの女神サマと始める異世界攻略,mal_63292,true,stay,0
+2026-12-31,2026-fall,anilist,AniList,daily,2,生徒会にも穴はある！,生徒会にも穴はある！,mal_61578,true,stay,0
+2026-12-31,2026-fall,anilist,AniList,daily,3,テムパル～アイテムの力～,テムパル～アイテムの力～,mal_64340,true,stay,0
+2026-12-31,2026-fall,anilist,AniList,daily,4,薬屋のひとりごと 第3期,薬屋のひとりごと 第3期,mal_61987,true,up,1
+2026-12-31,2026-fall,anilist,AniList,daily,5,信者ゼロの女神サマと始める異世界攻略,信者ゼロの女神サマと始める異世界攻略,mal_63292,true,up,5
+2026-12-31,2026-fall,anilist,AniList,daily,6,追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。　～俺は武器だけじゃなく、あらゆるものに『強化ポイント』を付与できるし、俺の意思でいつでも効果を解除できるけど、残った人たち大丈夫？～,追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。　～俺は武器だけじゃなく、あらゆるものに『強化ポイント』を付与できるし、俺の意思でいつでも効果を解除できるけど、残った人たち大丈夫？～,mal_63431,true,new,0
+2026-12-31,2026-fall,anilist,AniList,daily,7,アオのハコ Season２,アオのハコ Season２,mal_61323,true,up,2
+2026-12-31,2026-fall,anilist,AniList,daily,8,フールナイト,フールナイト,mal_64459,true,down,-4
+2026-12-31,2026-fall,anilist,AniList,daily,9,氷の城壁 第2期,氷の城壁 第2期,mal_64534,true,down,-1
+2026-12-31,2026-fall,anilist,AniList,daily,10,ホタルの嫁入り,ホタルの嫁入り,mal_63293,true,down,-4
 2026-12-31,2026-fall,anime_corner,Anime Corner,weekly,1,ホタルの嫁入り,Firefly Wedding,mal_63293,true,stay,0
 2026-12-31,2026-fall,anime_corner,Anime Corner,weekly,2,生徒会にも穴はある！,Even the Student Council Has Its Holes!,mal_61578,true,stay,0
 2026-12-31,2026-fall,anime_corner,Anime Corner,weekly,3,薬屋のひとりごと 第3期,The Apothecary Diaries Season 3,mal_61987,true,stay,0
@@ -504,7 +504,7 @@
 2026-12-31,2026-fall,unext,U-NEXT,daily,3,LOST10,LOST10,,false,excluded,0
 2026-12-31,2026-fall,unext,U-NEXT,daily,4,薬屋のひとりごと 第3期,薬屋のひとりごと 第3期,mal_61987,true,stay,0
 2026-12-31,2026-fall,unext,U-NEXT,daily,5,VIVANT(2023),VIVANT(2023),,false,excluded,0
-2026-12-31,2026-fall,unext,U-NEXT,daily,6,薬屋のひとりごと 第3期,総集編 薬屋のひとりごと,mal_61987,true,down,-2
+2026-12-31,2026-fall,unext,U-NEXT,daily,6,薬屋のひとりごと 第3期,総集編 薬屋のひとりごと,mal_61987,true,stay,0
 2026-12-31,2026-fall,unext,U-NEXT,daily,7,追放された転生重騎士はゲーム知識で無双する,追放された転生重騎士はゲーム知識で無双する,mal_59741,true,stay,0
 2026-12-31,2026-fall,unext,U-NEXT,daily,8,どうも、好きな人に惚れ薬を依頼された魔女です。,どうも、好きな人に惚れ薬を依頼された魔女です。,mal_63409,true,stay,0
 2026-12-31,2026-fall,unext,U-NEXT,daily,9,凶乱令嬢ニア・リストン,凶乱令嬢ニア・リストン 病弱令嬢に転生した神殺しの武人の華麗なる無双録,mal_63382,true,stay,0
@@ -516,7 +516,7 @@
 2026-12-31,2026-fall,hulu,Hulu,daily,5,白銀山荘占拠,白銀山荘占拠,,false,excluded,0
 2026-12-31,2026-fall,hulu,Hulu,daily,6,薬屋のひとりごと 第3期,薬屋のひとりごと 第3期,mal_61987,true,up,3
 2026-12-31,2026-fall,hulu,Hulu,daily,7,2026 MUSIC BANK GLOBAL FESTIVAL IN JAPAN,2026 MUSIC BANK GLOBAL FESTIVAL IN JAPAN,,false,excluded,0
-2026-12-31,2026-fall,hulu,Hulu,daily,8,凶乱令嬢ニア・リストン,凶乱令嬢ニア･リストン 病弱令嬢に転生した神殺しの武人の華麗なる無双録,mal_63382,true,new,0
+2026-12-31,2026-fall,hulu,Hulu,daily,8,凶乱令嬢ニア・リストン,凶乱令嬢ニア･リストン 病弱令嬢に転生した神殺しの武人の華麗なる無双録,mal_63382,true,down,-3
 2026-12-31,2026-fall,hulu,Hulu,daily,9,世界最強の魔女、始めました,世界最強の魔女、始めました,mal_64084,true,down,-2
 2026-12-31,2026-fall,hulu,Hulu,daily,10,冰剣の魔術師が世界を統べるⅡ,冰剣の魔術師が世界を統べるⅡ,mal_64254,true,new,0
 2026-12-31,2026-fall,danime,dアニメストア,daily,1,追放された転生重騎士はゲーム知識で無双する,追放された転生重騎士はゲーム知識で無双する,mal_59741,true,up,2
