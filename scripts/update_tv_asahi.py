@@ -26,16 +26,43 @@ DEFAULT_EXCLUDE_KEYWORDS = [
     "アニメイジング",
 ]
 
-# 放送枠の並び順（数字が小さいほど左に表示）
+# 恒久的に排除するゴミ作品（部分一致）
+BLOCKED_WORK_KEYWORDS = (
+    "メダリスト",
+    "勇者刑に処す",
+    "魔術師クノンは見えている",
+    "クノン",
+)
+
+# 放送枠の固定優先順（数字が小さいほど左に表示）
 SLOT_PRIORITY = {
     "imanimation_w": 1,
+    "imanimationw": 1,
     "imanimation": 2,
     "numanimation": 3,
     "regular_shinchan": 4,
+    "クレヨンしんちゃん": 4,
     "regular_doraemon": 5,
-    "picoani": 6,
+    "ドラえもん": 5,
+    "しろたん": 6,
+    "コウペンちゃん": 7,
+    "ポップパップポルターズ": 8,
+    "picoani": 9,
     "other": 99,
 }
+
+# 2026年秋など、手動で確定させた並び順（部分一致で最優先判定）
+FIXED_TITLE_PRIORITY = [
+    ("魔法騎士レイアース", 1),
+    ("ゾンビさがしてます", 2),
+    ("貸した魔力は", 3),
+    ("クレヨンしんちゃん", 4),
+    ("ドラえもん", 5),
+    ("しろたん", 6),
+    ("コウペンちゃん", 7),
+    ("ポップパップポルターズ", 8),
+]
+
 
 def get_slot_from_url(url):
     u = (url or "").lower()
@@ -48,6 +75,7 @@ def get_slot_from_url(url):
     if "picoani" in u:
         return "picoani"
     return "other"
+
 
 def get_current_season_jst():
     jst = datetime.timezone(datetime.timedelta(hours=9))
@@ -63,12 +91,15 @@ def get_current_season_jst():
     else:
         return f"{y}-fall"
 
+
 def get_today_str_jst():
     jst = datetime.timezone(datetime.timedelta(hours=9))
     return datetime.datetime.now(jst).strftime("%Y-%m-%d")
 
+
 def has_japanese(text):
     return bool(re.search(r"[\u3040-\u30FF\u3400-\u9FFF]", text or ""))
+
 
 def normalize_title(text):
     if not text:
@@ -79,11 +110,21 @@ def normalize_title(text):
     s = re.sub(r"\s*(公式サイト|公式HP|｜テレビ朝日|\|\s*テレビ朝日).*$", "", s)
     return s.strip()
 
+
+def normalize_match_key(text):
+    s = normalize_title(text).lower()
+    s = re.sub(r"[#＃\s・：:！!？?「」『』（）()【】\[\]\-_]", "", s)
+    return s
+
+
 def is_excluded(text, exclude_keywords):
     if not text:
         return True
     low = text.lower()
+    if any(b in text for b in BLOCKED_WORK_KEYWORDS):
+        return True
     return any(ex in low for ex in exclude_keywords if ex)
+
 
 def is_valid_title(text, exclude_keywords):
     if not text or len(text) < 2 or len(text) > 50:
@@ -97,6 +138,7 @@ def is_valid_title(text, exclude_keywords):
         if low == nw or (nw in low and len(text) <= len(nw) + 4):
             return False
     return True
+
 
 class TitleExtractor(HTMLParser):
     def __init__(self):
@@ -130,6 +172,7 @@ class TitleExtractor(HTMLParser):
         if self.in_target:
             self.buffer.append(data)
 
+
 def fetch_titles_from_url(url, exclude_keywords):
     found = set()
     try:
@@ -148,18 +191,24 @@ def fetch_titles_from_url(url, exclude_keywords):
         print(f"[WARN] Failed to fetch {url}: {e}")
     return found
 
-def infer_slot(title, slot_map):
-    t_norm = normalize_title(title)
-    t_low = t_norm.lower()
-    if "クレヨンしんちゃん" in t_low:
-        return "regular_shinchan"
-    if "ドラえもん" in t_low:
-        return "regular_doraemon"
-    # slot_map に一致するものがいれば優先
+
+def infer_priority(title, slot_map):
+    t_key = normalize_match_key(title)
+
+    # 1. 確定済みの作品順（最優先）
+    for kw, prio in FIXED_TITLE_PRIORITY:
+        if normalize_match_key(kw) in t_key:
+            return prio
+
+    # 2. slot_map の枠順（表記ゆれを吸収）
     for k, v in slot_map.items():
-        if normalize_title(k).lower() == t_low or normalize_title(k).lower() in t_low:
-            return v
-    return "other"
+        k_key = normalize_match_key(k)
+        if k_key and (k_key == t_key or k_key in t_key or t_key in k_key):
+            slot_key = str(v or "").strip().lower()
+            return SLOT_PRIORITY.get(slot_key, SLOT_PRIORITY.get(v, 99))
+
+    return 99
+
 
 def main():
     if not os.path.exists(JSON_PATH):
@@ -170,9 +219,7 @@ def main():
         data = json.load(f)
 
     sources = data.get("sources", [])
-    # ANiMAZiNG!!!枠のURLは恒久的にスキップ
     sources = [u for u in sources if "animazing" not in u.lower()]
-    # picoani/program/ が無ければ自動補完
     if not any("picoani" in u.lower() for u in sources):
         sources.append("https://www.tv-asahi.co.jp/picoani/program/")
 
@@ -193,10 +240,9 @@ def main():
     today = get_today_str_jst()
 
     season_list = [s for s in by_season.get(season, []) if not is_excluded(s, exclude_keywords)]
-    season_set_lower = {normalize_title(s).lower() for s in season_list}
-    kw_set_lower = {normalize_title(k).lower() for k in existing_keywords}
+    season_key_set = {normalize_match_key(s) for s in season_list}
 
-    # 枠ごとにタイトルを収集（other より固有枠を優先して slot_map を更新）
+    # 枠ごとにタイトルを収集（slot_map の補完用）
     scraped_by_slot = {}
     for url in sources:
         slot = get_slot_from_url(url)
@@ -207,62 +253,38 @@ def main():
     def pick_best_slot(slots):
         return sorted(slots, key=lambda s: SLOT_PRIORITY.get(s, 99))[0]
 
-    added_count = 0
-
-    # 既存キーワードと照合し、枠情報を自動記録＆当クールに追加
+    # 既存キーワードの slot_map のみ補完（by_season の手動並びを壊さない）
     for kw in existing_keywords:
-        kw_norm = normalize_title(kw)
-        if not has_japanese(kw_norm) or is_excluded(kw_norm, exclude_keywords):
+        kw_key = normalize_match_key(kw)
+        if not kw_key or not has_japanese(kw) or is_excluded(kw, exclude_keywords):
             continue
-        kw_low = kw_norm.lower()
-
         matched_slots = set()
         for st, slots in scraped_by_slot.items():
-            st_low = st.lower()
-            if kw_low in st_low or st_low in kw_low:
+            st_key = normalize_match_key(st)
+            if kw_key in st_key or st_key in kw_key:
                 matched_slots.update(slots)
+        if matched_slots and kw not in slot_map:
+            slot_map[kw] = pick_best_slot(matched_slots)
 
-        if matched_slots:
-            best = pick_best_slot(matched_slots)
-            current_slot = slot_map.get(kw, "other")
-            if SLOT_PRIORITY.get(best, 99) < SLOT_PRIORITY.get(current_slot, 99):
-                slot_map[kw] = best
-            if kw_low not in season_set_lower:
-                season_list.append(kw)
-                season_set_lower.add(kw_low)
-                added_count += 1
+    # display_order が未設定なら season_list をベースにする
+    base_list = season_list if season_list else [
+        k for k in data.get("display_order", []) if not is_excluded(k, exclude_keywords)
+    ]
 
-    # 未知の新規作品があれば keywords / slot_map / 当クール のすべてに自動追記
-    for st in sorted(scraped_by_slot.keys()):
-        st_low = st.lower()
-        if is_excluded(st, exclude_keywords):
-            continue
-        if any(st_low in ek or ek in st_low for ek in kw_set_lower if has_japanese(ek)):
-            continue
-        best = pick_best_slot(scraped_by_slot[st])
-        existing_keywords.append(st)
-        kw_set_lower.add(st_low)
-        slot_map[st] = best
-        if st_low not in season_set_lower:
-            season_list.append(st)
-            season_set_lower.add(st_low)
-            added_count += 1
-
-    # 枠の優先度順に自動ソート（IMAnimation W → IMAnimation → NUMAnimation → しんちゃん → ドラえもん → ピコアニ → その他）
     old_order = data.get("display_order", [])
+
     def sort_key(title):
-        slot = infer_slot(title, slot_map)
-        prio = SLOT_PRIORITY.get(slot, 99)
-        t_low = normalize_title(title).lower()
+        prio = infer_priority(title, slot_map)
+        t_key = normalize_match_key(title)
         old_idx = 9999
         for i, o in enumerate(old_order):
-            o_low = normalize_title(o).lower()
-            if o_low and (o_low == t_low or o_low in t_low or t_low in o_low):
+            o_key = normalize_match_key(o)
+            if o_key and (o_key == t_key or o_key in t_key or t_key in o_key):
                 old_idx = i
                 break
         return (prio, old_idx, title)
 
-    sorted_season = sorted(set(season_list), key=sort_key)
+    sorted_season = sorted(dict.fromkeys(base_list), key=sort_key)
 
     by_season[season] = sorted_season
     data["sources"] = sources
@@ -276,7 +298,8 @@ def main():
     with open(JSON_PATH, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
 
-    print(f"[OK] Updated {JSON_PATH} for season={season} (added={added_count}, total_in_season={len(sorted_season)})")
+    print(f"[OK] Updated {JSON_PATH} for season={season} (total_in_season={len(sorted_season)})")
+
 
 if __name__ == "__main__":
     main()
