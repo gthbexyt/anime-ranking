@@ -908,13 +908,13 @@
         },
         {
           "rank": 5,
-          "canonical_id": null,
-          "canonical_title": "凶乱令嬢ニア･リストン 病弱令嬢に転生した神殺しの武人の華麗なる無双録",
-          "title": "凶乱令嬢ニア･リストン 病弱令嬢に転生した神殺しの武人の華麗なる無双録",
+          "canonical_id": "mal_63382",
+          "canonical_title": "凶乱令嬢ニア・リストン",
+          "title": "凶乱令嬢ニア・リストン",
           "raw_title": "凶乱令嬢ニア･リストン 病弱令嬢に転生した神殺しの武人の華麗なる無双録",
-          "is_anime": false,
+          "is_anime": true,
           "url": "/nia-liston-the-merciless-maiden",
-          "status": "excluded",
+          "status": "stay",
           "diff": 0
         },
         {
