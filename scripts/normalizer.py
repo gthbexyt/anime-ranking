@@ -1,3 +1,4 @@
+import difflib
 import json
 import os
 import re
@@ -46,12 +47,46 @@ class WorkNormalizer:
                 if key:
                     self.alias_map[key] = w
 
-    def resolve(self, raw_title: str):
-        key = normalize_text(raw_title)
+    def resolve(self, raw_title: str, fuzzy_threshold: float = 0.72):
+        cleaned = strip_badge_prefix(raw_title)
+        key = normalize_text(cleaned)
+        if not key:
+            return None, cleaned, False
+
+        # 第1段階: 正規化完全一致
         if key in self.alias_map:
             w = self.alias_map[key]
             return w["canonical_id"], w["canonical_title"], True
-        return None, strip_badge_prefix(raw_title), False
+
+        # 第2段階A: 包含一致（サブタイトル有無・略称の吸収）
+        best_sub_work = None
+        best_sub_len = 0
+        for alias_key, w in self.alias_map.items():
+            if len(alias_key) < 4 or len(key) < 4:
+                continue
+            if alias_key in key or key in alias_key:
+                overlap_len = min(len(alias_key), len(key))
+                if overlap_len > best_sub_len:
+                    best_sub_len = overlap_len
+                    best_sub_work = w
+        if best_sub_work and best_sub_len >= 4:
+            return best_sub_work["canonical_id"], best_sub_work["canonical_title"], True
+
+        # 第2段階B: 類似度判定（difflib）
+        best_ratio = 0.0
+        best_work = None
+        for alias_key, w in self.alias_map.items():
+            if len(alias_key) < 3:
+                continue
+            ratio = difflib.SequenceMatcher(None, key, alias_key).ratio()
+            if ratio > best_ratio:
+                best_ratio = ratio
+                best_work = w
+
+        if best_work and best_ratio >= fuzzy_threshold:
+            return best_work["canonical_id"], best_work["canonical_title"], True
+
+        return None, cleaned, False
 
     def save_unmatched_log(self, unmatched_titles: list, path: str = "data/unmatched.json"):
         unique = sorted(set(unmatched_titles))
