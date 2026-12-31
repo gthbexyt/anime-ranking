@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T04:41:58.955325+00:00",
+  "generated_at": "2026-12-31T04:52:01.572731+00:00",
   "day_boundary": "UTC 00:00 (JST 09:00)",
   "current_date_utc": "2026-12-31",
   "min_items_rule": 10,
@@ -268,7 +268,7 @@
       "hulu": {
         "status": "ok",
         "count": 10,
-        "anime_count": 5,
+        "anime_count": 6,
         "error": ""
       },
       "myanimelist": {
