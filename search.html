@@ -42,6 +42,28 @@
     .tabular { font-variant-numeric: tabular-nums; }
     .thin-scroll::-webkit-scrollbar { height: 6px; width: 6px; }
     .thin-scroll::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.35); border-radius: 9999px; }
+    .tab-btn.active {
+      background-color: #4F46E5;
+      color: #FFFFFF;
+      border-color: #4F46E5;
+    }
+    .dark .tab-btn.active {
+      background-color: #6366F1;
+      color: #FFFFFF;
+      border-color: #6366F1;
+    }
+    .quick-date-btn.active {
+      background-color: #1E293B;
+      color: #FFFFFF;
+      border-color: #1E293B;
+    }
+    .dark .quick-date-btn.active {
+      background-color: #E2E8F0;
+      color: #0F172A;
+      border-color: #E2E8F0;
+    }
+    th.sortable { cursor: pointer; user-select: none; }
+    th.sortable:hover { background-color: rgba(99, 102, 241, 0.08); }
   </style>
 </head>
 <body class="min-h-screen transition-colors duration-150">
@@ -62,40 +84,20 @@
     </div>
   </header>
 
-  <main class="max-w-[1520px] mx-auto px-5 py-6 space-y-8">
-    <section class="surface rule-all p-5 space-y-3">
-      <div class="flex flex-wrap items-baseline justify-between gap-2 rule-strong-b pb-2">
-        <h2 class="font-serif text-lg font-bold">取得状況（最低取得件数：10件 / アニメ以外含む）</h2>
-        <div class="flex flex-wrap items-center gap-3 text-[11px] ink-muted">
-          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-emerald-500 inline-block"></span>OK (10件+)</span>
-          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-amber-400 inline-block"></span>件数不足 (1〜9件)</span>
-          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-rose-500 inline-block"></span>未取得 / 異常</span>
-        </div>
-      </div>
-      <div class="overflow-x-auto thin-scroll">
-        <table id="health-table" class="w-full text-[11px] border-collapse"></table>
-      </div>
-    </section>
+  <main class="max-w-[1520px] mx-auto px-5 py-5 space-y-5">
+    <!-- Tab Navigation -->
+    <nav class="flex flex-wrap items-center gap-2 text-xs" role="tablist">
+      <button type="button" class="tab-btn active px-4 py-2 font-bold rule-all rounded-sm transition-colors" data-tab="search">DB検索・条件抽出</button>
+      <button type="button" class="tab-btn px-4 py-2 font-bold rule-all rounded-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" data-tab="health">取得状況</button>
+      <button type="button" id="tab-btn-trend" class="tab-btn px-4 py-2 font-bold rule-all rounded-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" data-tab="trend">Google トレンド</button>
+      <button type="button" class="tab-btn px-4 py-2 font-bold rule-all rounded-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors inline-flex items-center gap-1.5" data-tab="review">
+        要確認リスト
+        <span id="tab-review-badge" class="text-[10px] px-1.5 py-0.2 bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-200 rounded-sm tabular">0</span>
+      </button>
+    </nav>
 
-    <section id="trend-section" class="hidden surface rule-all border-t-[4px] border-t-[#4285F4] p-5 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-3 rule-strong-b pb-2.5">
-        <div>
-          <h2 class="font-serif text-lg font-bold">人気度の動向（Google トレンド）</h2>
-          <p class="text-[11px] ink-muted mt-0.5">
-            ※各作品の取得期間内ピークを <strong>100</strong> とした相対値です。<strong>他作品との比較はできません。</strong>
-          </p>
-        </div>
-        <div class="flex flex-wrap items-center gap-2 text-xs">
-          <select id="trend-work-select" class="bg-transparent rule-all rounded-sm px-2.5 py-1.5 font-semibold max-w-xs"></select>
-          <span id="trend-meta" class="text-[11px] ink-muted tabular"></span>
-        </div>
-      </div>
-      <div class="w-full h-64">
-        <canvas id="trend-line-chart"></canvas>
-      </div>
-    </section>
-
-    <section class="surface rule-all border-t-[4px] border-t-indigo-600 p-5 space-y-4">
+    <!-- Tab 1: DB Search (Default) -->
+    <section id="panel-search" class="tab-panel surface rule-all border-t-[4px] border-t-indigo-600 p-5 space-y-4">
       <div class="flex flex-wrap items-baseline justify-between gap-2 rule-b pb-2">
         <h2 class="font-serif text-lg font-bold">DB検索・条件抽出</h2>
         <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
@@ -156,22 +158,34 @@
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2 pt-1 text-[11px]" id="pf-filters"></div>
-      <div class="flex items-center justify-between pt-2 rule-t text-xs">
-        <div id="result-count" class="font-bold tabular">検索結果: 0件</div>
-        <div class="ink-muted text-[11px]">※表示は最大500件（CSV出力は全件出力されます）</div>
+      <!-- Quick Date Buttons -->
+      <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+        <span class="ink-muted font-bold mr-1">期間:</span>
+        <button type="button" class="quick-date-btn active px-2.5 py-0.5 rule-all rounded-sm hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold" data-days="all">全期間</button>
+        <button type="button" class="quick-date-btn px-2.5 py-0.5 rule-all rounded-sm hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold" data-days="1">最新日</button>
+        <button type="button" class="quick-date-btn px-2.5 py-0.5 rule-all rounded-sm hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold" data-days="7">直近7日</button>
+        <button type="button" class="quick-date-btn px-2.5 py-0.5 rule-all rounded-sm hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold" data-days="30">直近30日</button>
       </div>
-      <div class="overflow-x-auto thin-scroll rule-all max-h-[540px]">
+
+      <!-- PF Checkboxes + Quick Actions -->
+      <div class="flex flex-wrap items-center gap-2 pt-1 text-[11px]" id="pf-filters"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 rule-t text-xs">
+        <div id="result-count" class="font-bold tabular">検索結果: 0件</div>
+        <div class="ink-muted text-[11px]">※見出しクリックで並び替え可 / 表示は最大500件（CSV出力は全件）</div>
+      </div>
+
+      <div class="overflow-x-auto thin-scroll rule-all max-h-[560px]">
         <table class="w-full text-xs text-left border-collapse">
-          <thead class="sticky top-0 surface rule-b z-10">
+          <thead id="result-thead" class="sticky top-0 surface rule-b z-10">
             <tr>
-              <th class="px-3 py-2 font-bold ink-muted">日付</th>
-              <th class="px-3 py-2 font-bold ink-muted">プラットフォーム</th>
-              <th class="px-3 py-2 font-bold ink-muted text-center">順位</th>
-              <th class="px-3 py-2 font-bold ink-muted text-center">種別</th>
-              <th class="px-3 py-2 font-bold ink-muted">正式タイトル</th>
-              <th class="px-3 py-2 font-bold ink-muted">元タイトル (raw)</th>
-              <th class="px-3 py-2 font-bold ink-muted text-center">前日比</th>
+              <th class="px-3 py-2 font-bold ink-muted sortable whitespace-nowrap" data-sort="date">日付 <span class="sort-icon"></span></th>
+              <th class="px-3 py-2 font-bold ink-muted sortable whitespace-nowrap" data-sort="pf">プラットフォーム <span class="sort-icon"></span></th>
+              <th class="px-3 py-2 font-bold ink-muted text-center sortable whitespace-nowrap" data-sort="rank">順位 <span class="sort-icon"></span></th>
+              <th class="px-3 py-2 font-bold ink-muted text-center whitespace-nowrap">種別</th>
+              <th class="px-3 py-2 font-bold ink-muted sortable whitespace-nowrap" data-sort="title">正式タイトル <span class="sort-icon"></span></th>
+              <th class="px-3 py-2 font-bold ink-muted whitespace-nowrap">元タイトル (raw)</th>
+              <th class="px-3 py-2 font-bold ink-muted text-center sortable whitespace-nowrap" data-sort="diff">前日比 <span class="sort-icon"></span></th>
             </tr>
           </thead>
           <tbody id="result-tbody" class="divide-y divide-slate-100 dark:divide-slate-800/80"></tbody>
@@ -179,9 +193,48 @@
       </div>
     </section>
 
-    <section class="surface rule-all p-5 space-y-3">
+    <!-- Tab 2: Health Status -->
+    <section id="panel-health" class="tab-panel hidden surface rule-all border-t-[4px] border-t-emerald-600 p-5 space-y-3">
+      <div class="flex flex-wrap items-baseline justify-between gap-2 rule-strong-b pb-2">
+        <h2 class="font-serif text-lg font-bold">取得状況（最低取得件数：10件 / アニメ以外含む）</h2>
+        <div class="flex flex-wrap items-center gap-3 text-[11px] ink-muted">
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-emerald-500 inline-block"></span>OK (10件+)</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-amber-400 inline-block"></span>件数不足 (1〜9件)</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 bg-rose-500 inline-block"></span>未取得 / 異常</span>
+        </div>
+      </div>
+      <div class="overflow-x-auto thin-scroll">
+        <table id="health-table" class="w-full text-[11px] border-collapse"></table>
+      </div>
+    </section>
+
+    <!-- Tab 3: Google Trends -->
+    <section id="panel-trend" class="tab-panel hidden surface rule-all border-t-[4px] border-t-[#4285F4] p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 rule-strong-b pb-2.5">
+        <div>
+          <h2 class="font-serif text-lg font-bold">人気度の動向（Google トレンド）</h2>
+          <p class="text-[11px] ink-muted mt-0.5">
+            ※各作品の取得期間内ピークを <strong>100</strong> とした相対値（週次・日曜始まり）です。<strong>他作品との比較はできません。</strong>
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <input id="trend-search" type="text" placeholder="作品名で絞り込み" class="bg-transparent rule-all rounded-sm px-2.5 py-1.5 text-xs w-40 focus:outline-none focus:border-blue-500" />
+          <select id="trend-work-select" class="bg-transparent rule-all rounded-sm px-2.5 py-1.5 font-semibold max-w-xs"></select>
+          <span id="trend-meta" class="text-[11px] ink-muted tabular"></span>
+        </div>
+      </div>
+      <div class="w-full h-72">
+        <canvas id="trend-line-chart"></canvas>
+      </div>
+    </section>
+
+    <!-- Tab 4: Needs Review -->
+    <section id="panel-review" class="tab-panel hidden surface rule-all border-t-[4px] border-t-amber-500 p-5 space-y-3">
       <div class="flex flex-wrap items-baseline justify-between gap-2 rule-b pb-2">
-        <h2 class="font-serif text-lg font-bold">要確認リスト（未名寄せ / 英語タイトルのみ）</h2>
+        <div>
+          <h2 class="font-serif text-lg font-bold">要確認リスト（未名寄せ / 英語タイトルのみ）</h2>
+          <p class="text-[11px] ink-muted mt-0.5">※カードをクリックすると、そのタイトルをキーワード欄に入れてDB検索タブへ移動します</p>
+        </div>
         <span id="review-count" class="text-[11px] font-bold px-2 py-0.5 bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200 tabular">0件</span>
       </div>
       <div id="review-list" class="text-xs"></div>
@@ -202,7 +255,11 @@
     let allPlatforms = Object.keys(PF_LABELS);
     let selectedPfs = new Set(allPlatforms);
     let lastFiltered = [];
+    let maxRecordDate = '';
+    let sortKey = 'date';
+    let sortDir = 'desc'; // 'asc' | 'desc'
     let trendSeriesMap = new Map();
+    let trendAllKeys = [];
     let trendChartInstance = null;
 
     const savedTheme = localStorage.getItem('anime_tracker_theme') || 'light';
@@ -212,7 +269,7 @@
       else { document.documentElement.classList.remove('dark'); btn.textContent = 'DARK'; }
       localStorage.setItem('anime_tracker_theme', t);
       const sel = document.getElementById('trend-work-select');
-      if (sel && sel.value && !document.getElementById('trend-section').classList.contains('hidden')) {
+      if (sel && sel.value && !document.getElementById('panel-trend').classList.contains('hidden')) {
         renderSelectedTrendChart(sel.value);
       }
     }
@@ -227,12 +284,38 @@
       }[c]));
     }
 
+    function formatWeekLabel(dateStr) {
+      if (!dateStr) return '';
+      const m = String(dateStr).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!m) return dateStr;
+      return `${Number(m[2])}/${Number(m[3])}週`;
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-tab') === tabName);
+      });
+      document.querySelectorAll('.tab-panel').forEach(p => {
+        p.classList.toggle('hidden', p.id !== `panel-${tabName}`);
+      });
+      if (tabName === 'trend') {
+        const sel = document.getElementById('trend-work-select');
+        if (sel && sel.value) renderSelectedTrendChart(sel.value);
+      }
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+    });
+
     function renderPfCheckboxes() {
       const wrap = document.getElementById('pf-filters');
       wrap.innerHTML =
         `<span class="ink-muted font-bold mr-1">PF:</span>` +
         `<button type="button" id="pf-select-all" class="px-2 py-0.5 text-[11px] font-semibold rule-all rounded-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">全選択</button>` +
-        `<button type="button" id="pf-clear-all" class="px-2 py-0.5 text-[11px] font-semibold rule-all rounded-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors mr-1">全解除</button>` +
+        `<button type="button" id="pf-clear-all" class="px-2 py-0.5 text-[11px] font-semibold rule-all rounded-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">全解除</button>` +
+        `<button type="button" id="pf-select-jp" class="px-2 py-0.5 text-[11px] font-semibold rule-all rounded-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">国内のみ</button>` +
+        `<button type="button" id="pf-select-overseas" class="px-2 py-0.5 text-[11px] font-semibold rule-all rounded-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors mr-1">海外のみ</button>` +
         allPlatforms.map(pk => {
           const checked = selectedPfs.has(pk) ? 'checked' : '';
           return `<label class="inline-flex items-center gap-1 px-2 py-0.5 rule-all rounded-sm cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800">
@@ -246,9 +329,18 @@
         renderPfCheckboxes();
         applyFilters();
       });
-
       document.getElementById('pf-clear-all').addEventListener('click', () => {
         selectedPfs.clear();
+        renderPfCheckboxes();
+        applyFilters();
+      });
+      document.getElementById('pf-select-jp').addEventListener('click', () => {
+        selectedPfs = new Set(allPlatforms.filter(p => JP_PFS.has(p)));
+        renderPfCheckboxes();
+        applyFilters();
+      });
+      document.getElementById('pf-select-overseas').addEventListener('click', () => {
+        selectedPfs = new Set(allPlatforms.filter(p => OVERSEAS_PFS.has(p)));
         renderPfCheckboxes();
         applyFilters();
       });
@@ -261,6 +353,33 @@
         });
       });
     }
+
+    function shiftDate(dateStr, deltaDays) {
+      const m = String(dateStr || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!m) return '';
+      const d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
+      d.setUTCDate(d.getUTCDate() + deltaDays);
+      return d.toISOString().slice(0, 10);
+    }
+
+    document.querySelectorAll('.quick-date-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.quick-date-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const days = btn.getAttribute('data-days');
+        const fromEl = document.getElementById('f-from');
+        const toEl = document.getElementById('f-to');
+        if (days === 'all' || !maxRecordDate) {
+          fromEl.value = '';
+          toEl.value = '';
+        } else {
+          const n = Number(days);
+          toEl.value = maxRecordDate;
+          fromEl.value = n <= 1 ? maxRecordDate : shiftDate(maxRecordDate, -(n - 1));
+        }
+        applyFilters();
+      });
+    });
 
     function renderHealthTable(health) {
       const tbl = document.getElementById('health-table');
@@ -291,15 +410,31 @@
       tbl.innerHTML = `<thead>${head}</thead><tbody>${body}</tbody>`;
     }
 
+    function updateTrendOptions(filterText = '') {
+      const sel = document.getElementById('trend-work-select');
+      const q = filterText.trim().toLowerCase();
+      const filtered = trendAllKeys.filter(k => {
+        const w = trendSeriesMap.get(k);
+        return !q || (w && String(w.keyword || '').toLowerCase().includes(q));
+      });
+      sel.innerHTML = filtered.map(k => {
+        const w = trendSeriesMap.get(k);
+        return `<option value="${escapeHtml(k)}">${escapeHtml(w.keyword)}</option>`;
+      }).join('');
+      if (filtered.length > 0 && !document.getElementById('panel-trend').classList.contains('hidden')) {
+        renderSelectedTrendChart(filtered[0]);
+      }
+    }
+
     function setupTrendSection(trendData) {
-      const section = document.getElementById('trend-section');
+      const tabBtn = document.getElementById('tab-btn-trend');
       const sel = document.getElementById('trend-work-select');
       const meta = document.getElementById('trend-meta');
       const items = (trendData && Array.isArray(trendData.items)) ? trendData.items : [];
       trendSeriesMap = new Map();
 
       if (items.length === 0) {
-        section.classList.add('hidden');
+        tabBtn.classList.add('hidden');
         return;
       }
 
@@ -312,20 +447,19 @@
         trendSeriesMap.get(key).scores[it.date] = it.interest_score;
       });
 
-      const keys = Array.from(trendSeriesMap.keys());
-      if (keys.length === 0) {
-        section.classList.add('hidden');
+      trendAllKeys = Array.from(trendSeriesMap.keys());
+      if (trendAllKeys.length === 0) {
+        tabBtn.classList.add('hidden');
         return;
       }
 
-      section.classList.remove('hidden');
+      tabBtn.classList.remove('hidden');
       meta.textContent = `最終取得: ${(trendData.generated_at || '').slice(0, 16).replace('T', ' ')} UTC`;
-      sel.innerHTML = keys.map(k => {
-        const w = trendSeriesMap.get(k);
-        return `<option value="${escapeHtml(k)}">${escapeHtml(w.keyword)}</option>`;
-      }).join('');
+      updateTrendOptions('');
       sel.onchange = () => renderSelectedTrendChart(sel.value);
-      renderSelectedTrendChart(keys[0]);
+      document.getElementById('trend-search').addEventListener('input', e => {
+        updateTrendOptions(e.target.value);
+      });
     }
 
     function renderSelectedTrendChart(seriesKey) {
@@ -345,7 +479,7 @@
       trendChartInstance = new Chart(ctx, {
         type: 'line',
         data: {
-          labels: dates.map(d => d.slice(5)),
+          labels: dates.map(formatWeekLabel),
           datasets: [{
             label: w.keyword,
             data: values,
@@ -371,7 +505,7 @@
             legend: { display: false },
             tooltip: {
               callbacks: {
-                title: items => dates[items[0].dataIndex] || '',
+                title: items => dates[items[0].dataIndex] ? `${dates[items[0].dataIndex]} 週` : '',
                 label: item => `${w.keyword}（相対値）: ${item.raw}`,
               }
             }
@@ -383,22 +517,63 @@
     function renderNeedsReview(review) {
       const listEl = document.getElementById('review-list');
       const cntEl = document.getElementById('review-count');
+      const badgeEl = document.getElementById('tab-review-badge');
       const items = (review && Array.isArray(review.items)) ? review.items : [];
       cntEl.textContent = `${items.length}件`;
+      badgeEl.textContent = `${items.length}`;
       if (items.length === 0) {
         listEl.innerHTML = `<div class="ink-muted py-3">要確認の未名寄せタイトルはありません。</div>`;
         return;
       }
-      listEl.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">` + items.slice(0, 60).map(it => `
-        <div class="px-3 py-2 rule-all bg-slate-50 dark:bg-slate-800/40 flex items-center justify-between gap-2">
+      listEl.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">` + items.slice(0, 120).map(it => `
+        <button type="button" data-review-title="${escapeHtml(it.official_title)}" class="review-item text-left px-3 py-2 rule-all bg-slate-50 dark:bg-slate-800/40 hover:border-indigo-500 hover:bg-indigo-50/40 dark:hover:bg-indigo-950/30 flex items-center justify-between gap-2 transition-colors rounded-sm">
           <div class="min-w-0">
             <div class="font-bold truncate">${escapeHtml(it.official_title)}</div>
             <div class="text-[10px] ink-muted truncate">${escapeHtml((it.platforms || []).join(', '))} · 出現${it.seen_count}回</div>
           </div>
-          <span class="text-[10px] px-1.5 py-0.5 bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200 shrink-0">要確認</span>
-        </div>
+          <span class="text-[10px] px-1.5 py-0.5 bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200 shrink-0">検索 →</span>
+        </button>
       `).join('') + `</div>`;
+
+      listEl.querySelectorAll('.review-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const title = btn.getAttribute('data-review-title') || '';
+          document.getElementById('f-keyword').value = title;
+          document.getElementById('f-anime').value = 'all';
+          selectedPfs = new Set(allPlatforms);
+          renderPfCheckboxes();
+          applyFilters();
+          switchTab('search');
+        });
+      });
     }
+
+    function updateSortIcons() {
+      document.querySelectorAll('#result-thead th.sortable').forEach(th => {
+        const icon = th.querySelector('.sort-icon');
+        if (!icon) return;
+        const key = th.getAttribute('data-sort');
+        if (key === sortKey) {
+          icon.textContent = sortDir === 'asc' ? '▲' : '▼';
+          icon.className = 'sort-icon text-indigo-600 dark:text-indigo-400 text-[10px] ml-0.5';
+        } else {
+          icon.textContent = '↕';
+          icon.className = 'sort-icon opacity-30 text-[10px] ml-0.5';
+        }
+      });
+    }
+
+    document.querySelectorAll('#result-thead th.sortable').forEach(th => {
+      th.addEventListener('click', () => {
+        const key = th.getAttribute('data-sort');
+        if (sortKey === key) sortDir = sortDir === 'asc' ? 'desc' : 'asc';
+        else {
+          sortKey = key;
+          sortDir = key === 'rank' || key === 'title' ? 'asc' : 'desc';
+        }
+        applyFilters();
+      });
+    });
 
     function applyFilters() {
       const kw = document.getElementById('f-keyword').value.trim().toLowerCase();
@@ -422,6 +597,17 @@
         return true;
       });
 
+      const mul = sortDir === 'asc' ? 1 : -1;
+      lastFiltered.sort((a, b) => {
+        if (sortKey === 'date') return (a[0] || '').localeCompare(b[0] || '') * mul || (a[2] - b[2]);
+        if (sortKey === 'pf') return (PF_LABELS[a[1]] || a[1]).localeCompare(PF_LABELS[b[1]] || b[1], 'ja') * mul;
+        if (sortKey === 'rank') return (a[2] - b[2]) * mul || (b[0] || '').localeCompare(a[0] || '');
+        if (sortKey === 'title') return (a[4] || '').localeCompare(b[4] || '', 'ja') * mul;
+        if (sortKey === 'diff') return ((Number(a[10]) || 0) - (Number(b[10]) || 0)) * mul;
+        return 0;
+      });
+
+      updateSortIcons();
       document.getElementById('result-count').textContent = `検索結果: ${lastFiltered.length.toLocaleString()}件`;
       const tbody = document.getElementById('result-tbody');
       tbody.innerHTML = lastFiltered.slice(0, 500).map(r => {
@@ -521,7 +707,10 @@
     document.getElementById('btn-reset').addEventListener('click', () => {
       document.getElementById('f-keyword').value = ''; document.getElementById('f-from').value = ''; document.getElementById('f-to').value = '';
       document.getElementById('f-anime').value = '1'; document.getElementById('f-max-rank').value = '10'; document.getElementById('f-tv').value = 'all';
+      document.querySelectorAll('.quick-date-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-days') === 'all'));
       selectedPfs = new Set(allPlatforms);
+      sortKey = 'date';
+      sortDir = 'desc';
       renderPfCheckboxes();
       applyFilters();
     });
@@ -546,15 +735,16 @@
           allRecords = sJson.records || [];
           allPlatforms = sJson.platforms || Object.keys(PF_LABELS);
           selectedPfs = new Set(allPlatforms);
+          maxRecordDate = allRecords.reduce((acc, r) => (r[0] && r[0] > acc ? r[0] : acc), '');
           document.getElementById('meta-info').textContent =
             `総レコード数: ${allRecords.length.toLocaleString()}件  ·  最終生成: ${(sJson.generated_at || '').slice(0, 16).replace('T', ' ')} UTC`;
         }
         if (hRes.ok) renderHealthTable(await hRes.json());
         if (tRes.ok) setupTrendSection(await tRes.json());
-        else document.getElementById('trend-section').classList.add('hidden');
+        else document.getElementById('tab-btn-trend').classList.add('hidden');
         if (rRes.ok) renderNeedsReview(await rRes.json());
       } catch {
-        document.getElementById('trend-section').classList.add('hidden');
+        document.getElementById('tab-btn-trend').classList.add('hidden');
         document.getElementById('meta-info').textContent = 'DB出力JSONが見つかりません';
       }
       applyUrlParams();
