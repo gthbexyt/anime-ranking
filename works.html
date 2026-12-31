@@ -74,6 +74,13 @@
       color: #FFFFFF;
       border-color: #6366F1;
     }
+    .legend-chip {
+      transition: opacity 0.12s ease, background-color 0.12s ease, border-color 0.12s ease;
+    }
+    .legend-chip.is-hidden {
+      opacity: 0.35;
+      text-decoration: line-through;
+    }
   </style>
 </head>
 <body class="min-h-screen transition-colors duration-150">
@@ -168,7 +175,7 @@
       </div>
 
       <!-- Filter Bar (PF Group + Range) -->
-      <div id="range-bar" class="flex flex-wrap items-center justify-between gap-3 mb-4">
+      <div id="range-bar" class="flex flex-wrap items-center justify-between gap-3 mb-3">
         <div class="flex flex-wrap items-center gap-2">
           <span class="text-[11px] font-bold ink-muted tracking-wider uppercase">表示PF</span>
           <div class="inline-flex items-center gap-1 text-xs">
@@ -176,7 +183,7 @@
             <button type="button" class="pf-filter-btn px-3 py-1 font-semibold rule-all rounded-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" data-pf-group="domestic">国内のみ（実線）</button>
             <button type="button" class="pf-filter-btn px-3 py-1 font-semibold rule-all rounded-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" data-pf-group="overseas">海外のみ（破線）</button>
           </div>
-          <span class="text-[10px] ink-muted hidden sm:inline">※線や凡例にカーソルを合わせると強調表示</span>
+          <span class="text-[10px] ink-muted hidden sm:inline">※下の凡例にカーソルで強調・クリックで表示切替</span>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <span class="text-[11px] font-bold ink-muted tracking-wider uppercase">表示期間</span>
@@ -187,6 +194,9 @@
           </div>
         </div>
       </div>
+
+      <!-- Fixed HTML Legend (Never shifts or jitters on hover) -->
+      <div id="custom-legend" class="flex flex-wrap items-center justify-center gap-2 mb-3"></div>
 
       <!-- Trend Chart -->
       <div id="chart-wrap" class="w-full h-80 mb-6">
@@ -568,22 +578,50 @@
           ds.backgroundColor = base;
           ds.borderWidth = 2;
           ds.pointRadius = 3.5;
-          ds.order = ds._isOverseas ? 2 : 1;
         } else if (i === activeIdx) {
           ds.borderColor = base;
           ds.backgroundColor = base;
           ds.borderWidth = 4;
           ds.pointRadius = 5.5;
-          ds.order = 0; // 最前面
         } else {
-          ds.borderColor = hexToRgba(base, 0.16);
-          ds.backgroundColor = hexToRgba(base, 0.16);
+          ds.borderColor = hexToRgba(base, 0.15);
+          ds.backgroundColor = hexToRgba(base, 0.15);
           ds.borderWidth = 1.5;
           ds.pointRadius = 2;
-          ds.order = 5;
         }
       });
       chart.update('none');
+    }
+
+    function renderCustomLegend(chart, visiblePfs) {
+      const container = document.getElementById('custom-legend');
+      if (!container) return;
+      container.innerHTML = visiblePfs.map((pf, idx) => {
+        const color = chart.data.datasets[idx]._baseColor;
+        const isOverseas = OVERSEAS_ORDER.includes(pf.key);
+        const swatch = isOverseas
+          ? `<span class="inline-block w-4 border-t-2 border-dashed shrink-0" style="border-color:${color};"></span>`
+          : `<span class="inline-block w-3.5 h-2.5 shrink-0" style="background-color:${color};"></span>`;
+        return `<button type="button" data-ds-idx="${idx}" class="legend-chip inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-bold rule-all rounded-sm surface hover:bg-slate-50 dark:hover:bg-slate-800/80 cursor-pointer select-none">
+          ${swatch}<span>${escapeHtml(pf.name)}</span>
+        </button>`;
+      }).join('');
+
+      container.querySelectorAll('button[data-ds-idx]').forEach(btn => {
+        const idx = Number(btn.getAttribute('data-ds-idx'));
+        btn.addEventListener('mouseenter', () => {
+          updateChartHighlight(chart, idx);
+        });
+        btn.addEventListener('mouseleave', () => {
+          updateChartHighlight(chart, null);
+        });
+        btn.addEventListener('click', () => {
+          const isVisible = chart.isDatasetVisible(idx);
+          chart.setDatasetVisibility(idx, !isVisible);
+          btn.classList.toggle('is-hidden', isVisible);
+          chart.update('none');
+        });
+      });
     }
 
     async function loadAllArchives() {
@@ -841,12 +879,14 @@
       const unrankedNotice = document.getElementById('unranked-notice');
       const rangeBar = document.getElementById('range-bar');
       const chartWrap = document.getElementById('chart-wrap');
+      const customLegend = document.getElementById('custom-legend');
 
       if (isUnranked) {
         unrankedBadge.classList.remove('hidden');
         unrankedNotice.classList.remove('hidden');
         rangeBar.classList.add('hidden');
         chartWrap.classList.add('hidden');
+        customLegend.innerHTML = '';
       } else {
         unrankedBadge.classList.add('hidden');
         unrankedNotice.classList.add('hidden');
@@ -881,7 +921,6 @@
         const isDark = document.documentElement.classList.contains('dark');
         const tickColor = isDark ? '#9BA0AA' : '#5C5952';
         const gridColor = isDark ? '#2A2D35' : '#E5E1D8';
-        const legendColor = isDark ? '#F2F0EB' : '#141413';
 
         const visiblePfs = pfMeta.filter(pf => {
           if ((w.counts[pf.key] || 0) <= 0) return false;
@@ -906,7 +945,6 @@
             pointRadius: 3.5,
             pointHoverRadius: 6,
             borderWidth: 2,
-            order: isOverseas ? 2 : 1,
           };
         });
 
@@ -919,7 +957,7 @@
             responsive: true,
             maintainAspectRatio: false,
             layout: {
-              padding: { top: 6, right: 12, bottom: 4, left: 4 }
+              padding: { top: 8, right: 12, bottom: 4, left: 4 }
             },
             interaction: {
               mode: 'nearest',
@@ -952,20 +990,7 @@
               }
             },
             plugins: {
-              legend: {
-                onHover: (evt, legendItem, legend) => {
-                  updateChartHighlight(legend.chart, legendItem.datasetIndex);
-                },
-                onLeave: (evt, legendItem, legend) => {
-                  updateChartHighlight(legend.chart, null);
-                },
-                labels: {
-                  color: legendColor,
-                  boxWidth: 14,
-                  padding: 14,
-                  font: { weight: 'bold', size: 11 }
-                }
-              },
+              legend: { display: false },
               tooltip: {
                 mode: 'index',
                 intersect: false,
@@ -977,6 +1002,7 @@
           }
         });
 
+        renderCustomLegend(chartInstance, visiblePfs);
         canvas.onmouseleave = () => updateChartHighlight(chartInstance, null);
       }
 
