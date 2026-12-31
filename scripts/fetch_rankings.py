@@ -83,6 +83,16 @@ def resolve_with_fallback(raw: str, normalizer: WorkNormalizer):
     cleaned = clean_title_noise(raw)
     norm_raw = normalize_for_fuzzy(cleaned)
 
+    # 総集編・ダイジェスト判定を一番先頭で行い、通常版に吸い込まれるのを防ぐ
+    recap_match = re.match(r"^(総集編|特別総集編|ダイジェスト)[\s\u3000・:：]*(.+)$", cleaned)
+    if recap_match:
+        prefix = recap_match.group(1)
+        base_raw = recap_match.group(2).strip()
+        base_cid, base_title, base_matched = resolve_with_fallback(base_raw, normalizer)
+        if base_matched:
+            return f"{base_cid}_recap", f"{prefix} {base_title}", True
+        return None, cleaned, False
+
     for keyword, fb_cid, fb_title in KNOWN_ANIME_FALLBACK:
         if keyword.lower() in cleaned.lower() or normalize_for_fuzzy(keyword) in norm_raw:
             return fb_cid, fb_title, True
@@ -101,14 +111,6 @@ def resolve_with_fallback(raw: str, normalizer: WorkNormalizer):
         cid, ctitle, matched = normalizer.resolve(en_base)
         if matched:
             return cid, ctitle, True
-
-    recap_match = re.match(r"^(総集編|特別総集編|ダイジェスト)[\s ]*(.+)$", cleaned)
-    if recap_match:
-        prefix = recap_match.group(1)
-        base_raw = recap_match.group(2).strip()
-        base_cid, base_title, base_matched = resolve_with_fallback(base_raw, normalizer)
-        if base_matched:
-            return f"{base_cid}_recap", f"{prefix} {base_title}", True
 
     targets = [cleaned]
     if en_base and en_base != cleaned:
