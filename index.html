@@ -245,8 +245,8 @@
       <!-- Expanded Detail Chart -->
       <div id="trend-detail-box" class="hidden p-4 bg-sky-50/40 dark:bg-sky-950/20 rule-all border-t-[3px] border-t-[#4285F4] space-y-2">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <span class="text-[10px] font-black tracking-wider uppercase px-1.5 py-0.5 bg-[#4285F4] text-white">詳細推移</span>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-[10px] font-black tracking-wider uppercase px-1.5 py-0.5 bg-[#4285F4] text-white shrink-0">詳細推移</span>
             <h3 id="trend-detail-title" class="text-sm font-bold"></h3>
           </div>
           <button type="button" id="trend-detail-close" class="px-2.5 py-0.5 text-[11px] font-semibold rule-all rounded-sm hover:bg-slate-100 dark:hover:bg-slate-800">閉じる</button>
@@ -1210,7 +1210,15 @@
         return;
       }
       box.classList.remove('hidden');
-      document.getElementById('trend-detail-title').textContent = `検索語: ${r.keyword}（最新 ${formatWeekLabel(r.latestDate)}: ${r.latest}）`;
+
+      const matchedWork = allWorksIndex.find(w =>
+        (r.workId && w.key === r.workId) ||
+        (normalizeMatchKey(w.title) && normalizeMatchKey(w.title).includes(normalizeMatchKey(String(r.keyword || '').replace(/\s*アニメ\s*$/, ''))))
+      );
+      const displayTitle = (matchedWork && matchedWork.title) ? matchedWork.title : r.keyword;
+      document.getElementById('trend-detail-title').innerHTML =
+        `<span>${escapeHtml(displayTitle)}</span>` +
+        `<span class="ml-2 text-[11px] font-normal ink-muted">（検索語: ${escapeHtml(r.keyword)} ／ 最新 ${formatWeekLabel(r.latestDate)}: ${r.latest}）</span>`;
 
       if (trendChartInstance) {
         trendChartInstance.destroy();
