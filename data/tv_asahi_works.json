@@ -3,7 +3,8 @@
     "https://www.tv-asahi.co.jp/anime/",
     "https://www.tv-asahi.co.jp/numanimation/",
     "https://www.tv-asahi.co.jp/imanimation/",
-    "https://www.tv-asahi.co.jp/imanimation_w/"
+    "https://www.tv-asahi.co.jp/imanimation_w/",
+    "https://www.tv-asahi.co.jp/picoani/program/"
   ],
   "updated_at": "2026-12-31",
   "keywords": [
@@ -17,5 +18,14 @@
     "貸した魔力は",
     "貸した魔力は【リボ払い】で強制徴収",
     "魔法騎士レイアース"
-  ]
+  ],
+  "exclude_keywords": [
+    "animazing",
+    "アニメイジング"
+  ],
+  "slot_map": {},
+  "display_order": [],
+  "by_season": {
+    "2026-fall": []
+  }
 }
