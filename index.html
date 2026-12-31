@@ -219,7 +219,7 @@
       <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
         <div class="inline-flex flex-wrap items-center gap-1">
           <button type="button" class="trend-mode-btn active px-3 py-1.5 font-semibold rule-all rounded-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" data-mode="top10">急上昇 TOP10</button>
-          <button type="button" class="trend-mode-btn px-3 py-1.5 font-semibold rule-all rounded-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" data-mode="unranked">圏外で注目</button>
+          <button type="button" class="trend-mode-btn px-3 py-1.5 font-semibold rule-all rounded-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" data-mode="tvasahi">テレビ朝日番組</button>
           <button type="button" id="trend-mode-all-btn" class="trend-mode-btn px-3 py-1.5 font-semibold rule-all rounded-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" data-mode="all">全件</button>
         </div>
         <input id="trend-search" type="text" placeholder="作品名で絞り込み" class="bg-transparent rule-all rounded-sm px-2.5 py-1.5 text-xs w-48 focus:outline-none focus:border-blue-500" />
@@ -424,7 +424,7 @@
     // Google Trends State
     let rawTrendData = null;
     let trendRows = [];
-    let trendMode = 'top10'; // 'top10' | 'unranked' | 'all'
+    let trendMode = 'top10'; // 'top10' | 'tvasahi' | 'all'
     let trendSearchQuery = '';
     let selectedTrendKey = '';
     let trendChartInstance = null;
@@ -1139,7 +1139,9 @@
         const prev = values.length > 1 ? values[values.length - 2] : latest;
         const diff = latest - prev;
         const isRanked = checkIsRankedInCurrentIndex(entry.workId, entry.keyword);
-        return { ...entry, dates, values, latestDate, latest, prev, diff, isRanked };
+        const cleanKw = String(entry.keyword || '').replace(/\s*アニメ\s*$/, '');
+        const isTv = isTvAsahi(cleanKw, entry.keyword);
+        return { ...entry, dates, values, latestDate, latest, prev, diff, isRanked, isTv };
       }).filter(r => r.dates.length > 0);
 
       if (trendRows.length === 0) {
@@ -1162,7 +1164,7 @@
       const q = trendSearchQuery.trim().toLowerCase();
 
       let list = trendRows.filter(r => !q || String(r.keyword).toLowerCase().includes(q));
-      if (trendMode === 'unranked') list = list.filter(r => !r.isRanked);
+      if (trendMode === 'tvasahi') list = list.filter(r => r.isTv);
 
       list.sort((a, b) => (b.diff - a.diff) || (b.latest - a.latest));
       if (trendMode === 'top10' && !q) list = list.slice(0, 10);
@@ -1184,7 +1186,7 @@
         const isSel = selectedTrendKey === r.key;
         return `<tr class="cursor-pointer transition-colors ${isSel ? 'bg-sky-50/70 dark:bg-sky-950/30' : 'hover:bg-slate-50 dark:hover:bg-slate-800/50'}" data-trend-key="${escapeHtml(r.key)}">
           <td class="px-3 py-2 text-center font-bold tabular ink-muted">${i + 1}</td>
-          <td class="px-3 py-2 font-bold">${escapeHtml(r.keyword)}</td>
+          <td class="px-3 py-2 font-bold ${r.isTv ? 'tv-red' : ''}">${escapeHtml(r.keyword)}</td>
           <td class="px-3 py-2 text-center font-black tabular">${r.latest}</td>
           <td class="px-3 py-2 text-center tabular whitespace-nowrap">${diffHtml}</td>
           <td class="px-3 py-2 text-center whitespace-nowrap">${buildSparklineSvg(r.values.slice(-12), r.diff)}</td>
