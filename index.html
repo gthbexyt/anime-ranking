@@ -235,6 +235,18 @@
       'ポップパップポルターズ',
     ];
 
+    // 作品名での直接固定順（slot_mapやdisplay_orderがどうなっていても最優先）
+    const TV_TITLE_PRIORITY = [
+      '魔法騎士レイアース',
+      'ゾンビさがしてます',
+      '貸した魔力は',
+      'クレヨンしんちゃん',
+      'ドラえもん',
+      'しろたん',
+      'コウペンちゃん',
+      'ポップパップポルターズ',
+    ];
+
     // プラットフォーム別の識別カラー
     const PF_META = {
       netflix:        { label: 'Netflix',        short: 'Netflix',  hex: '#E50914', cycle: 'daily',      weight: 1.0 },
@@ -590,9 +602,15 @@
 
     function getTvDisplayOrderIndex(title) {
       const tNorm = normalizeMatchKey(title);
-      const slotMap = tvAsahiConfig.slot_map || {};
 
-      // 1. slot_map から枠名を引き、TV_SLOT_ORDER の順番を最優先で返す
+      // 1. 作品名での直接一致（最優先）
+      for (let i = 0; i < TV_TITLE_PRIORITY.length; i++) {
+        const pNorm = normalizeMatchKey(TV_TITLE_PRIORITY[i]);
+        if (pNorm && tNorm.includes(pNorm)) return i;
+      }
+
+      // 2. slot_map から枠名を引き、TV_SLOT_ORDER の順番を返す
+      const slotMap = tvAsahiConfig.slot_map || {};
       for (const [k, slotName] of Object.entries(slotMap)) {
         const kNorm = normalizeMatchKey(k);
         if (kNorm && (tNorm.includes(kNorm) || kNorm.includes(tNorm))) {
@@ -601,14 +619,14 @@
         }
       }
 
-      // 2. display_order の正規化一致
+      // 3. display_order の正規化一致
       const order = tvAsahiConfig.display_order || [];
       for (let i = 0; i < order.length; i++) {
         const oNorm = normalizeMatchKey(order[i]);
         if (oNorm && (tNorm.includes(oNorm) || oNorm.includes(tNorm))) return i;
       }
 
-      // 3. タイトル自体に枠名・常時放送作品名が含まれる場合
+      // 4. タイトル自体に枠名・常時放送作品名が含まれる場合
       for (let i = 0; i < TV_SLOT_ORDER.length; i++) {
         const sNorm = normalizeMatchKey(TV_SLOT_ORDER[i]);
         if (sNorm && tNorm.includes(sNorm)) return i;
