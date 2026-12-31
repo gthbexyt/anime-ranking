@@ -229,13 +229,30 @@
 
     function renderPfCheckboxes() {
       const wrap = document.getElementById('pf-filters');
-      wrap.innerHTML = `<span class="ink-muted font-bold mr-1">PF:</span>` + allPlatforms.map(pk => {
-        const checked = selectedPfs.has(pk) ? 'checked' : '';
-        return `<label class="inline-flex items-center gap-1 px-2 py-0.5 rule-all rounded-sm cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800">
-          <input type="checkbox" value="${pk}" class="pf-chk" ${checked} />
-          <span>${escapeHtml(PF_LABELS[pk] || pk)}</span>
-        </label>`;
-      }).join('');
+      wrap.innerHTML =
+        `<span class="ink-muted font-bold mr-1">PF:</span>` +
+        `<button type="button" id="pf-select-all" class="px-2 py-0.5 text-[11px] font-semibold rule-all rounded-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">全選択</button>` +
+        `<button type="button" id="pf-clear-all" class="px-2 py-0.5 text-[11px] font-semibold rule-all rounded-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors mr-1">全解除</button>` +
+        allPlatforms.map(pk => {
+          const checked = selectedPfs.has(pk) ? 'checked' : '';
+          return `<label class="inline-flex items-center gap-1 px-2 py-0.5 rule-all rounded-sm cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800">
+            <input type="checkbox" value="${pk}" class="pf-chk" ${checked} />
+            <span>${escapeHtml(PF_LABELS[pk] || pk)}</span>
+          </label>`;
+        }).join('');
+
+      document.getElementById('pf-select-all').addEventListener('click', () => {
+        selectedPfs = new Set(allPlatforms);
+        renderPfCheckboxes();
+        applyFilters();
+      });
+
+      document.getElementById('pf-clear-all').addEventListener('click', () => {
+        selectedPfs.clear();
+        renderPfCheckboxes();
+        applyFilters();
+      });
+
       wrap.querySelectorAll('.pf-chk').forEach(chk => {
         chk.addEventListener('change', () => {
           if (chk.checked) selectedPfs.add(chk.value);
