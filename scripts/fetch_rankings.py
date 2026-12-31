@@ -20,6 +20,7 @@ TV_ASAHI_URLS = [
     "https://www.tv-asahi.co.jp/numanimation/",
     "https://www.tv-asahi.co.jp/imanimation/",
     "https://www.tv-asahi.co.jp/imanimation_w/",
+    "https://www.tv-asahi.co.jp/picoani/program/",
 ]
 
 # ローカル補完（update_local.bat）が必要なPF（0件でも前日データを引き継がない）
@@ -58,9 +59,10 @@ def get_current_season(dt: datetime.datetime) -> str:
 
 
 def clean_title_noise(text: str) -> str:
-    t = re.sub(r"\s+", " ", text).strip()
+    t = re.sub(r"[\s\u3000]+", " ", str(text or "")).strip()
     t = re.sub(r"\s+Thumbnail$", "", t, flags=re.IGNORECASE)
-    t = re.sub(r"[\s ]+(第?\d+話|#\d+|\d+)$", "", t)
+    # 末尾の「第○話」「#○」「順位数字（例: VIVANT(2026) 1）」を除去
+    t = re.sub(r"[\s\u3000]+(?:第?\d+話|#\d+|\d+)$", "", t)
     return t.strip()
 
 
@@ -150,6 +152,7 @@ def update_tv_asahi_works(normalizer: WorkNormalizer):
         "instagram", "シェア", "share", "メニュー", "menu", "閉じる", "close",
     )
 
+    existing = {}
     keywords = set()
     if os.path.exists(TV_ASAHI_PATH):
         try:
@@ -209,10 +212,15 @@ def update_tv_asahi_works(normalizer: WorkNormalizer):
             print(f"[WARN] TV Asahi scan failed ({url}): {e}")
 
     sorted_keywords = sorted(keywords)
+    # 既存の slot_map / display_order / by_season / exclude_keywords を壊さずに保持
     payload = {
-        "sources": TV_ASAHI_URLS,
+        "sources": existing.get("sources") or TV_ASAHI_URLS,
         "updated_at": TODAY,
         "keywords": sorted_keywords,
+        "exclude_keywords": existing.get("exclude_keywords", ["animazing", "アニメイジング"]),
+        "slot_map": existing.get("slot_map", {}),
+        "display_order": existing.get("display_order", []),
+        "by_season": existing.get("by_season", {}),
     }
     try:
         with open(TV_ASAHI_PATH, "w", encoding="utf-8") as f:
@@ -495,7 +503,7 @@ def fetch_danime_via_api_or_page(page, normalizer, unmatched):
                             "canonical_id": cid,
                             "canonical_title": ctitle,
                             "title": ctitle,
-                            "raw_title": raw,
+                            "raw_title": clean_title_noise(raw),
                             "is_anime": True,
                             "url": "",
                         })
@@ -517,7 +525,7 @@ def parse_generic_top10(soup, selector, normalizer, unmatched, is_all_anime=Fals
     items = []
     seen = set()
     for el in soup.select(selector):
-        raw = el.get_text(" ", strip=True)
+        raw = clean_title_noise(el.get_text(" ", strip=True))
         if not raw or len(raw) < 2 or len(raw) > 200 or raw in seen:
             continue
         if any(w in raw for w in exclude_words):
@@ -560,7 +568,7 @@ def parse_hulu_ranking(soup, normalizer, unmatched):
     seen = set()
 
     for el in soup.select("[aria-label], a[href]"):
-        raw = (el.get("aria-label") or el.get_text(" ", strip=True) or "").strip()
+        raw = clean_title_noise((el.get("aria-label") or el.get_text(" ", strip=True) or "").strip())
         href = el.get("href", "") if el.name == "a" else ""
         if href.startswith("/display/") or href.startswith("#") or href in ("/", "/signup", "/login", "/about/", "/store"):
             continue
@@ -604,7 +612,7 @@ def parse_danime_ranking(soup, normalizer, unmatched):
         return items
     seen = set()
     for img in soup.select("img[alt]"):
-        raw = img.get("alt", "").strip()
+        raw = clean_title_noise(img.get("alt", "").strip())
         if not raw or len(raw) < 2 or len(raw) > 200 or raw in seen:
             continue
         if any(w in raw for w in exclude_words):
@@ -677,7 +685,7 @@ def parse_flixpatrol_tv(soup, normalizer, unmatched):
         link = row.select_one("td:nth-child(3) a") or row.select_one("a")
         if not link:
             continue
-        raw = link.get_text(strip=True)
+        raw = clean_title_noise(link.get_text(strip=True))
         if not raw:
             continue
         cid, ctitle, matched = resolve_with_fallback(raw, normalizer)
