@@ -620,8 +620,8 @@
       for (const [k, slotName] of Object.entries(slotMap)) {
         const kNorm = normalizeMatchKey(k);
         if (kNorm && (tNorm.includes(kNorm) || kNorm.includes(tNorm))) {
-          const sKey = String(slotName || '').trim().toLowerCase();
-          const sIdx = TV_SLOT_ORDER.findIndex(s => s.toLowerCase() === sKey);
+          const sKey = normalizeMatchKey(slotName);
+          const sIdx = TV_SLOT_ORDER.findIndex(s => normalizeMatchKey(s) === sKey);
           if (sIdx !== -1) return sIdx;
         }
       }
@@ -635,11 +635,13 @@
       return 9999;
     }
 
-    function getTvDisplayOrderIndex(title) {
+    function getTvDisplayOrderIndex(title, seasonList) {
       const tNorm = normalizeMatchKey(title);
-      const order = tvAsahiConfig.display_order || [];
-      for (let i = 0; i < order.length; i++) {
-        const oNorm = normalizeMatchKey(order[i]);
+      const list = (Array.isArray(seasonList) && seasonList.length > 0)
+        ? seasonList
+        : (tvAsahiConfig.display_order || []);
+      for (let i = 0; i < list.length; i++) {
+        const oNorm = normalizeMatchKey(list[i]);
         if (oNorm && (tNorm.includes(oNorm) || oNorm.includes(tNorm))) return i;
       }
       return 9999;
@@ -651,17 +653,20 @@
       const label = document.getElementById('tvasahi-bar-label');
       const seasonStr = (currentData && currentData.season) || '';
       const seasonParam = encodeURIComponent(seasonStr);
+      const seasonList = getSeasonListFromConfig(seasonStr);
 
       if (label) label.textContent = `TV Asahi · ${formatSeasonLabel(seasonStr)}`;
 
       const tvWorks = allWorksIndex
         .filter(w => w.isTvAsahi && hasJapanese(w.title) && !isExcludedTvTitle(w.title))
         .sort((a, b) => {
+          const oa = getTvDisplayOrderIndex(a.title, seasonList);
+          const ob = getTvDisplayOrderIndex(b.title, seasonList);
           const sa = getTvSlotOrderIndex(a.title);
           const sb = getTvSlotOrderIndex(b.title);
+          // display_order / by_season に両方あればそれを最優先、なければ枠順
+          if (oa !== 9999 && ob !== 9999 && oa !== ob) return oa - ob;
           if (sa !== sb) return sa - sb;
-          const oa = getTvDisplayOrderIndex(a.title);
-          const ob = getTvDisplayOrderIndex(b.title);
           if (oa !== ob) return oa - ob;
           return a.title.localeCompare(b.title, 'ja');
         });
