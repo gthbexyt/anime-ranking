@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T18:38:28.343423+00:00",
+  "generated_at": "2027-01-01T18:35:32.874170+00:00",
   "timeframe": "today 12-m",
   "granularity": "weekly_or_window",
   "series": [
@@ -82,6 +82,19 @@
       "status": "active"
     },
     {
+      "series_id": "mal_52480::win_2027-01",
+      "work_id": "mal_52480",
+      "keyword": "探偵はもう、死んでいる。",
+      "geo": "JP",
+      "series_slot": "win_2027-01",
+      "is_always_on": false,
+      "oa_start": null,
+      "oa_end": null,
+      "tracking_start": "2026-08-19",
+      "tracking_end": "2027-08-19",
+      "status": "active"
+    },
+    {
       "series_id": "mal_53913::win_2026-12",
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
@@ -108,6 +121,19 @@
       "status": "active"
     },
     {
+      "series_id": "mal_56732::win_2027-01",
+      "work_id": "mal_56732",
+      "keyword": "世界最高の暗殺者、異世界貴族に転生する 2ndシーズン",
+      "geo": "JP",
+      "series_slot": "win_2027-01",
+      "is_always_on": false,
+      "oa_start": null,
+      "oa_end": null,
+      "tracking_start": "2026-08-19",
+      "tracking_end": "2027-08-19",
+      "status": "active"
+    },
+    {
       "series_id": "mal_58518::win_2026-12",
       "work_id": "mal_58518",
       "keyword": "佐々木とピーちゃん シーズン２",
@@ -118,6 +144,19 @@
       "oa_end": null,
       "tracking_start": "2026-08-16",
       "tracking_end": "2027-08-16",
+      "status": "active"
+    },
+    {
+      "series_id": "mal_58934::win_2027-01",
+      "work_id": "mal_58934",
+      "keyword": "マッシュル-MASHLE",
+      "geo": "JP",
+      "series_slot": "win_2027-01",
+      "is_always_on": false,
+      "oa_start": null,
+      "oa_end": null,
+      "tracking_start": "2026-08-19",
+      "tracking_end": "2027-08-19",
       "status": "active"
     },
     {
@@ -147,6 +186,32 @@
       "status": "active"
     },
     {
+      "series_id": "mal_59928::win_2027-01",
+      "work_id": "mal_59928",
+      "keyword": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2",
+      "geo": "JP",
+      "series_slot": "win_2027-01",
+      "is_always_on": false,
+      "oa_start": null,
+      "oa_end": null,
+      "tracking_start": "2026-08-19",
+      "tracking_end": "2027-08-19",
+      "status": "active"
+    },
+    {
+      "series_id": "mal_59970::win_2027-01",
+      "work_id": "mal_59970",
+      "keyword": "転生したらスライムだった件",
+      "geo": "JP",
+      "series_slot": "win_2027-01",
+      "is_always_on": false,
+      "oa_start": null,
+      "oa_end": null,
+      "tracking_start": "2026-08-19",
+      "tracking_end": "2027-08-19",
+      "status": "active"
+    },
+    {
       "series_id": "mal_60948::win_2026-12",
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
@@ -170,6 +235,19 @@
       "oa_end": null,
       "tracking_start": "2026-08-15",
       "tracking_end": "2027-08-15",
+      "status": "active"
+    },
+    {
+      "series_id": "mal_61035::win_2027-01",
+      "work_id": "mal_61035",
+      "keyword": "気になってる人が男じゃなかった",
+      "geo": "JP",
+      "series_slot": "win_2027-01",
+      "is_always_on": false,
+      "oa_start": null,
+      "oa_end": null,
+      "tracking_start": "2026-08-19",
+      "tracking_end": "2027-08-19",
       "status": "active"
     },
     {
@@ -199,6 +277,19 @@
       "status": "active"
     },
     {
+      "series_id": "mal_61338::win_2027-01",
+      "work_id": "mal_61338",
+      "keyword": "シャングリラ・フロンティア",
+      "geo": "JP",
+      "series_slot": "win_2027-01",
+      "is_always_on": false,
+      "oa_start": null,
+      "oa_end": null,
+      "tracking_start": "2026-08-19",
+      "tracking_end": "2027-08-19",
+      "status": "active"
+    },
+    {
       "series_id": "mal_61578::win_2026-12",
       "work_id": "mal_61578",
       "keyword": "生徒会にも穴はある！",
@@ -222,6 +313,19 @@
       "oa_end": null,
       "tracking_start": "2026-08-15",
       "tracking_end": "2027-08-15",
+      "status": "active"
+    },
+    {
+      "series_id": "mal_61968::win_2027-01",
+      "work_id": "mal_61968",
+      "keyword": "〈物語〉シリーズ オフ&モンスターシーズン 業物語 かれんオウガ",
+      "geo": "JP",
+      "series_slot": "win_2027-01",
+      "is_always_on": false,
+      "oa_start": null,
+      "oa_end": null,
+      "tracking_start": "2026-08-19",
+      "tracking_end": "2027-08-19",
       "status": "active"
     },
     {
@@ -274,6 +378,45 @@
       "oa_end": null,
       "tracking_start": "2026-08-16",
       "tracking_end": "2027-08-16",
+      "status": "active"
+    },
+    {
+      "series_id": "mal_63139::win_2027-01",
+      "work_id": "mal_63139",
+      "keyword": "SAKAMOTO DAYS",
+      "geo": "JP",
+      "series_slot": "win_2027-01",
+      "is_always_on": false,
+      "oa_start": null,
+      "oa_end": null,
+      "tracking_start": "2026-08-19",
+      "tracking_end": "2027-08-19",
+      "status": "active"
+    },
+    {
+      "series_id": "mal_63174::win_2027-01",
+      "work_id": "mal_63174",
+      "keyword": "地雷なんですか？地原さん",
+      "geo": "JP",
+      "series_slot": "win_2027-01",
+      "is_always_on": false,
+      "oa_start": null,
+      "oa_end": null,
+      "tracking_start": "2026-08-19",
+      "tracking_end": "2027-08-19",
+      "status": "active"
+    },
+    {
+      "series_id": "mal_63193::win_2027-01",
+      "work_id": "mal_63193",
+      "keyword": "ワンパンマン",
+      "geo": "JP",
+      "series_slot": "win_2027-01",
+      "is_always_on": false,
+      "oa_start": null,
+      "oa_end": null,
+      "tracking_start": "2026-08-19",
+      "tracking_end": "2027-08-19",
       "status": "active"
     },
     {
@@ -368,6 +511,19 @@
       "status": "active"
     },
     {
+      "series_id": "mal_63822::win_2027-01",
+      "work_id": "mal_63822",
+      "keyword": "異世界でチート能力を手にした俺は、現実世界をも無双する",
+      "geo": "JP",
+      "series_slot": "win_2027-01",
+      "is_always_on": false,
+      "oa_start": null,
+      "oa_end": null,
+      "tracking_start": "2026-08-19",
+      "tracking_end": "2027-08-19",
+      "status": "active"
+    },
+    {
       "series_id": "mal_63885::win_2026-12",
       "work_id": "mal_63885",
       "keyword": "ザ・ファブル",
@@ -433,6 +589,19 @@
       "status": "active"
     },
     {
+      "series_id": "mal_64467::win_2027-01",
+      "work_id": "mal_64467",
+      "keyword": "すだちの魔王城",
+      "geo": "JP",
+      "series_slot": "win_2027-01",
+      "is_always_on": false,
+      "oa_start": null,
+      "oa_end": null,
+      "tracking_start": "2026-08-19",
+      "tracking_end": "2027-08-19",
+      "status": "active"
+    },
+    {
       "series_id": "mal_64503::win_2026-12",
       "work_id": "mal_64503",
       "keyword": "夜桜さんちの大作戦",
@@ -446,6 +615,19 @@
       "status": "active"
     },
     {
+      "series_id": "mal_64524::win_2027-01",
+      "work_id": "mal_64524",
+      "keyword": "マリッジトキシン",
+      "geo": "JP",
+      "series_slot": "win_2027-01",
+      "is_always_on": false,
+      "oa_start": null,
+      "oa_end": null,
+      "tracking_start": "2026-08-19",
+      "tracking_end": "2027-08-19",
+      "status": "active"
+    },
+    {
       "series_id": "mal_64534::win_2026-12",
       "work_id": "mal_64534",
       "keyword": "氷の城壁",
@@ -456,6 +638,58 @@
       "oa_end": null,
       "tracking_start": "2026-08-15",
       "tracking_end": "2027-08-15",
+      "status": "active"
+    },
+    {
+      "series_id": "mal_65032::win_2027-01",
+      "work_id": "mal_65032",
+      "keyword": "ふつつかな悪女ではございますが",
+      "geo": "JP",
+      "series_slot": "win_2027-01",
+      "is_always_on": false,
+      "oa_start": null,
+      "oa_end": null,
+      "tracking_start": "2026-08-19",
+      "tracking_end": "2027-08-19",
+      "status": "active"
+    },
+    {
+      "series_id": "mal_65066::win_2027-01",
+      "work_id": "mal_65066",
+      "keyword": "SEKIRO: NO DEFEAT",
+      "geo": "JP",
+      "series_slot": "win_2027-01",
+      "is_always_on": false,
+      "oa_start": null,
+      "oa_end": null,
+      "tracking_start": "2026-08-19",
+      "tracking_end": "2027-08-19",
+      "status": "active"
+    },
+    {
+      "series_id": "mal_65078::win_2027-01",
+      "work_id": "mal_65078",
+      "keyword": "メラ×デス 死神と僕の異常な恋",
+      "geo": "JP",
+      "series_slot": "win_2027-01",
+      "is_always_on": false,
+      "oa_start": null,
+      "oa_end": null,
+      "tracking_start": "2026-08-19",
+      "tracking_end": "2027-08-19",
+      "status": "active"
+    },
+    {
+      "series_id": "mal_65323::win_2027-01",
+      "work_id": "mal_65323",
+      "keyword": "スピリットサークル",
+      "geo": "JP",
+      "series_slot": "win_2027-01",
+      "is_always_on": false,
+      "oa_start": null,
+      "oa_end": null,
+      "tracking_start": "2026-08-19",
+      "tracking_end": "2027-08-19",
       "status": "active"
     },
     {
@@ -557,7 +791,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 89
+      "interest_score": 85
     },
     {
       "date": "2026-12-27",
@@ -565,7 +799,15 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 29
+      "interest_score": 28
+    },
+    {
+      "date": "2026-12-27",
+      "series_id": "mal_52480::win_2027-01",
+      "work_id": "mal_52480",
+      "keyword": "探偵はもう、死んでいる。",
+      "geo": "JP",
+      "interest_score": 58
     },
     {
       "date": "2026-12-27",
@@ -573,7 +815,7 @@
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 37
+      "interest_score": 36
     },
     {
       "date": "2026-12-27",
@@ -581,7 +823,7 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 37
+      "interest_score": 36
     },
     {
       "date": "2026-12-27",
@@ -589,7 +831,15 @@
       "work_id": "mal_58518",
       "keyword": "佐々木とピーちゃん シーズン２",
       "geo": "JP",
-      "interest_score": 72
+      "interest_score": 64
+    },
+    {
+      "date": "2026-12-27",
+      "series_id": "mal_58934::win_2027-01",
+      "work_id": "mal_58934",
+      "keyword": "マッシュル-MASHLE",
+      "geo": "JP",
+      "interest_score": 19
     },
     {
       "date": "2026-12-27",
@@ -597,7 +847,7 @@
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 54
+      "interest_score": 52
     },
     {
       "date": "2026-12-27",
@@ -605,7 +855,23 @@
       "work_id": "mal_59787",
       "keyword": "ロメリア戦記",
       "geo": "JP",
-      "interest_score": 22
+      "interest_score": 21
+    },
+    {
+      "date": "2026-12-27",
+      "series_id": "mal_59928::win_2027-01",
+      "work_id": "mal_59928",
+      "keyword": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2",
+      "geo": "JP",
+      "interest_score": 100
+    },
+    {
+      "date": "2026-12-27",
+      "series_id": "mal_59970::win_2027-01",
+      "work_id": "mal_59970",
+      "keyword": "転生したらスライムだった件",
+      "geo": "JP",
+      "interest_score": 23
     },
     {
       "date": "2026-12-27",
@@ -613,7 +879,7 @@
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 65
+      "interest_score": 64
     },
     {
       "date": "2026-12-27",
@@ -622,6 +888,14 @@
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
       "interest_score": 46
+    },
+    {
+      "date": "2026-12-27",
+      "series_id": "mal_61035::win_2027-01",
+      "work_id": "mal_61035",
+      "keyword": "気になってる人が男じゃなかった",
+      "geo": "JP",
+      "interest_score": 61
     },
     {
       "date": "2026-12-27",
@@ -861,7 +1135,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 49
+      "interest_score": 48
     },
     {
       "date": "2026-12-20",
@@ -869,7 +1143,15 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 31
+      "interest_score": 30
+    },
+    {
+      "date": "2026-12-20",
+      "series_id": "mal_52480::win_2027-01",
+      "work_id": "mal_52480",
+      "keyword": "探偵はもう、死んでいる。",
+      "geo": "JP",
+      "interest_score": 36
     },
     {
       "date": "2026-12-20",
@@ -877,7 +1159,7 @@
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 43
+      "interest_score": 41
     },
     {
       "date": "2026-12-20",
@@ -885,7 +1167,7 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 56
+      "interest_score": 54
     },
     {
       "date": "2026-12-20",
@@ -894,6 +1176,14 @@
       "keyword": "佐々木とピーちゃん シーズン２",
       "geo": "JP",
       "interest_score": 100
+    },
+    {
+      "date": "2026-12-20",
+      "series_id": "mal_58934::win_2027-01",
+      "work_id": "mal_58934",
+      "keyword": "マッシュル-MASHLE",
+      "geo": "JP",
+      "interest_score": 34
     },
     {
       "date": "2026-12-20",
@@ -909,7 +1199,23 @@
       "work_id": "mal_59787",
       "keyword": "ロメリア戦記",
       "geo": "JP",
-      "interest_score": 43
+      "interest_score": 41
+    },
+    {
+      "date": "2026-12-20",
+      "series_id": "mal_59928::win_2027-01",
+      "work_id": "mal_59928",
+      "keyword": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2",
+      "geo": "JP",
+      "interest_score": 74
+    },
+    {
+      "date": "2026-12-20",
+      "series_id": "mal_59970::win_2027-01",
+      "work_id": "mal_59970",
+      "keyword": "転生したらスライムだった件",
+      "geo": "JP",
+      "interest_score": 39
     },
     {
       "date": "2026-12-20",
@@ -917,7 +1223,7 @@
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 44
+      "interest_score": 43
     },
     {
       "date": "2026-12-20",
@@ -925,7 +1231,15 @@
       "work_id": "mal_61014",
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
-      "interest_score": 63
+      "interest_score": 68
+    },
+    {
+      "date": "2026-12-20",
+      "series_id": "mal_61035::win_2027-01",
+      "work_id": "mal_61035",
+      "keyword": "気になってる人が男じゃなかった",
+      "geo": "JP",
+      "interest_score": 37
     },
     {
       "date": "2026-12-20",
@@ -1165,7 +1479,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 59
+      "interest_score": 61
     },
     {
       "date": "2026-12-13",
@@ -1173,7 +1487,15 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 18
+      "interest_score": 19
+    },
+    {
+      "date": "2026-12-13",
+      "series_id": "mal_52480::win_2027-01",
+      "work_id": "mal_52480",
+      "keyword": "探偵はもう、死んでいる。",
+      "geo": "JP",
+      "interest_score": 27
     },
     {
       "date": "2026-12-13",
@@ -1181,7 +1503,7 @@
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 39
+      "interest_score": 38
     },
     {
       "date": "2026-12-13",
@@ -1189,7 +1511,7 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 45
+      "interest_score": 44
     },
     {
       "date": "2026-12-13",
@@ -1197,7 +1519,15 @@
       "work_id": "mal_58518",
       "keyword": "佐々木とピーちゃん シーズン２",
       "geo": "JP",
-      "interest_score": 48
+      "interest_score": 35
+    },
+    {
+      "date": "2026-12-13",
+      "series_id": "mal_58934::win_2027-01",
+      "work_id": "mal_58934",
+      "keyword": "マッシュル-MASHLE",
+      "geo": "JP",
+      "interest_score": 18
     },
     {
       "date": "2026-12-13",
@@ -1213,7 +1543,23 @@
       "work_id": "mal_59787",
       "keyword": "ロメリア戦記",
       "geo": "JP",
-      "interest_score": 34
+      "interest_score": 33
+    },
+    {
+      "date": "2026-12-13",
+      "series_id": "mal_59928::win_2027-01",
+      "work_id": "mal_59928",
+      "keyword": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-12-13",
+      "series_id": "mal_59970::win_2027-01",
+      "work_id": "mal_59970",
+      "keyword": "転生したらスライムだった件",
+      "geo": "JP",
+      "interest_score": 20
     },
     {
       "date": "2026-12-13",
@@ -1221,7 +1567,7 @@
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 31
+      "interest_score": 29
     },
     {
       "date": "2026-12-13",
@@ -1229,7 +1575,15 @@
       "work_id": "mal_61014",
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
-      "interest_score": 48
+      "interest_score": 49
+    },
+    {
+      "date": "2026-12-13",
+      "series_id": "mal_61035::win_2027-01",
+      "work_id": "mal_61035",
+      "keyword": "気になってる人が男じゃなかった",
+      "geo": "JP",
+      "interest_score": 43
     },
     {
       "date": "2026-12-13",
@@ -1477,7 +1831,15 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 22
+      "interest_score": 25
+    },
+    {
+      "date": "2026-12-06",
+      "series_id": "mal_52480::win_2027-01",
+      "work_id": "mal_52480",
+      "keyword": "探偵はもう、死んでいる。",
+      "geo": "JP",
+      "interest_score": 37
     },
     {
       "date": "2026-12-06",
@@ -1485,7 +1847,7 @@
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 44
+      "interest_score": 43
     },
     {
       "date": "2026-12-06",
@@ -1505,11 +1867,19 @@
     },
     {
       "date": "2026-12-06",
+      "series_id": "mal_58934::win_2027-01",
+      "work_id": "mal_58934",
+      "keyword": "マッシュル-MASHLE",
+      "geo": "JP",
+      "interest_score": 28
+    },
+    {
+      "date": "2026-12-06",
       "series_id": "mal_59741::win_2026-12",
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 30
+      "interest_score": 31
     },
     {
       "date": "2026-12-06",
@@ -1521,11 +1891,27 @@
     },
     {
       "date": "2026-12-06",
+      "series_id": "mal_59928::win_2027-01",
+      "work_id": "mal_59928",
+      "keyword": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-12-06",
+      "series_id": "mal_59970::win_2027-01",
+      "work_id": "mal_59970",
+      "keyword": "転生したらスライムだった件",
+      "geo": "JP",
+      "interest_score": 22
+    },
+    {
+      "date": "2026-12-06",
       "series_id": "mal_60948::win_2026-12",
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 29
+      "interest_score": 32
     },
     {
       "date": "2026-12-06",
@@ -1533,7 +1919,15 @@
       "work_id": "mal_61014",
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
-      "interest_score": 56
+      "interest_score": 57
+    },
+    {
+      "date": "2026-12-06",
+      "series_id": "mal_61035::win_2027-01",
+      "work_id": "mal_61035",
+      "keyword": "気になってる人が男じゃなかった",
+      "geo": "JP",
+      "interest_score": 100
     },
     {
       "date": "2026-12-06",
@@ -1781,7 +2175,15 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 31
+      "interest_score": 33
+    },
+    {
+      "date": "2026-11-29",
+      "series_id": "mal_52480::win_2027-01",
+      "work_id": "mal_52480",
+      "keyword": "探偵はもう、死んでいる。",
+      "geo": "JP",
+      "interest_score": 44
     },
     {
       "date": "2026-11-29",
@@ -1789,7 +2191,7 @@
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 41
+      "interest_score": 39
     },
     {
       "date": "2026-11-29",
@@ -1809,6 +2211,14 @@
     },
     {
       "date": "2026-11-29",
+      "series_id": "mal_58934::win_2027-01",
+      "work_id": "mal_58934",
+      "keyword": "マッシュル-MASHLE",
+      "geo": "JP",
+      "interest_score": 100
+    },
+    {
+      "date": "2026-11-29",
       "series_id": "mal_59741::win_2026-12",
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
@@ -1825,11 +2235,27 @@
     },
     {
       "date": "2026-11-29",
+      "series_id": "mal_59928::win_2027-01",
+      "work_id": "mal_59928",
+      "keyword": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-11-29",
+      "series_id": "mal_59970::win_2027-01",
+      "work_id": "mal_59970",
+      "keyword": "転生したらスライムだった件",
+      "geo": "JP",
+      "interest_score": 22
+    },
+    {
+      "date": "2026-11-29",
       "series_id": "mal_60948::win_2026-12",
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 31
+      "interest_score": 30
     },
     {
       "date": "2026-11-29",
@@ -1837,7 +2263,15 @@
       "work_id": "mal_61014",
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
-      "interest_score": 51
+      "interest_score": 55
+    },
+    {
+      "date": "2026-11-29",
+      "series_id": "mal_61035::win_2027-01",
+      "work_id": "mal_61035",
+      "keyword": "気になってる人が男じゃなかった",
+      "geo": "JP",
+      "interest_score": 30
     },
     {
       "date": "2026-11-29",
@@ -2085,7 +2519,15 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 19
+      "interest_score": 20
+    },
+    {
+      "date": "2026-11-22",
+      "series_id": "mal_52480::win_2027-01",
+      "work_id": "mal_52480",
+      "keyword": "探偵はもう、死んでいる。",
+      "geo": "JP",
+      "interest_score": 37
     },
     {
       "date": "2026-11-22",
@@ -2093,7 +2535,7 @@
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 41
+      "interest_score": 42
     },
     {
       "date": "2026-11-22",
@@ -2101,13 +2543,21 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 39
+      "interest_score": 37
     },
     {
       "date": "2026-11-22",
       "series_id": "mal_58518::win_2026-12",
       "work_id": "mal_58518",
       "keyword": "佐々木とピーちゃん シーズン２",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-11-22",
+      "series_id": "mal_58934::win_2027-01",
+      "work_id": "mal_58934",
+      "keyword": "マッシュル-MASHLE",
       "geo": "JP",
       "interest_score": 0
     },
@@ -2129,11 +2579,27 @@
     },
     {
       "date": "2026-11-22",
+      "series_id": "mal_59928::win_2027-01",
+      "work_id": "mal_59928",
+      "keyword": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-11-22",
+      "series_id": "mal_59970::win_2027-01",
+      "work_id": "mal_59970",
+      "keyword": "転生したらスライムだった件",
+      "geo": "JP",
+      "interest_score": 28
+    },
+    {
+      "date": "2026-11-22",
       "series_id": "mal_60948::win_2026-12",
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 43
+      "interest_score": 42
     },
     {
       "date": "2026-11-22",
@@ -2141,7 +2607,15 @@
       "work_id": "mal_61014",
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
-      "interest_score": 59
+      "interest_score": 58
+    },
+    {
+      "date": "2026-11-22",
+      "series_id": "mal_61035::win_2027-01",
+      "work_id": "mal_61035",
+      "keyword": "気になってる人が男じゃなかった",
+      "geo": "JP",
+      "interest_score": 17
     },
     {
       "date": "2026-11-22",
@@ -2381,7 +2855,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 52
+      "interest_score": 53
     },
     {
       "date": "2026-11-15",
@@ -2390,6 +2864,14 @@
       "keyword": "名探偵コナン",
       "geo": "JP",
       "interest_score": 18
+    },
+    {
+      "date": "2026-11-15",
+      "series_id": "mal_52480::win_2027-01",
+      "work_id": "mal_52480",
+      "keyword": "探偵はもう、死んでいる。",
+      "geo": "JP",
+      "interest_score": 34
     },
     {
       "date": "2026-11-15",
@@ -2417,6 +2899,14 @@
     },
     {
       "date": "2026-11-15",
+      "series_id": "mal_58934::win_2027-01",
+      "work_id": "mal_58934",
+      "keyword": "マッシュル-MASHLE",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-11-15",
       "series_id": "mal_59741::win_2026-12",
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
@@ -2433,11 +2923,27 @@
     },
     {
       "date": "2026-11-15",
+      "series_id": "mal_59928::win_2027-01",
+      "work_id": "mal_59928",
+      "keyword": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-11-15",
+      "series_id": "mal_59970::win_2027-01",
+      "work_id": "mal_59970",
+      "keyword": "転生したらスライムだった件",
+      "geo": "JP",
+      "interest_score": 20
+    },
+    {
+      "date": "2026-11-15",
       "series_id": "mal_60948::win_2026-12",
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 37
+      "interest_score": 38
     },
     {
       "date": "2026-11-15",
@@ -2445,7 +2951,15 @@
       "work_id": "mal_61014",
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
-      "interest_score": 56
+      "interest_score": 57
+    },
+    {
+      "date": "2026-11-15",
+      "series_id": "mal_61035::win_2027-01",
+      "work_id": "mal_61035",
+      "keyword": "気になってる人が男じゃなかった",
+      "geo": "JP",
+      "interest_score": 19
     },
     {
       "date": "2026-11-15",
@@ -2697,11 +3211,19 @@
     },
     {
       "date": "2026-11-08",
+      "series_id": "mal_52480::win_2027-01",
+      "work_id": "mal_52480",
+      "keyword": "探偵はもう、死んでいる。",
+      "geo": "JP",
+      "interest_score": 45
+    },
+    {
+      "date": "2026-11-08",
       "series_id": "mal_53913::win_2026-12",
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 46
+      "interest_score": 45
     },
     {
       "date": "2026-11-08",
@@ -2709,7 +3231,7 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 50
+      "interest_score": 49
     },
     {
       "date": "2026-11-08",
@@ -2718,6 +3240,14 @@
       "keyword": "佐々木とピーちゃん シーズン２",
       "geo": "JP",
       "interest_score": 0
+    },
+    {
+      "date": "2026-11-08",
+      "series_id": "mal_58934::win_2027-01",
+      "work_id": "mal_58934",
+      "keyword": "マッシュル-MASHLE",
+      "geo": "JP",
+      "interest_score": 40
     },
     {
       "date": "2026-11-08",
@@ -2737,6 +3267,22 @@
     },
     {
       "date": "2026-11-08",
+      "series_id": "mal_59928::win_2027-01",
+      "work_id": "mal_59928",
+      "keyword": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-11-08",
+      "series_id": "mal_59970::win_2027-01",
+      "work_id": "mal_59970",
+      "keyword": "転生したらスライムだった件",
+      "geo": "JP",
+      "interest_score": 21
+    },
+    {
+      "date": "2026-11-08",
       "series_id": "mal_60948::win_2026-12",
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
@@ -2749,7 +3295,15 @@
       "work_id": "mal_61014",
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
-      "interest_score": 41
+      "interest_score": 42
+    },
+    {
+      "date": "2026-11-08",
+      "series_id": "mal_61035::win_2027-01",
+      "work_id": "mal_61035",
+      "keyword": "気になってる人が男じゃなかった",
+      "geo": "JP",
+      "interest_score": 29
     },
     {
       "date": "2026-11-08",
@@ -2997,7 +3551,15 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 17
+      "interest_score": 18
+    },
+    {
+      "date": "2026-11-01",
+      "series_id": "mal_52480::win_2027-01",
+      "work_id": "mal_52480",
+      "keyword": "探偵はもう、死んでいる。",
+      "geo": "JP",
+      "interest_score": 51
     },
     {
       "date": "2026-11-01",
@@ -3005,7 +3567,7 @@
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 50
+      "interest_score": 48
     },
     {
       "date": "2026-11-01",
@@ -3013,7 +3575,7 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 58
+      "interest_score": 56
     },
     {
       "date": "2026-11-01",
@@ -3022,6 +3584,14 @@
       "keyword": "佐々木とピーちゃん シーズン２",
       "geo": "JP",
       "interest_score": 0
+    },
+    {
+      "date": "2026-11-01",
+      "series_id": "mal_58934::win_2027-01",
+      "work_id": "mal_58934",
+      "keyword": "マッシュル-MASHLE",
+      "geo": "JP",
+      "interest_score": 62
     },
     {
       "date": "2026-11-01",
@@ -3037,7 +3607,23 @@
       "work_id": "mal_59787",
       "keyword": "ロメリア戦記",
       "geo": "JP",
-      "interest_score": 34
+      "interest_score": 35
+    },
+    {
+      "date": "2026-11-01",
+      "series_id": "mal_59928::win_2027-01",
+      "work_id": "mal_59928",
+      "keyword": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-11-01",
+      "series_id": "mal_59970::win_2027-01",
+      "work_id": "mal_59970",
+      "keyword": "転生したらスライムだった件",
+      "geo": "JP",
+      "interest_score": 28
     },
     {
       "date": "2026-11-01",
@@ -3045,7 +3631,7 @@
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 46
+      "interest_score": 47
     },
     {
       "date": "2026-11-01",
@@ -3053,7 +3639,15 @@
       "work_id": "mal_61014",
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
-      "interest_score": 60
+      "interest_score": 58
+    },
+    {
+      "date": "2026-11-01",
+      "series_id": "mal_61035::win_2027-01",
+      "work_id": "mal_61035",
+      "keyword": "気になってる人が男じゃなかった",
+      "geo": "JP",
+      "interest_score": 17
     },
     {
       "date": "2026-11-01",
@@ -3305,11 +3899,19 @@
     },
     {
       "date": "2026-10-25",
+      "series_id": "mal_52480::win_2027-01",
+      "work_id": "mal_52480",
+      "keyword": "探偵はもう、死んでいる。",
+      "geo": "JP",
+      "interest_score": 59
+    },
+    {
+      "date": "2026-10-25",
       "series_id": "mal_53913::win_2026-12",
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 49
+      "interest_score": 46
     },
     {
       "date": "2026-10-25",
@@ -3317,7 +3919,7 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 56
+      "interest_score": 55
     },
     {
       "date": "2026-10-25",
@@ -3329,11 +3931,19 @@
     },
     {
       "date": "2026-10-25",
+      "series_id": "mal_58934::win_2027-01",
+      "work_id": "mal_58934",
+      "keyword": "マッシュル-MASHLE",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-10-25",
       "series_id": "mal_59741::win_2026-12",
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 33
+      "interest_score": 35
     },
     {
       "date": "2026-10-25",
@@ -3342,6 +3952,22 @@
       "keyword": "ロメリア戦記",
       "geo": "JP",
       "interest_score": 38
+    },
+    {
+      "date": "2026-10-25",
+      "series_id": "mal_59928::win_2027-01",
+      "work_id": "mal_59928",
+      "keyword": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-10-25",
+      "series_id": "mal_59970::win_2027-01",
+      "work_id": "mal_59970",
+      "keyword": "転生したらスライムだった件",
+      "geo": "JP",
+      "interest_score": 26
     },
     {
       "date": "2026-10-25",
@@ -3357,7 +3983,15 @@
       "work_id": "mal_61014",
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
-      "interest_score": 64
+      "interest_score": 61
+    },
+    {
+      "date": "2026-10-25",
+      "series_id": "mal_61035::win_2027-01",
+      "work_id": "mal_61035",
+      "keyword": "気になってる人が男じゃなかった",
+      "geo": "JP",
+      "interest_score": 22
     },
     {
       "date": "2026-10-25",
@@ -3597,7 +4231,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 63
+      "interest_score": 62
     },
     {
       "date": "2026-10-18",
@@ -3605,7 +4239,15 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 18
+      "interest_score": 19
+    },
+    {
+      "date": "2026-10-18",
+      "series_id": "mal_52480::win_2027-01",
+      "work_id": "mal_52480",
+      "keyword": "探偵はもう、死んでいる。",
+      "geo": "JP",
+      "interest_score": 100
     },
     {
       "date": "2026-10-18",
@@ -3613,7 +4255,7 @@
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 64
+      "interest_score": 63
     },
     {
       "date": "2026-10-18",
@@ -3621,7 +4263,7 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 62
+      "interest_score": 65
     },
     {
       "date": "2026-10-18",
@@ -3633,11 +4275,19 @@
     },
     {
       "date": "2026-10-18",
+      "series_id": "mal_58934::win_2027-01",
+      "work_id": "mal_58934",
+      "keyword": "マッシュル-MASHLE",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-10-18",
       "series_id": "mal_59741::win_2026-12",
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 42
+      "interest_score": 41
     },
     {
       "date": "2026-10-18",
@@ -3645,7 +4295,23 @@
       "work_id": "mal_59787",
       "keyword": "ロメリア戦記",
       "geo": "JP",
-      "interest_score": 51
+      "interest_score": 50
+    },
+    {
+      "date": "2026-10-18",
+      "series_id": "mal_59928::win_2027-01",
+      "work_id": "mal_59928",
+      "keyword": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-10-18",
+      "series_id": "mal_59970::win_2027-01",
+      "work_id": "mal_59970",
+      "keyword": "転生したらスライムだった件",
+      "geo": "JP",
+      "interest_score": 27
     },
     {
       "date": "2026-10-18",
@@ -3653,7 +4319,7 @@
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 100
+      "interest_score": 96
     },
     {
       "date": "2026-10-18",
@@ -3661,7 +4327,15 @@
       "work_id": "mal_61014",
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
-      "interest_score": 69
+      "interest_score": 70
+    },
+    {
+      "date": "2026-10-18",
+      "series_id": "mal_61035::win_2027-01",
+      "work_id": "mal_61035",
+      "keyword": "気になってる人が男じゃなかった",
+      "geo": "JP",
+      "interest_score": 22
     },
     {
       "date": "2026-10-18",
@@ -3901,7 +4575,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 67
+      "interest_score": 66
     },
     {
       "date": "2026-10-11",
@@ -3913,11 +4587,19 @@
     },
     {
       "date": "2026-10-11",
+      "series_id": "mal_52480::win_2027-01",
+      "work_id": "mal_52480",
+      "keyword": "探偵はもう、死んでいる。",
+      "geo": "JP",
+      "interest_score": 85
+    },
+    {
+      "date": "2026-10-11",
       "series_id": "mal_53913::win_2026-12",
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 83
+      "interest_score": 81
     },
     {
       "date": "2026-10-11",
@@ -3937,11 +4619,19 @@
     },
     {
       "date": "2026-10-11",
+      "series_id": "mal_58934::win_2027-01",
+      "work_id": "mal_58934",
+      "keyword": "マッシュル-MASHLE",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-10-11",
       "series_id": "mal_59741::win_2026-12",
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 42
+      "interest_score": 49
     },
     {
       "date": "2026-10-11",
@@ -3953,11 +4643,27 @@
     },
     {
       "date": "2026-10-11",
+      "series_id": "mal_59928::win_2027-01",
+      "work_id": "mal_59928",
+      "keyword": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-10-11",
+      "series_id": "mal_59970::win_2027-01",
+      "work_id": "mal_59970",
+      "keyword": "転生したらスライムだった件",
+      "geo": "JP",
+      "interest_score": 33
+    },
+    {
+      "date": "2026-10-11",
       "series_id": "mal_60948::win_2026-12",
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 87
+      "interest_score": 90
     },
     {
       "date": "2026-10-11",
@@ -3966,6 +4672,14 @@
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
       "interest_score": 100
+    },
+    {
+      "date": "2026-10-11",
+      "series_id": "mal_61035::win_2027-01",
+      "work_id": "mal_61035",
+      "keyword": "気になってる人が男じゃなかった",
+      "geo": "JP",
+      "interest_score": 68
     },
     {
       "date": "2026-10-11",
@@ -4213,7 +4927,15 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 20
+      "interest_score": 24
+    },
+    {
+      "date": "2026-10-04",
+      "series_id": "mal_52480::win_2027-01",
+      "work_id": "mal_52480",
+      "keyword": "探偵はもう、死んでいる。",
+      "geo": "JP",
+      "interest_score": 92
     },
     {
       "date": "2026-10-04",
@@ -4221,7 +4943,7 @@
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 90
+      "interest_score": 89
     },
     {
       "date": "2026-10-04",
@@ -4236,6 +4958,14 @@
       "series_id": "mal_58518::win_2026-12",
       "work_id": "mal_58518",
       "keyword": "佐々木とピーちゃん シーズン２",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-10-04",
+      "series_id": "mal_58934::win_2027-01",
+      "work_id": "mal_58934",
+      "keyword": "マッシュル-MASHLE",
       "geo": "JP",
       "interest_score": 0
     },
@@ -4257,6 +4987,22 @@
     },
     {
       "date": "2026-10-04",
+      "series_id": "mal_59928::win_2027-01",
+      "work_id": "mal_59928",
+      "keyword": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-10-04",
+      "series_id": "mal_59970::win_2027-01",
+      "work_id": "mal_59970",
+      "keyword": "転生したらスライムだった件",
+      "geo": "JP",
+      "interest_score": 38
+    },
+    {
+      "date": "2026-10-04",
       "series_id": "mal_60948::win_2026-12",
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
@@ -4269,7 +5015,15 @@
       "work_id": "mal_61014",
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
-      "interest_score": 94
+      "interest_score": 93
+    },
+    {
+      "date": "2026-10-04",
+      "series_id": "mal_61035::win_2027-01",
+      "work_id": "mal_61035",
+      "keyword": "気になってる人が男じゃなかった",
+      "geo": "JP",
+      "interest_score": 74
     },
     {
       "date": "2026-10-04",
@@ -4521,6 +5275,14 @@
     },
     {
       "date": "2026-09-27",
+      "series_id": "mal_52480::win_2027-01",
+      "work_id": "mal_52480",
+      "keyword": "探偵はもう、死んでいる。",
+      "geo": "JP",
+      "interest_score": 50
+    },
+    {
+      "date": "2026-09-27",
       "series_id": "mal_53913::win_2026-12",
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
@@ -4533,7 +5295,7 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 42
+      "interest_score": 41
     },
     {
       "date": "2026-09-27",
@@ -4542,6 +5304,14 @@
       "keyword": "佐々木とピーちゃん シーズン２",
       "geo": "JP",
       "interest_score": 0
+    },
+    {
+      "date": "2026-09-27",
+      "series_id": "mal_58934::win_2027-01",
+      "work_id": "mal_58934",
+      "keyword": "マッシュル-MASHLE",
+      "geo": "JP",
+      "interest_score": 31
     },
     {
       "date": "2026-09-27",
@@ -4561,11 +5331,27 @@
     },
     {
       "date": "2026-09-27",
+      "series_id": "mal_59928::win_2027-01",
+      "work_id": "mal_59928",
+      "keyword": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-09-27",
+      "series_id": "mal_59970::win_2027-01",
+      "work_id": "mal_59970",
+      "keyword": "転生したらスライムだった件",
+      "geo": "JP",
+      "interest_score": 56
+    },
+    {
+      "date": "2026-09-27",
       "series_id": "mal_60948::win_2026-12",
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 39
+      "interest_score": 37
     },
     {
       "date": "2026-09-27",
@@ -4574,6 +5360,14 @@
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
       "interest_score": 36
+    },
+    {
+      "date": "2026-09-27",
+      "series_id": "mal_61035::win_2027-01",
+      "work_id": "mal_61035",
+      "keyword": "気になってる人が男じゃなかった",
+      "geo": "JP",
+      "interest_score": 10
     },
     {
       "date": "2026-09-27",
@@ -4821,7 +5615,15 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 41
+      "interest_score": 42
+    },
+    {
+      "date": "2026-09-20",
+      "series_id": "mal_52480::win_2027-01",
+      "work_id": "mal_52480",
+      "keyword": "探偵はもう、死んでいる。",
+      "geo": "JP",
+      "interest_score": 42
     },
     {
       "date": "2026-09-20",
@@ -4837,7 +5639,7 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 17
+      "interest_score": 18
     },
     {
       "date": "2026-09-20",
@@ -4849,11 +5651,19 @@
     },
     {
       "date": "2026-09-20",
+      "series_id": "mal_58934::win_2027-01",
+      "work_id": "mal_58934",
+      "keyword": "マッシュル-MASHLE",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-09-20",
       "series_id": "mal_59741::win_2026-12",
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 91
+      "interest_score": 95
     },
     {
       "date": "2026-09-20",
@@ -4861,7 +5671,23 @@
       "work_id": "mal_59787",
       "keyword": "ロメリア戦記",
       "geo": "JP",
-      "interest_score": 8
+      "interest_score": 9
+    },
+    {
+      "date": "2026-09-20",
+      "series_id": "mal_59928::win_2027-01",
+      "work_id": "mal_59928",
+      "keyword": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-09-20",
+      "series_id": "mal_59970::win_2027-01",
+      "work_id": "mal_59970",
+      "keyword": "転生したらスライムだった件",
+      "geo": "JP",
+      "interest_score": 100
     },
     {
       "date": "2026-09-20",
@@ -4869,7 +5695,7 @@
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 25
+      "interest_score": 26
     },
     {
       "date": "2026-09-20",
@@ -4877,7 +5703,15 @@
       "work_id": "mal_61014",
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
-      "interest_score": 13
+      "interest_score": 9
+    },
+    {
+      "date": "2026-09-20",
+      "series_id": "mal_61035::win_2027-01",
+      "work_id": "mal_61035",
+      "keyword": "気になってる人が男じゃなかった",
+      "geo": "JP",
+      "interest_score": 12
     },
     {
       "date": "2026-09-20",
@@ -5117,7 +5951,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 40
+      "interest_score": 41
     },
     {
       "date": "2026-09-13",
@@ -5129,11 +5963,19 @@
     },
     {
       "date": "2026-09-13",
+      "series_id": "mal_52480::win_2027-01",
+      "work_id": "mal_52480",
+      "keyword": "探偵はもう、死んでいる。",
+      "geo": "JP",
+      "interest_score": 18
+    },
+    {
+      "date": "2026-09-13",
       "series_id": "mal_53913::win_2026-12",
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 27
+      "interest_score": 26
     },
     {
       "date": "2026-09-13",
@@ -5141,13 +5983,21 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 20
+      "interest_score": 19
     },
     {
       "date": "2026-09-13",
       "series_id": "mal_58518::win_2026-12",
       "work_id": "mal_58518",
       "keyword": "佐々木とピーちゃん シーズン２",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-09-13",
+      "series_id": "mal_58934::win_2027-01",
+      "work_id": "mal_58934",
+      "keyword": "マッシュル-MASHLE",
       "geo": "JP",
       "interest_score": 0
     },
@@ -5165,7 +6015,23 @@
       "work_id": "mal_59787",
       "keyword": "ロメリア戦記",
       "geo": "JP",
-      "interest_score": 5
+      "interest_score": 4
+    },
+    {
+      "date": "2026-09-13",
+      "series_id": "mal_59928::win_2027-01",
+      "work_id": "mal_59928",
+      "keyword": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-09-13",
+      "series_id": "mal_59970::win_2027-01",
+      "work_id": "mal_59970",
+      "keyword": "転生したらスライムだった件",
+      "geo": "JP",
+      "interest_score": 51
     },
     {
       "date": "2026-09-13",
@@ -5173,7 +6039,7 @@
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 20
+      "interest_score": 22
     },
     {
       "date": "2026-09-13",
@@ -5181,7 +6047,15 @@
       "work_id": "mal_61014",
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
-      "interest_score": 12
+      "interest_score": 11
+    },
+    {
+      "date": "2026-09-13",
+      "series_id": "mal_61035::win_2027-01",
+      "work_id": "mal_61035",
+      "keyword": "気になってる人が男じゃなかった",
+      "geo": "JP",
+      "interest_score": 9
     },
     {
       "date": "2026-09-13",
@@ -5433,11 +6307,19 @@
     },
     {
       "date": "2026-09-06",
+      "series_id": "mal_52480::win_2027-01",
+      "work_id": "mal_52480",
+      "keyword": "探偵はもう、死んでいる。",
+      "geo": "JP",
+      "interest_score": 19
+    },
+    {
+      "date": "2026-09-06",
       "series_id": "mal_53913::win_2026-12",
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 21
+      "interest_score": 22
     },
     {
       "date": "2026-09-06",
@@ -5445,7 +6327,7 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 16
+      "interest_score": 17
     },
     {
       "date": "2026-09-06",
@@ -5457,11 +6339,19 @@
     },
     {
       "date": "2026-09-06",
+      "series_id": "mal_58934::win_2027-01",
+      "work_id": "mal_58934",
+      "keyword": "マッシュル-MASHLE",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-09-06",
       "series_id": "mal_59741::win_2026-12",
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 71
+      "interest_score": 70
     },
     {
       "date": "2026-09-06",
@@ -5469,7 +6359,23 @@
       "work_id": "mal_59787",
       "keyword": "ロメリア戦記",
       "geo": "JP",
-      "interest_score": 5
+      "interest_score": 6
+    },
+    {
+      "date": "2026-09-06",
+      "series_id": "mal_59928::win_2027-01",
+      "work_id": "mal_59928",
+      "keyword": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-09-06",
+      "series_id": "mal_59970::win_2027-01",
+      "work_id": "mal_59970",
+      "keyword": "転生したらスライムだった件",
+      "geo": "JP",
+      "interest_score": 58
     },
     {
       "date": "2026-09-06",
@@ -5477,7 +6383,7 @@
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 10
+      "interest_score": 13
     },
     {
       "date": "2026-09-06",
@@ -5485,7 +6391,15 @@
       "work_id": "mal_61014",
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
-      "interest_score": 33
+      "interest_score": 36
+    },
+    {
+      "date": "2026-09-06",
+      "series_id": "mal_61035::win_2027-01",
+      "work_id": "mal_61035",
+      "keyword": "気になってる人が男じゃなかった",
+      "geo": "JP",
+      "interest_score": 8
     },
     {
       "date": "2026-09-06",
@@ -5725,13 +6639,21 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 42
+      "interest_score": 43
     },
     {
       "date": "2026-08-30",
       "series_id": "mal_235::win_2026-12",
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
+      "geo": "JP",
+      "interest_score": 22
+    },
+    {
+      "date": "2026-08-30",
+      "series_id": "mal_52480::win_2027-01",
+      "work_id": "mal_52480",
+      "keyword": "探偵はもう、死んでいる。",
       "geo": "JP",
       "interest_score": 22
     },
@@ -5761,11 +6683,19 @@
     },
     {
       "date": "2026-08-30",
+      "series_id": "mal_58934::win_2027-01",
+      "work_id": "mal_58934",
+      "keyword": "マッシュル-MASHLE",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-08-30",
       "series_id": "mal_59741::win_2026-12",
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 54
+      "interest_score": 53
     },
     {
       "date": "2026-08-30",
@@ -5777,11 +6707,27 @@
     },
     {
       "date": "2026-08-30",
+      "series_id": "mal_59928::win_2027-01",
+      "work_id": "mal_59928",
+      "keyword": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-08-30",
+      "series_id": "mal_59970::win_2027-01",
+      "work_id": "mal_59970",
+      "keyword": "転生したらスライムだった件",
+      "geo": "JP",
+      "interest_score": 46
+    },
+    {
+      "date": "2026-08-30",
       "series_id": "mal_60948::win_2026-12",
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 13
+      "interest_score": 14
     },
     {
       "date": "2026-08-30",
@@ -5790,6 +6736,14 @@
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
       "interest_score": 0
+    },
+    {
+      "date": "2026-08-30",
+      "series_id": "mal_61035::win_2027-01",
+      "work_id": "mal_61035",
+      "keyword": "気になってる人が男じゃなかった",
+      "geo": "JP",
+      "interest_score": 7
     },
     {
       "date": "2026-08-30",
@@ -6037,7 +6991,15 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 18
+      "interest_score": 19
+    },
+    {
+      "date": "2026-08-23",
+      "series_id": "mal_52480::win_2027-01",
+      "work_id": "mal_52480",
+      "keyword": "探偵はもう、死んでいる。",
+      "geo": "JP",
+      "interest_score": 12
     },
     {
       "date": "2026-08-23",
@@ -6065,11 +7027,19 @@
     },
     {
       "date": "2026-08-23",
+      "series_id": "mal_58934::win_2027-01",
+      "work_id": "mal_58934",
+      "keyword": "マッシュル-MASHLE",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-08-23",
       "series_id": "mal_59741::win_2026-12",
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 49
+      "interest_score": 50
     },
     {
       "date": "2026-08-23",
@@ -6077,7 +7047,23 @@
       "work_id": "mal_59787",
       "keyword": "ロメリア戦記",
       "geo": "JP",
-      "interest_score": 3
+      "interest_score": 2
+    },
+    {
+      "date": "2026-08-23",
+      "series_id": "mal_59928::win_2027-01",
+      "work_id": "mal_59928",
+      "keyword": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-08-23",
+      "series_id": "mal_59970::win_2027-01",
+      "work_id": "mal_59970",
+      "keyword": "転生したらスライムだった件",
+      "geo": "JP",
+      "interest_score": 67
     },
     {
       "date": "2026-08-23",
@@ -6085,7 +7071,7 @@
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 13
+      "interest_score": 14
     },
     {
       "date": "2026-08-23",
@@ -6093,7 +7079,15 @@
       "work_id": "mal_61014",
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
-      "interest_score": 7
+      "interest_score": 0
+    },
+    {
+      "date": "2026-08-23",
+      "series_id": "mal_61035::win_2027-01",
+      "work_id": "mal_61035",
+      "keyword": "気になってる人が男じゃなかった",
+      "geo": "JP",
+      "interest_score": 0
     },
     {
       "date": "2026-08-23",
@@ -6341,7 +7335,15 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 18
+      "interest_score": 19
+    },
+    {
+      "date": "2026-08-16",
+      "series_id": "mal_52480::win_2027-01",
+      "work_id": "mal_52480",
+      "keyword": "探偵はもう、死んでいる。",
+      "geo": "JP",
+      "interest_score": 12
     },
     {
       "date": "2026-08-16",
@@ -6357,7 +7359,7 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 10
+      "interest_score": 9
     },
     {
       "date": "2026-08-16",
@@ -6369,11 +7371,19 @@
     },
     {
       "date": "2026-08-16",
+      "series_id": "mal_58934::win_2027-01",
+      "work_id": "mal_58934",
+      "keyword": "マッシュル-MASHLE",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-08-16",
       "series_id": "mal_59741::win_2026-12",
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 58
+      "interest_score": 59
     },
     {
       "date": "2026-08-16",
@@ -6382,6 +7392,22 @@
       "keyword": "ロメリア戦記",
       "geo": "JP",
       "interest_score": 3
+    },
+    {
+      "date": "2026-08-16",
+      "series_id": "mal_59928::win_2027-01",
+      "work_id": "mal_59928",
+      "keyword": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-08-16",
+      "series_id": "mal_59970::win_2027-01",
+      "work_id": "mal_59970",
+      "keyword": "転生したらスライムだった件",
+      "geo": "JP",
+      "interest_score": 61
     },
     {
       "date": "2026-08-16",
@@ -6397,7 +7423,15 @@
       "work_id": "mal_61014",
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
-      "interest_score": 0
+      "interest_score": 7
+    },
+    {
+      "date": "2026-08-16",
+      "series_id": "mal_61035::win_2027-01",
+      "work_id": "mal_61035",
+      "keyword": "気になってる人が男じゃなかった",
+      "geo": "JP",
+      "interest_score": 12
     },
     {
       "date": "2026-08-16",
@@ -6645,7 +7679,15 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 20
+      "interest_score": 21
+    },
+    {
+      "date": "2026-08-09",
+      "series_id": "mal_52480::win_2027-01",
+      "work_id": "mal_52480",
+      "keyword": "探偵はもう、死んでいる。",
+      "geo": "JP",
+      "interest_score": 13
     },
     {
       "date": "2026-08-09",
@@ -6653,7 +7695,7 @@
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 25
+      "interest_score": 24
     },
     {
       "date": "2026-08-09",
@@ -6661,13 +7703,21 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 5
+      "interest_score": 7
     },
     {
       "date": "2026-08-09",
       "series_id": "mal_58518::win_2026-12",
       "work_id": "mal_58518",
       "keyword": "佐々木とピーちゃん シーズン２",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-08-09",
+      "series_id": "mal_58934::win_2027-01",
+      "work_id": "mal_58934",
+      "keyword": "マッシュル-MASHLE",
       "geo": "JP",
       "interest_score": 0
     },
@@ -6685,7 +7735,23 @@
       "work_id": "mal_59787",
       "keyword": "ロメリア戦記",
       "geo": "JP",
-      "interest_score": 9
+      "interest_score": 8
+    },
+    {
+      "date": "2026-08-09",
+      "series_id": "mal_59928::win_2027-01",
+      "work_id": "mal_59928",
+      "keyword": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-08-09",
+      "series_id": "mal_59970::win_2027-01",
+      "work_id": "mal_59970",
+      "keyword": "転生したらスライムだった件",
+      "geo": "JP",
+      "interest_score": 66
     },
     {
       "date": "2026-08-09",
@@ -6693,7 +7759,7 @@
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 12
+      "interest_score": 9
     },
     {
       "date": "2026-08-09",
@@ -6702,6 +7768,14 @@
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
       "interest_score": 0
+    },
+    {
+      "date": "2026-08-09",
+      "series_id": "mal_61035::win_2027-01",
+      "work_id": "mal_61035",
+      "keyword": "気になってる人が男じゃなかった",
+      "geo": "JP",
+      "interest_score": 6
     },
     {
       "date": "2026-08-09",
@@ -6941,7 +8015,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 36
+      "interest_score": 35
     },
     {
       "date": "2026-08-02",
@@ -6950,6 +8024,14 @@
       "keyword": "名探偵コナン",
       "geo": "JP",
       "interest_score": 20
+    },
+    {
+      "date": "2026-08-02",
+      "series_id": "mal_52480::win_2027-01",
+      "work_id": "mal_52480",
+      "keyword": "探偵はもう、死んでいる。",
+      "geo": "JP",
+      "interest_score": 12
     },
     {
       "date": "2026-08-02",
@@ -6965,7 +8047,7 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 8
+      "interest_score": 7
     },
     {
       "date": "2026-08-02",
@@ -6977,11 +8059,19 @@
     },
     {
       "date": "2026-08-02",
+      "series_id": "mal_58934::win_2027-01",
+      "work_id": "mal_58934",
+      "keyword": "マッシュル-MASHLE",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-08-02",
       "series_id": "mal_59741::win_2026-12",
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 82
+      "interest_score": 83
     },
     {
       "date": "2026-08-02",
@@ -6990,6 +8080,22 @@
       "keyword": "ロメリア戦記",
       "geo": "JP",
       "interest_score": 7
+    },
+    {
+      "date": "2026-08-02",
+      "series_id": "mal_59928::win_2027-01",
+      "work_id": "mal_59928",
+      "keyword": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-08-02",
+      "series_id": "mal_59970::win_2027-01",
+      "work_id": "mal_59970",
+      "keyword": "転生したらスライムだった件",
+      "geo": "JP",
+      "interest_score": 69
     },
     {
       "date": "2026-08-02",
@@ -7006,6 +8112,14 @@
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
       "interest_score": 0
+    },
+    {
+      "date": "2026-08-02",
+      "series_id": "mal_61035::win_2027-01",
+      "work_id": "mal_61035",
+      "keyword": "気になってる人が男じゃなかった",
+      "geo": "JP",
+      "interest_score": 13
     },
     {
       "date": "2026-08-02",
@@ -7245,7 +8359,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 32
+      "interest_score": 31
     },
     {
       "date": "2026-07-26",
@@ -7253,7 +8367,15 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 18
+      "interest_score": 19
+    },
+    {
+      "date": "2026-07-26",
+      "series_id": "mal_52480::win_2027-01",
+      "work_id": "mal_52480",
+      "keyword": "探偵はもう、死んでいる。",
+      "geo": "JP",
+      "interest_score": 15
     },
     {
       "date": "2026-07-26",
@@ -7261,7 +8383,7 @@
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 19
+      "interest_score": 20
     },
     {
       "date": "2026-07-26",
@@ -7269,7 +8391,7 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 33
+      "interest_score": 31
     },
     {
       "date": "2026-07-26",
@@ -7281,11 +8403,19 @@
     },
     {
       "date": "2026-07-26",
+      "series_id": "mal_58934::win_2027-01",
+      "work_id": "mal_58934",
+      "keyword": "マッシュル-MASHLE",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-07-26",
       "series_id": "mal_59741::win_2026-12",
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 57
+      "interest_score": 58
     },
     {
       "date": "2026-07-26",
@@ -7297,11 +8427,27 @@
     },
     {
       "date": "2026-07-26",
+      "series_id": "mal_59928::win_2027-01",
+      "work_id": "mal_59928",
+      "keyword": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-07-26",
+      "series_id": "mal_59970::win_2027-01",
+      "work_id": "mal_59970",
+      "keyword": "転生したらスライムだった件",
+      "geo": "JP",
+      "interest_score": 51
+    },
+    {
+      "date": "2026-07-26",
       "series_id": "mal_60948::win_2026-12",
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 9
+      "interest_score": 11
     },
     {
       "date": "2026-07-26",
@@ -7310,6 +8456,14 @@
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
       "interest_score": 0
+    },
+    {
+      "date": "2026-07-26",
+      "series_id": "mal_61035::win_2027-01",
+      "work_id": "mal_61035",
+      "keyword": "気になってる人が男じゃなかった",
+      "geo": "JP",
+      "interest_score": 8
     },
     {
       "date": "2026-07-26",
@@ -7557,7 +8711,15 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 19
+      "interest_score": 20
+    },
+    {
+      "date": "2026-07-19",
+      "series_id": "mal_52480::win_2027-01",
+      "work_id": "mal_52480",
+      "keyword": "探偵はもう、死んでいる。",
+      "geo": "JP",
+      "interest_score": 13
     },
     {
       "date": "2026-07-19",
@@ -7585,6 +8747,14 @@
     },
     {
       "date": "2026-07-19",
+      "series_id": "mal_58934::win_2027-01",
+      "work_id": "mal_58934",
+      "keyword": "マッシュル-MASHLE",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-07-19",
       "series_id": "mal_59741::win_2026-12",
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
@@ -7601,6 +8771,22 @@
     },
     {
       "date": "2026-07-19",
+      "series_id": "mal_59928::win_2027-01",
+      "work_id": "mal_59928",
+      "keyword": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-07-19",
+      "series_id": "mal_59970::win_2027-01",
+      "work_id": "mal_59970",
+      "keyword": "転生したらスライムだった件",
+      "geo": "JP",
+      "interest_score": 57
+    },
+    {
+      "date": "2026-07-19",
       "series_id": "mal_60948::win_2026-12",
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
@@ -7614,6 +8800,14 @@
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
       "interest_score": 0
+    },
+    {
+      "date": "2026-07-19",
+      "series_id": "mal_61035::win_2027-01",
+      "work_id": "mal_61035",
+      "keyword": "気になってる人が男じゃなかった",
+      "geo": "JP",
+      "interest_score": 8
     },
     {
       "date": "2026-07-19",
@@ -7861,7 +9055,15 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 21
+      "interest_score": 20
+    },
+    {
+      "date": "2026-07-12",
+      "series_id": "mal_52480::win_2027-01",
+      "work_id": "mal_52480",
+      "keyword": "探偵はもう、死んでいる。",
+      "geo": "JP",
+      "interest_score": 13
     },
     {
       "date": "2026-07-12",
@@ -7877,7 +9079,7 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 7
+      "interest_score": 8
     },
     {
       "date": "2026-07-12",
@@ -7889,11 +9091,19 @@
     },
     {
       "date": "2026-07-12",
+      "series_id": "mal_58934::win_2027-01",
+      "work_id": "mal_58934",
+      "keyword": "マッシュル-MASHLE",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-07-12",
       "series_id": "mal_59741::win_2026-12",
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 67
+      "interest_score": 69
     },
     {
       "date": "2026-07-12",
@@ -7902,6 +9112,22 @@
       "keyword": "ロメリア戦記",
       "geo": "JP",
       "interest_score": 0
+    },
+    {
+      "date": "2026-07-12",
+      "series_id": "mal_59928::win_2027-01",
+      "work_id": "mal_59928",
+      "keyword": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-07-12",
+      "series_id": "mal_59970::win_2027-01",
+      "work_id": "mal_59970",
+      "keyword": "転生したらスライムだった件",
+      "geo": "JP",
+      "interest_score": 62
     },
     {
       "date": "2026-07-12",
@@ -7918,6 +9144,14 @@
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
       "interest_score": 0
+    },
+    {
+      "date": "2026-07-12",
+      "series_id": "mal_61035::win_2027-01",
+      "work_id": "mal_61035",
+      "keyword": "気になってる人が男じゃなかった",
+      "geo": "JP",
+      "interest_score": 16
     },
     {
       "date": "2026-07-12",
@@ -8165,7 +9399,15 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 21
+      "interest_score": 26
+    },
+    {
+      "date": "2026-07-05",
+      "series_id": "mal_52480::win_2027-01",
+      "work_id": "mal_52480",
+      "keyword": "探偵はもう、死んでいる。",
+      "geo": "JP",
+      "interest_score": 20
     },
     {
       "date": "2026-07-05",
@@ -8173,7 +9415,7 @@
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 25
+      "interest_score": 24
     },
     {
       "date": "2026-07-05",
@@ -8181,13 +9423,21 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 7
+      "interest_score": 4
     },
     {
       "date": "2026-07-05",
       "series_id": "mal_58518::win_2026-12",
       "work_id": "mal_58518",
       "keyword": "佐々木とピーちゃん シーズン２",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-07-05",
+      "series_id": "mal_58934::win_2027-01",
+      "work_id": "mal_58934",
+      "keyword": "マッシュル-MASHLE",
       "geo": "JP",
       "interest_score": 0
     },
@@ -8205,7 +9455,23 @@
       "work_id": "mal_59787",
       "keyword": "ロメリア戦記",
       "geo": "JP",
+      "interest_score": 1
+    },
+    {
+      "date": "2026-07-05",
+      "series_id": "mal_59928::win_2027-01",
+      "work_id": "mal_59928",
+      "keyword": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2",
+      "geo": "JP",
       "interest_score": 0
+    },
+    {
+      "date": "2026-07-05",
+      "series_id": "mal_59970::win_2027-01",
+      "work_id": "mal_59970",
+      "keyword": "転生したらスライムだった件",
+      "geo": "JP",
+      "interest_score": 66
     },
     {
       "date": "2026-07-05",
@@ -8213,7 +9479,7 @@
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 12
+      "interest_score": 10
     },
     {
       "date": "2026-07-05",
@@ -8221,7 +9487,15 @@
       "work_id": "mal_61014",
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
-      "interest_score": 7
+      "interest_score": 6
+    },
+    {
+      "date": "2026-07-05",
+      "series_id": "mal_61035::win_2027-01",
+      "work_id": "mal_61035",
+      "keyword": "気になってる人が男じゃなかった",
+      "geo": "JP",
+      "interest_score": 54
     },
     {
       "date": "2026-07-05",
@@ -8469,7 +9743,15 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 20
+      "interest_score": 21
+    },
+    {
+      "date": "2026-06-28",
+      "series_id": "mal_52480::win_2027-01",
+      "work_id": "mal_52480",
+      "keyword": "探偵はもう、死んでいる。",
+      "geo": "JP",
+      "interest_score": 11
     },
     {
       "date": "2026-06-28",
@@ -8485,7 +9767,7 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 12
+      "interest_score": 13
     },
     {
       "date": "2026-06-28",
@@ -8497,11 +9779,19 @@
     },
     {
       "date": "2026-06-28",
+      "series_id": "mal_58934::win_2027-01",
+      "work_id": "mal_58934",
+      "keyword": "マッシュル-MASHLE",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-06-28",
       "series_id": "mal_59741::win_2026-12",
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 87
+      "interest_score": 90
     },
     {
       "date": "2026-06-28",
@@ -8509,7 +9799,23 @@
       "work_id": "mal_59787",
       "keyword": "ロメリア戦記",
       "geo": "JP",
-      "interest_score": 2
+      "interest_score": 1
+    },
+    {
+      "date": "2026-06-28",
+      "series_id": "mal_59928::win_2027-01",
+      "work_id": "mal_59928",
+      "keyword": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-06-28",
+      "series_id": "mal_59970::win_2027-01",
+      "work_id": "mal_59970",
+      "keyword": "転生したらスライムだった件",
+      "geo": "JP",
+      "interest_score": 69
     },
     {
       "date": "2026-06-28",
@@ -8517,7 +9823,7 @@
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 10
+      "interest_score": 11
     },
     {
       "date": "2026-06-28",
@@ -8525,7 +9831,15 @@
       "work_id": "mal_61014",
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
-      "interest_score": 11
+      "interest_score": 7
+    },
+    {
+      "date": "2026-06-28",
+      "series_id": "mal_61035::win_2027-01",
+      "work_id": "mal_61035",
+      "keyword": "気になってる人が男じゃなかった",
+      "geo": "JP",
+      "interest_score": 38
     },
     {
       "date": "2026-06-28",
@@ -8773,7 +10087,15 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 20
+      "interest_score": 21
+    },
+    {
+      "date": "2026-06-21",
+      "series_id": "mal_52480::win_2027-01",
+      "work_id": "mal_52480",
+      "keyword": "探偵はもう、死んでいる。",
+      "geo": "JP",
+      "interest_score": 11
     },
     {
       "date": "2026-06-21",
@@ -8781,7 +10103,7 @@
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 27
+      "interest_score": 26
     },
     {
       "date": "2026-06-21",
@@ -8789,13 +10111,21 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 13
+      "interest_score": 11
     },
     {
       "date": "2026-06-21",
       "series_id": "mal_58518::win_2026-12",
       "work_id": "mal_58518",
       "keyword": "佐々木とピーちゃん シーズン２",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-06-21",
+      "series_id": "mal_58934::win_2027-01",
+      "work_id": "mal_58934",
+      "keyword": "マッシュル-MASHLE",
       "geo": "JP",
       "interest_score": 0
     },
@@ -8817,17 +10147,41 @@
     },
     {
       "date": "2026-06-21",
+      "series_id": "mal_59928::win_2027-01",
+      "work_id": "mal_59928",
+      "keyword": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-06-21",
+      "series_id": "mal_59970::win_2027-01",
+      "work_id": "mal_59970",
+      "keyword": "転生したらスライムだった件",
+      "geo": "JP",
+      "interest_score": 63
+    },
+    {
+      "date": "2026-06-21",
       "series_id": "mal_60948::win_2026-12",
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 5
+      "interest_score": 8
     },
     {
       "date": "2026-06-21",
       "series_id": "mal_61014::win_2026-12",
       "work_id": "mal_61014",
       "keyword": "とある暗部の少女共棲",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-06-21",
+      "series_id": "mal_61035::win_2027-01",
+      "work_id": "mal_61035",
+      "keyword": "気になってる人が男じゃなかった",
       "geo": "JP",
       "interest_score": 0
     },
@@ -9081,6 +10435,14 @@
     },
     {
       "date": "2026-06-14",
+      "series_id": "mal_52480::win_2027-01",
+      "work_id": "mal_52480",
+      "keyword": "探偵はもう、死んでいる。",
+      "geo": "JP",
+      "interest_score": 10
+    },
+    {
+      "date": "2026-06-14",
       "series_id": "mal_53913::win_2026-12",
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
@@ -9093,13 +10455,21 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 14
+      "interest_score": 12
     },
     {
       "date": "2026-06-14",
       "series_id": "mal_58518::win_2026-12",
       "work_id": "mal_58518",
       "keyword": "佐々木とピーちゃん シーズン２",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-06-14",
+      "series_id": "mal_58934::win_2027-01",
+      "work_id": "mal_58934",
+      "keyword": "マッシュル-MASHLE",
       "geo": "JP",
       "interest_score": 0
     },
@@ -9121,11 +10491,27 @@
     },
     {
       "date": "2026-06-14",
+      "series_id": "mal_59928::win_2027-01",
+      "work_id": "mal_59928",
+      "keyword": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-06-14",
+      "series_id": "mal_59970::win_2027-01",
+      "work_id": "mal_59970",
+      "keyword": "転生したらスライムだった件",
+      "geo": "JP",
+      "interest_score": 77
+    },
+    {
+      "date": "2026-06-14",
       "series_id": "mal_60948::win_2026-12",
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 8
+      "interest_score": 10
     },
     {
       "date": "2026-06-14",
@@ -9134,6 +10520,14 @@
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
       "interest_score": 0
+    },
+    {
+      "date": "2026-06-14",
+      "series_id": "mal_61035::win_2027-01",
+      "work_id": "mal_61035",
+      "keyword": "気になってる人が男じゃなかった",
+      "geo": "JP",
+      "interest_score": 5
     },
     {
       "date": "2026-06-14",
@@ -9373,7 +10767,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 44
+      "interest_score": 43
     },
     {
       "date": "2026-06-07",
@@ -9382,6 +10776,14 @@
       "keyword": "名探偵コナン",
       "geo": "JP",
       "interest_score": 29
+    },
+    {
+      "date": "2026-06-07",
+      "series_id": "mal_52480::win_2027-01",
+      "work_id": "mal_52480",
+      "keyword": "探偵はもう、死んでいる。",
+      "geo": "JP",
+      "interest_score": 8
     },
     {
       "date": "2026-06-07",
@@ -9409,6 +10811,14 @@
     },
     {
       "date": "2026-06-07",
+      "series_id": "mal_58934::win_2027-01",
+      "work_id": "mal_58934",
+      "keyword": "マッシュル-MASHLE",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-06-07",
       "series_id": "mal_59741::win_2026-12",
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
@@ -9425,11 +10835,27 @@
     },
     {
       "date": "2026-06-07",
+      "series_id": "mal_59928::win_2027-01",
+      "work_id": "mal_59928",
+      "keyword": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-06-07",
+      "series_id": "mal_59970::win_2027-01",
+      "work_id": "mal_59970",
+      "keyword": "転生したらスライムだった件",
+      "geo": "JP",
+      "interest_score": 78
+    },
+    {
+      "date": "2026-06-07",
       "series_id": "mal_60948::win_2026-12",
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 7
+      "interest_score": 8
     },
     {
       "date": "2026-06-07",
@@ -9438,6 +10864,14 @@
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
       "interest_score": 0
+    },
+    {
+      "date": "2026-06-07",
+      "series_id": "mal_61035::win_2027-01",
+      "work_id": "mal_61035",
+      "keyword": "気になってる人が男じゃなかった",
+      "geo": "JP",
+      "interest_score": 6
     },
     {
       "date": "2026-06-07",
@@ -9677,7 +11111,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 46
+      "interest_score": 44
     },
     {
       "date": "2026-05-31",
@@ -9685,7 +11119,15 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 29
+      "interest_score": 31
+    },
+    {
+      "date": "2026-05-31",
+      "series_id": "mal_52480::win_2027-01",
+      "work_id": "mal_52480",
+      "keyword": "探偵はもう、死んでいる。",
+      "geo": "JP",
+      "interest_score": 11
     },
     {
       "date": "2026-05-31",
@@ -9693,7 +11135,7 @@
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 31
+      "interest_score": 32
     },
     {
       "date": "2026-05-31",
@@ -9708,6 +11150,14 @@
       "series_id": "mal_58518::win_2026-12",
       "work_id": "mal_58518",
       "keyword": "佐々木とピーちゃん シーズン２",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-05-31",
+      "series_id": "mal_58934::win_2027-01",
+      "work_id": "mal_58934",
+      "keyword": "マッシュル-MASHLE",
       "geo": "JP",
       "interest_score": 0
     },
@@ -9729,11 +11179,27 @@
     },
     {
       "date": "2026-05-31",
+      "series_id": "mal_59928::win_2027-01",
+      "work_id": "mal_59928",
+      "keyword": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-05-31",
+      "series_id": "mal_59970::win_2027-01",
+      "work_id": "mal_59970",
+      "keyword": "転生したらスライムだった件",
+      "geo": "JP",
+      "interest_score": 50
+    },
+    {
+      "date": "2026-05-31",
       "series_id": "mal_60948::win_2026-12",
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 12
+      "interest_score": 11
     },
     {
       "date": "2026-05-31",
@@ -9742,6 +11208,14 @@
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
       "interest_score": 0
+    },
+    {
+      "date": "2026-05-31",
+      "series_id": "mal_61035::win_2027-01",
+      "work_id": "mal_61035",
+      "keyword": "気になってる人が男じゃなかった",
+      "geo": "JP",
+      "interest_score": 9
     },
     {
       "date": "2026-05-31",
@@ -9981,7 +11455,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 51
+      "interest_score": 52
     },
     {
       "date": "2026-05-24",
@@ -9989,7 +11463,15 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 34
+      "interest_score": 36
+    },
+    {
+      "date": "2026-05-24",
+      "series_id": "mal_52480::win_2027-01",
+      "work_id": "mal_52480",
+      "keyword": "探偵はもう、死んでいる。",
+      "geo": "JP",
+      "interest_score": 8
     },
     {
       "date": "2026-05-24",
@@ -10017,11 +11499,19 @@
     },
     {
       "date": "2026-05-24",
+      "series_id": "mal_58934::win_2027-01",
+      "work_id": "mal_58934",
+      "keyword": "マッシュル-MASHLE",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-05-24",
       "series_id": "mal_59741::win_2026-12",
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 10
+      "interest_score": 8
     },
     {
       "date": "2026-05-24",
@@ -10030,6 +11520,22 @@
       "keyword": "ロメリア戦記",
       "geo": "JP",
       "interest_score": 0
+    },
+    {
+      "date": "2026-05-24",
+      "series_id": "mal_59928::win_2027-01",
+      "work_id": "mal_59928",
+      "keyword": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-05-24",
+      "series_id": "mal_59970::win_2027-01",
+      "work_id": "mal_59970",
+      "keyword": "転生したらスライムだった件",
+      "geo": "JP",
+      "interest_score": 66
     },
     {
       "date": "2026-05-24",
@@ -10044,6 +11550,14 @@
       "series_id": "mal_61014::win_2026-12",
       "work_id": "mal_61014",
       "keyword": "とある暗部の少女共棲",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-05-24",
+      "series_id": "mal_61035::win_2027-01",
+      "work_id": "mal_61035",
+      "keyword": "気になってる人が男じゃなかった",
       "geo": "JP",
       "interest_score": 7
     },
@@ -10297,11 +11811,19 @@
     },
     {
       "date": "2026-05-17",
+      "series_id": "mal_52480::win_2027-01",
+      "work_id": "mal_52480",
+      "keyword": "探偵はもう、死んでいる。",
+      "geo": "JP",
+      "interest_score": 10
+    },
+    {
+      "date": "2026-05-17",
       "series_id": "mal_53913::win_2026-12",
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 29
+      "interest_score": 27
     },
     {
       "date": "2026-05-17",
@@ -10321,11 +11843,19 @@
     },
     {
       "date": "2026-05-17",
+      "series_id": "mal_58934::win_2027-01",
+      "work_id": "mal_58934",
+      "keyword": "マッシュル-MASHLE",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-05-17",
       "series_id": "mal_59741::win_2026-12",
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 10
+      "interest_score": 9
     },
     {
       "date": "2026-05-17",
@@ -10334,6 +11864,22 @@
       "keyword": "ロメリア戦記",
       "geo": "JP",
       "interest_score": 0
+    },
+    {
+      "date": "2026-05-17",
+      "series_id": "mal_59928::win_2027-01",
+      "work_id": "mal_59928",
+      "keyword": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-05-17",
+      "series_id": "mal_59970::win_2027-01",
+      "work_id": "mal_59970",
+      "keyword": "転生したらスライムだった件",
+      "geo": "JP",
+      "interest_score": 54
     },
     {
       "date": "2026-05-17",
@@ -10348,6 +11894,14 @@
       "series_id": "mal_61014::win_2026-12",
       "work_id": "mal_61014",
       "keyword": "とある暗部の少女共棲",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-05-17",
+      "series_id": "mal_61035::win_2027-01",
+      "work_id": "mal_61035",
+      "keyword": "気になってる人が男じゃなかった",
       "geo": "JP",
       "interest_score": 0
     },
@@ -10597,7 +12151,15 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 47
+      "interest_score": 48
+    },
+    {
+      "date": "2026-05-10",
+      "series_id": "mal_52480::win_2027-01",
+      "work_id": "mal_52480",
+      "keyword": "探偵はもう、死んでいる。",
+      "geo": "JP",
+      "interest_score": 10
     },
     {
       "date": "2026-05-10",
@@ -10605,7 +12167,7 @@
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 33
+      "interest_score": 32
     },
     {
       "date": "2026-05-10",
@@ -10625,11 +12187,19 @@
     },
     {
       "date": "2026-05-10",
+      "series_id": "mal_58934::win_2027-01",
+      "work_id": "mal_58934",
+      "keyword": "マッシュル-MASHLE",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-05-10",
       "series_id": "mal_59741::win_2026-12",
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 4
+      "interest_score": 8
     },
     {
       "date": "2026-05-10",
@@ -10638,6 +12208,22 @@
       "keyword": "ロメリア戦記",
       "geo": "JP",
       "interest_score": 0
+    },
+    {
+      "date": "2026-05-10",
+      "series_id": "mal_59928::win_2027-01",
+      "work_id": "mal_59928",
+      "keyword": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-05-10",
+      "series_id": "mal_59970::win_2027-01",
+      "work_id": "mal_59970",
+      "keyword": "転生したらスライムだった件",
+      "geo": "JP",
+      "interest_score": 56
     },
     {
       "date": "2026-05-10",
@@ -10652,6 +12238,14 @@
       "series_id": "mal_61014::win_2026-12",
       "work_id": "mal_61014",
       "keyword": "とある暗部の少女共棲",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-05-10",
+      "series_id": "mal_61035::win_2027-01",
+      "work_id": "mal_61035",
+      "keyword": "気になってる人が男じゃなかった",
       "geo": "JP",
       "interest_score": 7
     },
@@ -10893,7 +12487,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 63
+      "interest_score": 64
     },
     {
       "date": "2026-05-03",
@@ -10901,7 +12495,15 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 61
+      "interest_score": 63
+    },
+    {
+      "date": "2026-05-03",
+      "series_id": "mal_52480::win_2027-01",
+      "work_id": "mal_52480",
+      "keyword": "探偵はもう、死んでいる。",
+      "geo": "JP",
+      "interest_score": 13
     },
     {
       "date": "2026-05-03",
@@ -10909,7 +12511,7 @@
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 40
+      "interest_score": 39
     },
     {
       "date": "2026-05-03",
@@ -10929,6 +12531,14 @@
     },
     {
       "date": "2026-05-03",
+      "series_id": "mal_58934::win_2027-01",
+      "work_id": "mal_58934",
+      "keyword": "マッシュル-MASHLE",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-05-03",
       "series_id": "mal_59741::win_2026-12",
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
@@ -10941,7 +12551,23 @@
       "work_id": "mal_59787",
       "keyword": "ロメリア戦記",
       "geo": "JP",
+      "interest_score": 2
+    },
+    {
+      "date": "2026-05-03",
+      "series_id": "mal_59928::win_2027-01",
+      "work_id": "mal_59928",
+      "keyword": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2",
+      "geo": "JP",
       "interest_score": 0
+    },
+    {
+      "date": "2026-05-03",
+      "series_id": "mal_59970::win_2027-01",
+      "work_id": "mal_59970",
+      "keyword": "転生したらスライムだった件",
+      "geo": "JP",
+      "interest_score": 69
     },
     {
       "date": "2026-05-03",
@@ -10949,13 +12575,21 @@
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 11
+      "interest_score": 12
     },
     {
       "date": "2026-05-03",
       "series_id": "mal_61014::win_2026-12",
       "work_id": "mal_61014",
       "keyword": "とある暗部の少女共棲",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-05-03",
+      "series_id": "mal_61035::win_2027-01",
+      "work_id": "mal_61035",
+      "keyword": "気になってる人が男じゃなかった",
       "geo": "JP",
       "interest_score": 0
     },
@@ -11205,7 +12839,15 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 55
+      "interest_score": 59
+    },
+    {
+      "date": "2026-04-26",
+      "series_id": "mal_52480::win_2027-01",
+      "work_id": "mal_52480",
+      "keyword": "探偵はもう、死んでいる。",
+      "geo": "JP",
+      "interest_score": 8
     },
     {
       "date": "2026-04-26",
@@ -11221,7 +12863,7 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 16
+      "interest_score": 15
     },
     {
       "date": "2026-04-26",
@@ -11233,11 +12875,19 @@
     },
     {
       "date": "2026-04-26",
+      "series_id": "mal_58934::win_2027-01",
+      "work_id": "mal_58934",
+      "keyword": "マッシュル-MASHLE",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-04-26",
       "series_id": "mal_59741::win_2026-12",
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 7
+      "interest_score": 5
     },
     {
       "date": "2026-04-26",
@@ -11245,7 +12895,23 @@
       "work_id": "mal_59787",
       "keyword": "ロメリア戦記",
       "geo": "JP",
+      "interest_score": 2
+    },
+    {
+      "date": "2026-04-26",
+      "series_id": "mal_59928::win_2027-01",
+      "work_id": "mal_59928",
+      "keyword": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2",
+      "geo": "JP",
       "interest_score": 0
+    },
+    {
+      "date": "2026-04-26",
+      "series_id": "mal_59970::win_2027-01",
+      "work_id": "mal_59970",
+      "keyword": "転生したらスライムだった件",
+      "geo": "JP",
+      "interest_score": 91
     },
     {
       "date": "2026-04-26",
@@ -11253,7 +12919,7 @@
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 12
+      "interest_score": 13
     },
     {
       "date": "2026-04-26",
@@ -11262,6 +12928,14 @@
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
       "interest_score": 0
+    },
+    {
+      "date": "2026-04-26",
+      "series_id": "mal_61035::win_2027-01",
+      "work_id": "mal_61035",
+      "keyword": "気になってる人が男じゃなかった",
+      "geo": "JP",
+      "interest_score": 8
     },
     {
       "date": "2026-04-26",
@@ -11501,7 +13175,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 60
+      "interest_score": 58
     },
     {
       "date": "2026-04-19",
@@ -11509,7 +13183,15 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 64
+      "interest_score": 68
+    },
+    {
+      "date": "2026-04-19",
+      "series_id": "mal_52480::win_2027-01",
+      "work_id": "mal_52480",
+      "keyword": "探偵はもう、死んでいる。",
+      "geo": "JP",
+      "interest_score": 8
     },
     {
       "date": "2026-04-19",
@@ -11517,7 +13199,7 @@
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 35
+      "interest_score": 33
     },
     {
       "date": "2026-04-19",
@@ -11525,7 +13207,7 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 18
+      "interest_score": 16
     },
     {
       "date": "2026-04-19",
@@ -11537,11 +13219,19 @@
     },
     {
       "date": "2026-04-19",
+      "series_id": "mal_58934::win_2027-01",
+      "work_id": "mal_58934",
+      "keyword": "マッシュル-MASHLE",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-04-19",
       "series_id": "mal_59741::win_2026-12",
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 10
+      "interest_score": 9
     },
     {
       "date": "2026-04-19",
@@ -11553,11 +13243,27 @@
     },
     {
       "date": "2026-04-19",
+      "series_id": "mal_59928::win_2027-01",
+      "work_id": "mal_59928",
+      "keyword": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-04-19",
+      "series_id": "mal_59970::win_2027-01",
+      "work_id": "mal_59970",
+      "keyword": "転生したらスライムだった件",
+      "geo": "JP",
+      "interest_score": 67
+    },
+    {
+      "date": "2026-04-19",
       "series_id": "mal_60948::win_2026-12",
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 12
+      "interest_score": 15
     },
     {
       "date": "2026-04-19",
@@ -11566,6 +13272,14 @@
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
       "interest_score": 0
+    },
+    {
+      "date": "2026-04-19",
+      "series_id": "mal_61035::win_2027-01",
+      "work_id": "mal_61035",
+      "keyword": "気になってる人が男じゃなかった",
+      "geo": "JP",
+      "interest_score": 7
     },
     {
       "date": "2026-04-19",
@@ -11805,7 +13519,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 71
+      "interest_score": 72
     },
     {
       "date": "2026-04-12",
@@ -11813,7 +13527,15 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 93
+      "interest_score": 96
+    },
+    {
+      "date": "2026-04-12",
+      "series_id": "mal_52480::win_2027-01",
+      "work_id": "mal_52480",
+      "keyword": "探偵はもう、死んでいる。",
+      "geo": "JP",
+      "interest_score": 13
     },
     {
       "date": "2026-04-12",
@@ -11841,11 +13563,19 @@
     },
     {
       "date": "2026-04-12",
+      "series_id": "mal_58934::win_2027-01",
+      "work_id": "mal_58934",
+      "keyword": "マッシュル-MASHLE",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-04-12",
       "series_id": "mal_59741::win_2026-12",
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 7
+      "interest_score": 8
     },
     {
       "date": "2026-04-12",
@@ -11857,11 +13587,27 @@
     },
     {
       "date": "2026-04-12",
+      "series_id": "mal_59928::win_2027-01",
+      "work_id": "mal_59928",
+      "keyword": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-04-12",
+      "series_id": "mal_59970::win_2027-01",
+      "work_id": "mal_59970",
+      "keyword": "転生したらスライムだった件",
+      "geo": "JP",
+      "interest_score": 57
+    },
+    {
+      "date": "2026-04-12",
       "series_id": "mal_60948::win_2026-12",
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 13
+      "interest_score": 14
     },
     {
       "date": "2026-04-12",
@@ -11870,6 +13616,14 @@
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
       "interest_score": 0
+    },
+    {
+      "date": "2026-04-12",
+      "series_id": "mal_61035::win_2027-01",
+      "work_id": "mal_61035",
+      "keyword": "気になってる人が男じゃなかった",
+      "geo": "JP",
+      "interest_score": 13
     },
     {
       "date": "2026-04-12",
@@ -12121,6 +13875,14 @@
     },
     {
       "date": "2026-04-05",
+      "series_id": "mal_52480::win_2027-01",
+      "work_id": "mal_52480",
+      "keyword": "探偵はもう、死んでいる。",
+      "geo": "JP",
+      "interest_score": 27
+    },
+    {
+      "date": "2026-04-05",
       "series_id": "mal_53913::win_2026-12",
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
@@ -12145,11 +13907,19 @@
     },
     {
       "date": "2026-04-05",
+      "series_id": "mal_58934::win_2027-01",
+      "work_id": "mal_58934",
+      "keyword": "マッシュル-MASHLE",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-04-05",
       "series_id": "mal_59741::win_2026-12",
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 11
+      "interest_score": 12
     },
     {
       "date": "2026-04-05",
@@ -12157,7 +13927,23 @@
       "work_id": "mal_59787",
       "keyword": "ロメリア戦記",
       "geo": "JP",
+      "interest_score": 2
+    },
+    {
+      "date": "2026-04-05",
+      "series_id": "mal_59928::win_2027-01",
+      "work_id": "mal_59928",
+      "keyword": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2",
+      "geo": "JP",
       "interest_score": 0
+    },
+    {
+      "date": "2026-04-05",
+      "series_id": "mal_59970::win_2027-01",
+      "work_id": "mal_59970",
+      "keyword": "転生したらスライムだった件",
+      "geo": "JP",
+      "interest_score": 82
     },
     {
       "date": "2026-04-05",
@@ -12165,7 +13951,7 @@
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 12
+      "interest_score": 7
     },
     {
       "date": "2026-04-05",
@@ -12174,6 +13960,14 @@
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
       "interest_score": 0
+    },
+    {
+      "date": "2026-04-05",
+      "series_id": "mal_61035::win_2027-01",
+      "work_id": "mal_61035",
+      "keyword": "気になってる人が男じゃなかった",
+      "geo": "JP",
+      "interest_score": 8
     },
     {
       "date": "2026-04-05",
@@ -12421,7 +14215,15 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 48
+      "interest_score": 49
+    },
+    {
+      "date": "2026-03-29",
+      "series_id": "mal_52480::win_2027-01",
+      "work_id": "mal_52480",
+      "keyword": "探偵はもう、死んでいる。",
+      "geo": "JP",
+      "interest_score": 15
     },
     {
       "date": "2026-03-29",
@@ -12429,7 +14231,7 @@
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 51
+      "interest_score": 48
     },
     {
       "date": "2026-03-29",
@@ -12437,7 +14239,7 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 38
+      "interest_score": 39
     },
     {
       "date": "2026-03-29",
@@ -12449,11 +14251,19 @@
     },
     {
       "date": "2026-03-29",
+      "series_id": "mal_58934::win_2027-01",
+      "work_id": "mal_58934",
+      "keyword": "マッシュル-MASHLE",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-03-29",
       "series_id": "mal_59741::win_2026-12",
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 6
+      "interest_score": 7
     },
     {
       "date": "2026-03-29",
@@ -12461,7 +14271,23 @@
       "work_id": "mal_59787",
       "keyword": "ロメリア戦記",
       "geo": "JP",
-      "interest_score": 5
+      "interest_score": 4
+    },
+    {
+      "date": "2026-03-29",
+      "series_id": "mal_59928::win_2027-01",
+      "work_id": "mal_59928",
+      "keyword": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-03-29",
+      "series_id": "mal_59970::win_2027-01",
+      "work_id": "mal_59970",
+      "keyword": "転生したらスライムだった件",
+      "geo": "JP",
+      "interest_score": 83
     },
     {
       "date": "2026-03-29",
@@ -12477,7 +14303,15 @@
       "work_id": "mal_61014",
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
-      "interest_score": 9
+      "interest_score": 8
+    },
+    {
+      "date": "2026-03-29",
+      "series_id": "mal_61035::win_2027-01",
+      "work_id": "mal_61035",
+      "keyword": "気になってる人が男じゃなかった",
+      "geo": "JP",
+      "interest_score": 14
     },
     {
       "date": "2026-03-29",
@@ -12717,7 +14551,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 66
+      "interest_score": 67
     },
     {
       "date": "2026-03-22",
@@ -12725,7 +14559,15 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 35
+      "interest_score": 40
+    },
+    {
+      "date": "2026-03-22",
+      "series_id": "mal_52480::win_2027-01",
+      "work_id": "mal_52480",
+      "keyword": "探偵はもう、死んでいる。",
+      "geo": "JP",
+      "interest_score": 13
     },
     {
       "date": "2026-03-22",
@@ -12733,7 +14575,7 @@
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 61
+      "interest_score": 60
     },
     {
       "date": "2026-03-22",
@@ -12748,6 +14590,14 @@
       "series_id": "mal_58518::win_2026-12",
       "work_id": "mal_58518",
       "keyword": "佐々木とピーちゃん シーズン２",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-03-22",
+      "series_id": "mal_58934::win_2027-01",
+      "work_id": "mal_58934",
+      "keyword": "マッシュル-MASHLE",
       "geo": "JP",
       "interest_score": 0
     },
@@ -12769,11 +14619,27 @@
     },
     {
       "date": "2026-03-22",
+      "series_id": "mal_59928::win_2027-01",
+      "work_id": "mal_59928",
+      "keyword": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-03-22",
+      "series_id": "mal_59970::win_2027-01",
+      "work_id": "mal_59970",
+      "keyword": "転生したらスライムだった件",
+      "geo": "JP",
+      "interest_score": 59
+    },
+    {
+      "date": "2026-03-22",
       "series_id": "mal_60948::win_2026-12",
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 33
+      "interest_score": 34
     },
     {
       "date": "2026-03-22",
@@ -12781,7 +14647,15 @@
       "work_id": "mal_61014",
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
-      "interest_score": 9
+      "interest_score": 10
+    },
+    {
+      "date": "2026-03-22",
+      "series_id": "mal_61035::win_2027-01",
+      "work_id": "mal_61035",
+      "keyword": "気になってる人が男じゃなかった",
+      "geo": "JP",
+      "interest_score": 15
     },
     {
       "date": "2026-03-22",
@@ -13021,7 +14895,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 65
+      "interest_score": 64
     },
     {
       "date": "2026-03-15",
@@ -13029,7 +14903,15 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 29
+      "interest_score": 30
+    },
+    {
+      "date": "2026-03-15",
+      "series_id": "mal_52480::win_2027-01",
+      "work_id": "mal_52480",
+      "keyword": "探偵はもう、死んでいる。",
+      "geo": "JP",
+      "interest_score": 15
     },
     {
       "date": "2026-03-15",
@@ -13045,13 +14927,21 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 11
+      "interest_score": 10
     },
     {
       "date": "2026-03-15",
       "series_id": "mal_58518::win_2026-12",
       "work_id": "mal_58518",
       "keyword": "佐々木とピーちゃん シーズン２",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-03-15",
+      "series_id": "mal_58934::win_2027-01",
+      "work_id": "mal_58934",
+      "keyword": "マッシュル-MASHLE",
       "geo": "JP",
       "interest_score": 0
     },
@@ -13073,11 +14963,27 @@
     },
     {
       "date": "2026-03-15",
+      "series_id": "mal_59928::win_2027-01",
+      "work_id": "mal_59928",
+      "keyword": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-03-15",
+      "series_id": "mal_59970::win_2027-01",
+      "work_id": "mal_59970",
+      "keyword": "転生したらスライムだった件",
+      "geo": "JP",
+      "interest_score": 51
+    },
+    {
+      "date": "2026-03-15",
       "series_id": "mal_60948::win_2026-12",
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 14
+      "interest_score": 12
     },
     {
       "date": "2026-03-15",
@@ -13086,6 +14992,14 @@
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
       "interest_score": 0
+    },
+    {
+      "date": "2026-03-15",
+      "series_id": "mal_61035::win_2027-01",
+      "work_id": "mal_61035",
+      "keyword": "気になってる人が男じゃなかった",
+      "geo": "JP",
+      "interest_score": 6
     },
     {
       "date": "2026-03-15",
@@ -13325,7 +15239,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 65
+      "interest_score": 64
     },
     {
       "date": "2026-03-08",
@@ -13337,11 +15251,19 @@
     },
     {
       "date": "2026-03-08",
+      "series_id": "mal_52480::win_2027-01",
+      "work_id": "mal_52480",
+      "keyword": "探偵はもう、死んでいる。",
+      "geo": "JP",
+      "interest_score": 12
+    },
+    {
+      "date": "2026-03-08",
       "series_id": "mal_53913::win_2026-12",
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 50
+      "interest_score": 49
     },
     {
       "date": "2026-03-08",
@@ -13349,13 +15271,21 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 8
+      "interest_score": 9
     },
     {
       "date": "2026-03-08",
       "series_id": "mal_58518::win_2026-12",
       "work_id": "mal_58518",
       "keyword": "佐々木とピーちゃん シーズン２",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-03-08",
+      "series_id": "mal_58934::win_2027-01",
+      "work_id": "mal_58934",
+      "keyword": "マッシュル-MASHLE",
       "geo": "JP",
       "interest_score": 0
     },
@@ -13377,11 +15307,27 @@
     },
     {
       "date": "2026-03-08",
+      "series_id": "mal_59928::win_2027-01",
+      "work_id": "mal_59928",
+      "keyword": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-03-08",
+      "series_id": "mal_59970::win_2027-01",
+      "work_id": "mal_59970",
+      "keyword": "転生したらスライムだった件",
+      "geo": "JP",
+      "interest_score": 58
+    },
+    {
+      "date": "2026-03-08",
       "series_id": "mal_60948::win_2026-12",
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 13
+      "interest_score": 10
     },
     {
       "date": "2026-03-08",
@@ -13390,6 +15336,14 @@
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
       "interest_score": 0
+    },
+    {
+      "date": "2026-03-08",
+      "series_id": "mal_61035::win_2027-01",
+      "work_id": "mal_61035",
+      "keyword": "気になってる人が男じゃなかった",
+      "geo": "JP",
+      "interest_score": 12
     },
     {
       "date": "2026-03-08",
@@ -13641,11 +15595,19 @@
     },
     {
       "date": "2026-03-01",
+      "series_id": "mal_52480::win_2027-01",
+      "work_id": "mal_52480",
+      "keyword": "探偵はもう、死んでいる。",
+      "geo": "JP",
+      "interest_score": 9
+    },
+    {
+      "date": "2026-03-01",
       "series_id": "mal_53913::win_2026-12",
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 45
+      "interest_score": 43
     },
     {
       "date": "2026-03-01",
@@ -13653,7 +15615,7 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 11
+      "interest_score": 13
     },
     {
       "date": "2026-03-01",
@@ -13665,11 +15627,19 @@
     },
     {
       "date": "2026-03-01",
+      "series_id": "mal_58934::win_2027-01",
+      "work_id": "mal_58934",
+      "keyword": "マッシュル-MASHLE",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-03-01",
       "series_id": "mal_59741::win_2026-12",
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 5
+      "interest_score": 10
     },
     {
       "date": "2026-03-01",
@@ -13681,11 +15651,27 @@
     },
     {
       "date": "2026-03-01",
+      "series_id": "mal_59928::win_2027-01",
+      "work_id": "mal_59928",
+      "keyword": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-03-01",
+      "series_id": "mal_59970::win_2027-01",
+      "work_id": "mal_59970",
+      "keyword": "転生したらスライムだった件",
+      "geo": "JP",
+      "interest_score": 65
+    },
+    {
+      "date": "2026-03-01",
       "series_id": "mal_60948::win_2026-12",
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 8
+      "interest_score": 9
     },
     {
       "date": "2026-03-01",
@@ -13694,6 +15680,14 @@
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
       "interest_score": 0
+    },
+    {
+      "date": "2026-03-01",
+      "series_id": "mal_61035::win_2027-01",
+      "work_id": "mal_61035",
+      "keyword": "気になってる人が男じゃなかった",
+      "geo": "JP",
+      "interest_score": 15
     },
     {
       "date": "2026-03-01",
@@ -13941,7 +15935,15 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 25
+      "interest_score": 26
+    },
+    {
+      "date": "2026-02-22",
+      "series_id": "mal_52480::win_2027-01",
+      "work_id": "mal_52480",
+      "keyword": "探偵はもう、死んでいる。",
+      "geo": "JP",
+      "interest_score": 17
     },
     {
       "date": "2026-02-22",
@@ -13949,7 +15951,7 @@
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 54
+      "interest_score": 53
     },
     {
       "date": "2026-02-22",
@@ -13957,7 +15959,7 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 4
+      "interest_score": 5
     },
     {
       "date": "2026-02-22",
@@ -13969,11 +15971,19 @@
     },
     {
       "date": "2026-02-22",
+      "series_id": "mal_58934::win_2027-01",
+      "work_id": "mal_58934",
+      "keyword": "マッシュル-MASHLE",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-02-22",
       "series_id": "mal_59741::win_2026-12",
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 6
+      "interest_score": 8
     },
     {
       "date": "2026-02-22",
@@ -13981,7 +15991,23 @@
       "work_id": "mal_59787",
       "keyword": "ロメリア戦記",
       "geo": "JP",
+      "interest_score": 2
+    },
+    {
+      "date": "2026-02-22",
+      "series_id": "mal_59928::win_2027-01",
+      "work_id": "mal_59928",
+      "keyword": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2",
+      "geo": "JP",
       "interest_score": 0
+    },
+    {
+      "date": "2026-02-22",
+      "series_id": "mal_59970::win_2027-01",
+      "work_id": "mal_59970",
+      "keyword": "転生したらスライムだった件",
+      "geo": "JP",
+      "interest_score": 80
     },
     {
       "date": "2026-02-22",
@@ -13989,7 +16015,7 @@
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 11
+      "interest_score": 10
     },
     {
       "date": "2026-02-22",
@@ -13997,7 +16023,15 @@
       "work_id": "mal_61014",
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
-      "interest_score": 21
+      "interest_score": 25
+    },
+    {
+      "date": "2026-02-22",
+      "series_id": "mal_61035::win_2027-01",
+      "work_id": "mal_61035",
+      "keyword": "気になってる人が男じゃなかった",
+      "geo": "JP",
+      "interest_score": 31
     },
     {
       "date": "2026-02-22",
@@ -14245,7 +16279,15 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 20
+      "interest_score": 21
+    },
+    {
+      "date": "2026-02-15",
+      "series_id": "mal_52480::win_2027-01",
+      "work_id": "mal_52480",
+      "keyword": "探偵はもう、死んでいる。",
+      "geo": "JP",
+      "interest_score": 8
     },
     {
       "date": "2026-02-15",
@@ -14253,7 +16295,7 @@
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 57
+      "interest_score": 56
     },
     {
       "date": "2026-02-15",
@@ -14261,13 +16303,21 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 0
+      "interest_score": 4
     },
     {
       "date": "2026-02-15",
       "series_id": "mal_58518::win_2026-12",
       "work_id": "mal_58518",
       "keyword": "佐々木とピーちゃん シーズン２",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-02-15",
+      "series_id": "mal_58934::win_2027-01",
+      "work_id": "mal_58934",
+      "keyword": "マッシュル-MASHLE",
       "geo": "JP",
       "interest_score": 0
     },
@@ -14289,11 +16339,27 @@
     },
     {
       "date": "2026-02-15",
+      "series_id": "mal_59928::win_2027-01",
+      "work_id": "mal_59928",
+      "keyword": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-02-15",
+      "series_id": "mal_59970::win_2027-01",
+      "work_id": "mal_59970",
+      "keyword": "転生したらスライムだった件",
+      "geo": "JP",
+      "interest_score": 45
+    },
+    {
+      "date": "2026-02-15",
       "series_id": "mal_60948::win_2026-12",
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 9
+      "interest_score": 10
     },
     {
       "date": "2026-02-15",
@@ -14302,6 +16368,14 @@
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
       "interest_score": 0
+    },
+    {
+      "date": "2026-02-15",
+      "series_id": "mal_61035::win_2027-01",
+      "work_id": "mal_61035",
+      "keyword": "気になってる人が男じゃなかった",
+      "geo": "JP",
+      "interest_score": 25
     },
     {
       "date": "2026-02-15",
@@ -14541,7 +16615,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 24
+      "interest_score": 25
     },
     {
       "date": "2026-02-08",
@@ -14553,11 +16627,19 @@
     },
     {
       "date": "2026-02-08",
+      "series_id": "mal_52480::win_2027-01",
+      "work_id": "mal_52480",
+      "keyword": "探偵はもう、死んでいる。",
+      "geo": "JP",
+      "interest_score": 11
+    },
+    {
+      "date": "2026-02-08",
       "series_id": "mal_53913::win_2026-12",
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 62
+      "interest_score": 63
     },
     {
       "date": "2026-02-08",
@@ -14577,11 +16659,19 @@
     },
     {
       "date": "2026-02-08",
+      "series_id": "mal_58934::win_2027-01",
+      "work_id": "mal_58934",
+      "keyword": "マッシュル-MASHLE",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-02-08",
       "series_id": "mal_59741::win_2026-12",
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 4
+      "interest_score": 3
     },
     {
       "date": "2026-02-08",
@@ -14593,11 +16683,27 @@
     },
     {
       "date": "2026-02-08",
+      "series_id": "mal_59928::win_2027-01",
+      "work_id": "mal_59928",
+      "keyword": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-02-08",
+      "series_id": "mal_59970::win_2027-01",
+      "work_id": "mal_59970",
+      "keyword": "転生したらスライムだった件",
+      "geo": "JP",
+      "interest_score": 44
+    },
+    {
+      "date": "2026-02-08",
       "series_id": "mal_60948::win_2026-12",
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 10
+      "interest_score": 9
     },
     {
       "date": "2026-02-08",
@@ -14606,6 +16712,14 @@
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
       "interest_score": 0
+    },
+    {
+      "date": "2026-02-08",
+      "series_id": "mal_61035::win_2027-01",
+      "work_id": "mal_61035",
+      "keyword": "気になってる人が男じゃなかった",
+      "geo": "JP",
+      "interest_score": 13
     },
     {
       "date": "2026-02-08",
@@ -14857,11 +16971,19 @@
     },
     {
       "date": "2026-02-01",
+      "series_id": "mal_52480::win_2027-01",
+      "work_id": "mal_52480",
+      "keyword": "探偵はもう、死んでいる。",
+      "geo": "JP",
+      "interest_score": 8
+    },
+    {
+      "date": "2026-02-01",
       "series_id": "mal_53913::win_2026-12",
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 53
+      "interest_score": 54
     },
     {
       "date": "2026-02-01",
@@ -14869,7 +16991,7 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 5
+      "interest_score": 8
     },
     {
       "date": "2026-02-01",
@@ -14881,11 +17003,19 @@
     },
     {
       "date": "2026-02-01",
+      "series_id": "mal_58934::win_2027-01",
+      "work_id": "mal_58934",
+      "keyword": "マッシュル-MASHLE",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-02-01",
       "series_id": "mal_59741::win_2026-12",
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 6
+      "interest_score": 5
     },
     {
       "date": "2026-02-01",
@@ -14897,11 +17027,27 @@
     },
     {
       "date": "2026-02-01",
+      "series_id": "mal_59928::win_2027-01",
+      "work_id": "mal_59928",
+      "keyword": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-02-01",
+      "series_id": "mal_59970::win_2027-01",
+      "work_id": "mal_59970",
+      "keyword": "転生したらスライムだった件",
+      "geo": "JP",
+      "interest_score": 35
+    },
+    {
+      "date": "2026-02-01",
       "series_id": "mal_60948::win_2026-12",
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 8
+      "interest_score": 7
     },
     {
       "date": "2026-02-01",
@@ -14910,6 +17056,14 @@
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
       "interest_score": 0
+    },
+    {
+      "date": "2026-02-01",
+      "series_id": "mal_61035::win_2027-01",
+      "work_id": "mal_61035",
+      "keyword": "気になってる人が男じゃなかった",
+      "geo": "JP",
+      "interest_score": 11
     },
     {
       "date": "2026-02-01",
@@ -15161,11 +17315,19 @@
     },
     {
       "date": "2026-01-25",
+      "series_id": "mal_52480::win_2027-01",
+      "work_id": "mal_52480",
+      "keyword": "探偵はもう、死んでいる。",
+      "geo": "JP",
+      "interest_score": 13
+    },
+    {
+      "date": "2026-01-25",
       "series_id": "mal_53913::win_2026-12",
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 61
+      "interest_score": 60
     },
     {
       "date": "2026-01-25",
@@ -15173,13 +17335,21 @@
       "work_id": "mal_54344",
       "keyword": "魔法少女育成計画",
       "geo": "JP",
-      "interest_score": 7
+      "interest_score": 6
     },
     {
       "date": "2026-01-25",
       "series_id": "mal_58518::win_2026-12",
       "work_id": "mal_58518",
       "keyword": "佐々木とピーちゃん シーズン２",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-01-25",
+      "series_id": "mal_58934::win_2027-01",
+      "work_id": "mal_58934",
+      "keyword": "マッシュル-MASHLE",
       "geo": "JP",
       "interest_score": 0
     },
@@ -15201,6 +17371,22 @@
     },
     {
       "date": "2026-01-25",
+      "series_id": "mal_59928::win_2027-01",
+      "work_id": "mal_59928",
+      "keyword": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-01-25",
+      "series_id": "mal_59970::win_2027-01",
+      "work_id": "mal_59970",
+      "keyword": "転生したらスライムだった件",
+      "geo": "JP",
+      "interest_score": 41
+    },
+    {
+      "date": "2026-01-25",
       "series_id": "mal_60948::win_2026-12",
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
@@ -15212,6 +17398,14 @@
       "series_id": "mal_61014::win_2026-12",
       "work_id": "mal_61014",
       "keyword": "とある暗部の少女共棲",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-01-25",
+      "series_id": "mal_61035::win_2027-01",
+      "work_id": "mal_61035",
+      "keyword": "気になってる人が男じゃなかった",
       "geo": "JP",
       "interest_score": 0
     },
@@ -15453,7 +17647,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 21
+      "interest_score": 20
     },
     {
       "date": "2026-01-18",
@@ -15461,7 +17655,15 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 22
+      "interest_score": 23
+    },
+    {
+      "date": "2026-01-18",
+      "series_id": "mal_52480::win_2027-01",
+      "work_id": "mal_52480",
+      "keyword": "探偵はもう、死んでいる。",
+      "geo": "JP",
+      "interest_score": 8
     },
     {
       "date": "2026-01-18",
@@ -15469,7 +17671,7 @@
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 68
+      "interest_score": 67
     },
     {
       "date": "2026-01-18",
@@ -15489,11 +17691,19 @@
     },
     {
       "date": "2026-01-18",
+      "series_id": "mal_58934::win_2027-01",
+      "work_id": "mal_58934",
+      "keyword": "マッシュル-MASHLE",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-01-18",
       "series_id": "mal_59741::win_2026-12",
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 8
+      "interest_score": 7
     },
     {
       "date": "2026-01-18",
@@ -15501,7 +17711,23 @@
       "work_id": "mal_59787",
       "keyword": "ロメリア戦記",
       "geo": "JP",
-      "interest_score": 1
+      "interest_score": 2
+    },
+    {
+      "date": "2026-01-18",
+      "series_id": "mal_59928::win_2027-01",
+      "work_id": "mal_59928",
+      "keyword": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-01-18",
+      "series_id": "mal_59970::win_2027-01",
+      "work_id": "mal_59970",
+      "keyword": "転生したらスライムだった件",
+      "geo": "JP",
+      "interest_score": 33
     },
     {
       "date": "2026-01-18",
@@ -15509,7 +17735,7 @@
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 13
+      "interest_score": 9
     },
     {
       "date": "2026-01-18",
@@ -15518,6 +17744,14 @@
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
       "interest_score": 0
+    },
+    {
+      "date": "2026-01-18",
+      "series_id": "mal_61035::win_2027-01",
+      "work_id": "mal_61035",
+      "keyword": "気になってる人が男じゃなかった",
+      "geo": "JP",
+      "interest_score": 7
     },
     {
       "date": "2026-01-18",
@@ -15757,7 +17991,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 20
+      "interest_score": 19
     },
     {
       "date": "2026-01-11",
@@ -15765,7 +17999,15 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 25
+      "interest_score": 26
+    },
+    {
+      "date": "2026-01-11",
+      "series_id": "mal_52480::win_2027-01",
+      "work_id": "mal_52480",
+      "keyword": "探偵はもう、死んでいる。",
+      "geo": "JP",
+      "interest_score": 12
     },
     {
       "date": "2026-01-11",
@@ -15793,11 +18035,19 @@
     },
     {
       "date": "2026-01-11",
+      "series_id": "mal_58934::win_2027-01",
+      "work_id": "mal_58934",
+      "keyword": "マッシュル-MASHLE",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-01-11",
       "series_id": "mal_59741::win_2026-12",
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 8
+      "interest_score": 11
     },
     {
       "date": "2026-01-11",
@@ -15809,11 +18059,27 @@
     },
     {
       "date": "2026-01-11",
+      "series_id": "mal_59928::win_2027-01",
+      "work_id": "mal_59928",
+      "keyword": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-01-11",
+      "series_id": "mal_59970::win_2027-01",
+      "work_id": "mal_59970",
+      "keyword": "転生したらスライムだった件",
+      "geo": "JP",
+      "interest_score": 33
+    },
+    {
+      "date": "2026-01-11",
       "series_id": "mal_60948::win_2026-12",
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 12
+      "interest_score": 11
     },
     {
       "date": "2026-01-11",
@@ -15822,6 +18088,14 @@
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
       "interest_score": 0
+    },
+    {
+      "date": "2026-01-11",
+      "series_id": "mal_61035::win_2027-01",
+      "work_id": "mal_61035",
+      "keyword": "気になってる人が男じゃなかった",
+      "geo": "JP",
+      "interest_score": 9
     },
     {
       "date": "2026-01-11",
@@ -16061,7 +18335,7 @@
       "work_id": "mal_18689",
       "keyword": "ダイヤのA",
       "geo": "JP",
-      "interest_score": 22
+      "interest_score": 21
     },
     {
       "date": "2026-01-04",
@@ -16069,7 +18343,15 @@
       "work_id": "mal_235",
       "keyword": "名探偵コナン",
       "geo": "JP",
-      "interest_score": 25
+      "interest_score": 28
+    },
+    {
+      "date": "2026-01-04",
+      "series_id": "mal_52480::win_2027-01",
+      "work_id": "mal_52480",
+      "keyword": "探偵はもう、死んでいる。",
+      "geo": "JP",
+      "interest_score": 14
     },
     {
       "date": "2026-01-04",
@@ -16077,7 +18359,7 @@
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
       "geo": "JP",
-      "interest_score": 76
+      "interest_score": 73
     },
     {
       "date": "2026-01-04",
@@ -16097,11 +18379,19 @@
     },
     {
       "date": "2026-01-04",
+      "series_id": "mal_58934::win_2027-01",
+      "work_id": "mal_58934",
+      "keyword": "マッシュル-MASHLE",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-01-04",
       "series_id": "mal_59741::win_2026-12",
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 14
+      "interest_score": 15
     },
     {
       "date": "2026-01-04",
@@ -16113,11 +18403,27 @@
     },
     {
       "date": "2026-01-04",
+      "series_id": "mal_59928::win_2027-01",
+      "work_id": "mal_59928",
+      "keyword": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2026-01-04",
+      "series_id": "mal_59970::win_2027-01",
+      "work_id": "mal_59970",
+      "keyword": "転生したらスライムだった件",
+      "geo": "JP",
+      "interest_score": 29
+    },
+    {
+      "date": "2026-01-04",
       "series_id": "mal_60948::win_2026-12",
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 15
+      "interest_score": 13
     },
     {
       "date": "2026-01-04",
@@ -16126,6 +18432,14 @@
       "keyword": "とある暗部の少女共棲",
       "geo": "JP",
       "interest_score": 0
+    },
+    {
+      "date": "2026-01-04",
+      "series_id": "mal_61035::win_2027-01",
+      "work_id": "mal_61035",
+      "keyword": "気になってる人が男じゃなかった",
+      "geo": "JP",
+      "interest_score": 13
     },
     {
       "date": "2026-01-04",
@@ -16377,6 +18691,14 @@
     },
     {
       "date": "2025-12-28",
+      "series_id": "mal_52480::win_2027-01",
+      "work_id": "mal_52480",
+      "keyword": "探偵はもう、死んでいる。",
+      "geo": "JP",
+      "interest_score": 17
+    },
+    {
+      "date": "2025-12-28",
       "series_id": "mal_53913::win_2026-12",
       "work_id": "mal_53913",
       "keyword": "転生したら剣でした",
@@ -16401,11 +18723,19 @@
     },
     {
       "date": "2025-12-28",
+      "series_id": "mal_58934::win_2027-01",
+      "work_id": "mal_58934",
+      "keyword": "マッシュル-MASHLE",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2025-12-28",
       "series_id": "mal_59741::win_2026-12",
       "work_id": "mal_59741",
       "keyword": "追放された転生重騎士はゲーム知識で無双する",
       "geo": "JP",
-      "interest_score": 5
+      "interest_score": 6
     },
     {
       "date": "2025-12-28",
@@ -16417,17 +18747,41 @@
     },
     {
       "date": "2025-12-28",
+      "series_id": "mal_59928::win_2027-01",
+      "work_id": "mal_59928",
+      "keyword": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2025-12-28",
+      "series_id": "mal_59970::win_2027-01",
+      "work_id": "mal_59970",
+      "keyword": "転生したらスライムだった件",
+      "geo": "JP",
+      "interest_score": 37
+    },
+    {
+      "date": "2025-12-28",
       "series_id": "mal_60948::win_2026-12",
       "work_id": "mal_60948",
       "keyword": "目覚めたら最強装備と宇宙船持ちだったので",
       "geo": "JP",
-      "interest_score": 18
+      "interest_score": 17
     },
     {
       "date": "2025-12-28",
       "series_id": "mal_61014::win_2026-12",
       "work_id": "mal_61014",
       "keyword": "とある暗部の少女共棲",
+      "geo": "JP",
+      "interest_score": 0
+    },
+    {
+      "date": "2025-12-28",
+      "series_id": "mal_61035::win_2027-01",
+      "work_id": "mal_61035",
+      "keyword": "気になってる人が男じゃなかった",
       "geo": "JP",
       "interest_score": 0
     },
