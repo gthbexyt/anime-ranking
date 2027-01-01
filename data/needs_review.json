@@ -1,4 +1,15 @@
 {
-  "generated_at": "2026-12-31T09:31:10.093245+00:00",
-  "items": []
+  "generated_at": "2027-01-01T04:06:28.951807+00:00",
+  "items": [
+    {
+      "work_id": "mal_65066",
+      "official_title": "SEKIRO: NO DEFEAT",
+      "season": "2027-winter",
+      "seen_count": 1,
+      "platforms": [
+        "anilist"
+      ],
+      "reason": "英語タイトルのみ（日本語名未紐づけ）"
+    }
+  ]
 }
