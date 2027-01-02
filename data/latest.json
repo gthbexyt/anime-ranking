@@ -1,8 +1,9 @@
 {
-  "updated_at": "2027-01-01T13:09:50.050464+09:00",
-  "date": "2027-01-01",
+  "updated_at": "2027-01-02T09:53:36.561105+09:00",
+  "date": "2027-01-02",
   "season": "2027-winter",
   "available_dates": [
+    "2027-01-02",
     "2027-01-01",
     "2026-12-31",
     "2026-12-30",
@@ -24,8 +25,8 @@
           "is_anime": true,
           "url": "https://myanimelist.net/anime/56732/Sekai_Saikou_no_Ansatsusha_Isekai_Kizoku_ni_Tensei_suru_Season_2",
           "score": "N/A",
-          "status": "new",
-          "diff": 0
+          "diff": 0,
+          "status": "stay"
         },
         {
           "rank": 2,
@@ -36,8 +37,8 @@
           "is_anime": true,
           "url": "https://myanimelist.net/anime/58934/Mashle__Sanma_Taisou_Shinkakusha_Saishuu_Shiken-hen",
           "score": "N/A",
-          "status": "new",
-          "diff": 0
+          "diff": 0,
+          "status": "stay"
         },
         {
           "rank": 3,
@@ -48,8 +49,8 @@
           "is_anime": true,
           "url": "https://myanimelist.net/anime/61338/Shangri-La_Frontier__Kusoge_Hunter_Kamige_ni_Idoman_to_su_3rd_Season",
           "score": "N/A",
-          "status": "new",
-          "diff": 0
+          "diff": 0,
+          "status": "stay"
         },
         {
           "rank": 4,
@@ -60,8 +61,8 @@
           "is_anime": true,
           "url": "https://myanimelist.net/anime/63139/Sakamoto_Days_2nd_Season",
           "score": "N/A",
-          "status": "new",
-          "diff": 0
+          "diff": 0,
+          "status": "stay"
         },
         {
           "rank": 5,
@@ -72,8 +73,8 @@
           "is_anime": true,
           "url": "https://myanimelist.net/anime/61035/Kininatteru_Hito_ga_Otoko_ja_Nakatta",
           "score": "N/A",
-          "status": "new",
-          "diff": 0
+          "diff": 0,
+          "status": "stay"
         },
         {
           "rank": 6,
@@ -84,8 +85,8 @@
           "is_anime": true,
           "url": "https://myanimelist.net/anime/63193/One_Punch_Man_3_Part_2",
           "score": "N/A",
-          "status": "new",
-          "diff": 0
+          "diff": 0,
+          "status": "stay"
         },
         {
           "rank": 7,
@@ -96,8 +97,8 @@
           "is_anime": true,
           "url": "https://myanimelist.net/anime/59928/Ookami_to_Koushinryou__Merchant_Meets_the_Wise_Wolf_2nd_Season",
           "score": "N/A",
-          "status": "new",
-          "diff": 0
+          "diff": 0,
+          "status": "stay"
         },
         {
           "rank": 8,
@@ -108,8 +109,8 @@
           "is_anime": true,
           "url": "https://myanimelist.net/anime/63822/Isekai_de_Cheat_Skill_wo_Te_ni_Shita_Ore_wa_Genjitsu_Sekai_wo_mo_Musou_Suru__Level_Up_wa_Jinsei_wo_Kaeta_2nd_Season",
           "score": "N/A",
-          "status": "new",
-          "diff": 0
+          "diff": 0,
+          "status": "stay"
         },
         {
           "rank": 9,
@@ -120,8 +121,8 @@
           "is_anime": true,
           "url": "https://myanimelist.net/anime/64524/Marriagetoxin_2nd_Season",
           "score": "N/A",
-          "status": "new",
-          "diff": 0
+          "diff": 0,
+          "status": "stay"
         },
         {
           "rank": 10,
@@ -132,11 +133,11 @@
           "is_anime": true,
           "url": "https://myanimelist.net/anime/65032/Futsutsuka_na_Akujo_dewa_Gozaimasu_ga__Suuguu_Chouso_Torikae_Den_Part_2",
           "score": "N/A",
-          "status": "new",
-          "diff": 0
+          "diff": 0,
+          "status": "stay"
         }
       ],
-      "fetched_date": "2027-01-01"
+      "fetched_date": "2027-01-02"
     },
     "anilist": {
       "name": "AniList",
@@ -144,18 +145,42 @@
       "items": [
         {
           "rank": 1,
-          "canonical_id": "mal_64467",
-          "canonical_title": "すだちの魔王城",
-          "title": "すだちの魔王城",
-          "raw_title": "すだちの魔王城",
+          "canonical_id": "mal_63476",
+          "canonical_title": "おデブ悪女に転生したら、なぜかラスボス王子様に執着されています",
+          "title": "おデブ悪女に転生したら、なぜかラスボス王子様に執着されています",
+          "raw_title": "おデブ悪女に転生したら、なぜかラスボス王子様に執着されています",
           "is_anime": true,
-          "url": "https://anilist.co/anime/213497",
+          "url": "https://anilist.co/anime/207782",
           "score": null,
           "status": "new",
           "diff": 0
         },
         {
           "rank": 2,
+          "canonical_id": "mal_57990",
+          "canonical_title": "ゾンビのあふれた世界で俺だけが襲われない",
+          "title": "ゾンビのあふれた世界で俺だけが襲われない",
+          "raw_title": "ゾンビのあふれた世界で俺だけが襲われない",
+          "is_anime": true,
+          "url": "https://anilist.co/anime/174427",
+          "score": null,
+          "status": "new",
+          "diff": 0
+        },
+        {
+          "rank": 3,
+          "canonical_id": "mal_64467",
+          "canonical_title": "すだちの魔王城",
+          "title": "すだちの魔王城",
+          "raw_title": "すだちの魔王城",
+          "is_anime": true,
+          "url": "https://anilist.co/anime/213497",
+          "score": "70",
+          "diff": -2,
+          "status": "down"
+        },
+        {
+          "rank": 4,
           "canonical_id": "mal_62978",
           "canonical_title": "魔術を極めて旅に出た転生エルフ、持て余した寿命で生ける伝説となる",
           "title": "魔術を極めて旅に出た転生エルフ、持て余した寿命で生ける伝説となる",
@@ -163,11 +188,11 @@
           "is_anime": true,
           "url": "https://anilist.co/anime/202503",
           "score": "71",
-          "status": "new",
-          "diff": 0
+          "diff": -2,
+          "status": "down"
         },
         {
-          "rank": 3,
+          "rank": 5,
           "canonical_id": "mal_65323",
           "canonical_title": "スピリットサークル",
           "title": "スピリットサークル",
@@ -175,47 +200,11 @@
           "is_anime": true,
           "url": "https://anilist.co/anime/219548",
           "score": "76",
-          "status": "new",
-          "diff": 0
-        },
-        {
-          "rank": 4,
-          "canonical_id": "mal_61035",
-          "canonical_title": "気になってる人が男じゃなかった",
-          "title": "気になってる人が男じゃなかった",
-          "raw_title": "気になってる人が男じゃなかった",
-          "is_anime": true,
-          "url": "https://anilist.co/anime/186822",
-          "score": null,
-          "status": "new",
-          "diff": 0
-        },
-        {
-          "rank": 5,
-          "canonical_id": "mal_63174",
-          "canonical_title": "地雷なんですか？地原さん",
-          "title": "地雷なんですか？地原さん",
-          "raw_title": "地雷なんですか？地原さん",
-          "is_anime": true,
-          "url": "https://anilist.co/anime/204579",
-          "score": null,
-          "status": "new",
-          "diff": 0
+          "diff": -2,
+          "status": "down"
         },
         {
           "rank": 6,
-          "canonical_id": "twisted_wonderland",
-          "canonical_title": "ディズニー ツイステッドワンダーランド ザ アニメーション",
-          "title": "ディズニー ツイステッドワンダーランド ザ アニメーション",
-          "raw_title": "ディズニー ツイステッドワンダーランド ザ アニメーション シーズン2「エピソード オブ サバナクロー」",
-          "is_anime": true,
-          "url": "https://anilist.co/anime/202282",
-          "score": "70",
-          "status": "new",
-          "diff": 0
-        },
-        {
-          "rank": 7,
           "canonical_id": "mal_65066",
           "canonical_title": "SEKIRO: NO DEFEAT",
           "title": "SEKIRO: NO DEFEAT",
@@ -223,23 +212,23 @@
           "is_anime": true,
           "url": "https://anilist.co/anime/197620",
           "score": null,
-          "status": "new",
-          "diff": 0
+          "diff": 1,
+          "status": "up"
+        },
+        {
+          "rank": 7,
+          "canonical_id": "mal_61035",
+          "canonical_title": "気になってる人が男じゃなかった",
+          "title": "気になってる人が男じゃなかった",
+          "raw_title": "気になってる人が男じゃなかった",
+          "is_anime": true,
+          "url": "https://anilist.co/anime/186822",
+          "score": null,
+          "diff": -3,
+          "status": "down"
         },
         {
           "rank": 8,
-          "canonical_id": "mal_56732",
-          "canonical_title": "世界最高の暗殺者、異世界貴族に転生する 2ndシーズン",
-          "title": "世界最高の暗殺者、異世界貴族に転生する 2ndシーズン",
-          "raw_title": "世界最高の暗殺者、異世界貴族に転生する 2ndシーズン",
-          "is_anime": true,
-          "url": "https://anilist.co/anime/169579",
-          "score": null,
-          "status": "new",
-          "diff": 0
-        },
-        {
-          "rank": 9,
           "canonical_id": "mal_63822",
           "canonical_title": "異世界でチート能力を手にした俺は、現実世界をも無双する ～レベルアップは人生を変えた～ 2nd Season",
           "title": "異世界でチート能力を手にした俺は、現実世界をも無双する ～レベルアップは人生を変えた～ 2nd Season",
@@ -247,23 +236,35 @@
           "is_anime": true,
           "url": "https://anilist.co/anime/209980",
           "score": null,
-          "status": "new",
-          "diff": 0
+          "diff": 1,
+          "status": "up"
+        },
+        {
+          "rank": 9,
+          "canonical_id": "mal_56732",
+          "canonical_title": "世界最高の暗殺者、異世界貴族に転生する 2ndシーズン",
+          "title": "世界最高の暗殺者、異世界貴族に転生する 2ndシーズン",
+          "raw_title": "世界最高の暗殺者、異世界貴族に転生する 2ndシーズン",
+          "is_anime": true,
+          "url": "https://anilist.co/anime/169579",
+          "score": null,
+          "diff": -1,
+          "status": "down"
         },
         {
           "rank": 10,
-          "canonical_id": "mal_65078",
-          "canonical_title": "メラ×デス 死神と僕の異常な恋",
-          "title": "メラ×デス 死神と僕の異常な恋",
-          "raw_title": "メラ×デス 死神と僕の異常な恋",
+          "canonical_id": "mal_61015",
+          "canonical_title": "姫騎士様のヒモ",
+          "title": "姫騎士様のヒモ",
+          "raw_title": "姫騎士様のヒモ",
           "is_anime": true,
-          "url": "https://anilist.co/anime/217433",
+          "url": "https://anilist.co/anime/186741",
           "score": null,
           "status": "new",
           "diff": 0
         }
       ],
-      "fetched_date": "2027-01-01"
+      "fetched_date": "2027-01-02"
     },
     "anime_corner": {
       "name": "Anime Corner",
@@ -390,358 +391,25 @@
           "status": "stay"
         }
       ],
-      "fetched_date": "2027-01-01"
+      "fetched_date": "2027-01-02"
     },
     "netflix": {
       "name": "Netflix",
       "type": "overall",
-      "fetched_date": "2027-01-01",
-      "items": [
-        {
-          "rank": 1,
-          "canonical_id": null,
-          "canonical_title": "COUNTDOWN CONCERT 2026-2027 STARTO to WORLD",
-          "title": "COUNTDOWN CONCERT 2026-2027 STARTO to WORLD",
-          "raw_title": "COUNTDOWN CONCERT 2026-2027 STARTO to WORLD",
-          "is_anime": false,
-          "url": "",
-          "status": "excluded",
-          "diff": 0
-        },
-        {
-          "rank": 2,
-          "canonical_id": null,
-          "canonical_title": "国民クイズ",
-          "title": "国民クイズ",
-          "raw_title": "国民クイズ",
-          "is_anime": false,
-          "url": "",
-          "status": "excluded",
-          "diff": 0
-        },
-        {
-          "rank": 3,
-          "canonical_id": null,
-          "canonical_title": "ハニートラップ",
-          "title": "ハニートラップ",
-          "raw_title": "ハニートラップ",
-          "is_anime": false,
-          "url": "",
-          "status": "excluded",
-          "diff": 0
-        },
-        {
-          "rank": 4,
-          "canonical_id": null,
-          "canonical_title": "南田南弁護士は天才肌",
-          "title": "南田南弁護士は天才肌",
-          "raw_title": "南田南弁護士は天才肌",
-          "is_anime": false,
-          "url": "",
-          "status": "excluded",
-          "diff": 0
-        },
-        {
-          "rank": 5,
-          "canonical_id": null,
-          "canonical_title": "朝のSTARTO",
-          "title": "朝のSTARTO",
-          "raw_title": "朝のSTARTO",
-          "is_anime": false,
-          "url": "",
-          "status": "excluded",
-          "diff": 0
-        },
-        {
-          "rank": 6,
-          "canonical_id": "mal_63885",
-          "canonical_title": "ザ・ファブル 第2期",
-          "title": "ザ・ファブル 第2期",
-          "raw_title": "ザ・ファブル",
-          "is_anime": true,
-          "url": "",
-          "diff": -2,
-          "status": "down"
-        },
-        {
-          "rank": 7,
-          "canonical_id": null,
-          "canonical_title": "九条の大罪",
-          "title": "九条の大罪",
-          "raw_title": "九条の大罪",
-          "is_anime": false,
-          "url": "",
-          "status": "excluded",
-          "diff": 0
-        },
-        {
-          "rank": 8,
-          "canonical_id": "mal_63382",
-          "canonical_title": "凶乱令嬢ニア・リストン",
-          "title": "凶乱令嬢ニア・リストン",
-          "raw_title": "凶乱令嬢ニア・リストン 病弱令嬢に転生した神殺しの武人の華麗なる無双録",
-          "is_anime": true,
-          "url": "",
-          "diff": -3,
-          "status": "down"
-        },
-        {
-          "rank": 9,
-          "canonical_id": null,
-          "canonical_title": "VIVANT",
-          "title": "VIVANT",
-          "raw_title": "VIVANT",
-          "is_anime": false,
-          "url": "",
-          "status": "excluded",
-          "diff": 0
-        },
-        {
-          "rank": 10,
-          "canonical_id": "mal_61153",
-          "canonical_title": "転生した大聖女は、聖女であることをひた隠す",
-          "title": "転生した大聖女は、聖女であることをひた隠す",
-          "raw_title": "転生した大聖女は、聖女であることをひた隠す",
-          "is_anime": true,
-          "url": "",
-          "diff": 0,
-          "status": "stay"
-        }
-      ]
+      "items": [],
+      "fetched_date": null
     },
     "prime_video": {
       "name": "Prime Video",
       "type": "overall",
-      "fetched_date": "2027-01-01",
-      "items": [
-        {
-          "rank": 1,
-          "canonical_id": null,
-          "canonical_title": "Michael／マイケル（字幕／吹替）",
-          "title": "Michael／マイケル（字幕／吹替）",
-          "raw_title": "Michael／マイケル（字幕／吹替）",
-          "is_anime": false,
-          "url": "",
-          "status": "excluded",
-          "diff": 0
-        },
-        {
-          "rank": 2,
-          "canonical_id": null,
-          "canonical_title": "ARASHI LIVE TOUR 2026 「We are ARASHI -Prime Video Edition-」",
-          "title": "ARASHI LIVE TOUR 2026 「We are ARASHI -Prime Video Edition-」",
-          "raw_title": "ARASHI LIVE TOUR 2026 「We are ARASHI -Prime Video Edition-」",
-          "is_anime": false,
-          "url": "",
-          "status": "excluded",
-          "diff": 0
-        },
-        {
-          "rank": 3,
-          "canonical_id": null,
-          "canonical_title": "VIVANT",
-          "title": "VIVANT",
-          "raw_title": "VIVANT",
-          "is_anime": false,
-          "url": "",
-          "status": "excluded",
-          "diff": 0
-        },
-        {
-          "rank": 4,
-          "canonical_id": null,
-          "canonical_title": "９時から６時",
-          "title": "９時から６時",
-          "raw_title": "９時から６時",
-          "is_anime": false,
-          "url": "",
-          "status": "excluded",
-          "diff": 0
-        },
-        {
-          "rank": 5,
-          "canonical_id": null,
-          "canonical_title": "神のクイズ",
-          "title": "神のクイズ",
-          "raw_title": "神のクイズ",
-          "is_anime": false,
-          "url": "",
-          "status": "excluded",
-          "diff": 0
-        },
-        {
-          "rank": 6,
-          "canonical_id": null,
-          "canonical_title": "HANA 1st TOUR 2026 \"Born to Bloom\" TOUR FINAL at NIPPON BUDOKAN",
-          "title": "HANA 1st TOUR 2026 \"Born to Bloom\" TOUR FINAL at NIPPON BUDOKAN",
-          "raw_title": "HANA 1st TOUR 2026 \"Born to Bloom\" TOUR FINAL at NIPPON BUDOKAN",
-          "is_anime": false,
-          "url": "",
-          "status": "excluded",
-          "diff": 0
-        },
-        {
-          "rank": 7,
-          "canonical_id": "mal_61987",
-          "canonical_title": "薬屋のひとりごと 第3期",
-          "title": "薬屋のひとりごと 第3期",
-          "raw_title": "薬屋のひとりごと",
-          "is_anime": true,
-          "url": "",
-          "diff": -1,
-          "status": "down"
-        },
-        {
-          "rank": 8,
-          "canonical_id": "mal_61967",
-          "canonical_title": "ブラッククローバー 第2期",
-          "title": "ブラッククローバー 第2期",
-          "raw_title": "ブラッククローバー",
-          "is_anime": true,
-          "url": "",
-          "status": "new",
-          "diff": 0
-        },
-        {
-          "rank": 9,
-          "canonical_id": "mal_63382",
-          "canonical_title": "凶乱令嬢ニア・リストン",
-          "title": "凶乱令嬢ニア・リストン",
-          "raw_title": "凶乱令嬢ニア・リストン 病弱令嬢に転生した神殺しの武人の華麗なる無双録",
-          "is_anime": true,
-          "url": "",
-          "diff": -1,
-          "status": "down"
-        },
-        {
-          "rank": 10,
-          "canonical_id": "mal_62039",
-          "canonical_title": "パンどろぼう",
-          "title": "パンどろぼう",
-          "raw_title": "パンどろぼう",
-          "is_anime": true,
-          "url": "",
-          "diff": 0,
-          "status": "stay"
-        }
-      ]
+      "items": [],
+      "fetched_date": null
     },
     "abema": {
       "name": "ABEMA",
       "type": "overall",
-      "fetched_date": "2027-01-01",
-      "items": [
-        {
-          "rank": 1,
-          "canonical_id": null,
-          "canonical_title": "すーぱーのびしろたいむ by 今日、好きになりました。",
-          "title": "すーぱーのびしろたいむ by 今日、好きになりました。",
-          "raw_title": "すーぱーのびしろたいむ by 今日、好きになりました。",
-          "is_anime": false,
-          "url": "",
-          "status": "excluded",
-          "diff": 0
-        },
-        {
-          "rank": 2,
-          "canonical_id": null,
-          "canonical_title": "チャンスの時間",
-          "title": "チャンスの時間",
-          "raw_title": "チャンスの時間",
-          "is_anime": false,
-          "url": "",
-          "status": "excluded",
-          "diff": 0
-        },
-        {
-          "rank": 3,
-          "canonical_id": null,
-          "canonical_title": "ナオキマンの都市伝説ワイドショー",
-          "title": "ナオキマンの都市伝説ワイドショー",
-          "raw_title": "ナオキマンの都市伝説ワイドショー",
-          "is_anime": false,
-          "url": "",
-          "status": "excluded",
-          "diff": 0
-        },
-        {
-          "rank": 4,
-          "canonical_id": "mal_61987",
-          "canonical_title": "薬屋のひとりごと 第3期",
-          "title": "薬屋のひとりごと 第3期",
-          "raw_title": "薬屋のひとりごと",
-          "is_anime": true,
-          "url": "",
-          "diff": -1,
-          "status": "down"
-        },
-        {
-          "rank": 5,
-          "canonical_id": null,
-          "canonical_title": "有吉弘行のこの世に毒は必要なのか？",
-          "title": "有吉弘行のこの世に毒は必要なのか？",
-          "raw_title": "有吉弘行のこの世に毒は必要なのか？",
-          "is_anime": false,
-          "url": "",
-          "status": "excluded",
-          "diff": 0
-        },
-        {
-          "rank": 6,
-          "canonical_id": null,
-          "canonical_title": "さらばの合法オークション",
-          "title": "さらばの合法オークション",
-          "raw_title": "さらばの合法オークション",
-          "is_anime": false,
-          "url": "",
-          "status": "excluded",
-          "diff": 0
-        },
-        {
-          "rank": 7,
-          "canonical_id": "mal_59970",
-          "canonical_title": "転生したらスライムだった件 第4期 第1・2クール",
-          "title": "転生したらスライムだった件 第4期 第1・2クール",
-          "raw_title": "転生したらスライムだった件",
-          "is_anime": true,
-          "url": "",
-          "status": "new",
-          "diff": 0
-        },
-        {
-          "rank": 8,
-          "canonical_id": "mal_61967",
-          "canonical_title": "ブラッククローバー 第2期",
-          "title": "ブラッククローバー 第2期",
-          "raw_title": "TVアニメ「ブラッククローバー」2nd Season",
-          "is_anime": true,
-          "url": "",
-          "status": "new",
-          "diff": 0
-        },
-        {
-          "rank": 9,
-          "canonical_id": "mal_53913",
-          "canonical_title": "転生したら剣でした 第2期",
-          "title": "転生したら剣でした 第2期",
-          "raw_title": "転生したら剣でした",
-          "is_anime": true,
-          "url": "",
-          "status": "new",
-          "diff": 0
-        },
-        {
-          "rank": 10,
-          "canonical_id": "mal_58934",
-          "canonical_title": "マッシュル-MASHLE- 三魔対争神覚者最終試験編",
-          "title": "マッシュル-MASHLE- 三魔対争神覚者最終試験編",
-          "raw_title": "マッシュル-MASHLE-",
-          "is_anime": true,
-          "url": "",
-          "status": "new",
-          "diff": 0
-        }
-      ]
+      "items": [],
+      "fetched_date": null
     },
     "unext": {
       "name": "U-NEXT",
@@ -804,9 +472,9 @@
         },
         {
           "rank": 6,
-          "canonical_id": "mal_61987",
-          "canonical_title": "薬屋のひとりごと 第3期",
-          "title": "薬屋のひとりごと 第3期",
+          "canonical_id": "mal_61987_recap",
+          "canonical_title": "総集編 薬屋のひとりごと 第3期",
+          "title": "総集編 薬屋のひとりごと 第3期",
           "raw_title": "総集編 薬屋のひとりごと",
           "is_anime": true,
           "url": "",
@@ -858,7 +526,7 @@
           "status": "stay"
         }
       ],
-      "fetched_date": "2027-01-01"
+      "fetched_date": "2027-01-02"
     },
     "hulu": {
       "name": "Hulu",
@@ -894,8 +562,8 @@
           "raw_title": "名探偵コナン",
           "is_anime": true,
           "url": "/conan",
-          "diff": 1,
-          "status": "up"
+          "diff": 0,
+          "status": "stay"
         },
         {
           "rank": 4,
@@ -910,6 +578,61 @@
         },
         {
           "rank": 5,
+          "canonical_id": "mal_61967",
+          "canonical_title": "ブラッククローバー 第2期",
+          "title": "ブラッククローバー 第2期",
+          "raw_title": "「ブラッククローバー」2nd Season",
+          "is_anime": true,
+          "url": "/black-clover-season-2",
+          "status": "new",
+          "diff": 0
+        },
+        {
+          "rank": 6,
+          "canonical_id": null,
+          "canonical_title": "シカゴ･ファイア",
+          "title": "シカゴ･ファイア",
+          "raw_title": "シカゴ･ファイア",
+          "is_anime": false,
+          "url": "/chicago-fire",
+          "status": "excluded",
+          "diff": 0
+        },
+        {
+          "rank": 7,
+          "canonical_id": "mal_64534",
+          "canonical_title": "氷の城壁 第2期",
+          "title": "氷の城壁 第2期",
+          "raw_title": "氷の城壁",
+          "is_anime": true,
+          "url": "/the-ramparts-of-ice",
+          "status": "new",
+          "diff": 0
+        },
+        {
+          "rank": 8,
+          "canonical_id": "mal_61987",
+          "canonical_title": "薬屋のひとりごと 第3期",
+          "title": "薬屋のひとりごと 第3期",
+          "raw_title": "薬屋のひとりごと 第3期",
+          "is_anime": true,
+          "url": "/the-apothecary-diaries-season-3",
+          "diff": -2,
+          "status": "down"
+        },
+        {
+          "rank": 9,
+          "canonical_id": null,
+          "canonical_title": "Huluおすすめラインアップ",
+          "title": "Huluおすすめラインアップ",
+          "raw_title": "Huluおすすめラインアップ",
+          "is_anime": false,
+          "url": "/hulu-line-up",
+          "status": "excluded",
+          "diff": 0
+        },
+        {
+          "rank": 10,
           "canonical_id": null,
           "canonical_title": "白銀山荘占拠",
           "title": "白銀山荘占拠",
@@ -918,298 +641,21 @@
           "url": "/hakugin-sansou-senkyo",
           "status": "excluded",
           "diff": 0
-        },
-        {
-          "rank": 6,
-          "canonical_id": "mal_61987",
-          "canonical_title": "薬屋のひとりごと 第3期",
-          "title": "薬屋のひとりごと 第3期",
-          "raw_title": "薬屋のひとりごと 第3期",
-          "is_anime": true,
-          "url": "/the-apothecary-diaries-season-3",
-          "diff": 0,
-          "status": "stay"
-        },
-        {
-          "rank": 7,
-          "canonical_id": null,
-          "canonical_title": "2026 MUSIC BANK GLOBAL FESTIVAL IN JAPAN",
-          "title": "2026 MUSIC BANK GLOBAL FESTIVAL IN JAPAN",
-          "raw_title": "2026 MUSIC BANK GLOBAL FESTIVAL IN JAPAN",
-          "is_anime": false,
-          "url": "/2026-music-bankglobal-festival-in-japan",
-          "status": "excluded",
-          "diff": 0
-        },
-        {
-          "rank": 8,
-          "canonical_id": "mal_63382",
-          "canonical_title": "凶乱令嬢ニア・リストン",
-          "title": "凶乱令嬢ニア・リストン",
-          "raw_title": "凶乱令嬢ニア･リストン 病弱令嬢に転生した神殺しの武人の華麗なる無双録",
-          "is_anime": true,
-          "url": "/nia-liston-the-merciless-maiden",
-          "diff": 0,
-          "status": "stay"
-        },
-        {
-          "rank": 9,
-          "canonical_id": "mal_64084",
-          "canonical_title": "世界最強の魔女、始めました",
-          "title": "世界最強の魔女、始めました",
-          "raw_title": "世界最強の魔女、始めました",
-          "is_anime": true,
-          "url": "/the-worlds-strongest-witch",
-          "diff": 0,
-          "status": "stay"
-        },
-        {
-          "rank": 10,
-          "canonical_id": "mal_64254",
-          "canonical_title": "冰剣の魔術師が世界を統べるⅡ",
-          "title": "冰剣の魔術師が世界を統べるⅡ",
-          "raw_title": "冰剣の魔術師が世界を統べるⅡ",
-          "is_anime": true,
-          "url": "/the-iceblade-sorcerer-shall-rule-the-world-2",
-          "diff": 0,
-          "status": "stay"
         }
       ],
-      "fetched_date": "2027-01-01"
+      "fetched_date": "2027-01-02"
     },
     "danime": {
       "name": "dアニメストア",
       "type": "anime_only",
-      "fetched_date": "2027-01-01",
-      "items": [
-        {
-          "rank": 1,
-          "canonical_id": "mal_62978",
-          "canonical_title": "魔術を極めて旅に出た転生エルフ、持て余した寿命で生ける伝説となる",
-          "title": "魔術を極めて旅に出た転生エルフ、持て余した寿命で生ける伝説となる",
-          "raw_title": "魔術を極めて旅に出た転生エルフ、持て余した寿命で生ける伝説となる",
-          "is_anime": true,
-          "url": "",
-          "diff": 5,
-          "status": "up"
-        },
-        {
-          "rank": 2,
-          "canonical_id": "mal_61967",
-          "canonical_title": "ブラッククローバー 第2期",
-          "title": "ブラッククローバー 第2期",
-          "raw_title": "「ブラッククローバー」2nd Season",
-          "is_anime": true,
-          "url": "",
-          "status": "new",
-          "diff": 0
-        },
-        {
-          "rank": 3,
-          "canonical_id": "mal_59741",
-          "canonical_title": "追放された転生重騎士はゲーム知識で無双する",
-          "title": "追放された転生重騎士はゲーム知識で無双する",
-          "raw_title": "追放された転生重騎士はゲーム知識で無双する",
-          "is_anime": true,
-          "url": "",
-          "diff": -2,
-          "status": "down"
-        },
-        {
-          "rank": 4,
-          "canonical_id": "mal_61987",
-          "canonical_title": "薬屋のひとりごと 第3期",
-          "title": "薬屋のひとりごと 第3期",
-          "raw_title": "薬屋のひとりごと 4",
-          "is_anime": true,
-          "url": "",
-          "diff": 1,
-          "status": "up"
-        },
-        {
-          "rank": 5,
-          "canonical_id": "mal_61578",
-          "canonical_title": "生徒会にも穴はある！",
-          "title": "生徒会にも穴はある！",
-          "raw_title": "生徒会にも穴はある！【規制解除版】 5",
-          "is_anime": true,
-          "url": "",
-          "diff": -1,
-          "status": "down"
-        },
-        {
-          "rank": 6,
-          "canonical_id": "mal_63712",
-          "canonical_title": "転生ゴブリンだけど質問ある？",
-          "title": "転生ゴブリンだけど質問ある？",
-          "raw_title": "転生ゴブリンだけど質問ある？ 6",
-          "is_anime": true,
-          "url": "",
-          "diff": -4,
-          "status": "down"
-        },
-        {
-          "rank": 7,
-          "canonical_id": "mal_63292",
-          "canonical_title": "信者ゼロの女神サマと始める異世界攻略",
-          "title": "信者ゼロの女神サマと始める異世界攻略",
-          "raw_title": "信者ゼロの女神サマと始める異世界攻略 7",
-          "is_anime": true,
-          "url": "",
-          "diff": -4,
-          "status": "down"
-        },
-        {
-          "rank": 8,
-          "canonical_id": "mal_52480",
-          "canonical_title": "探偵はもう、死んでいる。Season2",
-          "title": "探偵はもう、死んでいる。Season2",
-          "raw_title": "探偵はもう、死んでいる。Season2 8",
-          "is_anime": true,
-          "url": "",
-          "status": "new",
-          "diff": 0
-        },
-        {
-          "rank": 9,
-          "canonical_id": "mal_63367",
-          "canonical_title": "ドラゴンボール超 ビルス",
-          "title": "ドラゴンボール超 ビルス",
-          "raw_title": "ドラゴンボール超 ビルス 9",
-          "is_anime": true,
-          "url": "",
-          "status": "new",
-          "diff": 0
-        },
-        {
-          "rank": 10,
-          "canonical_id": "mal_61968",
-          "canonical_title": "〈物語〉シリーズ オフ&モンスターシーズン 業物語 かれんオウガ",
-          "title": "〈物語〉シリーズ オフ&モンスターシーズン 業物語 かれんオウガ",
-          "raw_title": "〈物語〉シリーズ オフ&モンスターシーズン 業物語 かれんオウガ 10",
-          "is_anime": true,
-          "url": "",
-          "status": "new",
-          "diff": 0
-        }
-      ]
+      "items": [],
+      "fetched_date": null
     },
     "disney_plus": {
       "name": "Disney+",
       "type": "overall",
-      "fetched_date": "2027-01-01",
-      "items": [
-        {
-          "rank": 1,
-          "canonical_id": "twisted_wonderland",
-          "canonical_title": "ディズニー ツイステッドワンダーランド ザ アニメーション",
-          "title": "ディズニー ツイステッドワンダーランド ザ アニメーション",
-          "raw_title": "ディズニー ツイステッドワンダーランド ザ アニメーション ～エピソード オブ サバナクロー～",
-          "is_anime": true,
-          "url": "",
-          "diff": 0,
-          "status": "stay"
-        },
-        {
-          "rank": 2,
-          "canonical_id": "tokyo_revengers",
-          "canonical_title": "東京リベンジャーズ 三天戦争編",
-          "title": "東京リベンジャーズ 三天戦争編",
-          "raw_title": "東京リベンジャーズ",
-          "is_anime": true,
-          "url": "",
-          "diff": 0,
-          "status": "stay"
-        },
-        {
-          "rank": 3,
-          "canonical_id": null,
-          "canonical_title": "ザ・コメデュアル３",
-          "title": "ザ・コメデュアル３",
-          "raw_title": "ザ・コメデュアル３",
-          "is_anime": false,
-          "url": "",
-          "status": "excluded",
-          "diff": 0
-        },
-        {
-          "rank": 4,
-          "canonical_id": "mal_61967",
-          "canonical_title": "ブラッククローバー 第2期",
-          "title": "ブラッククローバー 第2期",
-          "raw_title": "ブラッククローバー",
-          "is_anime": true,
-          "url": "",
-          "status": "new",
-          "diff": 0
-        },
-        {
-          "rank": 5,
-          "canonical_id": null,
-          "canonical_title": "ロキ",
-          "title": "ロキ",
-          "raw_title": "ロキ",
-          "is_anime": false,
-          "url": "",
-          "status": "excluded",
-          "diff": 0
-        },
-        {
-          "rank": 6,
-          "canonical_id": null,
-          "canonical_title": "グレイズ・アナトミー",
-          "title": "グレイズ・アナトミー",
-          "raw_title": "グレイズ・アナトミー",
-          "is_anime": false,
-          "url": "",
-          "status": "excluded",
-          "diff": 0
-        },
-        {
-          "rank": 7,
-          "canonical_id": null,
-          "canonical_title": "再婚承認を要求します",
-          "title": "再婚承認を要求します",
-          "raw_title": "再婚承認を要求します",
-          "is_anime": false,
-          "url": "",
-          "status": "excluded",
-          "diff": 0
-        },
-        {
-          "rank": 8,
-          "canonical_id": null,
-          "canonical_title": "君のグラウンド",
-          "title": "君のグラウンド",
-          "raw_title": "君のグラウンド",
-          "is_anime": false,
-          "url": "",
-          "status": "excluded",
-          "diff": 0
-        },
-        {
-          "rank": 9,
-          "canonical_id": null,
-          "canonical_title": "赤灯えれじい",
-          "title": "赤灯えれじい",
-          "raw_title": "赤灯えれじい",
-          "is_anime": false,
-          "url": "",
-          "status": "excluded",
-          "diff": 0
-        },
-        {
-          "rank": 10,
-          "canonical_id": null,
-          "canonical_title": "ブルーイ コンピレーション",
-          "title": "ブルーイ コンピレーション",
-          "raw_title": "ブルーイ コンピレーション",
-          "is_anime": false,
-          "url": "",
-          "status": "excluded",
-          "diff": 0
-        }
-      ]
+      "items": [],
+      "fetched_date": null
     },
     "anime_trending": {
       "name": "Anime Trending",
@@ -1326,7 +772,7 @@
           "status": "stay"
         }
       ],
-      "fetched_date": "2027-01-01"
+      "fetched_date": "2027-01-02"
     }
   }
 }
