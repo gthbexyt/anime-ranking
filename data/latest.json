@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T09:53:36.561105+09:00",
+  "updated_at": "2027-01-02T21:26:10.425308+09:00",
   "date": "2027-01-02",
   "season": "2027-winter",
   "available_dates": [
@@ -472,9 +472,9 @@
         },
         {
           "rank": 6,
-          "canonical_id": "mal_61987_recap",
-          "canonical_title": "総集編 薬屋のひとりごと 第3期",
-          "title": "総集編 薬屋のひとりごと 第3期",
+          "canonical_id": "mal_61987",
+          "canonical_title": "薬屋のひとりごと 第3期",
+          "title": "薬屋のひとりごと 第3期",
           "raw_title": "総集編 薬屋のひとりごと",
           "is_anime": true,
           "url": "",
