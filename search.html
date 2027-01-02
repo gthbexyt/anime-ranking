@@ -211,9 +211,12 @@
       <div class="flex flex-wrap items-baseline justify-between gap-2 rule-b pb-2">
         <div>
           <h2 class="font-serif text-lg font-bold">要確認リスト（未名寄せ / 英語タイトルのみ）</h2>
-          <p class="text-[11px] ink-muted mt-0.5">※カードをクリックすると、そのタイトルをキーワード欄に入れてDB検索タブへ移動します</p>
+          <p class="text-[11px] ink-muted mt-0.5">※カードをクリックするとDB検索へ移動します。「無視」を押すとこのブラウザで非表示にします。</p>
         </div>
-        <span id="review-count" class="text-[11px] font-bold px-2 py-0.5 bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200 tabular">0件</span>
+        <div class="flex items-center gap-2">
+          <button type="button" id="btn-restore-ignored" class="hidden text-[11px] px-2.5 py-0.5 rule-all rounded-sm hover:bg-slate-100 dark:hover:bg-slate-800 ink-muted font-semibold"></button>
+          <span id="review-count" class="text-[11px] font-bold px-2 py-0.5 bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200 tabular">0件</span>
+        </div>
       </div>
       <div id="review-list" class="text-xs"></div>
     </section>
@@ -229,6 +232,9 @@
     const JP_PFS = new Set(['netflix', 'prime_video', 'disney_plus', 'hulu', 'unext', 'abema', 'danime']);
     const OVERSEAS_PFS = new Set(['myanimelist', 'anilist', 'anime_trending', 'anime_corner']);
 
+    const IGNORED_REVIEW_KEY = 'anime_tracker_ignored_review_v1';
+    let rawReviewData = null;
+
     let allRecords = [];
     let allPlatforms = Object.keys(PF_LABELS);
     let selectedPfs = new Set(allPlatforms);
@@ -236,6 +242,21 @@
     let maxRecordDate = '';
     let sortKey = 'date';
     let sortDir = 'desc';
+
+    function loadIgnoredReviewSet() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(IGNORED_REVIEW_KEY) || '[]');
+        return new Set(Array.isArray(arr) ? arr : []);
+      } catch {
+        return new Set();
+      }
+    }
+
+    function saveIgnoredReviewSet(s) {
+      try {
+        localStorage.setItem(IGNORED_REVIEW_KEY, JSON.stringify(Array.from(s)));
+      } catch {}
+    }
 
     const savedTheme = localStorage.getItem('anime_tracker_theme') || 'light';
     function applyTheme(t) {
@@ -371,25 +392,47 @@
     }
 
     function renderNeedsReview(review) {
+      rawReviewData = review || rawReviewData;
       const listEl = document.getElementById('review-list');
       const cntEl = document.getElementById('review-count');
       const badgeEl = document.getElementById('tab-review-badge');
-      const items = (review && Array.isArray(review.items)) ? review.items : [];
+      const restoreBtn = document.getElementById('btn-restore-ignored');
+
+      const allItems = (rawReviewData && Array.isArray(rawReviewData.items)) ? rawReviewData.items : [];
+      const ignored = loadIgnoredReviewSet();
+      const items = allItems.filter(it => !ignored.has(it.work_id || it.official_title));
+      const ignoredCount = allItems.length - items.length;
+
       cntEl.textContent = `${items.length}件`;
       badgeEl.textContent = `${items.length}`;
+
+      if (ignoredCount > 0) {
+        restoreBtn.textContent = `無視済みを再表示 (${ignoredCount}件)`;
+        restoreBtn.classList.remove('hidden');
+      } else {
+        restoreBtn.classList.add('hidden');
+      }
+
       if (items.length === 0) {
         listEl.innerHTML = `<div class="ink-muted py-3">要確認の未名寄せタイトルはありません。</div>`;
         return;
       }
-      listEl.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">` + items.slice(0, 120).map(it => `
-        <button type="button" data-review-title="${escapeHtml(it.official_title)}" class="review-item text-left px-3 py-2 rule-all bg-slate-50 dark:bg-slate-800/40 hover:border-indigo-500 hover:bg-indigo-50/40 dark:hover:bg-indigo-950/30 flex items-center justify-between gap-2 transition-colors rounded-sm">
-          <div class="min-w-0">
+
+      listEl.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">` + items.slice(0, 120).map(it => {
+        const ignoreKey = it.work_id || it.official_title;
+        return `
+        <div class="px-3 py-2 rule-all bg-slate-50 dark:bg-slate-800/40 hover:border-indigo-500 flex items-center justify-between gap-2 transition-colors rounded-sm">
+          <button type="button" data-review-title="${escapeHtml(it.official_title)}" class="review-item text-left min-w-0 flex-1 hover:text-indigo-600 dark:hover:text-indigo-400">
             <div class="font-bold truncate">${escapeHtml(it.official_title)}</div>
             <div class="text-[10px] ink-muted truncate">${escapeHtml((it.platforms || []).join(', '))} · 出現${it.seen_count}回</div>
+          </button>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" data-ignore-key="${escapeHtml(ignoreKey)}" class="ignore-review-btn text-[10px] px-2 py-0.5 rule-all bg-white dark:bg-slate-900 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-300 dark:hover:bg-rose-950/60 dark:hover:text-rose-300 rounded-sm font-semibold transition-colors">無視</button>
+            <button type="button" data-review-title="${escapeHtml(it.official_title)}" class="review-item text-[10px] px-1.5 py-0.5 bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200 rounded-sm">検索 →</button>
           </div>
-          <span class="text-[10px] px-1.5 py-0.5 bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200 shrink-0">検索 →</span>
-        </button>
-      `).join('') + `</div>`;
+        </div>
+      `;
+      }).join('') + `</div>`;
 
       listEl.querySelectorAll('.review-item').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -402,7 +445,23 @@
           switchTab('search');
         });
       });
+
+      listEl.querySelectorAll('.ignore-review-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-ignore-key');
+          if (!key) return;
+          const s = loadIgnoredReviewSet();
+          s.add(key);
+          saveIgnoredReviewSet(s);
+          renderNeedsReview(rawReviewData);
+        });
+      });
     }
+
+    document.getElementById('btn-restore-ignored').addEventListener('click', () => {
+      localStorage.removeItem(IGNORED_REVIEW_KEY);
+      renderNeedsReview(rawReviewData);
+    });
 
     function updateSortIcons() {
       document.querySelectorAll('#result-thead th.sortable').forEach(th => {
