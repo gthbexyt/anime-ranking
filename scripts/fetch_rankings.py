@@ -83,15 +83,15 @@ def resolve_with_fallback(raw: str, normalizer: WorkNormalizer):
     cleaned = clean_title_noise(raw)
     norm_raw = normalize_for_fuzzy(cleaned)
 
-    # 総集編・ダイジェスト判定を一番先頭で行い、通常版に吸い込まれるのを防ぐ
+    # 総集編・特別総集編・ダイジェスト判定を一番先頭で行い、通常版に吸い込まれるのを防ぐ
     recap_match = re.match(r"^(総集編|特別総集編|ダイジェスト)[\s\u3000・:：]*(.+)$", cleaned)
     if recap_match:
         prefix = recap_match.group(1)
         base_raw = recap_match.group(2).strip()
-        base_cid, base_title, base_matched = resolve_with_fallback(base_raw, normalizer)
+        base_cid, _, base_matched = resolve_with_fallback(base_raw, normalizer)
         if base_matched:
-            return f"{base_cid}_recap", f"{prefix} {base_title}", True
-        return None, cleaned, False
+            return f"{base_cid}_recap", f"{prefix} {base_raw}", True
+        return None, f"{prefix} {base_raw}", False
 
     for keyword, fb_cid, fb_title in KNOWN_ANIME_FALLBACK:
         if keyword.lower() in cleaned.lower() or normalize_for_fuzzy(keyword) in norm_raw:
@@ -139,7 +139,7 @@ def resolve_with_fallback(raw: str, normalizer: WorkNormalizer):
     return None, cleaned, False
 
 
-def update_tv_asahi_works(normalizer: WorkNormalizer):
+def update_tv_asahi_works(normalizer: WorkNormalizer, season: str):
     headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
         "Accept-Language": "ja-JP,ja;q=0.9",
@@ -213,16 +213,33 @@ def update_tv_asahi_works(normalizer: WorkNormalizer):
         except Exception as e:
             print(f"[WARN] TV Asahi scan failed ({url}): {e}")
 
+    by_season = dict(existing.get("by_season", {}))
+    existing_season_list = by_season.get(season)
+
+    # 今期のリストが未登録なら、スキャンで見つかった候補＋レギュラー枠で自動初期化
+    if not existing_season_list:
+        auto_list = []
+        for kw in sorted(keywords):
+            if kw in ("ドラえもん", "クレヨンしんちゃん") or kw in existing.get("slot_map", {}):
+                continue
+            auto_list.append(kw)
+        for reg in ("ドラえもん", "クレヨンしんちゃん"):
+            if reg not in auto_list:
+                auto_list.append(reg)
+        by_season[season] = auto_list
+        display_order = auto_list
+    else:
+        display_order = existing_season_list
+
     sorted_keywords = sorted(keywords)
-    # 既存の slot_map / display_order / by_season / exclude_keywords を壊さずに保持
     payload = {
         "sources": existing.get("sources") or TV_ASAHI_URLS,
         "updated_at": TODAY,
         "keywords": sorted_keywords,
         "exclude_keywords": existing.get("exclude_keywords", ["animazing", "アニメイジング"]),
         "slot_map": existing.get("slot_map", {}),
-        "display_order": existing.get("display_order", []),
-        "by_season": existing.get("by_season", {}),
+        "display_order": display_order,
+        "by_season": by_season,
     }
     try:
         with open(TV_ASAHI_PATH, "w", encoding="utf-8") as f:
@@ -748,7 +765,7 @@ def main():
     normalizer = WorkNormalizer()
     unmatched = []
 
-    update_tv_asahi_works(normalizer)
+    update_tv_asahi_works(normalizer, season)
 
     platforms = {
         "myanimelist": {"name": "MyAnimeList", "type": "anime_only", "items": fetch_myanimelist_top10(season, normalizer)},
