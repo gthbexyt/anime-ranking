@@ -13,6 +13,7 @@ TODAY = NOW.strftime("%Y-%m-%d")
 DATA_DIR = "data"
 ARCHIVE_DIR = os.path.join(DATA_DIR, "archive")
 TV_ASAHI_PATH = os.path.join(DATA_DIR, "tv_asahi_works.json")
+WORKS_MASTER_PATH = os.path.join(DATA_DIR, "works_master.json")
 os.makedirs(ARCHIVE_DIR, exist_ok=True)
 
 TV_ASAHI_URLS = [
@@ -56,6 +57,127 @@ def get_current_season(dt: datetime.datetime) -> str:
     else:
         s = "fall"
     return f"{dt.year}-{s}"
+
+
+def update_works_master(season_str: str):
+    """AniList API から今期アニメ上位50件を取得し、data/works_master.json に未登録作品・別名を自動追記する。"""
+    year_str, season_name = season_str.split("-")
+    year = int(year_str)
+    season_enum = season_name.upper()
+
+    # 既存の works_master.json を読み込み
+    raw_data = None
+    works_list = []
+    if os.path.exists(WORKS_MASTER_PATH):
+        try:
+            with open(WORKS_MASTER_PATH, "r", encoding="utf-8") as f:
+                raw_data = json.load(f)
+            if isinstance(raw_data, list):
+                works_list = raw_data
+            elif isinstance(raw_data, dict):
+                works_list = raw_data.get("works", [])
+        except Exception as e:
+            print(f"[WARN] Could not load {WORKS_MASTER_PATH}: {e}")
+            return
+
+    by_id = {w.get("canonical_id"): w for w in works_list if w.get("canonical_id")}
+
+    query = """
+    query ($season: MediaSeason, $seasonYear: Int) {
+      Page(page: 1, perPage: 50) {
+        media(season: $season, seasonYear: $seasonYear, type: ANIME, sort: POPULARITY_DESC) {
+          id
+          idMal
+          title {
+            native
+            romaji
+            english
+          }
+          synonyms
+        }
+      }
+    }
+    """
+    try:
+        res = requests.post(
+            "https://graphql.anilist.co",
+            json={"query": query, "variables": {"season": season_enum, "seasonYear": year}},
+            headers={"Content-Type": "application/json", "Accept": "application/json"},
+            timeout=20,
+        )
+        res.raise_for_status()
+        media_list = res.json().get("data", {}).get("Page", {}).get("media", [])
+    except Exception as e:
+        print(f"[WARN] update_works_master API failed: {e}")
+        return
+
+    added_works = 0
+    added_aliases = 0
+
+    for m in media_list:
+        mal_id = m.get("idMal")
+        al_id = m.get("id")
+        cid = f"mal_{mal_id}" if mal_id else (f"anilist_{al_id}" if al_id else None)
+        if not cid:
+            continue
+
+        titles = m.get("title") or {}
+        native = (titles.get("native") or "").strip()
+        romaji = (titles.get("romaji") or "").strip()
+        english = (titles.get("english") or "").strip()
+        synonyms = [str(s).strip() for s in (m.get("synonyms") or []) if str(s).strip()]
+
+        canonical_title = native or english or romaji
+        if not canonical_title:
+            continue
+
+        candidates = []
+        for c in [native, romaji, english] + synonyms:
+            if c and len(c) >= 2 and c not in candidates:
+                candidates.append(c)
+
+        if cid in by_id:
+            entry = by_id[cid]
+            existing_aliases = list(entry.get("aliases", []))
+            existing_lower = {a.lower() for a in existing_aliases}
+            if entry.get("canonical_title"):
+                existing_lower.add(entry["canonical_title"].lower())
+            for c in candidates:
+                if c.lower() not in existing_lower:
+                    existing_aliases.append(c)
+                    existing_lower.add(c.lower())
+                    added_aliases += 1
+            entry["aliases"] = existing_aliases
+        else:
+            aliases = [c for c in candidates if c.lower() != canonical_title.lower()]
+            new_entry = {
+                "canonical_id": cid,
+                "canonical_title": canonical_title,
+                "aliases": aliases,
+            }
+            works_list.append(new_entry)
+            by_id[cid] = new_entry
+            added_works += 1
+
+    if added_works == 0 and added_aliases == 0:
+        print(f"[OK] works_master.json is up to date (0 changes)")
+        return
+
+    try:
+        if isinstance(raw_data, list):
+            out = works_list
+        elif isinstance(raw_data, dict):
+            raw_data["works"] = works_list
+            raw_data["updated_at"] = TODAY
+            out = raw_data
+        else:
+            out = {"updated_at": TODAY, "works": works_list}
+
+        with open(WORKS_MASTER_PATH, "w", encoding="utf-8") as f:
+            json.dump(out, f, ensure_ascii=False, indent=2)
+        print(f"[OK] Updated {WORKS_MASTER_PATH}: +{added_works} works, +{added_aliases} aliases")
+    except Exception as e:
+        print(f"[ERROR] Failed to save {WORKS_MASTER_PATH}: {e}")
 
 
 def clean_title_noise(text: str) -> str:
@@ -762,6 +884,10 @@ def apply_diff_marks(current_items, prev_items):
 
 def main():
     season = get_current_season(NOW)
+
+    # 先に works_master.json を自動更新してから normalizer を読み込む
+    update_works_master(season)
+
     normalizer = WorkNormalizer()
     unmatched = []
 
