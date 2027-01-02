@@ -1,7 +1,7 @@
 {
-  "generated_at": "2027-01-01T04:11:18.259132+00:00",
+  "generated_at": "2027-01-02T03:58:29.105903+00:00",
   "day_boundary": "UTC 00:00 (JST 09:00)",
-  "current_date_utc": "2027-01-01",
+  "current_date_utc": "2027-01-02",
   "min_items_rule": 10,
   "platforms": [
     "netflix",
@@ -22,7 +22,8 @@
     "2026-12-29",
     "2026-12-30",
     "2026-12-31",
-    "2027-01-01"
+    "2027-01-01",
+    "2027-01-02"
   ],
   "matrix": {
     "2026-12-27": {
@@ -425,6 +426,74 @@
         "count": 10,
         "anime_count": 4,
         "error": ""
+      },
+      "unext": {
+        "status": "ok",
+        "count": 10,
+        "anime_count": 6,
+        "error": ""
+      }
+    },
+    "2027-01-02": {
+      "abema": {
+        "status": "missing",
+        "count": 0,
+        "anime_count": 0,
+        "error": "0 items fetched"
+      },
+      "anilist": {
+        "status": "ok",
+        "count": 10,
+        "anime_count": 10,
+        "error": ""
+      },
+      "anime_corner": {
+        "status": "ok",
+        "count": 10,
+        "anime_count": 10,
+        "error": ""
+      },
+      "anime_trending": {
+        "status": "ok",
+        "count": 10,
+        "anime_count": 10,
+        "error": ""
+      },
+      "danime": {
+        "status": "missing",
+        "count": 0,
+        "anime_count": 0,
+        "error": "0 items fetched"
+      },
+      "disney_plus": {
+        "status": "missing",
+        "count": 0,
+        "anime_count": 0,
+        "error": "0 items fetched"
+      },
+      "hulu": {
+        "status": "ok",
+        "count": 10,
+        "anime_count": 4,
+        "error": ""
+      },
+      "myanimelist": {
+        "status": "ok",
+        "count": 10,
+        "anime_count": 10,
+        "error": ""
+      },
+      "netflix": {
+        "status": "missing",
+        "count": 0,
+        "anime_count": 0,
+        "error": "0 items fetched"
+      },
+      "prime_video": {
+        "status": "missing",
+        "count": 0,
+        "anime_count": 0,
+        "error": "0 items fetched"
       },
       "unext": {
         "status": "ok",
