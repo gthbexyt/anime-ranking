@@ -299,6 +299,8 @@
       'picoani',
       'しろたん',
       'コウペンちゃん',
+      'モモモ！ニニモ',
+      'じょせまる',
       'ポップパップポルターズ',
     ];
 
@@ -485,6 +487,7 @@
       return (tvAsahiConfig.exclude_keywords || []).some(ex => ex && low.includes(ex.toLowerCase()));
     }
 
+    // 前クール（display_order）への誤フォールバックを防止
     function getSeasonListFromConfig(seasonStr) {
       const bySeason = tvAsahiConfig.by_season || {};
       const jpLabel = formatSeasonLabel(seasonStr);
@@ -494,10 +497,7 @@
       if (jpLabel && Array.isArray(bySeason[jpLabel]) && bySeason[jpLabel].length > 0) {
         return bySeason[jpLabel];
       }
-      if (Array.isArray(tvAsahiConfig.display_order) && tvAsahiConfig.display_order.length > 0) {
-        return tvAsahiConfig.display_order;
-      }
-      return tvAsahiConfig.keywords || [];
+      return [];
     }
 
     function applyTvAsahiSeasonFilter(seasonStr) {
