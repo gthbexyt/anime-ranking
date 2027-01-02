@@ -2,45 +2,43 @@ name: Fetch Google Trends
 
 on:
   schedule:
-    - cron: "0 18 * * *"
+    # 毎日 JST 11:00（UTC 02:00）
+    - cron: '0 2 * * *'
+  push:
+    paths:
+      - 'data/tv_asahi_works.json'
+      - 'data/latest.json'
   workflow_dispatch:
-
-concurrency:
-  group: fetch-trends
-  cancel-in-progress: false
 
 permissions:
   contents: write
 
 jobs:
-  fetch:
+  fetch-trends:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          token: ${{ github.token }}
 
-      - name: Setup Python
+      - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: '3.11'
 
       - name: Install dependencies
-        run: pip install pytrends pandas
+        run: pip install pytrends pandas requests
 
-      - name: Fetch Google Trends batch
-        run: python scripts/fetch_trends.py --max-per-run 15
+      - name: Run fetch_trends.py
+        run: python scripts/fetch_trends.py
 
-      - name: Commit and push updated DB and status JSON
+      - name: Commit and push updated trend_status.json
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/anime_tracker.db data/trend_status.json
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/trend_status.json
           if git diff --cached --quiet; then
-            echo "No trend changes to commit."
-            exit 0
+            echo "No changes to commit."
+          else
+            git commit -m "chore: update Google Trends data"
+            git push
           fi
-          git commit -m "chore: update Google Trends data"
-          git pull --rebase origin main
-          git push origin main
